@@ -213,3 +213,10 @@ app_license = "MIT"
 # auth_hooks = [
 # 	"vastu.auth.validate"
 # ]
+
+
+# include js in doctype views
+doctype_js = {
+	"Designation" : "vastu/custom_scripts/designation/designation.js",
+	"Employee" : "vastu/custom_scripts/employee/employee.js",
+}
