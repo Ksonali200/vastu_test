@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{employee}",
+ "creation": "2024-02-29 15:16:17.158145",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "confirmation_status",
+  "column_break_zfipw",
+  "employee_name",
+  "section_break_dkhfw",
+  "key_achievement",
+  "functional_knowledge",
+  "column_break_fyfoj",
+  "discipline",
+  "vastu_values",
+  "section_break_eex3e",
+  "additional_feedback",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "key_achievement",
+   "fieldtype": "Select",
+   "label": "Key Achievement / Performance during Probation Period",
+   "options": "\nExcellent / Exceeds Expectations at all times\nGood & Exceeds Expectations sometimes\nFair & Meets Basic Expectations\nSignificantly Below Expectations\nPoor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Employee Confirmation",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "functional_knowledge",
+   "fieldtype": "Select",
+   "label": "Functional / Process / Product / Knowledge",
+   "options": "\nExcellent / Exceeds Expectations at all times\nGood & Exceeds Expectations sometimes\nFair & Meets Basic Expectations\nSignificantly Below Expectations\nPoor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "discipline",
+   "fieldtype": "Select",
+   "label": "Discipline and approach towards work",
+   "options": "\nExcellent / Exceeds Expectations at all times\nGood & Exceeds Expectations sometimes\nFair & Meets Basic Expectations\nSignificantly Below Expectations\nPoor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "vastu_values",
+   "fieldtype": "Select",
+   "label": "Vastu Values",
+   "options": "\nExternally Focused & Customer Centric\nExecution & Excellence\nEthical & Transparent\nEngaging & Inclusive"
+  },
+  {
+   "fieldname": "additional_feedback",
+   "fieldtype": "Small Text",
+   "label": "Additional Feedback"
+  },
+  {
+   "fieldname": "column_break_fyfoj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_eex3e",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_zfipw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_dkhfw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "confirmation_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Confirmation Status",
+   "options": "\nConfirm\nExtend",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-02-29 16:02:50.049027",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Employee Confirmation",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
