@@ -1,0 +1,154 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-02-29 16:30:45.390657",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "entity",
+  "employee_name",
+  "first_name",
+  "middle_name",
+  "last_name",
+  "father_full_name",
+  "mothers_maiden_full_name",
+  "formers_name",
+  "date_of_birth",
+  "expected_doj",
+  "gender",
+  "personal_email_id",
+  "contact_number",
+  "emergency_contact_name",
+  "aadhar_number",
+  "pan_card_number",
+  "nationality",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "entity",
+   "fieldtype": "Select",
+   "label": "Entity",
+   "options": "\nVHFC\nVFIPL"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Employee Pre Joining",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name (As per Aadhaar Card)"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name"
+  },
+  {
+   "fieldname": "middle_name",
+   "fieldtype": "Data",
+   "label": "Middle Name"
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "father_full_name",
+   "fieldtype": "Data",
+   "label": "Father Full Name"
+  },
+  {
+   "fieldname": "mothers_maiden_full_name",
+   "fieldtype": "Data",
+   "label": "Mother's Maiden Full Name"
+  },
+  {
+   "fieldname": "formers_name",
+   "fieldtype": "Data",
+   "label": "Former(s) Name (Only for Married Female Candidates)"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fieldname": "expected_doj",
+   "fieldtype": "Date",
+   "label": "Expected DOJ"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "personal_email_id",
+   "fieldtype": "Data",
+   "label": "Personal Email ID"
+  },
+  {
+   "fieldname": "contact_number",
+   "fieldtype": "Data",
+   "label": "Contact Number"
+  },
+  {
+   "fieldname": "emergency_contact_name",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Name"
+  },
+  {
+   "fieldname": "aadhar_number",
+   "fieldtype": "Data",
+   "label": "Aadhar Number"
+  },
+  {
+   "fieldname": "pan_card_number",
+   "fieldtype": "Data",
+   "label": "PAN Card Number"
+  },
+  {
+   "fieldname": "nationality",
+   "fieldtype": "Link",
+   "label": "Nationality",
+   "options": "Nationality"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-02-29 17:36:25.149290",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Employee Pre Joining",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
