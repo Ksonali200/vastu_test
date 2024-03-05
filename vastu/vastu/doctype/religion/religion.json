@@ -1,29 +1,29 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:city",
- "creation": "2024-02-29 17:41:28.044078",
+ "autoname": "field:religion",
+ "creation": "2024-03-04 18:14:17.075909",
  "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "city"
+  "religion"
  ],
  "fields": [
   {
-   "fieldname": "city",
+   "fieldname": "religion",
    "fieldtype": "Data",
-   "label": "City",
+   "label": "Religion",
    "unique": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-02-29 17:41:28.044078",
+ "modified": "2024-03-05 16:37:33.000540",
  "modified_by": "Administrator",
  "module": "Vastu",
- "name": "City",
+ "name": "Religion",
  "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
@@ -38,6 +38,10 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
   }
  ],
  "sort_field": "modified",

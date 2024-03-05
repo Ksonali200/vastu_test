@@ -4,5 +4,5 @@
 # import frappe
 from frappe.model.document import Document
 
-class City(Document):
+class Religion(Document):
 	pass
