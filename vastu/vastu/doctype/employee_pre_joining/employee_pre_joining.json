@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
  "creation": "2024-02-29 16:30:45.390657",
  "default_view": "List",
  "doctype": "DocType",
@@ -8,23 +9,95 @@
  "engine": "InnoDB",
  "field_order": [
   "entity",
+  "section_break_w2fzj",
   "employee_name",
   "first_name",
-  "middle_name",
-  "last_name",
-  "father_full_name",
   "mothers_maiden_full_name",
   "formers_name",
-  "date_of_birth",
-  "expected_doj",
   "gender",
+  "column_break_lu83b",
   "personal_email_id",
+  "middle_name",
+  "father_full_name",
   "contact_number",
-  "emergency_contact_name",
   "aadhar_number",
+  "column_break_0g9la",
+  "expected_doj",
+  "last_name",
+  "date_of_birth",
+  "emergency_contact_name",
   "pan_card_number",
+  "blood_group",
+  "religion",
+  "section_break_nej6w",
+  "residential_address",
+  "city",
+  "column_break_d8nir",
+  "permanent_address",
+  "state",
   "nationality",
-  "amended_from"
+  "section_break_yqvzi",
+  "bank_name",
+  "bank_branch",
+  "cancelled_chequepassbook",
+  "self_declaration",
+  "column_break_2v0bj",
+  "bank_account_number",
+  "bank_ifsc_code",
+  "cibil_report",
+  "medical_fitness_certificate",
+  "section_break_svomm",
+  "highest_education_certificate__marksheet",
+  "column_break_qrkhe",
+  "graduated",
+  "fresher",
+  "section_break_q13fy",
+  "previous_company_name",
+  "previous_company_designation",
+  "previous_company_employee_id",
+  "previous_company_department",
+  "previous_esic",
+  "previous_ctc",
+  "previous_company_uan",
+  "previous_company_date_of_joining",
+  "column_break_qy3p9",
+  "previous_company_address",
+  "type_of_employment_in_previous_company",
+  "last_working_day",
+  "resignation_acceptance_mail",
+  "passport_size_photo",
+  "hr_compliance_form",
+  "family_details_section",
+  "marital_status",
+  "spouse_name",
+  "spouse_gender",
+  "column_break_kk0si",
+  "date_of_marriage",
+  "spouse_date_of_birth",
+  "section_break_wfeqm",
+  "family_details",
+  "section_break_nfqv9",
+  "insurance_details_html",
+  "opt_mediclaim",
+  "single_parent",
+  "single_parent_sum_insured",
+  "sp_nominee_relation_with_the_member",
+  "column_break_ycr14",
+  "sp_nominee_name",
+  "sp_nominees_date_of_birth",
+  "sp_nominees_gender",
+  "double_parents",
+  "dp_sum_insured",
+  "dp_nominee_1_name",
+  "dp_nominee_1_relation_with_the_member",
+  "dp_nominee_1_date_of_birth",
+  "dp_nominee_1_gender",
+  "column_break_ywbxp",
+  "dp_nominee_2_name",
+  "dp_nominee_2_relation_with_the_member",
+  "dp_nominee_2_date_of_birth",
+  "dp_nominee_2_gender",
+  "naming_series"
  ],
  "fields": [
   {
@@ -32,16 +105,6 @@
    "fieldtype": "Select",
    "label": "Entity",
    "options": "\nVHFC\nVFIPL"
-  },
-  {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Employee Pre Joining",
-   "print_hide": 1,
-   "read_only": 1,
-   "search_index": 1
   },
   {
    "fieldname": "employee_name",
@@ -124,15 +187,381 @@
    "fieldtype": "Link",
    "label": "Nationality",
    "options": "Nationality"
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Link",
+   "label": "State",
+   "options": "State"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Link",
+   "label": "Blood Group",
+   "options": "Blood Group"
+  },
+  {
+   "fieldname": "bank_name",
+   "fieldtype": "Data",
+   "label": "Bank Name"
+  },
+  {
+   "fieldname": "bank_account_number",
+   "fieldtype": "Data",
+   "label": "Bank Account Number"
+  },
+  {
+   "fieldname": "bank_branch",
+   "fieldtype": "Data",
+   "label": "Bank Branch"
+  },
+  {
+   "fieldname": "bank_ifsc_code",
+   "fieldtype": "Data",
+   "label": "Bank IFSC Code"
+  },
+  {
+   "fieldname": "cancelled_chequepassbook",
+   "fieldtype": "Attach",
+   "label": "Cancelled Cheque/Passbook"
+  },
+  {
+   "fieldname": "cibil_report",
+   "fieldtype": "Attach",
+   "label": "CIBIL Report"
+  },
+  {
+   "fieldname": "highest_education_certificate__marksheet",
+   "fieldtype": "Attach",
+   "label": "Highest Education Certificate / Marksheet"
+  },
+  {
+   "fieldname": "self_declaration",
+   "fieldtype": "Attach",
+   "label": "Self Declaration"
+  },
+  {
+   "fieldname": "medical_fitness_certificate",
+   "fieldtype": "Attach",
+   "label": "Medical Fitness Certificate"
+  },
+  {
+   "fieldname": "graduated",
+   "fieldtype": "Select",
+   "label": "Graduated",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "fresher",
+   "fieldtype": "Select",
+   "label": "Fresher",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "previous_company_name",
+   "fieldtype": "Data",
+   "label": "Previous Company Name"
+  },
+  {
+   "fieldname": "previous_company_address",
+   "fieldtype": "Small Text",
+   "label": "Previous Company Address"
+  },
+  {
+   "fieldname": "previous_company_designation",
+   "fieldtype": "Data",
+   "label": "Previous Company Designation"
+  },
+  {
+   "fieldname": "previous_company_department",
+   "fieldtype": "Data",
+   "label": "Previous Company Department"
+  },
+  {
+   "fieldname": "previous_company_employee_id",
+   "fieldtype": "Data",
+   "label": "Previous Company Employee Id"
+  },
+  {
+   "fieldname": "previous_esic",
+   "fieldtype": "Data",
+   "label": "Previous ESIC"
+  },
+  {
+   "fieldname": "previous_company_uan",
+   "fieldtype": "Data",
+   "label": "Previous Company UAN"
+  },
+  {
+   "fieldname": "previous_ctc",
+   "fieldtype": "Data",
+   "label": "Previous CTC"
+  },
+  {
+   "fieldname": "type_of_employment_in_previous_company",
+   "fieldtype": "Select",
+   "label": "Type of Employment in previous company",
+   "options": "\nOn Roll\noff Roll"
+  },
+  {
+   "fieldname": "previous_company_date_of_joining",
+   "fieldtype": "Date",
+   "label": "Previous Company Date of Joining"
+  },
+  {
+   "fieldname": "last_working_day",
+   "fieldtype": "Date",
+   "label": "Last Working Day"
+  },
+  {
+   "fieldname": "resignation_acceptance_mail",
+   "fieldtype": "Attach",
+   "label": "Resignation Acceptance Mail"
+  },
+  {
+   "fieldname": "passport_size_photo",
+   "fieldtype": "Attach Image",
+   "label": "Passport Size Photo"
+  },
+  {
+   "fieldname": "hr_compliance_form",
+   "fieldtype": "Attach",
+   "label": "HR Compliance Form"
+  },
+  {
+   "fieldname": "marital_status",
+   "fieldtype": "Select",
+   "label": "Marital Status",
+   "options": "\nMarried\nSingle\nDivorced\nWidowed\nSeparated"
+  },
+  {
+   "fieldname": "date_of_marriage",
+   "fieldtype": "Date",
+   "label": "Date of Marriage"
+  },
+  {
+   "fieldname": "family_details_section",
+   "fieldtype": "Section Break",
+   "label": "Family Details"
+  },
+  {
+   "fieldname": "spouse_name",
+   "fieldtype": "Data",
+   "label": "Spouse Name"
+  },
+  {
+   "fieldname": "spouse_gender",
+   "fieldtype": "Link",
+   "label": "Spouse Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "spouse_date_of_birth",
+   "fieldtype": "Date",
+   "label": "Spouse Date Of Birth"
+  },
+  {
+   "fieldname": "family_details",
+   "fieldtype": "Table",
+   "label": "Family Details",
+   "options": "Family Details"
+  },
+  {
+   "fieldname": "section_break_w2fzj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_lu83b",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_nej6w",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_0g9la",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "residential_address",
+   "fieldtype": "Small Text",
+   "label": "Residential Address"
+  },
+  {
+   "fieldname": "column_break_d8nir",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_yqvzi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "permanent_address",
+   "fieldtype": "Small Text",
+   "label": "Permanent Address"
+  },
+  {
+   "fieldname": "religion",
+   "fieldtype": "Link",
+   "label": "Religion",
+   "options": "Religion"
+  },
+  {
+   "fieldname": "column_break_2v0bj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_svomm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_q13fy",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_qrkhe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_qy3p9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_kk0si",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_wfeqm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_nfqv9",
+   "fieldtype": "Section Break",
+   "label": "Opt Mediclaim"
+  },
+  {
+   "fieldname": "insurance_details_html",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "insurance Details"
+  },
+  {
+   "fieldname": "opt_mediclaim",
+   "fieldtype": "Select",
+   "label": "Opt Mediclaim",
+   "options": "\nSingle Parent\nDouble Parents\nI do not want to opt for Parent's Mediclaim"
+  },
+  {
+   "fieldname": "single_parent",
+   "fieldtype": "Section Break",
+   "label": "Parents Mediclaim - Single Parent"
+  },
+  {
+   "fieldname": "column_break_ycr14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "double_parents",
+   "fieldtype": "Section Break",
+   "label": "Parents Mediclaim - Double Parents"
+  },
+  {
+   "fieldname": "single_parent_sum_insured",
+   "fieldtype": "Select",
+   "label": "Sum Insured",
+   "options": "\n3,00,000\n6,00,000"
+  },
+  {
+   "fieldname": "sp_nominee_relation_with_the_member",
+   "fieldtype": "Data",
+   "label": "Nominee's Relation with the member"
+  },
+  {
+   "fieldname": "sp_nominee_name",
+   "fieldtype": "Data",
+   "label": "Nominee Name"
+  },
+  {
+   "fieldname": "sp_nominees_date_of_birth",
+   "fieldtype": "Date",
+   "label": "Nominee's Date of Birth"
+  },
+  {
+   "fieldname": "sp_nominees_gender",
+   "fieldtype": "Link",
+   "label": "Nominee's Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "dp_sum_insured",
+   "fieldtype": "Data",
+   "label": "Sum Insured"
+  },
+  {
+   "fieldname": "dp_nominee_1_name",
+   "fieldtype": "Data",
+   "label": "Nominee 1 Name"
+  },
+  {
+   "fieldname": "dp_nominee_1_relation_with_the_member",
+   "fieldtype": "Data",
+   "label": "Nominee 1 Relation with the member"
+  },
+  {
+   "fieldname": "dp_nominee_1_date_of_birth",
+   "fieldtype": "Date",
+   "label": "Nominee 1 Date of Birth"
+  },
+  {
+   "fieldname": "dp_nominee_1_gender",
+   "fieldtype": "Link",
+   "label": "Nominee 1 Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "column_break_ywbxp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dp_nominee_2_name",
+   "fieldtype": "Data",
+   "label": "Nominee 2 Name"
+  },
+  {
+   "fieldname": "dp_nominee_2_relation_with_the_member",
+   "fieldtype": "Data",
+   "label": "Nominee 2 Relation with the member"
+  },
+  {
+   "fieldname": "dp_nominee_2_date_of_birth",
+   "fieldtype": "Date",
+   "label": "Nominee 2 Date of Birth"
+  },
+  {
+   "fieldname": "dp_nominee_2_gender",
+   "fieldtype": "Link",
+   "label": "Nominee 2 Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "label": "Series",
+   "options": "EPJ/.YYYY./.MM./.#####"
   }
  ],
  "index_web_pages_for_search": 1,
- "is_submittable": 1,
  "links": [],
- "modified": "2024-02-29 17:36:25.149290",
+ "modified": "2024-03-05 15:47:45.502989",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

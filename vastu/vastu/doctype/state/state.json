@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-02-29 17:38:17.771785",
+ "modified": "2024-03-05 16:36:42.325148",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "State",
@@ -38,6 +38,10 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
   }
  ],
  "sort_field": "modified",

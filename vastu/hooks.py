@@ -220,3 +220,10 @@ doctype_js = {
 	"Designation" : "vastu/custom_scripts/designation/designation.js",
 	"Employee" : "vastu/custom_scripts/employee/employee.js",
 }
+
+
+fixtures = [
+	{"dt":"Web Form","filters":
+		{"doc_type": "Employee Pre Joining"}
+	},
+]
