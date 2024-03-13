@@ -13,5 +13,16 @@ frappe.ui.form.on('Vastu Settings', {
 				frappe.msgprint("Tree View Added")
 			}
 		});
+	},
+
+	employee_confirmation_monthly_reminder:function(frm){
+
+		frappe.call({
+			method: "vastu.vastu.scheduler.employee_confirmation_monthly_reminder",
+			callback: function(r) {
+				frappe.msgprint("Tree View Added")
+			}
+		});
+
 	}
 });
