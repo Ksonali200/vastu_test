@@ -226,6 +226,37 @@ fixtures = [
 	{"dt":"Web Form","filters":
 		{"doc_type": "Employee Pre Joining"}
 	},
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
+	
+]
+
+
+
+fixtures = [
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
+	{"dt":"Role", 
+		"filters":
+			{"name":
+                ["in",
+                    [
+                    	'HR Head',
+                    	'L1 Manager',
+                    	'L2 Manager',
+                    ],
+                ]
+            }
+    },
+    {"dt":"Report","filters":
+        {"module": "Vastu"}
+    },
+    {"dt":"Print Format","filters":
+        {"module": "Vastu"}
+    },
+
 ]
 
 

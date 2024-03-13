@@ -1,0 +1,179 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
+  "document_type": "Employee Confirmation",
+  "is_active": 1,
+  "modified": "2024-03-13 17:19:21.475596",
+  "name": "Employee Confirmation",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "L1 Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "L2 Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With L2",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "L1 Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Rejected by L2",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With HR",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "L2 Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Rejected by HR",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Submitted",
+    "update_field": null,
+    "update_value": null
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Approval From L2",
+    "allow_self_approval": 1,
+    "allowed": "L1 Manager",
+    "condition": null,
+    "next_state": "Pending With L2",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "L2 Manager",
+    "condition": null,
+    "next_state": "Pending With HR",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "L2 Manager",
+    "condition": null,
+    "next_state": "Rejected by L2",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Approval From L2",
+    "allow_self_approval": 1,
+    "allowed": "L1 Manager",
+    "condition": null,
+    "next_state": "Pending With L2",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Rejected by L2"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": null,
+    "next_state": "Submitted",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With HR"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": null,
+    "next_state": "Rejected by HR",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With HR"
+   },
+   {
+    "action": "Approval From HR",
+    "allow_self_approval": 1,
+    "allowed": "L2 Manager",
+    "condition": null,
+    "next_state": "Pending With HR",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Rejected by HR"
+   }
+  ],
+  "workflow_name": "Employee Confirmation",
+  "workflow_state_field": "workflow_state"
+ }
+]
