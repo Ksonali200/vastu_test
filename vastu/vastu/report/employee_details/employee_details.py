@@ -14,7 +14,7 @@ def execute(filters=None):
 def get_data(filters):
 	try:
 		conditions = get_conditions(filters)
-		query = """	SELECT employee_name,designation,department
+		query = """	SELECT employee_name,designation,department,branch,branch_name,state,area,company_email
 			FROM tabEmployee %s """%conditions
 		print("------query-----------------",query)
 		return frappe.db.sql(query,debug =1)
@@ -49,6 +49,40 @@ def get_columns(filters):
             "options": "Department",
 			"width": 150
         },
+        {
+            "label": _("Branch"),
+            "fieldname": "branch",
+            "fieldtype": "Link",
+            "options": "Branch",
+			"width": 150
+        },
+        {
+            "label": _("Branch Name"),
+            "fieldname": "branch_name",
+            "fieldtype": "data",
+			"width": 150
+        },
+        {
+            "label": _("State"),
+            "fieldname": "state",
+            "fieldtype": "Link",
+            "options": "state",
+			"width": 150
+        },
+        {
+            "label": _("Area"),
+            "fieldname": "area",
+            "fieldtype": "Link",
+            "options": "Area",
+			"width": 150
+        },
+        {
+			"label": _("Company Email"),
+            "fieldname": "Company_name",
+            "fieldtype": "data",
+			"width": 150
+        },
+		
 		
 	]
 	return columns
