@@ -256,6 +256,9 @@ fixtures = [
     {"dt":"Print Format","filters":
         {"module": "Vastu"}
     },
+    {"dt":"Workspace","filters":
+        {"name": "Employee Lifecycle"}
+    },
 
 ]
 
