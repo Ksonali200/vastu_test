@@ -3,19 +3,68 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import nowdate
+from frappe.utils import nowdate,getdate
+from frappe.utils import add_months
+from frappe.desk.form.utils import  add_comment
 
 
 class EmployeeConfirmation(Document):
+	
+	def before_insert(self):
+		if self.employee:
+			try:
+				employee_doc = frappe.get_doc("Employee",self.employee)
+				if employee_doc.get('final_confirmation_date') > getdate(nowdate()) and \
+					"HR Manager" not in frappe.get_roles(frappe.session.user):
+					frappe.throw("Employee confirmation not allowed prior to date <b> {0} </b>".format(employee_doc.get('final_confirmation_date')))
 
+				if employee_doc.get('confirmation_status')!= "Confirm":
+					if "L1 Manager" in frappe.get_roles(frappe.session.user):
+						l1_manager = self.get_user_id(employee_doc.get('reports_to'))
+						if not l1_manager:
+							frappe.throw("Employee confirmation not allowed to create due to <b> L1 Manager not assigned </b>")
+						else:
+							if frappe.session.user != l1_manager:
+								frappe.throw("Only assigned L1 Manager/ HR Manager can crate Employee Confirmation")
+
+					elif "HR Manager" in frappe.get_roles(frappe.session.user):
+						hr_manager = self.get_user_id(employee_doc.get('hr_manager'))
+						if not hr_manager:
+							frappe.throw("Employee confirmation not allowed to create due to <b> HR Manager not assigned </b>")
+						else:
+							if frappe.session.user != hr_manager:
+								frappe.throw("Only assigned L1 Manager/ HR Manager Can crate Employee Confirmation")
+					else:
+						frappe.throw("Only L1 Manager/ HR Manager Ccan crate Employee Confirmation")
+				else:
+					frappe.throw("<b> {0} </b> is already confirmed Employee".format(self.employee_name))
+				
+			except Exception as e:
+				raise e
+			
+	def get_user_id(self,employee):
+		if employee:
+			user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
+			return user_id if user_id else False
+	
 	def on_submit(self):
 		try:
-			if self.confirmation_status == "Confirm":
-				employee_doc = frappe.get_doc("Employee",self.employee)
-				if employee_doc:
-					employee_doc.final_confirmation_date = nowdate()
-					employee_doc.save()
-					frappe.db.commit()
+			employee_doc = frappe.get_doc("Employee",self.employee)
+			if employee_doc:
+				if self.confirmation_status == "Extend":
+					vastu_settings = frappe.get_doc("Vastu Settings","Vastu Settings")
+					if vastu_settings:
+						final_confirmation_date = add_months(employee_doc.get('final_confirmation_date'),
+							vastu_settings.get('probation_extension'))
+						employee_doc.final_confirmation_date = final_confirmation_date
+						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
+
+				if self.confirmation_status == "Confirm":
+					content = "Employee confirmation status updated to <b> confirm </b>"
+
+				employee_doc.confirmation_status = self.get('confirmation_status')
+				employee_doc.save()
+				add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+				frappe.db.commit()
 		except Exception as e:
-			frappe.log_error(e)
-	    
+			raise e

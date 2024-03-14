@@ -226,4 +226,43 @@ fixtures = [
 	{"dt":"Web Form","filters":
 		{"doc_type": "Employee Pre Joining"}
 	},
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
+	
 ]
+
+
+
+fixtures = [
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
+	{"dt":"Role", 
+		"filters":
+			{"name":
+                ["in",
+                    [
+                    	'HR Head',
+                    	'L1 Manager',
+                    	'L2 Manager',
+                    ],
+                ]
+            }
+    },
+    {"dt":"Report","filters":
+        {"module": "Vastu"}
+    },
+    {"dt":"Print Format","filters":
+        {"module": "Vastu"}
+    },
+    {"dt":"Workspace","filters":
+        {"name": "Employee Lifecycle"}
+    },
+
+]
+
+
+override_doctype_dashboards = {
+	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee"
+}

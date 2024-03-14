@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:{employee}",
+ "autoname": "format:{employee}-{###}",
  "creation": "2024-02-29 15:16:17.158145",
  "default_view": "List",
  "doctype": "DocType",
@@ -12,6 +12,7 @@
   "confirmation_status",
   "column_break_zfipw",
   "employee_name",
+  "final_confirmation_date",
   "section_break_dkhfw",
   "key_achievement",
   "functional_knowledge",
@@ -103,12 +104,19 @@
    "label": "Confirmation Status",
    "options": "\nConfirm\nExtend",
    "reqd": 1
+  },
+  {
+   "fetch_from": "employee.final_confirmation_date",
+   "fieldname": "final_confirmation_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Confirmation Date"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-02-29 16:02:50.049027",
+ "modified": "2024-03-11 16:19:33.747216",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
@@ -116,6 +124,7 @@
  "owner": "Administrator",
  "permissions": [
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -142,6 +151,7 @@
    "write": 1
   },
   {
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
@@ -153,9 +163,44 @@
    "share": 1,
    "submit": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "L1 Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "L2 Manager",
+   "share": 1,
+   "write": 1
   }
  ],
+ "search_fields": "employee_name,employee",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "employee_name"
 }

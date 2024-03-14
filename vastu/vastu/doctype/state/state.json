@@ -8,19 +8,47 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "state"
+  "state",
+  "column_break_gr4cb",
+  "zone",
+  "section_break_9bekb",
+  "entity_manager"
  ],
  "fields": [
   {
    "fieldname": "state",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "State",
+   "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "column_break_gr4cb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Zone",
+   "options": "Zone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_9bekb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "entity_manager",
+   "fieldtype": "Table",
+   "label": "Entity Manager",
+   "options": "Entity Manager"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-03-05 16:36:42.325148",
+ "modified": "2024-03-14 11:27:52.211294",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "State",

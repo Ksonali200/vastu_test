@@ -7,6 +7,15 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "probation_extension",
+  "schedulers_section",
+  "employee_confirmation",
+  "employee_confirmation_monthly_reminder",
+  "employee_confirmation_weekly_reminder",
+  "employee_confirmation_daily_reminder",
+  "auto_confirm_employee",
+  "column_break_uapes",
+  "section_break_dgbof",
   "add_tree_view_to_designation"
  ],
  "fields": [
@@ -14,12 +23,60 @@
    "fieldname": "add_tree_view_to_designation",
    "fieldtype": "Button",
    "label": "Add Tree View to Designation"
+  },
+  {
+   "fieldname": "schedulers_section",
+   "fieldtype": "Section Break",
+   "label": "Schedulers"
+  },
+  {
+   "fieldname": "employee_confirmation",
+   "fieldtype": "Heading",
+   "label": "Employee Confirmation"
+  },
+  {
+   "fieldname": "column_break_uapes",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_confirm_employee",
+   "fieldtype": "Check",
+   "label": "Auto Confirm Employee"
+  },
+  {
+   "default": "0",
+   "fieldname": "employee_confirmation_monthly_reminder",
+   "fieldtype": "Check",
+   "label": "Monthly Reminder"
+  },
+  {
+   "default": "0",
+   "fieldname": "employee_confirmation_weekly_reminder",
+   "fieldtype": "Check",
+   "label": "Weekly Reminder"
+  },
+  {
+   "default": "0",
+   "fieldname": "employee_confirmation_daily_reminder",
+   "fieldtype": "Check",
+   "label": "Daily Reminder"
+  },
+  {
+   "fieldname": "probation_extension",
+   "fieldtype": "Int",
+   "label": "Probation Extension(in Days)"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_dgbof",
+   "fieldtype": "Section Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-02-29 14:37:22.793279",
+ "modified": "2024-03-08 16:22:03.319779",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
