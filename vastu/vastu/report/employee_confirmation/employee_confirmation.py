@@ -28,7 +28,7 @@ def get_data(filters):
 		raise frappe.log_error(e)
 
 def get_conditions(filters):
-	conditions ="where confirmation_status <> 'Confirm'"
+	conditions ="where confirmation_status != 'Confirm'"
 
 	if filters.get('employee'):
 		condt = """ and name ='%s'"""%filters.get('employee')

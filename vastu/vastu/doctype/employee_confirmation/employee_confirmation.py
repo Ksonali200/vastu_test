@@ -58,11 +58,13 @@ class EmployeeConfirmation(Document):
 							vastu_settings.get('probation_extension'))
 						employee_doc.final_confirmation_date = final_confirmation_date
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
+						employee_doc.confirmation_status = 'Probation'
 
 				if self.confirmation_status == "Confirm":
 					content = "Employee confirmation status updated to <b> confirm </b>"
+					employee_doc.confirmation_status = self.get('confirmation_status')
 
-				employee_doc.confirmation_status = self.get('confirmation_status')
+				# employee_doc.confirmation_status = self.get('confirmation_status')
 				employee_doc.save()
 				add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 				frappe.db.commit()
