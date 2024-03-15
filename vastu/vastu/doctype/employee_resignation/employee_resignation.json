@@ -1,0 +1,351 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{employee}-{###}",
+ "creation": "2024-03-15 13:54:15.651657",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "first_name",
+  "column_break_zfipw",
+  "employee_name",
+  "last_name",
+  "section_break_pvjb9",
+  "company_email",
+  "column_break_zaq7f",
+  "personal_email",
+  "cell_number",
+  "section_break_7xz5v",
+  "current_address",
+  "column_break_pq3bx",
+  "permanent_address",
+  "section_break_zz2qk",
+  "resignation_date",
+  "expected_relieving_date",
+  "column_break_6drwp",
+  "reason_of_leaving",
+  "reason_of_separation",
+  "approved_relieving_date",
+  "section_break_kvlgd",
+  "future_hire",
+  "column_break_mgkag",
+  "resignation_type",
+  "documents",
+  "section_break_trhlg",
+  "undertaking",
+  "column_break_sg4ae",
+  "upload_undertaking",
+  "section_break_mpnur",
+  "resignee_comment",
+  "section_break_d7mvs",
+  "declaration",
+  "section_break_zvmkg",
+  "company",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_zfipw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.first_name",
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "First Name"
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_zz2qk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "resignation_date",
+   "fieldtype": "Date",
+   "label": "Resignation Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_mgkag",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resignation_type",
+   "fieldtype": "Link",
+   "label": "Resignation Type",
+   "options": "Resignation Type"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Employee Resignation",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "reason_of_separation",
+   "fieldtype": "Link",
+   "label": "Reason of Separation",
+   "options": "Reason of Separation"
+  },
+  {
+   "fieldname": "approved_relieving_date",
+   "fieldtype": "Date",
+   "label": "Approved Relieving Date"
+  },
+  {
+   "fieldname": "future_hire",
+   "fieldtype": "Select",
+   "label": "Future Hire",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Attach",
+   "label": "Documents "
+  },
+  {
+   "fieldname": "reason_of_leaving",
+   "fieldtype": "Link",
+   "label": "Reason of Leaving",
+   "options": "Reason of Leaving"
+  },
+  {
+   "fieldname": "resignee_comment",
+   "fieldtype": "Small Text",
+   "label": "Resignee Comment"
+  },
+  {
+   "fieldname": "expected_relieving_date",
+   "fieldtype": "Date",
+   "label": "Expected Relieving Date"
+  },
+  {
+   "fieldname": "undertaking",
+   "fieldtype": "Button",
+   "label": "Undertaking"
+  },
+  {
+   "default": "0",
+   "fieldname": "declaration",
+   "fieldtype": "Check",
+   "label": "I hereby declare I am submitting my resignation on my behalf"
+  },
+  {
+   "fieldname": "current_address",
+   "fieldtype": "Small Text",
+   "label": "Current Address"
+  },
+  {
+   "fieldname": "permanent_address",
+   "fieldtype": "Small Text",
+   "label": "Permanent Address"
+  },
+  {
+   "fetch_from": "employee.last_name",
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Last Name"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.employee",
+   "fieldname": "section_break_pvjb9",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_pq3bx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.personal_email",
+   "fieldname": "personal_email",
+   "fieldtype": "Data",
+   "label": "Personal Email"
+  },
+  {
+   "fetch_from": "employee.company_email",
+   "fieldname": "company_email",
+   "fieldtype": "Data",
+   "label": "Company Email"
+  },
+  {
+   "fetch_from": "employee.cell_number",
+   "fieldname": "cell_number",
+   "fieldtype": "Data",
+   "label": "Mobile"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.employee",
+   "fieldname": "section_break_7xz5v",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_zaq7f",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_trhlg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_sg4ae",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_d7mvs",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "upload_undertaking",
+   "fieldtype": "Attach",
+   "label": "Upload Undertaking "
+  },
+  {
+   "fieldname": "section_break_zvmkg",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "section_break_mpnur",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_kvlgd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_6drwp",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-03-15 17:32:58.648645",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Employee Resignation",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Employee",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "L1 Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "L2 Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "if_owner": 1,
+   "read": 1,
+   "role": "Employee",
+   "write": 1
+  }
+ ],
+ "search_fields": "employee_name,employee",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name"
+}

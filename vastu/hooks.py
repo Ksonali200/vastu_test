@@ -263,6 +263,6 @@ fixtures = [
 ]
 
 
-override_doctype_dashboards = {
-	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee"
-}
+# override_doctype_dashboards = {
+# 	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee"
+# }
