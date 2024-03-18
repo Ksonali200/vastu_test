@@ -65,7 +65,7 @@
   {
    "fieldname": "probation_extension",
    "fieldtype": "Int",
-   "label": "Probation Extension(in Days)"
+   "label": "Probation Extension(in Months)"
   },
   {
    "collapsible": 1,
@@ -76,7 +76,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-03-08 16:22:03.319779",
+ "modified": "2024-03-18 11:27:16.284654",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",

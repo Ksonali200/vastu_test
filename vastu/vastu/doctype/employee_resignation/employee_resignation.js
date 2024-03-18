@@ -8,35 +8,62 @@ frappe.ui.form.on('Employee Resignation', {
 		}
 
 		if (frappe.user.has_role('HR Manager')) {
+			frm.set_df_property('resignation_type', 'reqd', 1);
+			frm.set_df_property('reason_of_separation', 'reqd', 1);
+			frm.set_df_property('future_hire', 'reqd', 1);
+			frm.set_df_property('approved_relieving_date', 'reqd', 1);
 
-
+			frm.set_df_property('reason_of_leaving', 'read_only', 1);
+			
 		}
 		else{
-			console.log("0--0")
 			if(frappe.user.has_role('Employee')){
-				console.log("0--1")
-				// frappe.msgprint("only Employee")
 				frm.set_df_property('resignation_date', 'read_only', 1);
 				frm.set_df_property('expected_relieving_date', 'read_only', 1);
 				frm.set_df_property('reason_of_leaving', 'reqd', 1);
 				frm.set_df_property('resignee_comment', 'reqd', 1);
 				frm.set_df_property('upload_undertaking', 'reqd', 1);
 				frm.set_df_property('declaration', 'reqd', 1);
+				frm.set_df_property("section_break_pvjb9","collapsible",1)
 				
 				frm.set_df_property('resignation_type', 'read_only', 1);
 				frm.set_df_property('reason_of_separation', 'read_only', 1);
 				frm.set_df_property('future_hire', 'read_only', 1);
 				frm.set_df_property('approved_relieving_date', 'read_only', 1);
 				frm.set_df_property('documents', 'read_only', 1);
-				
 			}
 		}
 	},
 	
 	employee:function(frm){
-		console.log("---",frm.doc.employee)
-		
+		if (frm.doc.employee){
+			frappe.call({
+				method: "vastu.vastu.doctype.employee_resignation.employee_resignation.validate_employee",
+				args: {
+					employee:frm.doc.employee
+				},
+				callback: function (r) {
 
+					console.log(r.message)
+					if (frappe.session.user == r.message){
+						frm.set_df_property('resignation_date', 'read_only', 1);
+						frm.set_df_property('expected_relieving_date', 'read_only', 1);
+						frm.set_df_property('reason_of_leaving', 'reqd', 1);
+						frm.set_df_property('resignee_comment', 'reqd', 1);
+						frm.set_df_property('upload_undertaking', 'reqd', 1);
+						frm.set_df_property('declaration', 'reqd', 1);
+						frm.set_df_property("section_break_pvjb9","collapsible",1)
+						
+						frm.set_df_property('resignation_type', 'read_only', 1);
+						frm.set_df_property('reason_of_separation', 'read_only', 1);
+						frm.set_df_property('future_hire', 'read_only', 1);
+						frm.set_df_property('approved_relieving_date', 'read_only', 1);
+						frm.set_df_property('documents', 'read_only', 1);
+						frappe.msgprint("self")
+					}
+				},
+			});
+		}
 	},
 	undertaking:function (frm) {
 
