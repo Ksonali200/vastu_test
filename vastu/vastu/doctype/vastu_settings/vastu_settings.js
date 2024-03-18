@@ -8,7 +8,7 @@ frappe.ui.form.on('Vastu Settings', {
 	add_tree_view_to_designation :function(frm) {
 
 		frappe.call({
-			method: "vastu.vastu.doctype.vastu_settings.vastu_settings.add_tree_view_to_designation",
+			method: "vastu.vastu.doctype.vastu_settings.vastu_settings.make_workorder_connection_link",
 			callback: function(r) {
 				frappe.msgprint("Tree View Added")
 			}
