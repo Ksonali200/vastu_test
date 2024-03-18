@@ -1,7 +1,7 @@
 // Copyright (c) 2024, Indictarns and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('HR Templates', {
+frappe.ui.form.on('HR Templates Settings', {
 	// refresh: function(frm) {
 
 	// }

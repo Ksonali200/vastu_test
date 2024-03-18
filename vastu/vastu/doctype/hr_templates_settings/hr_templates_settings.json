@@ -7,22 +7,39 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "undertaking_template"
+  "undertaking_template",
+  "column_break_v6fx9",
+  "probation_employee_notice_days",
+  "confirm_employee_notice_days"
  ],
  "fields": [
   {
    "fieldname": "undertaking_template",
    "fieldtype": "Attach",
    "label": "Undertaking Template"
+  },
+  {
+   "fieldname": "column_break_v6fx9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "probation_employee_notice_days",
+   "fieldtype": "Int",
+   "label": "Notice Days (Probational Employee)"
+  },
+  {
+   "fieldname": "confirm_employee_notice_days",
+   "fieldtype": "Int",
+   "label": "Notice Days (Confirmed Employee)"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-03-15 17:14:48.319524",
+ "modified": "2024-03-18 16:20:55.585669",
  "modified_by": "Administrator",
  "module": "Vastu",
- "name": "HR Templates",
+ "name": "HR Templates Settings",
  "owner": "Administrator",
  "permissions": [
   {
