@@ -10,6 +10,23 @@ def get_dashboard_for_employee(data):
 					"Employee Confirmation",
 				],
 			},
+			{
+				"label": _("Resignation"),
+				"items": [
+					"Employee Resignation",
+					"Employee Termination",
+					"Employee Absconding",
+
+				],
+			},
+			{
+				"label": _("Performance Improvement Plan"),
+				"items": [
+					"Employee Performance Improvement Plan",
+				],
+			},
+			
+
 		]
 	)
 	return data

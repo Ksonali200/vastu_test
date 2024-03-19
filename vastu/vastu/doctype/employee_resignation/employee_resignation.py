@@ -14,7 +14,7 @@ class EmployeeResignation(Document):
 		if self.for_self == 1 and not self.upload_undertaking:
 			frappe.throw("Please upload Undertaking")
 
-		# self.check_resignation_already_exists()
+		self.check_resignation_already_exists()
 
 	def after_insert(self):
 		if self.employee:
