@@ -180,7 +180,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "fetch_from": "employee.personal_email",
    "fieldname": "personal_email",
    "fieldtype": "Data",
    "label": "Personal Email"
@@ -192,7 +191,6 @@
    "label": "Company Email"
   },
   {
-   "fetch_from": "employee.cell_number",
    "fieldname": "cell_number",
    "fieldtype": "Data",
    "label": "Mobile"
@@ -247,7 +245,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-18 18:33:55.555344",
+ "modified": "2024-03-19 14:19:42.089404",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

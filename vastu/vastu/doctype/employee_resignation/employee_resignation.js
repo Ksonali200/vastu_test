@@ -97,6 +97,17 @@ frappe.ui.form.on('Employee Resignation', {
 					}
 				},
 			});
+
+			frappe.call({
+				method: "vastu.vastu.doctype.employee_resignation.employee_resignation.expected_relieving_date",
+				args: {
+					resignation_date:frm.doc.resignation_date,
+					employee:frm.doc.employee,
+				},
+				callback: function (r) {
+					frm.set_value("expected_relieving_date",r.message)
+				},
+			});
 		}
 	},
 	undertaking:function (frm) {
@@ -117,7 +128,7 @@ frappe.ui.form.on('Employee Resignation', {
 			frappe.throw("Please check confirmation")
 		}
 
-	}
+	},
 	
 });
 

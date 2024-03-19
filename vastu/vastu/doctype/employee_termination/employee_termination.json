@@ -9,17 +9,24 @@
  "engine": "InnoDB",
  "field_order": [
   "employee",
+  "offer_date",
+  "branch",
   "column_break_fsblj",
   "employee_name",
-  "first_name",
   "last_name",
+  "first_name",
+  "designation",
+  "parent_designation",
   "section_break_9jrpu",
-  "termination_date",
+  "notice_date",
   "column_break_t7gm7",
+  "termination_date",
   "approved_by",
   "document",
   "section_break_mcpnh",
   "termination_reason",
+  "column_break_sj7cq",
+  "company",
   "amended_from"
  ],
  "fields": [
@@ -30,8 +37,9 @@
   },
   {
    "fieldname": "approved_by",
-   "fieldtype": "Data",
-   "label": "Approved by"
+   "fieldtype": "Link",
+   "label": "Approved by",
+   "options": "Employee"
   },
   {
    "fieldname": "termination_reason",
@@ -96,12 +104,55 @@
    "fieldname": "document",
    "fieldtype": "Attach",
    "label": "Document"
+  },
+  {
+   "fieldname": "column_break_sj7cq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fetch_from": "employee.scheduled_confirmation_date",
+   "fieldname": "offer_date",
+   "fieldtype": "Date",
+   "label": "Offer Date"
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fetch_from": "employee.parent_designation",
+   "fieldname": "parent_designation",
+   "fieldtype": "Link",
+   "label": "Parent Designation",
+   "options": "Designation"
+  },
+  {
+   "fetch_from": "employee.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "notice_date",
+   "fieldtype": "Date",
+   "label": "Notice Date"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-15 19:19:20.011027",
+ "modified": "2024-03-18 20:23:51.362708",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",

@@ -3,7 +3,7 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import add_days
+from frappe.utils import add_days,nowdate
 
 
 class EmployeeResignation(Document):
@@ -13,6 +13,8 @@ class EmployeeResignation(Document):
 
 		if self.for_self == 1 and not self.upload_undertaking:
 			frappe.throw("Please upload Undertaking")
+
+		# self.check_resignation_already_exists()
 
 	def after_insert(self):
 		if self.employee:
@@ -25,7 +27,7 @@ class EmployeeResignation(Document):
 					self.notice_days = frappe.db.get_single_value("HR Templates Settings", "confirm_employee_notice_days")
 					self.calculate_expected_relieving_date()
 				else:
-					self.notice_days = frappe.db.get_single_value("HR Templates Settings", "confirm_employee_notice_days")
+					self.notice_days = frappe.db.get_single_value("HR Templates Settings", "probation_employee_notice_days")
 					self.calculate_expected_relieving_date()
 			self.applied_role = self.get_applied_role()
 			self.save()
@@ -44,6 +46,24 @@ class EmployeeResignation(Document):
 		else: 
 			return "employee"
 
+	def check_resignation_already_exists(self):
+		employee_resignation = frappe.db.get_value("Employee Resignation",{'employee':self.get('employee')},"name")
+		if employee_resignation:
+			frappe.throw("Resignation already applied for {0}".format(self.get('employee')))
+
+	def on_submit(self):
+		try:
+			employee_doc = frappe.get_doc("Employee",self.employee)
+			if employee_doc:
+				employee_doc.relieving_date = self.get('approved_relieving_date')
+				employee_doc.resignation_letter_date = self.get('resignation_date')
+				employee_doc.save()
+				frappe.db.commit()
+				boarding_begins_on = add_days(self.approved_relieving_date, -30)
+				create_employee_separation(self.employee,boarding_begins_on)
+		except Exception as e:
+			raise e
+
 @frappe.whitelist(allow_guest=True)
 def validate_employee(employee):
 	if employee:
@@ -55,3 +75,71 @@ def download_file():
 	undertaking_template = frappe.db.get_single_value("HR Templates Settings", "undertaking_template")
 	if undertaking_template:
 		return undertaking_template
+
+@frappe.whitelist(allow_guest=True)
+def validate_employee(employee):
+	if employee:
+		user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
+		return user_id if user_id else False
+
+@frappe.whitelist(allow_guest=True)
+def expected_relieving_date(resignation_date,employee):
+	if employee:
+		employee_doc = frappe.get_doc("Employee",employee)
+		if employee_doc.get('notice_number_of_days'):
+			notice_days = int(employee_doc.get('notice_number_of_days'))
+			expected_relieving_date = add_days(resignation_date,notice_days)
+			return expected_relieving_date
+		else:
+			if employee_doc.get('confirmation_status') == "Confirm":
+				notice_days = frappe.db.get_single_value("HR Templates Settings", "confirm_employee_notice_days")
+				expected_relieving_date = add_days(resignation_date,notice_days)
+				return expected_relieving_date
+			else:
+				notice_days = frappe.db.get_single_value("HR Templates Settings", "probation_employee_notice_days")
+				expected_relieving_date = add_days(resignation_date,notice_days)
+				return expected_relieving_date
+	else:
+		expected_relieving_date = add_days(nowdate(),90)
+		return expected_relieving_date
+
+@frappe.whitelist(allow_guest=True)
+def create_employee_separation(employee,boarding_begins_on):
+	if employee:
+		employee_doc = frappe.get_doc("Employee",employee)
+		employee_separation_template = frappe.db.get_value("Employee Separation Template",{
+			"company":employee_doc.get('company'),"designation":employee_doc.get('designation'),
+			"department":employee_doc.get('department')},"name")
+
+
+		employee_separation = frappe.new_doc("Employee Separation")
+		employee_separation.employee = employee_doc
+		employee_separation.employee_name = employee_doc.get('employee_name')
+		employee_separation.department = employee_doc.get('department')
+		employee_separation.designation = employee_doc.get('designation')
+		employee_separation.employee_grade = employee_doc.get('grade')
+		employee_separation.company = employee_doc.get('company')
+		employee_separation.boarding_begins_on = boarding_begins_on
+		
+		if employee_separation_template:
+			employee_separation_doc = frappe.get_doc("Employee Separation Template",employee_separation_template)
+			if employee_separation_doc:
+				if employee_separation_doc.get('activities'):
+					for activity in employee_separation_doc.get('activities'):
+						employee_separation.append("activities",{
+							'activity_name':activity.get('activity_name'),
+							'role':activity.get('role'),
+							'user': activity.get('user'),
+							'required_for_employee_creation':activity.get('required_for_employee_creation'),
+							'description':activity.get('description'),
+							'task_weight':activity.get('task_weight'),
+							'begin_on':activity.get('begin_on'),
+							'duration':activity.get('duration'),
+						})
+					employee_separation.employee_separation_template = employee_separation_doc.get('name')
+					employee_separation.save()
+
+		employee_separation.save()
+		frappe.db.commit()
+
+
