@@ -40,6 +40,8 @@
   "declaration",
   "section_break_zvmkg",
   "company",
+  "applied_role",
+  "for_self",
   "amended_from"
  ],
  "fields": [
@@ -178,7 +180,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "fetch_from": "employee.personal_email",
    "fieldname": "personal_email",
    "fieldtype": "Data",
    "label": "Personal Email"
@@ -190,7 +191,6 @@
    "label": "Company Email"
   },
   {
-   "fetch_from": "employee.cell_number",
    "fieldname": "cell_number",
    "fieldtype": "Data",
    "label": "Mobile"
@@ -229,12 +229,23 @@
   {
    "fieldname": "column_break_6drwp",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "for_self",
+   "fieldtype": "Code",
+   "label": "for_self"
+  },
+  {
+   "fieldname": "applied_role",
+   "fieldtype": "Data",
+   "label": "Applied Role",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-16 11:49:27.537786",
+ "modified": "2024-03-19 14:19:42.089404",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

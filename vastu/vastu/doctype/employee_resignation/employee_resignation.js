@@ -8,10 +8,10 @@ frappe.ui.form.on('Employee Resignation', {
 		}
 
 		if (frappe.user.has_role('HR Manager')) {
-			frm.set_df_property('resignation_type', 'reqd', 1);
-			frm.set_df_property('reason_of_separation', 'reqd', 1);
-			frm.set_df_property('future_hire', 'reqd', 1);
-			frm.set_df_property('approved_relieving_date', 'reqd', 1);
+			// frm.set_df_property('resignation_type', 'reqd', 1);
+			// frm.set_df_property('reason_of_separation', 'reqd', 1);
+			// frm.set_df_property('future_hire', 'reqd', 1);
+			// frm.set_df_property('approved_relieving_date', 'reqd', 1);
 
 			frm.set_df_property('reason_of_leaving', 'read_only', 1);
 			
@@ -20,10 +20,10 @@ frappe.ui.form.on('Employee Resignation', {
 			if(frappe.user.has_role('Employee')){
 				frm.set_df_property('resignation_date', 'read_only', 1);
 				frm.set_df_property('expected_relieving_date', 'read_only', 1);
-				frm.set_df_property('reason_of_leaving', 'reqd', 1);
-				frm.set_df_property('resignee_comment', 'reqd', 1);
-				frm.set_df_property('upload_undertaking', 'reqd', 1);
-				frm.set_df_property('declaration', 'reqd', 1);
+				// frm.set_df_property('reason_of_leaving', 'reqd', 1);
+				// frm.set_df_property('resignee_comment', 'reqd', 1);
+				// frm.set_df_property('upload_undertaking', 'reqd', 1);
+				// frm.set_df_property('declaration', 'reqd', 1);
 				frm.set_df_property("section_break_pvjb9","collapsible",1)
 				
 				frm.set_df_property('resignation_type', 'read_only', 1);
@@ -32,6 +32,20 @@ frappe.ui.form.on('Employee Resignation', {
 				frm.set_df_property('approved_relieving_date', 'read_only', 1);
 				frm.set_df_property('documents', 'read_only', 1);
 			}
+		}
+		
+		if(!frm.is_new()){
+
+			frappe.db.get_value('Employee Absconding', {'employee': frm.doc.employee}, 'name', (r) => {
+				if (!r.name && frm.doc.resignation_type =="Absconding"){
+					frm.add_custom_button(__('Record Employee Absconding'), () => {
+						frappe.model.open_mapped_doc({
+							method: "vastu.vastu.doctype.employee_resignation.employee_resignation.record_employee_absconding",
+							frm: cur_frm
+						})
+					});
+				}
+			});
 		}
 	},
 	
@@ -44,27 +58,73 @@ frappe.ui.form.on('Employee Resignation', {
 				},
 				callback: function (r) {
 
-					console.log(r.message)
 					if (frappe.session.user == r.message){
 						frm.set_df_property('resignation_date', 'read_only', 1);
 						frm.set_df_property('expected_relieving_date', 'read_only', 1);
-						frm.set_df_property('reason_of_leaving', 'reqd', 1);
-						frm.set_df_property('resignee_comment', 'reqd', 1);
-						frm.set_df_property('upload_undertaking', 'reqd', 1);
-						frm.set_df_property('declaration', 'reqd', 1);
-						frm.set_df_property("section_break_pvjb9","collapsible",1)
-						
+
+						frm.set_df_property('reason_of_leaving', 'read_only', 0);
+
 						frm.set_df_property('resignation_type', 'read_only', 1);
 						frm.set_df_property('reason_of_separation', 'read_only', 1);
 						frm.set_df_property('future_hire', 'read_only', 1);
 						frm.set_df_property('approved_relieving_date', 'read_only', 1);
 						frm.set_df_property('documents', 'read_only', 1);
-						frappe.msgprint("self")
+
+						
+						frm.set_df_property('reason_of_leaving', 'reqd', 1);
+						frm.set_df_property('resignee_comment', 'reqd', 1);
+						frm.set_df_property('upload_undertaking', 'reqd', 1);
+						frm.set_df_property('declaration', 'reqd', 1);
+
+
+						
+						frm.set_df_property('resignation_type', 'reqd', 0);
+						frm.set_df_property('reason_of_separation', 'reqd', 0);
+						frm.set_df_property('future_hire', 'reqd', 0);
+						frm.set_df_property('approved_relieving_date', 'reqd', 0);
+						
+						
+					
+						cur_frm.set_value("for_self",1)
 					}
+					else{
+						
+						frm.set_df_property('reason_of_leaving', 'read_only', 1);
+						frm.set_df_property('documents', 'read_only', 0);
+						frm.set_df_property('approved_relieving_date', 'read_only', 0);
+						frm.set_df_property('reason_of_separation', 'read_only', 0);
+						frm.set_df_property('resignation_type', 'read_only', 0);
+
+
+						frm.set_df_property('resignation_type', 'reqd', 1);
+						frm.set_df_property('reason_of_separation', 'reqd', 1);
+						frm.set_df_property('future_hire', 'reqd', 1);
+						frm.set_df_property('approved_relieving_date', 'reqd', 1);
+						
+					
+
+						frm.set_df_property('resignee_comment', 'reqd', 0);
+						frm.set_df_property('upload_undertaking', 'reqd', 0);
+						frm.set_df_property('declaration', 'reqd', 0);
+
+						cur_frm.set_value("for_self",0)
+					}
+				},
+			});
+
+			frappe.call({
+				method: "vastu.vastu.doctype.employee_resignation.employee_resignation.expected_relieving_date",
+				args: {
+					resignation_date:frm.doc.resignation_date,
+					employee:frm.doc.employee,
+				},
+				callback: function (r) {
+					frm.set_value("expected_relieving_date",r.message)
 				},
 			});
 		}
 	},
+
 	undertaking:function (frm) {
 
 		return frappe.call({
@@ -77,7 +137,13 @@ frappe.ui.form.on('Employee Resignation', {
 			},
 		});
 	
-	}
+	},
+	validate:function(frm) {
+		if(frm.doc.for_self ==1 && frm.doc.declaration !=1){
+			frappe.throw("Please check confirmation")
+		}
+
+	},
 	
 });
 
