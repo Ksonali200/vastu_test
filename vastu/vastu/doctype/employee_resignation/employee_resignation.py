@@ -4,6 +4,8 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import add_days,nowdate
+from frappe.model.mapper import get_mapped_doc
+
 
 
 class EmployeeResignation(Document):
@@ -14,7 +16,7 @@ class EmployeeResignation(Document):
 		if self.for_self == 1 and not self.upload_undertaking:
 			frappe.throw("Please upload Undertaking")
 
-		self.check_resignation_already_exists()
+		# self.check_resignation_already_exists()
 
 	def after_insert(self):
 		if self.employee:
@@ -48,6 +50,7 @@ class EmployeeResignation(Document):
 
 	def check_resignation_already_exists(self):
 		employee_resignation = frappe.db.get_value("Employee Resignation",{'employee':self.get('employee')},"name")
+		print("----employee_resignation---------",employee_resignation)
 		if employee_resignation:
 			frappe.throw("Resignation already applied for {0}".format(self.get('employee')))
 
@@ -143,3 +146,14 @@ def create_employee_separation(employee,boarding_begins_on):
 		frappe.db.commit()
 
 
+@frappe.whitelist()
+def record_employee_absconding(source_name, target_doc=None):
+	if not frappe.db.get_value("Employee Absconding", {"name":"source_name"}, "name"):
+		target_doc = get_mapped_doc("Employee Resignation", source_name, {"Employee Resignation": {
+				"doctype": "Employee Absconding",
+				"field_map": {
+					"employee": "employee",
+				}
+			},
+		})
+		return target_doc

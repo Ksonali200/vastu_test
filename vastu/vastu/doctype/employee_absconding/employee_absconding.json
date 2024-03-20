@@ -14,11 +14,16 @@
   "first_name",
   "last_name",
   "section_break_9jrpu",
+  "company_email",
+  "personal_email",
+  "column_break_dygfv",
+  "cell_number",
+  "section_break_svy9u",
   "absconding_date",
+  "document",
   "column_break_t7gm7",
   "absconding_type",
   "comments_of_the_approver",
-  "document",
   "section_break_mcpnh",
   "amended_from"
  ],
@@ -97,12 +102,38 @@
    "fieldname": "document",
    "fieldtype": "Attach",
    "label": "Document"
+  },
+  {
+   "fieldname": "column_break_dygfv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_svy9u",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "employee.company_email",
+   "fieldname": "company_email",
+   "fieldtype": "Data",
+   "label": "Company Email"
+  },
+  {
+   "fetch_from": "employee.personal_email",
+   "fieldname": "personal_email",
+   "fieldtype": "Data",
+   "label": "Personal Email"
+  },
+  {
+   "fetch_from": "employee.cell_number",
+   "fieldname": "cell_number",
+   "fieldtype": "Data",
+   "label": "Mobile"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-15 19:19:06.465605",
+ "modified": "2024-03-20 10:40:14.693760",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
@@ -142,17 +173,6 @@
    "read": 1,
    "report": 1,
    "role": "L1 Manager",
-   "share": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "L2 Manager",
    "share": 1,
    "write": 1
   }
