@@ -19,7 +19,12 @@
   "column_break_dygfv",
   "cell_number",
   "section_break_svy9u",
+  "designation",
+  "column_break_lhbyy",
+  "branch",
+  "section_break_4tse1",
   "absconding_date",
+  "last_working_day",
   "document",
   "column_break_t7gm7",
   "absconding_type",
@@ -67,7 +72,7 @@
   {
    "fieldname": "absconding_date",
    "fieldtype": "Date",
-   "label": "Absconding Date/LWD"
+   "label": "Absconding Date"
   },
   {
    "fieldname": "column_break_t7gm7",
@@ -128,12 +133,39 @@
    "fieldname": "cell_number",
    "fieldtype": "Data",
    "label": "Mobile"
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "column_break_lhbyy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fieldname": "section_break_4tse1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "last_working_day",
+   "fieldtype": "Date",
+   "label": "Last Working Day"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-20 10:40:14.693760",
+ "modified": "2024-03-20 13:57:36.902097",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
@@ -153,6 +185,8 @@
    "write": 1
   },
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
