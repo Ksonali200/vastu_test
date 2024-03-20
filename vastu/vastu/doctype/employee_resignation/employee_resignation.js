@@ -35,17 +35,20 @@ frappe.ui.form.on('Employee Resignation', {
 		}
 		
 		if(!frm.is_new()){
+			if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager')){
 
-			frappe.db.get_value('Employee Absconding', {'employee': frm.doc.employee}, 'name', (r) => {
-				if (!r.name && frm.doc.resignation_type =="Absconding"){
-					frm.add_custom_button(__('Record Employee Absconding'), () => {
-						frappe.model.open_mapped_doc({
-							method: "vastu.vastu.doctype.employee_resignation.employee_resignation.record_employee_absconding",
-							frm: cur_frm
-						})
-					});
-				}
-			});
+				frappe.db.get_value('Employee Absconding', {'employee': frm.doc.employee}, 'name', (r) => {
+					if (!r.name && frm.doc.resignation_type =="Absconding"){
+						frm.add_custom_button(__('Record Employee Absconding'), () => {
+							frappe.model.open_mapped_doc({
+								method: "vastu.vastu.doctype.employee_resignation.employee_resignation.record_employee_absconding",
+								frm: cur_frm
+							})
+						});
+					}
+				});
+
+			}
 		}
 	},
 	
