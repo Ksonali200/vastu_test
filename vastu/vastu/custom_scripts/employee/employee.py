@@ -1,5 +1,37 @@
 import frappe
+from frappe.permissions import (
+	add_user_permission,
+	get_doc_permissions,
+	has_permission,
+	remove_user_permission,
+	set_user_permission_if_allowed,
+)
 
+def validate(doc,method=None):
+	try:
+		if doc.get('hr_manager'):
+			hr_manager = get_user_id(doc.get('hr_manager'))
+
+			employee_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": hr_manager})
+			if not employee_user_permission_exists:
+				add_user_permission("Employee", doc.name, hr_manager)
+
+		if doc.get('l2_manager'): 
+			l2_manager = get_user_id(doc.get('l2_manager'))
+			employee_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": l2_manager})
+			if not employee_user_permission_exists:
+				add_user_permission("Employee", doc.name, l2_manager)
+
+	except Exception as e:
+		frappe.error_log(e)
+
+def get_user_id(employee):
+	if employee:
+		user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
+		return user_id if user_id else False
+	
 
 @frappe.whitelist()
 def get_branch(branch,company):

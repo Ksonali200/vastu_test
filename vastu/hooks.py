@@ -215,6 +215,12 @@ app_license = "MIT"
 # ]
 
 
+doc_events = {
+    "Employee": {
+        "validate" :["vastu.vastu.custom_scripts.employee.employee.validate"],
+    }
+}
+
 # include js in doctype views
 doctype_js = {
 	"Designation" : "vastu/custom_scripts/designation/designation.js",
@@ -231,7 +237,6 @@ fixtures = [
 	{"dt":"Workflow"},
 	
 ]
-
 
 
 fixtures = [
@@ -261,7 +266,6 @@ fixtures = [
     },
 
 ]
-
 
 override_doctype_dashboards = {
 	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee"
