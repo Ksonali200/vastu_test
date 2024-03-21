@@ -68,5 +68,12 @@
   "modified": "2024-03-18 18:30:55.824481",
   "name": "Close",
   "workflow_action_name": "Close"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-03-21 13:35:47.159231",
+  "name": "Update",
+  "workflow_action_name": "Update"
  }
 ]
