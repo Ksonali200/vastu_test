@@ -1,8 +1,15 @@
 # Copyright (c) 2024, Indictarns and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
+from frappe.utils import add_days,nowdate
+
 
 class EmployeeAbsconding(Document):
-	pass
+
+	def after_insert(self):
+		self.first_warning = nowdate()
+		self.second_warning = add_days(nowdate(),7)
+		self.save()
+		frappe.db.commit()

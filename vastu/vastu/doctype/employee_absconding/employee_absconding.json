@@ -9,8 +9,10 @@
  "engine": "InnoDB",
  "field_order": [
   "employee",
+  "salutation",
   "column_break_fsblj",
   "employee_name",
+  "branch",
   "first_name",
   "last_name",
   "section_break_9jrpu",
@@ -21,7 +23,6 @@
   "section_break_svy9u",
   "designation",
   "column_break_lhbyy",
-  "branch",
   "section_break_4tse1",
   "absconding_date",
   "last_working_day",
@@ -29,15 +30,20 @@
   "column_break_t7gm7",
   "absconding_type",
   "comments_of_the_approver",
+  "first_warning",
+  "second_warning",
   "section_break_mcpnh",
+  "company",
   "amended_from"
  ],
  "fields": [
   {
    "fieldname": "employee",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Employee",
    "options": "Employee",
+   "reqd": 1,
    "unique": 1
   },
   {
@@ -72,7 +78,9 @@
   {
    "fieldname": "absconding_date",
    "fieldtype": "Date",
-   "label": "Absconding Date"
+   "in_list_view": 1,
+   "label": "Absconding Date",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_t7gm7",
@@ -159,13 +167,40 @@
   {
    "fieldname": "last_working_day",
    "fieldtype": "Date",
-   "label": "Last Working Day"
+   "in_list_view": 1,
+   "label": "Last Working Day",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fetch_from": "employee.salutation",
+   "fieldname": "salutation",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Salutation",
+   "options": "Salutation"
+  },
+  {
+   "fieldname": "first_warning",
+   "fieldtype": "Date",
+   "label": "First Warning"
+  },
+  {
+   "fieldname": "second_warning",
+   "fieldtype": "Date",
+   "label": "Second Warning"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-20 13:57:36.902097",
+ "modified": "2024-03-20 17:33:15.762854",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",

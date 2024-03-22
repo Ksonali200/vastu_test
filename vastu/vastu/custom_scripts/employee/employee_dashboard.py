@@ -25,6 +25,12 @@ def get_dashboard_for_employee(data):
 					"Employee Performance Improvement Plan",
 				],
 			},
+			{
+				"label": _("Employee Details Update"),
+				"items": [
+					"Employee Record Update",
+				],
+			}
 			
 
 		]
