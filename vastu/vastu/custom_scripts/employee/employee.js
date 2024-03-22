@@ -16,6 +16,19 @@ frappe.ui.form.on("Employee",{
 				frm.set_value('branch_cost_center',r.message)
 			},
 		});
+	},
+	l1_manager:function(frm){
+
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_reports_to",
+			args: {
+				user:frm.doc.l1_manager,
+			},
+			callback: function (r) {
+				frm.set_value('reports_to',r.message)
+			},
+		});
+
 	}
 });
 
@@ -27,3 +40,32 @@ cur_frm.fields_dict["designation"].get_query = function(doc){
 	    }
 	}
 };
+
+
+cur_frm.fields_dict["l1_manager"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
+		filters: {
+			'role': "L1 Manager",
+		}
+	}
+}
+
+cur_frm.fields_dict["l2_manager"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
+		filters: {
+			'role': "L2 Manager",
+		}
+	}
+}
+
+cur_frm.fields_dict["hr_manager"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
+		filters: {
+			'role': "HR Manager",
+		}
+	}
+}
+
