@@ -217,7 +217,7 @@ app_license = "MIT"
 
 doc_events = {
     "Employee": {
-        "validate" :["vastu.vastu.custom_scripts.employee.employee.validate"],
+        # "validate" :["vastu.vastu.custom_scripts.employee.employee.validate"],
     }
 }
 

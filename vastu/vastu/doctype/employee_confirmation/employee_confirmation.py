@@ -4,7 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import nowdate,getdate
-from frappe.utils import add_months
+from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
 
 
@@ -14,7 +14,7 @@ class EmployeeConfirmation(Document):
 		if self.employee:
 			try:
 				employee_doc = frappe.get_doc("Employee",self.employee)
-				if employee_doc.get('final_confirmation_date') > getdate(nowdate()) and \
+				if employee_doc.get('final_confirmation_date') > getdate(add_days(nowdate(),-30)) and \
 					"HR Manager" not in frappe.get_roles(frappe.session.user):
 					frappe.throw("Employee confirmation not allowed prior to date <b> {0} </b>".format(employee_doc.get('final_confirmation_date')))
 
