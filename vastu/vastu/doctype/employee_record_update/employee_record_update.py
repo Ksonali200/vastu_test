@@ -6,31 +6,41 @@ from frappe.model.document import Document
 
 class EmployeeRecordUpdate(Document):
 	def validate(self):
-		print(self.workflow_state)
 		if self.workflow_state in['Submitted','Rejected']:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
 				user_id = get_user_id(employee_doc.get('hr_manager'))
 				if not user_id:
 					frappe.throw("Employee record updatation not allowed due to <b> HR Manager not assigned to employee</b>")
-				else:
-					if frappe.session.user != user_id:
-						frappe.throw("Only assigned HR Manager can approve Employee record updatation")
 
+				elif frappe.session.user != user_id:
+					frappe.throw("Only assigned HR Manager can approve Employee record updatation")
+				elif frappe.session.user == user_id:
+					# to update record property in Employee Master
+					emp_rec = frappe.get_doc('Employee',{'name':self.employee})
+					# emp_rec.status = 'Left'
+					for i in self.update_details:
+						if i.fieldname == 'date_of_joining':
+							emp_rec.update({i.fieldname:datetime.strptime(i.new, '%d-%m-%Y')})
+						else:	
+							emp_rec.update({i.fieldname:i.new})
+					emp_rec.save()
+					frappe.msgprint("Employee record properties updated successfully")
 	
-	def before_submit(self):
+	def on_submit(self):
+		pass
 
-		# to update record property in Employee Master
-		emp_rec = frappe.get_doc('Employee',{'name':self.employee})
-		# emp_rec.status = 'Left'
+		# # to update record property in Employee Master
+		# emp_rec = frappe.get_doc('Employee',{'name':self.employee})
+		# # emp_rec.status = 'Left'
 
-		for i in self.update_details:
-			if i.fieldname == 'date_of_joining':
-				emp_rec.update({i.fieldname:datetime.strptime(i.new, '%d-%m-%Y')})
-			else:	
-				emp_rec.update({i.fieldname:i.new})
-		emp_rec.save()
-		frappe.msgprint("Employee record properties updated successfully")
+		# for i in self.update_details:
+		# 	if i.fieldname == 'date_of_joining':
+		# 		emp_rec.update({i.fieldname:datetime.strptime(i.new, '%d-%m-%Y')})
+		# 	else:	
+		# 		emp_rec.update({i.fieldname:i.new})
+		# emp_rec.save()
+		# frappe.msgprint("Employee record properties updated successfully")
 
 
 
