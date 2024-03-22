@@ -44,4 +44,21 @@ def get_branch(branch,company):
 				if entity.get('company') == company:
 					return entity.get('cost_center')
 
+@frappe.whitelist()
+def get_reports_to(user):
+	if user:
+		employee_doc = frappe.get_doc("Employee",{'user_id':user},"name")
+		if employee_doc:
+			return employee_doc.get('name')
 
+
+
+@frappe.whitelist()
+def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+	users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
+				FROM tabUser usr
+				INNER JOIN `tabHas Role` role
+				ON usr.name = role.parent
+				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
+				{"role":filters.get('role'), "parenttype": "User"})
+	return users
