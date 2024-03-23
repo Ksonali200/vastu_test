@@ -20,7 +20,7 @@ def get_data(filters):
 	try:
 		conditions = get_conditions(filters)
 		query = """	SELECT name,employee_name,designation,department,final_confirmation_date,
-			reports_to,l2_manager,hr_manager,""
+			reports_to_name,l2_manager_name,hr_manager_name""
 			FROM tabEmployee %s """%conditions
 		return frappe.db.sql(query,debug =1)
 

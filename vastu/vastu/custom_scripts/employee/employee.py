@@ -7,27 +7,49 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 
-def validate(doc,method=None):
-	pass
-	# try:
-	# 	if doc.get('hr_manager'):	
-	# 		hr_manager = get_user_id(doc.get('hr_manager'))
-	# 		if hr_manager:
-	# 			employee_user_permission_exists = frappe.db.exists(
-	# 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": hr_manager})
-	# 			if not employee_user_permission_exists:
-	# 				add_user_permission("Employee", doc.name, hr_manager)
+def before_validate(doc,method):
+	if doc:
+		hr_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"hr_manager")
+		if hr_manager != doc.get('hr_manager'):
+			doc.previous_hr_manager = hr_manager
+		
+		l2_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"l2_manager")
+		if l2_manager != doc.get('l2_manager'):
+			doc.previous_l2_manager = l2_manager
 
-	# 	if doc.get('l2_manager'): 
-	# 		l2_manager = get_user_id(doc.get('l2_manager'))
-	# 		if l2_manager:
-	# 			employee_user_permission_exists = frappe.db.exists(
-	# 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": l2_manager})
-	# 			if not employee_user_permission_exists:
-	# 				add_user_permission("Employee", doc.name, l2_manager)
 
-	# except Exception as e:
-	# 	frappe.error_log(e)
+def on_update(doc,method=None):
+	try:
+		if doc.get('hr_manager'):
+			employee_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('hr_manager')})
+			print("------employee_user_permission_exists------------",employee_user_permission_exists)
+			if not employee_user_permission_exists:
+				print("--jdd")
+				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'))
+
+			if doc.get('hr_manager') != doc.get('previous_hr_manager'):
+				employee_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_hr_manager')})
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_hr_manager'))
+
+		
+		if doc.get('l2_manager'):
+			employee_user_permission_exists = frappe.db.exists(
+					"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('l2_manager')})
+			if not employee_user_permission_exists:
+				add_user_permission("Employee", doc.name, doc.get('l2_manager'))
+
+			if doc.get('l2_manager') != doc.get('previous_l2_manager'):
+				employee_user_permission_exists = frappe.db.exists("User Permission", 
+						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
+					
+
+	except Exception as e:
+		frappe.error_log(e)
 
 def get_user_id(employee):
 	if employee:
