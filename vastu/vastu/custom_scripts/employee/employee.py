@@ -23,9 +23,7 @@ def on_update(doc,method=None):
 		if doc.get('hr_manager'):
 			employee_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('hr_manager')})
-			print("------employee_user_permission_exists------------",employee_user_permission_exists)
 			if not employee_user_permission_exists:
-				print("--jdd")
 				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'))
 
 			if doc.get('hr_manager') != doc.get('previous_hr_manager'):
@@ -46,7 +44,7 @@ def on_update(doc,method=None):
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
 				if employee_user_permission_exists:
 					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
-					
+
 
 	except Exception as e:
 		frappe.error_log(e)
