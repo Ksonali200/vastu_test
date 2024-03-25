@@ -22,10 +22,10 @@
   "column_break_t7gm7",
   "termination_date",
   "approved_by",
-  "document",
   "section_break_mcpnh",
   "termination_reason",
   "column_break_sj7cq",
+  "document",
   "company",
   "amended_from"
  ],
@@ -33,7 +33,9 @@
   {
    "fieldname": "termination_date",
    "fieldtype": "Date",
-   "label": "Termination Date"
+   "in_list_view": 1,
+   "label": "Termination Date",
+   "reqd": 1
   },
   {
    "fieldname": "approved_by",
@@ -44,7 +46,9 @@
   {
    "fieldname": "termination_reason",
    "fieldtype": "Small Text",
-   "label": "Termination Reason"
+   "in_list_view": 1,
+   "label": "Termination Reason",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -59,8 +63,10 @@
   {
    "fieldname": "employee",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Employee",
    "options": "Employee",
+   "reqd": 1,
    "unique": 1
   },
   {
@@ -113,6 +119,7 @@
    "fetch_from": "employee.company",
    "fieldname": "company",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Company",
    "options": "Company"
   },
@@ -146,13 +153,15 @@
   {
    "fieldname": "notice_date",
    "fieldtype": "Date",
-   "label": "Notice Date"
+   "in_list_view": 1,
+   "label": "Notice Date",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-20 13:57:21.646696",
+ "modified": "2024-03-23 08:38:03.979320",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",

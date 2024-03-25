@@ -14,7 +14,9 @@ class EmployeeConfirmation(Document):
 		if self.employee:
 			try:
 				employee_doc = frappe.get_doc("Employee",self.employee)
-				if employee_doc.get('final_confirmation_date') > getdate(add_days(nowdate(),-30)) and \
+				allowed_confirmation_date = add_days(employee_doc.get('final_confirmation_date'),-30)
+				
+				if allowed_confirmation_date > getdate(nowdate()) and \
 					"HR Manager" not in frappe.get_roles(frappe.session.user):
 					frappe.throw("Employee confirmation not allowed prior to date <b> {0} </b>".format(employee_doc.get('final_confirmation_date')))
 
@@ -28,20 +30,20 @@ class EmployeeConfirmation(Document):
 								frappe.throw("Only assigned L1 Manager/ HR Manager can crate Employee Confirmation")
 
 					elif "HR Manager" in frappe.get_roles(frappe.session.user):
-						hr_manager = self.get_user_id(employee_doc.get('hr_manager'))
+						hr_manager = employee_doc.get('hr_manager')
 						if not hr_manager:
 							frappe.throw("Employee confirmation not allowed to create due to <b> HR Manager not assigned </b>")
 						else:
 							if frappe.session.user != hr_manager:
 								frappe.throw("Only assigned L1 Manager/ HR Manager Can crate Employee Confirmation")
 					else:
-						frappe.throw("Only L1 Manager/ HR Manager Ccan crate Employee Confirmation")
+						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
 				else:
 					frappe.throw("<b> {0} </b> is already confirmed Employee".format(self.employee_name))
 				
 			except Exception as e:
-				raise e
-			
+				raise e 
+
 	def get_user_id(self,employee):
 		if employee:
 			user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
