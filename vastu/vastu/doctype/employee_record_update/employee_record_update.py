@@ -9,7 +9,7 @@ class EmployeeRecordUpdate(Document):
 		if self.workflow_state in['Submitted','Rejected']:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
-				user_id = get_user_id(employee_doc.get('hr_manager'))
+				user_id = employee_doc.get('hr_manager')
 				if not user_id:
 					frappe.throw("Employee record updatation not allowed due to <b> HR Manager not assigned to employee</b>")
 
