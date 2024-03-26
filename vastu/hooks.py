@@ -226,6 +226,8 @@ doc_events = {
 doctype_js = {
 	"Designation" : "vastu/custom_scripts/designation/designation.js",
 	"Employee" : "vastu/custom_scripts/employee/employee.js",
+	"Employee Onboarding" : "vastu/custom_scripts/employee_onboarding/employee_onboarding.js",
+	
 }
 
 

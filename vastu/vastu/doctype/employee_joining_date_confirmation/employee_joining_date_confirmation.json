@@ -1,33 +1,24 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format:{first_name}-{last_name}-{######}",
+ "autoname": "format:{applicant_name}-{######}",
  "creation": "2024-03-22 16:46:05.829347",
  "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "first_name",
-  "personal_email",
-  "branch",
-  "column_break_4tomm",
-  "last_name",
-  "date_of_birth",
-  "actual_joining_date",
-  "section_break_acrkt",
   "job_applicant",
-  "column_break_ecgll",
-  "employee_name",
+  "applicant_name",
+  "email_address",
+  "column_break_4tomm",
+  "phone_number",
+  "actual_joining_date",
+  "branch",
+  "section_break_acrkt",
   "amended_from"
  ],
  "fields": [
-  {
-   "fetch_from": "employee.employee_name",
-   "fieldname": "employee_name",
-   "fieldtype": "Data",
-   "label": "Employee Name"
-  },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
@@ -39,33 +30,10 @@
    "search_index": 1
   },
   {
-   "fieldname": "column_break_ecgll",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "actual_joining_date",
    "fieldtype": "Date",
    "label": "Actual Joining Date",
    "reqd": 1
-  },
-  {
-   "fieldname": "first_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "First Name",
-   "reqd": 1
-  },
-  {
-   "fieldname": "last_name",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Last Name",
-   "reqd": 1
-  },
-  {
-   "fieldname": "personal_email",
-   "fieldtype": "Data",
-   "label": "Personal Email"
   },
   {
    "fieldname": "section_break_acrkt",
@@ -83,22 +51,39 @@
    "reqd": 1
   },
   {
-   "fieldname": "date_of_birth",
-   "fieldtype": "Date",
-   "label": "Date of Birth",
-   "reqd": 1
-  },
-  {
    "fieldname": "job_applicant",
    "fieldtype": "Link",
    "label": "Job Applicant",
-   "options": "Job Applicant"
+   "options": "Job Applicant",
+   "unique": 1
+  },
+  {
+   "fetch_from": "job_applicant.applicant_name",
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Applicant Name",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "job_applicant.email_id",
+   "fieldname": "email_address",
+   "fieldtype": "Data",
+   "label": "Email Address"
+  },
+  {
+   "fetch_from": "job_applicant.phone_number",
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Phone Number",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-22 17:01:14.491568",
+ "modified": "2024-03-25 16:52:44.096954",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",
@@ -146,5 +131,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "applicant_name"
 }
