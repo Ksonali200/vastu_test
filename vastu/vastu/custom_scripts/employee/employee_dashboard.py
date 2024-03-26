@@ -31,8 +31,6 @@ def get_dashboard_for_employee(data):
 				"label": _("Other"),
 				"items": [
 					"Employee Record Update",
-					"Employee Joining Date Confirmation",
-
 				],
 			}
 			
