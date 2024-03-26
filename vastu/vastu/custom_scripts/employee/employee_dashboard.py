@@ -25,10 +25,14 @@ def get_dashboard_for_employee(data):
 					"Employee Performance Improvement Plan",
 				],
 			},
+			
+
 			{
-				"label": _("Employee Details Update"),
+				"label": _("Other"),
 				"items": [
 					"Employee Record Update",
+					"Employee Joining Date Confirmation",
+
 				],
 			}
 			
