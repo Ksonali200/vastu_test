@@ -155,3 +155,12 @@ cur_frm.add_fetch("employee", "permanent_address", "permanent_address");
 cur_frm.add_fetch("employee", "cell_number", "cell_number");
 cur_frm.add_fetch("employee", "company_email", "company_email");
 cur_frm.add_fetch("employee", "personal_email", "personal_email");
+
+
+cur_frm.fields_dict["employee"].get_query = function (doc) {
+	return {
+		filters: {
+			status: ["not in", ["Left","Inactive","Suspended"]],
+		},
+	};
+};

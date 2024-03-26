@@ -6,3 +6,12 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 
 	// }
 });
+
+
+cur_frm.fields_dict["employee"].get_query = function (doc) {
+	return {
+		filters: {
+			status: ["not in", ["Left","Inactive","Suspended"]],
+		},
+	};
+};
