@@ -15,6 +15,7 @@ class EmployeeRecordUpdate(Document):
 
 				elif frappe.session.user != user_id:
 					frappe.throw("Only assigned HR Manager can approve Employee record updatation")
+				
 				elif frappe.session.user == user_id:
 					# to update record property in Employee Master
 					emp_rec = frappe.get_doc('Employee',{'name':self.employee})
@@ -29,20 +30,6 @@ class EmployeeRecordUpdate(Document):
 	
 	def on_submit(self):
 		pass
-
-		# # to update record property in Employee Master
-		# emp_rec = frappe.get_doc('Employee',{'name':self.employee})
-		# # emp_rec.status = 'Left'
-
-		# for i in self.update_details:
-		# 	if i.fieldname == 'date_of_joining':
-		# 		emp_rec.update({i.fieldname:datetime.strptime(i.new, '%d-%m-%Y')})
-		# 	else:	
-		# 		emp_rec.update({i.fieldname:i.new})
-		# emp_rec.save()
-		# frappe.msgprint("Employee record properties updated successfully")
-
-
 
 def get_user_id(employee):
 	if employee:
