@@ -102,7 +102,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Confirmation Status",
-   "options": "\nConfirm\nExtend",
+   "options": "\nConfirmed\nExtend",
    "reqd": 1
   },
   {
@@ -115,8 +115,14 @@
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
- "modified": "2024-03-11 16:19:33.747216",
+ "links": [
+  {
+   "group": "Lifecycle",
+   "link_doctype": "Employee Confirmation",
+   "link_fieldname": "employee"
+  }
+ ],
+ "modified": "2024-03-28 09:30:40.497914",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
