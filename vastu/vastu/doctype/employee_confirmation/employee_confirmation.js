@@ -2,11 +2,9 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Employee Confirmation', {
-	// refresh: function(frm) {
 
-	// }
 	confirmation_status: function (frm) {
-		if (frm.doc.confirmation_status ==="Confirm"){
+		if (frm.doc.confirmation_status ==="Confirmed"){
 			frm.set_df_property('key_achievement', 'reqd', 1);
 			frm.set_df_property('functional_knowledge', 'reqd', 1);
 			frm.set_df_property('discipline', 'reqd', 1);
@@ -18,7 +16,21 @@ frappe.ui.form.on('Employee Confirmation', {
 			frm.set_df_property('discipline', 'reqd', 0);
 			frm.set_df_property('vastu_values', 'reqd', 0);
 		}
+	},
+
+	refresh:function(frm){
+		if (frm.doc.workflow_state =="Draft"){
+			frm.set_df_property('l1_additional_feedback', 'reqd', 1);
+			frm.set_df_property('l2_additional_feedback', 'reqd', 0);
+			frm.set_df_property('l2_additional_feedback', 'read_only', 1);
+		}
+		if (frm.doc.workflow_state =="Pending With L2"){
+			frm.set_df_property('l2_additional_feedback', 'reqd', 1);
+			frm.set_df_property('l1_additional_feedback', 'reqd', 0);
+			frm.set_df_property('l1_additional_feedback', 'read_only', 1);
+		}
 	}
+
 });
 
 
@@ -26,6 +38,7 @@ cur_frm.fields_dict["employee"].get_query = function (doc) {
 	return {
 		filters: {
 			status: ["not in", ["Left","Inactive","Suspended"]],
+			confirmation_status : ["not in", ["Confirmed"]]
 		},
 	};
 };
