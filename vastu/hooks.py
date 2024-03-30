@@ -267,6 +267,17 @@ fixtures = [
     {"dt":"Workspace","filters":
         {"name": "Employee Lifecycle"}
     },
+    {"dt":"Notification",
+        "filters":
+            {"document_type":
+                ["in",
+                    [
+                    'Employee',
+                    'Employee Confirmation'
+                    ],
+                ]
+            }
+    },
 
 ]
 

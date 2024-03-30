@@ -19,16 +19,35 @@
   "column_break_fyfoj",
   "discipline",
   "vastu_values",
+  "externally_focused__customer_centric",
+  "execution__excellence",
+  "column_break_tpi6w",
+  "ethical__transparent",
+  "engaging__inclusive",
   "section_break_eex3e",
-  "additional_feedback",
-  "amended_from"
+  "l1_additional_feedback",
+  "column_break_5ut3y",
+  "l2_additional_feedback",
+  "section_break_1wzsm",
+  "amended_from",
+  "section_break_fzwxh",
+  "l1_manager",
+  "l1_manager_name",
+  "column_break_myikq",
+  "l2_manager",
+  "l2_manager_name",
+  "column_break_kznme",
+  "hr_manager",
+  "hr_manager_name",
+  "column_break_wppot",
+  "company"
  ],
  "fields": [
   {
    "fieldname": "key_achievement",
    "fieldtype": "Select",
    "label": "Key Achievement / Performance during Probation Period",
-   "options": "\nExcellent / Exceeds Expectations at all times\nGood & Exceeds Expectations sometimes\nFair & Meets Basic Expectations\nSignificantly Below Expectations\nPoor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
   },
   {
    "fieldname": "amended_from",
@@ -45,24 +64,19 @@
    "fieldname": "functional_knowledge",
    "fieldtype": "Select",
    "label": "Functional / Process / Product / Knowledge",
-   "options": "\nExcellent / Exceeds Expectations at all times\nGood & Exceeds Expectations sometimes\nFair & Meets Basic Expectations\nSignificantly Below Expectations\nPoor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
   },
   {
    "fieldname": "discipline",
    "fieldtype": "Select",
    "label": "Discipline and approach towards work",
-   "options": "\nExcellent / Exceeds Expectations at all times\nGood & Exceeds Expectations sometimes\nFair & Meets Basic Expectations\nSignificantly Below Expectations\nPoor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
   },
   {
    "fieldname": "vastu_values",
-   "fieldtype": "Select",
+   "fieldtype": "Section Break",
    "label": "Vastu Values",
-   "options": "\nExternally Focused & Customer Centric\nExecution & Excellence\nEthical & Transparent\nEngaging & Inclusive"
-  },
-  {
-   "fieldname": "additional_feedback",
-   "fieldtype": "Small Text",
-   "label": "Additional Feedback"
+   "options": "\n"
   },
   {
    "fieldname": "column_break_fyfoj",
@@ -102,7 +116,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Confirmation Status",
-   "options": "\nConfirm\nExtend",
+   "options": "\nConfirmed\nExtend",
    "reqd": 1
   },
   {
@@ -111,12 +125,121 @@
    "fieldtype": "Date",
    "hidden": 1,
    "label": "Confirmation Date"
+  },
+  {
+   "fieldname": "externally_focused__customer_centric",
+   "fieldtype": "Select",
+   "label": "Externally Focused & Customer Centric",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "column_break_tpi6w",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "execution__excellence",
+   "fieldtype": "Select",
+   "label": "Execution & Excellence",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "ethical__transparent",
+   "fieldtype": "Select",
+   "label": "Ethical & Transparent",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "engaging__inclusive",
+   "fieldtype": "Select",
+   "label": "Engaging & Inclusive",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fetch_from": "employee.l2_manager",
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "L2 manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l2_manager.full_name",
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "L2 Manager Name"
+  },
+  {
+   "fetch_from": "employee.l1_manager",
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "L1 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "L1 Manager Name"
+  },
+  {
+   "fieldname": "column_break_myikq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_1wzsm",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_kznme",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.hr_manager",
+   "fieldname": "hr_manager",
+   "fieldtype": "Link",
+   "label": "HR manager",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_fzwxh",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "l1_additional_feedback",
+   "fieldtype": "Small Text",
+   "label": "L1 Additional Feedback"
+  },
+  {
+   "fieldname": "column_break_5ut3y",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "l2_additional_feedback",
+   "fieldtype": "Small Text",
+   "label": "L2 Additional Feedback"
+  },
+  {
+   "fieldname": "column_break_wppot",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fetch_from": "hr_manager.full_name",
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "HR Manaager_name"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-11 16:19:33.747216",
+ "modified": "2024-03-30 07:56:53.307887",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
