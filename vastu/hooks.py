@@ -273,6 +273,7 @@ fixtures = [
                 ["in",
                     [
                     'Employee',
+                    'Employee Confirmation'
                     ],
                 ]
             }
