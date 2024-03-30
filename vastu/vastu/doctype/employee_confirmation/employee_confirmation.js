@@ -29,6 +29,12 @@ frappe.ui.form.on('Employee Confirmation', {
 			frm.set_df_property('l1_additional_feedback', 'reqd', 0);
 			frm.set_df_property('l1_additional_feedback', 'read_only', 1);
 		}
+		if (frm.doc.workflow_state =="Pending With HR" || frm.doc.workflow_state =="Rejected by HR"){
+			frm.set_df_property('l2_additional_feedback', 'reqd', 0);
+			frm.set_df_property('l1_additional_feedback', 'reqd', 0);
+			frm.set_df_property('l1_additional_feedback', 'read_only', 1);
+			frm.set_df_property('l2_additional_feedback', 'read_only', 1);
+		}
 	}
 
 });

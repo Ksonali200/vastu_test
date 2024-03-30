@@ -14,13 +14,17 @@ class EmployeeConfirmation(Document):
 		if self.employee:
 			try:
 				employee_doc = frappe.get_doc("Employee",self.employee)
-				allowed_confirmation_date = add_days(employee_doc.get('final_confirmation_date'),-30)
-				
+				allowed_confirmation_date = getdate(add_days(employee_doc.get('final_confirmation_date'),-30))
+
 				if allowed_confirmation_date > getdate(nowdate()) and \
 					"HR Manager" not in frappe.get_roles(frappe.session.user):
 					frappe.throw("Employee confirmation not allowed prior to date <b> {0} </b>".format(employee_doc.get('final_confirmation_date')))
 
-				if employee_doc.get('confirmation_status')!= "Confirm":
+				if employee_doc.get('confirmation_status') == "Confirmed":
+					frappe.throw("<b> {0} </b> is already confirmed Employee".format(self.employee_name))
+
+				elif employee_doc.get('confirmation_status') != "Confirmed":
+
 					if "L1 Manager" in frappe.get_roles(frappe.session.user):
 						l1_manager = self.get_user_id(employee_doc.get('reports_to'))
 						if not l1_manager:
@@ -37,10 +41,7 @@ class EmployeeConfirmation(Document):
 							if frappe.session.user != hr_manager:
 								frappe.throw("Only assigned L1 Manager/ HR Manager Can crate Employee Confirmation")
 					else:
-						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
-				else:
-					frappe.throw("<b> {0} </b> is already confirmed Employee".format(self.employee_name))
-				
+						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")		
 			except Exception as e:
 				raise e 
 
@@ -60,13 +61,12 @@ class EmployeeConfirmation(Document):
 							vastu_settings.get('probation_extension'))
 						employee_doc.final_confirmation_date = final_confirmation_date
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
-						employee_doc.confirmation_status = 'Probation'
+						employee_doc.confirmation_status = 'Probation extended'
 
 				if self.confirmation_status == "Confirm":
-					content = "Employee confirmation status updated to <b> confirm </b>"
-					employee_doc.confirmation_status = self.get('confirmation_status')
+					content = "Employee confirmation status updated to <b> confirmed </b>"
+					employee_doc.confirmation_status = 'Confirmed'
 
-				# employee_doc.confirmation_status = self.get('confirmation_status')
 				employee_doc.save()
 				add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 				frappe.db.commit()

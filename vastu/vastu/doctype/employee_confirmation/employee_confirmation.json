@@ -31,14 +31,16 @@
   "section_break_1wzsm",
   "amended_from",
   "section_break_fzwxh",
-  "l2_manager",
-  "l2_manager_name",
-  "column_break_myikq",
   "l1_manager",
   "l1_manager_name",
+  "column_break_myikq",
+  "l2_manager",
+  "l2_manager_name",
   "column_break_kznme",
   "hr_manager",
-  "hr_manaager_name"
+  "hr_manager_name",
+  "column_break_wppot",
+  "company"
  ],
  "fields": [
   {
@@ -156,27 +158,27 @@
    "fetch_from": "employee.l2_manager",
    "fieldname": "l2_manager",
    "fieldtype": "Link",
-   "label": "l2_manager",
+   "label": "L2 manager",
    "options": "User"
   },
   {
    "fetch_from": "l2_manager.full_name",
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
-   "label": "l2 Manager Name"
+   "label": "L2 Manager Name"
   },
   {
    "fetch_from": "employee.l1_manager",
    "fieldname": "l1_manager",
    "fieldtype": "Link",
-   "label": "l1_manager",
+   "label": "L1 Manager",
    "options": "User"
   },
   {
    "fetch_from": "l1_manager.full_name",
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
-   "label": "l1_Manager Name"
+   "label": "L1 Manager Name"
   },
   {
    "fieldname": "column_break_myikq",
@@ -194,18 +196,13 @@
    "fetch_from": "employee.hr_manager",
    "fieldname": "hr_manager",
    "fieldtype": "Link",
-   "label": "hr_manager",
+   "label": "HR manager",
    "options": "User"
   },
   {
-   "fetch_from": "hr_manager.full_name",
-   "fieldname": "hr_manaager_name",
-   "fieldtype": "Data",
-   "label": "hr_manaager_name"
-  },
-  {
    "fieldname": "section_break_fzwxh",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "hidden": 1
   },
   {
    "fieldname": "l1_additional_feedback",
@@ -220,12 +217,29 @@
    "fieldname": "l2_additional_feedback",
    "fieldtype": "Small Text",
    "label": "L2 Additional Feedback"
+  },
+  {
+   "fieldname": "column_break_wppot",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fetch_from": "hr_manager.full_name",
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "HR Manaager_name"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-29 17:07:28.934832",
+ "modified": "2024-03-30 07:56:53.307887",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
