@@ -15,10 +15,10 @@ frappe.ui.form.on('Vastu Settings', {
 		});
 	},
 
-	employee_confirmation_monthly_reminder:function(frm){
+	employee_confirmation_daily_reminder:function(frm){
 
 		frappe.call({
-			method: "vastu.vastu.scheduler.employee_confirmation_monthly_reminder",
+			method: "vastu.vastu.scheduler.employee_confirmation_daily_reminder",
 			callback: function(r) {
 				frappe.msgprint("Tree View Added")
 			}

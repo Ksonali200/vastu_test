@@ -3,8 +3,22 @@
 
 import frappe
 from frappe.model.document import Document
+from frappe.model.mapper import get_mapped_doc
 
 class EmployeeTermination(Document):
 	def before_submit(self):
 		if not self.approved_by:
 			frappe.throw("Please ensure that you have obtained approval before submitting. ")
+
+
+@frappe.whitelist()
+def create_employee_separation(source_name, target_doc=None):
+	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
+		target_doc = get_mapped_doc("Employee Termination", source_name, {"Employee Termination": {
+				"doctype": "Employee Separation",
+				"field_map": {
+					"employee": "employee",
+				}
+			},
+		})
+		return target_doc
