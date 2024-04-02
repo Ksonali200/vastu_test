@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-03-14 10:18:09.506562",
+ "modified": "2024-04-02 11:08:21.265580",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Abbreviates",
@@ -38,6 +38,16 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "select": 1,
+   "share": 1
   }
  ],
  "sort_field": "modified",

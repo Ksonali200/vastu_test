@@ -8,13 +8,14 @@
  "engine": "InnoDB",
  "field_order": [
   "probation_extension",
+  "section_break_4mdjx",
+  "employee_confirmation_abbreviates",
   "schedulers_section",
   "employee_confirmation",
   "employee_confirmation_daily_reminder",
-  "auto_confirm_employee",
   "column_break_uapes",
-  "section_break_dgbof",
-  "add_tree_view_to_designation"
+  "add_tree_view_to_designation",
+  "section_break_dgbof"
  ],
  "fields": [
   {
@@ -38,12 +39,6 @@
   },
   {
    "default": "0",
-   "fieldname": "auto_confirm_employee",
-   "fieldtype": "Check",
-   "label": "Auto Confirm Employee"
-  },
-  {
-   "default": "0",
    "fieldname": "employee_confirmation_daily_reminder",
    "fieldtype": "Check",
    "label": "Daily Reminder"
@@ -57,12 +52,22 @@
    "collapsible": 1,
    "fieldname": "section_break_dgbof",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_4mdjx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "employee_confirmation_abbreviates",
+   "fieldtype": "Table",
+   "label": "Employee Confirmation Abbreviates",
+   "options": "Employee Confirmation Abbreviates"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-04-01 12:17:36.165463",
+ "modified": "2024-04-02 10:52:41.466935",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",

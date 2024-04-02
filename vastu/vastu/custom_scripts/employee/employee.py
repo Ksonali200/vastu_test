@@ -6,6 +6,7 @@ from frappe.permissions import (
 	remove_user_permission,
 	set_user_permission_if_allowed,
 )
+from frappe.utils import nowdate,getdate
 
 def before_validate(doc,method):
 	if doc:
@@ -16,6 +17,10 @@ def before_validate(doc,method):
 		l2_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"l2_manager")
 		if l2_manager != doc.get('l2_manager'):
 			doc.previous_l2_manager = l2_manager
+
+	if doc.get('abbreviates') in  get_employee_confirmation_abbreviates() and doc.get('confirmation_status') != 'Confirmed':
+		doc.confirmation_status = 'Confirmed'
+		doc.final_confirmation_date = nowdate()
 
 
 def on_update(doc,method=None):
@@ -32,7 +37,6 @@ def on_update(doc,method=None):
 				if employee_user_permission_exists:
 					remove_user_permission("Employee", doc.get('name'), doc.get('previous_hr_manager'))
 
-		
 		if doc.get('l2_manager'):
 			employee_user_permission_exists = frappe.db.exists(
 					"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('l2_manager')})
@@ -44,11 +48,18 @@ def on_update(doc,method=None):
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
 				if employee_user_permission_exists:
 					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
-
-
 	except Exception as e:
 		frappe.error_log(e)
 
+
+@frappe.whitelist()
+def get_employee_confirmation_abbreviates():
+	vastu_settings = frappe.get_doc("Vastu Settings","Vastu Settings")
+	if vastu_settings.get('employee_confirmation_abbreviates'):
+		employee_confirmation_abbreviates = [ row.get('abbreviates') for row in vastu_settings.get('employee_confirmation_abbreviates')]
+		return employee_confirmation_abbreviates
+
+@frappe.whitelist()
 def get_user_id(employee):
 	if employee:
 		user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
