@@ -62,13 +62,15 @@ class EmployeeConfirmation(Document):
 						employee_doc.final_confirmation_date = final_confirmation_date
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
 						employee_doc.confirmation_status = 'Probation extended'
+						employee_doc.save()
+						add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+						frappe.db.commit()
 
-				if self.confirmation_status == "Confirm":
+				if self.confirmation_status == "Confirmed":
 					content = "Employee confirmation status updated to <b> confirmed </b>"
 					employee_doc.confirmation_status = 'Confirmed'
-
-				employee_doc.save()
-				add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
-				frappe.db.commit()
+					employee_doc.save()
+					add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+					frappe.db.commit()
 		except Exception as e:
 			raise e

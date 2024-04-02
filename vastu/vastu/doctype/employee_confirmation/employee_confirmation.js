@@ -8,13 +8,20 @@ frappe.ui.form.on('Employee Confirmation', {
 			frm.set_df_property('key_achievement', 'reqd', 1);
 			frm.set_df_property('functional_knowledge', 'reqd', 1);
 			frm.set_df_property('discipline', 'reqd', 1);
-			frm.set_df_property('vastu_values', 'reqd', 1);
+			frm.set_df_property('externally_focused__customer_centric', 'reqd', 1);
+			frm.set_df_property('execution__excellence', 'reqd', 1);
+			frm.set_df_property('ethical__transparent', 'reqd', 1);
+			frm.set_df_property('engaging__inclusive', 'reqd', 1);
+			
 		}
 		else{
 			frm.set_df_property('key_achievement', 'reqd', 0);
 			frm.set_df_property('functional_knowledge', 'reqd', 0);
 			frm.set_df_property('discipline', 'reqd', 0);
-			frm.set_df_property('vastu_values', 'reqd', 0);
+			frm.set_df_property('externally_focused__customer_centric', 'reqd', 0);
+			frm.set_df_property('execution__excellence', 'reqd', 0);
+			frm.set_df_property('ethical__transparent', 'reqd', 0);
+			frm.set_df_property('engaging__inclusive', 'reqd',0);
 		}
 	},
 
