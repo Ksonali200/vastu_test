@@ -25,7 +25,6 @@ def employee_confirmation_daily_reminder():
 		if pending_confirmation:
 			pending_confirmation = [ employee for employee in pending_confirmation if employee.get('datediff') < 15 ]
 			for employee in pending_confirmation:
-				print("--",employee)
 				send_pre_incubation_offer_email(employee)
 	except Exception as e:
 		frappe.log_error(e)
