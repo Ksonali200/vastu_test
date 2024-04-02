@@ -7,14 +7,20 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 
 		if (frm.doc.docstatus == 1){
 
-			frm.add_custom_button(__('Create Employee Separation'), () => {
+			frm.add_custom_button(__('Employee Termination'), () => {
 				frappe.model.open_mapped_doc({
-					method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.create_employee_separation",
+					method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.create_employee_termination",
 					frm: cur_frm
 				})
 			});
 		}
 		
+
+	},
+	pip_start_date :function(frm){
+		if(frm.doc.pip_start_date){
+			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 44));
+		}
 
 	}
 });

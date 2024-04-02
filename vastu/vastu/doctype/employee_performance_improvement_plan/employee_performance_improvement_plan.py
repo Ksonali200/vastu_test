@@ -4,20 +4,63 @@
 import frappe
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
+from frappe.desk.form.utils import  add_comment
+from frappe.utils import nowdate,getdate
+
 
 
 class EmployeePerformanceImprovementPlan(Document):
-	pass
+			
 
+	def on_submit(self):
+		try:
+			employee_doc = frappe.get_doc("Employee",self.employee)
+			if employee_doc:
+				employee_doc.pip_status = "On PIP"
+				pip_start_date = self.pip_start_date.strftime("%B %d, %Y")
+				pip_end_date = self.pip_end_date.strftime("%B %d, %Y")
+				content = "Employee will be participating in a Performance Improvement Plan from <b> {0} </b> to <b> {1} </b>".format(pip_start_date,pip_end_date)
+				employee_doc.save()
+				add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+				frappe.db.commit()
+		except Exception as e:
+			raise e
+	
+	def before_update_after_submit(self):
+		try:
+			if self.workflow_state == "Closed":
+				employee_doc = frappe.get_doc("Employee",self.employee)
+				if employee_doc:
+					employee_doc.pip_status = ""
+					pip_close_date = frappe.utils.getdate(frappe.utils.nowdate()).strftime("%B %d, %Y")
+					content = "The employee's participation in the Performance Improvement Plan (PIP) concluded on at {0}".format(pip_close_date)
+					add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+					employee_doc.save()
+					frappe.db.commit()
+		except Exception as e:
+			raise e
+
+
+	def on_cancel(self):
+		try:
+			employee_doc = frappe.get_doc("Employee",self.employee)
+			if employee_doc:
+				employee_doc.pip_status = ""
+				employee_doc.save()
+				frappe.db.commit()
+
+		except Exception as e:
+			raise e
 
 @frappe.whitelist()
-def create_employee_separation(source_name, target_doc=None):
-	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
-		target_doc = get_mapped_doc("Employee Performance Improvement Plan", source_name, {"Employee Performance Improvement Plan": {
-				"doctype": "Employee Separation",
+def create_employee_termination(source_name, target_doc=None):
+	if not frappe.db.get_value("Employee Termination", {"name":"source_name"}, "name"):
+
+		doc_list = get_mapped_doc("Employee Performance Improvement Plan", source_name, {"Employee Performance Improvement Plan": {
+				"doctype": "Employee Termination",
 				"field_map": {
 					"employee": "employee",
 				}
 			},
 		})
-		return target_doc
+		return doc_list
