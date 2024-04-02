@@ -18,9 +18,12 @@ def before_validate(doc,method):
 		if l2_manager != doc.get('l2_manager'):
 			doc.previous_l2_manager = l2_manager
 
-	if doc.get('abbreviates') in  get_employee_confirmation_abbreviates() and doc.get('confirmation_status') != 'Confirmed':
-		doc.confirmation_status = 'Confirmed'
-		doc.final_confirmation_date = nowdate()
+	if doc.get('abbreviates'):
+		employee_confirmation_abbreviates = get_employee_confirmation_abbreviates() 
+		if len(employee_confirmation_abbreviates) > 0 :
+			if doc.get('abbreviates') in employee_confirmation_abbreviates and doc.get('confirmation_status') != 'Confirmed':
+				doc.confirmation_status = 'Confirmed'
+				doc.final_confirmation_date = nowdate()
 
 
 def on_update(doc,method=None):
