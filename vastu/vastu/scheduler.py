@@ -36,7 +36,6 @@ def send_pre_incubation_offer_email(doc):
 	try:
 		email_doc = frappe.get_doc("Email Account","Notifications")
 		if email_doc:
-			print("-doc.l1_manager--",doc.l1_manager)
 			email_args = {
 				"recipients": doc.l1_manager,
 				# "cc" : [doc.l2_manager,doc.hr_manager],

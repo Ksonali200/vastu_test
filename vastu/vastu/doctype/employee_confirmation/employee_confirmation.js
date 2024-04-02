@@ -26,17 +26,18 @@ frappe.ui.form.on('Employee Confirmation', {
 	},
 
 	refresh:function(frm){
-		if (frm.doc.workflow_state =="Draft"){
+		if (frm.doc.workflow_state =="Draft" || frm.doc.workflow_state == "Rejected by L2"){
 			frm.set_df_property('l1_additional_feedback', 'reqd', 1);
 			frm.set_df_property('l2_additional_feedback', 'reqd', 0);
 			frm.set_df_property('l2_additional_feedback', 'read_only', 1);
 		}
-		if (frm.doc.workflow_state =="Pending With L2"){
+		if (frm.doc.workflow_state =="Pending With L2" || frm.doc.workflow_state =="Rejected by HR"){
 			frm.set_df_property('l2_additional_feedback', 'reqd', 1);
+			frm.set_df_property('l2_additional_feedback', 'read_only', 0);
 			frm.set_df_property('l1_additional_feedback', 'reqd', 0);
 			frm.set_df_property('l1_additional_feedback', 'read_only', 1);
 		}
-		if (frm.doc.workflow_state =="Pending With HR" || frm.doc.workflow_state =="Rejected by HR"){
+		if (frm.doc.workflow_state =="Pending With HR"){
 			frm.set_df_property('l2_additional_feedback', 'reqd', 0);
 			frm.set_df_property('l1_additional_feedback', 'reqd', 0);
 			frm.set_df_property('l1_additional_feedback', 'read_only', 1);

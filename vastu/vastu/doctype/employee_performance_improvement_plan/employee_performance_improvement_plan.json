@@ -15,6 +15,7 @@
   "company_email",
   "designation",
   "department",
+  "pip_state",
   "section_break_zz2qk",
   "pip_start_date",
   "column_break_mgkag",
@@ -172,12 +173,20 @@
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
    "label": "hr_manager_name"
+  },
+  {
+   "default": "PIP Initiated",
+   "fieldname": "pip_state",
+   "fieldtype": "Select",
+   "label": "PIP State",
+   "options": "\nPIP Initiated\nPIP Warning\nTermination",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-02 14:21:21.605521",
+ "modified": "2024-04-02 18:40:38.630940",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",
