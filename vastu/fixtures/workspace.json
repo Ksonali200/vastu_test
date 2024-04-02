@@ -1,7 +1,7 @@
 [
  {
   "charts": [],
-  "content": "[{\"id\":\"ag37ICFDbE\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\",\"col\":12}},{\"id\":\"CfsKFHDbK1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Onboarding\",\"col\":3}},{\"id\":\"oHlG03_Unu\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Separation\",\"col\":3}},{\"id\":\"FKz9-5VG60\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Grievance\",\"col\":3}},{\"id\":\"_WV0BIvO2J\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dashboard\",\"col\":3}},{\"id\":\"TVu_vPEgr7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"cO3Tds24SK\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"New Hires (This Month)\",\"col\":4}},{\"id\":\"GycO79XESO\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Exits (This Month)\",\"col\":4}},{\"id\":\"HwTQJtdyoF\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Trainings (This Week)\",\"col\":4}},{\"id\":\"9rTK9B1wRk\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"47TwJKCd35\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters &amp; Reports</b></span>\",\"col\":12}},{\"id\":\"fHeOZAFFnI\",\"type\":\"card\",\"data\":{\"card_name\":\"Onboarding\",\"col\":4}},{\"id\":\"i5Z2YnDc8d\",\"type\":\"card\",\"data\":{\"card_name\":\"Journey\",\"col\":4}},{\"id\":\"hIQICgqn0D\",\"type\":\"card\",\"data\":{\"card_name\":\"Grievance\",\"col\":4}},{\"id\":\"7cBn06hrol\",\"type\":\"card\",\"data\":{\"card_name\":\"Training\",\"col\":4}},{\"id\":\"1uinzV0p5z\",\"type\":\"card\",\"data\":{\"card_name\":\"Exit\",\"col\":4}},{\"id\":\"duNoIyVCR8\",\"type\":\"card\",\"data\":{\"card_name\":\"Resignation\",\"col\":4}},{\"id\":\"SWyJTzKZhg\",\"type\":\"card\",\"data\":{\"card_name\":\"Performance Improvement Plan\",\"col\":4}},{\"id\":\"dH5XcP557o\",\"type\":\"card\",\"data\":{\"card_name\":\"Employee Confirmation\",\"col\":4}},{\"id\":\"4nwe3GEnXW\",\"type\":\"card\",\"data\":{\"card_name\":\"Other\",\"col\":4}},{\"id\":\"0DfVAkRqEG\",\"type\":\"card\",\"data\":{\"card_name\":\"Daily Work Summary\",\"col\":4}},{\"id\":\"ziRko1osno\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"ZpdCfYtNSl\",\"type\":\"card\",\"data\":{\"card_name\":\"Reporting Heirarchy\",\"col\":4}},{\"id\":\"vqYJdNNCWd\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}}]",
+  "content": "[{\"id\":\"ag37ICFDbE\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\",\"col\":12}},{\"id\":\"TVimsRM9fI\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":3}},{\"id\":\"CfsKFHDbK1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Onboarding\",\"col\":3}},{\"id\":\"oHlG03_Unu\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Separation\",\"col\":3}},{\"id\":\"FKz9-5VG60\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Grievance\",\"col\":3}},{\"id\":\"_WV0BIvO2J\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dashboard\",\"col\":3}},{\"id\":\"TVu_vPEgr7\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"cO3Tds24SK\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"New Hires (This Month)\",\"col\":4}},{\"id\":\"GycO79XESO\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Exits (This Month)\",\"col\":4}},{\"id\":\"HwTQJtdyoF\",\"type\":\"quick_list\",\"data\":{\"quick_list_name\":\"Trainings (This Week)\",\"col\":4}},{\"id\":\"9rTK9B1wRk\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"47TwJKCd35\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Masters &amp; Reports</b></span>\",\"col\":12}},{\"id\":\"fHeOZAFFnI\",\"type\":\"card\",\"data\":{\"card_name\":\"Onboarding\",\"col\":4}},{\"id\":\"i5Z2YnDc8d\",\"type\":\"card\",\"data\":{\"card_name\":\"Journey\",\"col\":4}},{\"id\":\"hIQICgqn0D\",\"type\":\"card\",\"data\":{\"card_name\":\"Grievance\",\"col\":4}},{\"id\":\"7cBn06hrol\",\"type\":\"card\",\"data\":{\"card_name\":\"Training\",\"col\":4}},{\"id\":\"1uinzV0p5z\",\"type\":\"card\",\"data\":{\"card_name\":\"Exit\",\"col\":4}},{\"id\":\"duNoIyVCR8\",\"type\":\"card\",\"data\":{\"card_name\":\"Resignation\",\"col\":4}},{\"id\":\"SWyJTzKZhg\",\"type\":\"card\",\"data\":{\"card_name\":\"Performance Improvement Plan\",\"col\":4}},{\"id\":\"dH5XcP557o\",\"type\":\"card\",\"data\":{\"card_name\":\"Employee Confirmation\",\"col\":4}},{\"id\":\"4nwe3GEnXW\",\"type\":\"card\",\"data\":{\"card_name\":\"Other\",\"col\":4}},{\"id\":\"0DfVAkRqEG\",\"type\":\"card\",\"data\":{\"card_name\":\"Daily Work Summary\",\"col\":4}},{\"id\":\"ziRko1osno\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"ZpdCfYtNSl\",\"type\":\"card\",\"data\":{\"card_name\":\"Reporting Heirarchy\",\"col\":4}},{\"id\":\"vqYJdNNCWd\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}}]",
   "custom_blocks": [],
   "docstatus": 0,
   "doctype": "Workspace",
@@ -799,7 +799,7 @@
     "dependencies": null,
     "hidden": 0,
     "icon": null,
-    "is_query_report": 0,
+    "is_query_report": 1,
     "label": "Employee Details",
     "link_count": 0,
     "link_to": "Employee Details",
@@ -815,7 +815,7 @@
     "dependencies": null,
     "hidden": 0,
     "icon": null,
-    "is_query_report": 0,
+    "is_query_report": 1,
     "label": "Employee Confirmation",
     "link_count": 0,
     "link_to": "Employee Confirmation",
@@ -831,7 +831,7 @@
     "dependencies": null,
     "hidden": 0,
     "icon": null,
-    "is_query_report": 0,
+    "is_query_report": 1,
     "label": "Employee Record Update Report",
     "link_count": 0,
     "link_to": "Employee Record Update Report",
@@ -908,7 +908,7 @@
     "type": "Link"
    }
   ],
-  "modified": "2024-03-26 12:08:29.083403",
+  "modified": "2024-04-02 11:47:13.780665",
   "module": "HR",
   "name": "Employee Lifecycle",
   "number_cards": [],
@@ -944,6 +944,22 @@
   "roles": [],
   "sequence_id": 6.0,
   "shortcuts": [
+   {
+    "color": "Green",
+    "doc_view": "List",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Employee",
+    "link_to": "Employee",
+    "parent": "Employee Lifecycle",
+    "parentfield": "shortcuts",
+    "parenttype": "Workspace",
+    "restrict_to_domain": null,
+    "stats_filter": "[]",
+    "type": "DocType",
+    "url": null
+   },
    {
     "color": "Grey",
     "doc_view": "List",

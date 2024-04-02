@@ -1,0 +1,33 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-04-02 10:50:04.800210",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "abbreviates"
+ ],
+ "fields": [
+  {
+   "fieldname": "abbreviates",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Abbreviates",
+   "options": "Abbreviates"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-02 10:50:22.043411",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Employee Confirmation Abbreviates",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

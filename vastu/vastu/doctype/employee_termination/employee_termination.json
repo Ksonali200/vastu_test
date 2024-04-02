@@ -27,6 +27,9 @@
   "column_break_sj7cq",
   "document",
   "company",
+  "section_break_xwdjw",
+  "termination_terms",
+  "terms_and_conditions_details",
   "amended_from"
  ],
  "fields": [
@@ -156,12 +159,28 @@
    "in_list_view": 1,
    "label": "Notice Date",
    "reqd": 1
+  },
+  {
+   "fieldname": "section_break_xwdjw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "termination_terms",
+   "fieldtype": "Link",
+   "label": "Termination Terms",
+   "options": "Termination Terms"
+  },
+  {
+   "fetch_from": "termination_terms.terms",
+   "fieldname": "terms_and_conditions_details",
+   "fieldtype": "Text Editor",
+   "label": "Terms and Conditions Details"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-23 08:38:03.979320",
+ "modified": "2024-03-30 09:09:21.122281",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
