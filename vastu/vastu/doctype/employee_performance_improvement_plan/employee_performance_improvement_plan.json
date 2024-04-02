@@ -12,12 +12,24 @@
   "column_break_zfipw",
   "first_name",
   "employee_name",
+  "company_email",
+  "designation",
+  "department",
   "section_break_zz2qk",
   "pip_start_date",
   "column_break_mgkag",
   "pip_end_date",
   "company",
-  "amended_from"
+  "amended_from",
+  "section_break_wbvuv",
+  "l1_manager",
+  "l1_manager_name",
+  "column_break_ctxoo",
+  "l2_manager",
+  "l2_manager_name",
+  "column_break_qegf0",
+  "hr_manager",
+  "hr_manager_name"
  ],
  "fields": [
   {
@@ -84,12 +96,88 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "First Name"
+  },
+  {
+   "fetch_from": "employee.company_email",
+   "fieldname": "company_email",
+   "fieldtype": "Data",
+   "label": "Company Email",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "section_break_wbvuv",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fetch_from": "employee.l1_manager",
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "l1_manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "l1_manager_name"
+  },
+  {
+   "fieldname": "column_break_ctxoo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.l2_manager",
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "l2_manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l2_manager.full_name",
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "l2_manager_name"
+  },
+  {
+   "fieldname": "column_break_qegf0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.hr_manager",
+   "fieldname": "hr_manager",
+   "fieldtype": "Link",
+   "label": "hr_manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "hr_manager.full_name",
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "hr_manager_name"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-15 12:38:48.644687",
+ "modified": "2024-04-02 14:21:21.605521",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",

@@ -75,5 +75,12 @@
   "modified": "2024-03-21 13:35:47.159231",
   "name": "Update",
   "workflow_action_name": "Update"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-04-02 12:42:24.410781",
+  "name": "Submit",
+  "workflow_action_name": "Submit"
  }
 ]
