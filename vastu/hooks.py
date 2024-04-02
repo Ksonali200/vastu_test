@@ -286,3 +286,25 @@ fixtures = [
 override_doctype_dashboards = {
 	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee"
 }
+
+
+# Scheduled Tasks
+# ---------------
+
+scheduler_events = {
+  # "all": [
+  #     "vastu.tasks.all"
+  # ],
+  "daily": [
+      "vastu.vastu.scheduler.employee_confirmation_daily_reminder"
+  ],
+  # "hourly": [
+  #     "vastu.tasks.hourly"
+  # ],
+  # "weekly": [
+  #     "vastu.tasks.weekly"
+  # ],
+  # "monthly": [
+  #     "vastu.tasks.monthly"
+  # ],
+}
