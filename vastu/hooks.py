@@ -275,7 +275,10 @@ fixtures = [
                 ["in",
                     [
                     'Employee',
-                    'Employee Confirmation'
+                    'Employee Confirmation',
+                    'Employee Termination',
+                    'Employee Termination',
+                    'Employee Performance Improvement Plan',
                     ],
                 ]
             }

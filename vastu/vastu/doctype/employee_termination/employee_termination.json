@@ -11,28 +11,37 @@
   "employee",
   "offer_date",
   "branch",
+  "personal_email",
   "column_break_fsblj",
   "employee_name",
   "last_name",
   "first_name",
   "designation",
   "parent_designation",
-  "personal_email",
   "company_email",
   "section_break_9jrpu",
   "notice_date",
   "column_break_t7gm7",
   "termination_date",
-  "approved_by",
   "section_break_mcpnh",
   "termination_reason",
   "column_break_sj7cq",
   "document",
+  "approved_by",
   "company",
   "section_break_xwdjw",
   "termination_terms",
-  "terms_and_conditions_details",
-  "amended_from"
+  "terms",
+  "amended_from",
+  "section_break_tckrm",
+  "l1_manager",
+  "l1_manager_name",
+  "column_break_casfl",
+  "l2_manager",
+  "l2_manager_name",
+  "column_break_elzs7",
+  "hr_manager",
+  "hr_manager_name"
  ],
  "fields": [
   {
@@ -170,31 +179,86 @@
    "fieldname": "termination_terms",
    "fieldtype": "Link",
    "label": "Termination Terms",
-   "options": "Termination Terms"
-  },
-  {
-   "fetch_from": "termination_terms.terms",
-   "fieldname": "terms_and_conditions_details",
-   "fieldtype": "Text Editor",
-   "label": "Terms and Conditions Details"
+   "options": "Termination Terms",
+   "reqd": 1
   },
   {
    "fieldname": "personal_email",
    "fieldtype": "Data",
    "label": "Personal Email",
-   "options": "Email"
+   "options": "Email",
+   "reqd": 1
   },
   {
    "fieldname": "company_email",
    "fieldtype": "Data",
    "label": "Company Email",
-   "options": "Email"
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_tckrm",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fetch_from": "employee.l1_manager",
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "l1 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "l1 Manager Name"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "column_break_casfl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.l2_manager",
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "l2 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l2_manager.full_name",
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "l2 Manager Name"
+  },
+  {
+   "fieldname": "column_break_elzs7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.hr_manager",
+   "fieldname": "hr_manager",
+   "fieldtype": "Link",
+   "label": "HR Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "hr_manager.full_name",
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "HR Manager Name"
+  },
+  {
+   "fieldname": "terms",
+   "fieldtype": "Text Editor",
+   "label": "Terms and Conditions Details"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-03 07:59:53.245843",
+ "modified": "2024-04-03 11:29:35.939474",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
