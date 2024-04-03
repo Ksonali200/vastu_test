@@ -37,6 +37,7 @@ class EmployeePerformanceImprovementPlan(Document):
 					add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 					employee_doc.save()
 					frappe.db.commit()
+
 		except Exception as e:
 			raise e
 
@@ -64,3 +65,23 @@ def create_employee_termination(source_name, target_doc=None):
 			},
 		})
 		return doc_list
+
+@frappe.whitelist()
+def add_reason(name,employee,action,reason):
+	print("-----------doc,action,reason-",employee,action,reason)
+	if action == "Close":
+		pip_close_date = frappe.utils.getdate(frappe.utils.nowdate()).strftime("%B %d, %Y")
+		content = "The employee's participation in the Performance Improvement Plan (PIP) concluded on at {0} due to '{1}'".format(pip_close_date,reason)
+		add_comment("Employee",employee,content,frappe.session.user,frappe.session.user_fullname)
+		frappe.db.set_value("Employee Performance Improvement Plan",name,"reason_for_close",reason)
+		frappe.db.commit()
+
+	if action == "Cancel":
+		pip_close_date = frappe.utils.getdate(frappe.utils.nowdate()).strftime("%B %d, %Y")
+		content = "The employee's participation in the Performance Improvement Plan (PIP) cancelled on at {0} due to '{1}'".format(pip_close_date,reason)
+		add_comment("Employee",employee,content,frappe.session.user,frappe.session.user_fullname)
+		frappe.db.set_value("Employee Performance Improvement Plan",name,"reason_for_cancle",reason)
+		frappe.db.commit()
+
+
+	
