@@ -19,7 +19,17 @@ class EmployeeConfirmation(Document):
 
 		if self.workflow_state == "Pending With HR" and not self.l2_additional_feedback:
 			frappe.throw("L2 additional feedback is mandatory prior to <b> Approve </b>")
-	
+
+		if self.confirmation_status =="Extend":
+
+			fields = ['key_achievement','functional_knowledge','discipline','externally_focused_customer_centric',
+				'execution_excellence','ethical_transparent','engaging_inclusive'
+			]
+
+			for field in fields:
+				if self.get(field) in ["1-Excellent / Exceeds Expectations at all times","2-Good & Exceeds Expectations sometimes"]:
+					frappe.throw("In the Employee extension, positive ratings are not permitted to be submitted.")
+		
 	def before_insert(self):
 		if self.employee:
 			try:
