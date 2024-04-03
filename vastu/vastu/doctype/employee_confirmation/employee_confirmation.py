@@ -10,6 +10,16 @@ from frappe.desk.form.utils import  add_comment
 
 class EmployeeConfirmation(Document):
 	
+	def validate(self):
+		self.validate_workflow()
+
+	def validate_workflow(self):
+		if self.workflow_state == "Draft" and not self.l1_additional_feedback:
+			frappe.throw("L1 Additional Feedback is mandatory prior to <b> Approval From L2 </b>")
+
+		if self.workflow_state == "Pending With HR" and not self.l2_additional_feedback:
+			frappe.throw("L2 additional feedback is mandatory prior to <b> Approve </b>")
+	
 	def before_insert(self):
 		if self.employee:
 			try:
@@ -74,3 +84,4 @@ class EmployeeConfirmation(Document):
 					frappe.db.commit()
 		except Exception as e:
 			raise e
+
