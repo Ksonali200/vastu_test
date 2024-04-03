@@ -9,19 +9,25 @@
  "engine": "InnoDB",
  "field_order": [
   "employee",
+  "pip_state",
   "column_break_zfipw",
   "first_name",
   "employee_name",
   "company_email",
   "designation",
   "department",
-  "pip_state",
+  "offer_date",
+  "branch",
+  "parent_designation",
   "section_break_zz2qk",
   "pip_start_date",
   "column_break_mgkag",
   "pip_end_date",
+  "section_break_nyb6m",
+  "reason_for_close",
+  "column_break_vnkt9",
+  "reason_for_cancle",
   "company",
-  "amended_from",
   "section_break_wbvuv",
   "l1_manager",
   "l1_manager_name",
@@ -30,7 +36,9 @@
   "l2_manager_name",
   "column_break_qegf0",
   "hr_manager",
-  "hr_manager_name"
+  "hr_manager_name",
+  "pip_warning_date",
+  "amended_from"
  ],
  "fields": [
   {
@@ -181,12 +189,62 @@
    "label": "PIP State",
    "options": "\nPIP Initiated\nPIP Warning\nTermination",
    "read_only": 1
+  },
+  {
+   "fetch_from": "employee.scheduled_confirmation_date",
+   "fieldname": "offer_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Offer Date"
+  },
+  {
+   "fetch_from": "employee.branch",
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fetch_from": "employee.parent_designation",
+   "fieldname": "parent_designation",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Parent Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "pip_warning_date",
+   "fieldtype": "Date",
+   "label": "PIP Warning Date"
+  },
+  {
+   "fieldname": "section_break_nyb6m",
+   "fieldtype": "Section Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "reason_for_close",
+   "fieldtype": "Small Text",
+   "label": "Reason for Close",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_vnkt9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "reason_for_cancle",
+   "fieldtype": "Small Text",
+   "label": "Reason for Cancle",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-02 18:40:38.630940",
+ "modified": "2024-04-03 07:56:12.773074",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",

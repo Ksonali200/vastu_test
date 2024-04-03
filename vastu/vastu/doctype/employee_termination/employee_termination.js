@@ -15,3 +15,10 @@ frappe.ui.form.on('Employee Termination', {
 
 	}
 });
+
+
+// cur_frm.add_fetch("employee","scheduled_confirmation_date","offer_date");
+// cur_frm.add_fetch("employee", "permanent_address", "permanent_address");
+// cur_frm.add_fetch("employee", "cell_number", "cell_number");
+cur_frm.add_fetch("employee", "company_email", "company_email");
+cur_frm.add_fetch("employee", "personal_email", "personal_email");

@@ -17,6 +17,8 @@
   "first_name",
   "designation",
   "parent_designation",
+  "personal_email",
+  "company_email",
   "section_break_9jrpu",
   "notice_date",
   "column_break_t7gm7",
@@ -175,12 +177,24 @@
    "fieldname": "terms_and_conditions_details",
    "fieldtype": "Text Editor",
    "label": "Terms and Conditions Details"
+  },
+  {
+   "fieldname": "personal_email",
+   "fieldtype": "Data",
+   "label": "Personal Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "company_email",
+   "fieldtype": "Data",
+   "label": "Company Email",
+   "options": "Email"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-30 09:09:21.122281",
+ "modified": "2024-04-03 07:59:53.245843",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
