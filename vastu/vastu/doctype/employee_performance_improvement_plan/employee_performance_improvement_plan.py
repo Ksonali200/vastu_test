@@ -53,18 +53,18 @@ class EmployeePerformanceImprovementPlan(Document):
 		except Exception as e:
 			raise e
 
-@frappe.whitelist()
-def create_employee_termination(source_name, target_doc=None):
-	if not frappe.db.get_value("Employee Termination", {"name":"source_name"}, "name"):
+# @frappe.whitelist()
+# def create_employee_termination(source_name, target_doc=None):
+# 	if not frappe.db.get_value("Employee Termination", {"name":"source_name"}, "name"):
 
-		doc_list = get_mapped_doc("Employee Performance Improvement Plan", source_name, {"Employee Performance Improvement Plan": {
-				"doctype": "Employee Termination",
-				"field_map": {
-					"employee": "employee",
-				}
-			},
-		})
-		return doc_list
+# 		doc_list = get_mapped_doc("Employee Performance Improvement Plan", source_name, {"Employee Performance Improvement Plan": {
+# 				"doctype": "Employee Termination",
+# 				"field_map": {
+# 					"employee": "employee",
+# 				}
+# 			},
+# 		})
+# 		return doc_list
 
 @frappe.whitelist()
 def add_reason(name,employee,action,reason):
@@ -84,4 +84,29 @@ def add_reason(name,employee,action,reason):
 		frappe.db.commit()
 
 
-	
+@frappe.whitelist()
+def create_employee_termination(source_name, target_doc=None):
+	def set_missing_values(source, target):
+		employee_doc = frappe.get_doc("Employee",source.employee)
+		if employee_doc:
+			target.offer_date = employee_doc.get('scheduled_confirmation_date')
+			target.branch = employee_doc.get('branch')
+			target.designation = employee_doc.get('designation')
+			target.parent_designation = employee_doc.get('parent_designation')
+			target.personal_email = employee_doc.get('personal_email')
+			target.company_email = employee_doc.get('company_email')
+			
+		
+	doclist = get_mapped_doc("Employee Performance Improvement Plan",
+		source_name,{
+			"Employee Performance Improvement Plan": {
+				"doctype": "Employee Termination",
+				"field_map": {
+					"employee": "employee",
+				},
+			}
+        },
+        target_doc,
+        set_missing_values,
+        ignore_permissions=True)
+	return doclist

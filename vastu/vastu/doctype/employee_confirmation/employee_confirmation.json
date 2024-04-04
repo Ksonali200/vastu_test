@@ -19,11 +19,11 @@
   "column_break_fyfoj",
   "discipline",
   "vastu_values",
-  "externally_focused__customer_centric",
-  "execution__excellence",
+  "externally_focused_customer_centric",
+  "execution_excellence",
   "column_break_tpi6w",
-  "ethical__transparent",
-  "engaging__inclusive",
+  "ethical_transparent",
+  "engaging_inclusive",
   "section_break_eex3e",
   "l1_additional_feedback",
   "column_break_5ut3y",
@@ -127,32 +127,8 @@
    "label": "Confirmation Date"
   },
   {
-   "fieldname": "externally_focused__customer_centric",
-   "fieldtype": "Select",
-   "label": "Externally Focused & Customer Centric",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
-  },
-  {
    "fieldname": "column_break_tpi6w",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "execution__excellence",
-   "fieldtype": "Select",
-   "label": "Execution & Excellence",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
-  },
-  {
-   "fieldname": "ethical__transparent",
-   "fieldtype": "Select",
-   "label": "Ethical & Transparent",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
-  },
-  {
-   "fieldname": "engaging__inclusive",
-   "fieldtype": "Select",
-   "label": "Engaging & Inclusive",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
   },
   {
    "fetch_from": "employee.l2_manager",
@@ -234,12 +210,36 @@
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
    "label": "HR Manaager_name"
+  },
+  {
+   "fieldname": "externally_focused_customer_centric",
+   "fieldtype": "Select",
+   "label": "Externally Focused & Customer Centric",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "execution_excellence",
+   "fieldtype": "Select",
+   "label": "Execution & Excellence",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "ethical_transparent",
+   "fieldtype": "Select",
+   "label": "Ethical & Transparent",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fieldname": "engaging_inclusive",
+   "fieldtype": "Select",
+   "label": "Engaging & Inclusive",
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-30 07:56:53.307887",
+ "modified": "2024-04-03 17:52:42.952567",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",

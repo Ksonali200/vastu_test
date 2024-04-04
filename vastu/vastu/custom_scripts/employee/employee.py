@@ -7,6 +7,8 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 from frappe.utils import nowdate,getdate
+from datetime import date
+
 
 def before_validate(doc,method):
 	if doc:
@@ -24,6 +26,8 @@ def before_validate(doc,method):
 			if doc.get('abbreviates') in employee_confirmation_abbreviates and doc.get('confirmation_status') != 'Confirmed':
 				doc.confirmation_status = 'Confirmed'
 				doc.final_confirmation_date = nowdate()
+
+	doc.age = calculate_age(doc)
 
 
 def on_update(doc,method=None):
@@ -96,3 +100,24 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
 				{"role":filters.get('role'), "parenttype": "User"})
 	return users
+
+@frappe.whitelist()
+def calculate_age(doc):
+	try:
+		if doc.get('date_of_birth') and doc.get('date_of_joining'):
+			birthdate = getdate(doc.get('date_of_birth'))
+			date_of_joining = getdate(doc.get('date_of_joining'))
+			years = date_of_joining.year - birthdate.year
+			months = date_of_joining.month - birthdate.month
+
+			if date_of_joining.day < birthdate.day:
+				months -= 1
+			if months < 0:
+				years -= 1
+				months += 12
+			age = "{0}:{1}".format(years,months)
+			return age
+
+	except Exception as e:
+		frappe.error_log(e)
+	
