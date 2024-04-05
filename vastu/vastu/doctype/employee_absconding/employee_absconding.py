@@ -4,6 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import add_days,nowdate
+from frappe.model.mapper import get_mapped_doc
 
 
 class EmployeeAbsconding(Document):
@@ -13,3 +14,7 @@ class EmployeeAbsconding(Document):
 		self.second_warning = add_days(nowdate(),7)
 		self.save()
 		frappe.db.commit()
+
+			
+
+	

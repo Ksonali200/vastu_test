@@ -6,7 +6,16 @@ app_email = "indictrans@info.com"
 app_license = "MIT"
 
 # Includes in <head>
+
 # ------------------
+
+scheduler_events = {
+	"cron": {
+	 	"1 0 * * *": [
+     	"vastu.api.check_abcent_employee"
+   		 ],
+	}
+}
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/vastu/css/vastu.css"

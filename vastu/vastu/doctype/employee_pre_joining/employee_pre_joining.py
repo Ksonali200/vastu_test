@@ -5,7 +5,6 @@ import frappe
 from frappe.model.document import Document
 import re
 
-from numpy import true_divide
 
 
 PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
