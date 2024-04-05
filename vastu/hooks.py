@@ -256,6 +256,8 @@ fixtures = [
                     	'HR Head',
                     	'L1 Manager',
                     	'L2 Manager',
+                    	'Employee Pre Joining',
+
                     ],
                 ]
             }
@@ -282,6 +284,19 @@ fixtures = [
                     ],
                 ]
             }
+    },
+
+    {"dt":"Custom DocPerm","filters":
+        {"name": ["in",
+                  [
+                      '1653aa1d08',
+                      '053d7a33f7',
+                      '564fe981db',
+                      'c4a1363cdb',
+                      '3bbb5b27c2',
+                  ]
+
+        ]}
     },
 
 ]

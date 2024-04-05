@@ -8,6 +8,7 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "user",
   "entity",
   "section_break_w2fzj",
   "employee_name",
@@ -103,241 +104,293 @@
   {
    "fieldname": "entity",
    "fieldtype": "Select",
+   "in_list_view": 1,
    "label": "Entity",
-   "options": "\nVHFC\nVFIPL"
+   "options": "\nVHFC\nVFIPL",
+   "reqd": 1
   },
   {
    "fieldname": "employee_name",
    "fieldtype": "Data",
-   "label": "Employee Name (As per Aadhaar Card)"
+   "in_list_view": 1,
+   "label": "Employee Name (As per Aadhaar Card)",
+   "reqd": 1
   },
   {
    "fieldname": "first_name",
    "fieldtype": "Data",
-   "label": "First Name"
+   "in_list_view": 1,
+   "label": "First Name",
+   "reqd": 1
   },
   {
    "fieldname": "middle_name",
    "fieldtype": "Data",
-   "label": "Middle Name"
+   "label": "Middle Name",
+   "reqd": 1
   },
   {
    "fieldname": "last_name",
    "fieldtype": "Data",
-   "label": "Last Name"
+   "label": "Last Name",
+   "reqd": 1
   },
   {
    "fieldname": "father_full_name",
    "fieldtype": "Data",
-   "label": "Father Full Name"
+   "label": "Father Full Name",
+   "reqd": 1
   },
   {
    "fieldname": "mothers_maiden_full_name",
    "fieldtype": "Data",
-   "label": "Mother's Maiden Full Name"
+   "in_list_view": 1,
+   "label": "Mother's Maiden Full Name",
+   "reqd": 1
   },
   {
    "fieldname": "formers_name",
    "fieldtype": "Data",
-   "label": "Former(s) Name (Only for Married Female Candidates)"
+   "label": "Former(s) Name (Only for Married Female Candidates)",
+   "reqd": 1
   },
   {
    "fieldname": "date_of_birth",
    "fieldtype": "Date",
-   "label": "Date of Birth"
+   "label": "Date of Birth",
+   "reqd": 1
   },
   {
    "fieldname": "expected_doj",
    "fieldtype": "Date",
-   "label": "Expected DOJ"
+   "label": "Expected DOJ",
+   "reqd": 1
   },
   {
    "fieldname": "gender",
    "fieldtype": "Link",
    "label": "Gender",
-   "options": "Gender"
+   "options": "Gender",
+   "reqd": 1
   },
   {
    "fieldname": "personal_email_id",
    "fieldtype": "Data",
-   "label": "Personal Email ID"
+   "label": "Personal Email ID",
+   "reqd": 1
   },
   {
    "fieldname": "contact_number",
    "fieldtype": "Data",
-   "label": "Contact Number"
+   "label": "Contact Number",
+   "reqd": 1
   },
   {
    "fieldname": "emergency_contact_name",
    "fieldtype": "Data",
-   "label": "Emergency Contact Name"
+   "label": "Emergency Contact Name",
+   "reqd": 1
   },
   {
    "fieldname": "aadhar_number",
    "fieldtype": "Data",
-   "label": "Aadhar Number"
+   "label": "Aadhar Number",
+   "options": "Aadhar",
+   "reqd": 1
   },
   {
    "fieldname": "pan_card_number",
    "fieldtype": "Data",
-   "label": "PAN Card Number"
+   "label": "PAN Card Number",
+   "options": "PAN"
   },
   {
    "fieldname": "nationality",
    "fieldtype": "Link",
    "label": "Nationality",
-   "options": "Nationality"
+   "options": "Nationality",
+   "reqd": 1
   },
   {
    "fieldname": "state",
    "fieldtype": "Link",
    "label": "State",
-   "options": "State"
+   "options": "State",
+   "reqd": 1
   },
   {
    "fieldname": "city",
    "fieldtype": "Data",
-   "label": "City"
+   "label": "City",
+   "reqd": 1
   },
   {
    "fieldname": "blood_group",
    "fieldtype": "Link",
    "label": "Blood Group",
-   "options": "Blood Group"
+   "options": "Blood Group",
+   "reqd": 1
   },
   {
    "fieldname": "bank_name",
    "fieldtype": "Data",
-   "label": "Bank Name"
+   "label": "Bank Name",
+   "reqd": 1
   },
   {
    "fieldname": "bank_account_number",
    "fieldtype": "Data",
-   "label": "Bank Account Number"
+   "label": "Bank Account Number",
+   "reqd": 1
   },
   {
    "fieldname": "bank_branch",
    "fieldtype": "Data",
-   "label": "Bank Branch"
+   "label": "Bank Branch",
+   "reqd": 1
   },
   {
    "fieldname": "bank_ifsc_code",
    "fieldtype": "Data",
-   "label": "Bank IFSC Code"
+   "label": "Bank IFSC Code",
+   "options": "Ifsc",
+   "reqd": 1
   },
   {
    "fieldname": "cancelled_chequepassbook",
    "fieldtype": "Attach",
-   "label": "Cancelled Cheque/Passbook"
+   "label": "Cancelled Cheque/Passbook",
+   "reqd": 1
   },
   {
    "fieldname": "cibil_report",
    "fieldtype": "Attach",
-   "label": "CIBIL Report"
+   "label": "CIBIL Report",
+   "reqd": 1
   },
   {
    "fieldname": "highest_education_certificate__marksheet",
    "fieldtype": "Attach",
-   "label": "Highest Education Certificate / Marksheet"
+   "label": "Highest Education Certificate / Marksheet",
+   "reqd": 1
   },
   {
    "fieldname": "self_declaration",
    "fieldtype": "Attach",
-   "label": "Self Declaration"
+   "label": "Self Declaration",
+   "reqd": 1
   },
   {
    "fieldname": "medical_fitness_certificate",
    "fieldtype": "Attach",
-   "label": "Medical Fitness Certificate"
+   "label": "Medical Fitness Certificate",
+   "reqd": 1
   },
   {
    "fieldname": "graduated",
    "fieldtype": "Select",
    "label": "Graduated",
-   "options": "\nYes\nNo"
+   "options": "\nYes\nNo",
+   "reqd": 1
   },
   {
    "fieldname": "fresher",
    "fieldtype": "Select",
    "label": "Fresher",
-   "options": "\nYes\nNo"
+   "options": "\nYes\nNo",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_name",
    "fieldtype": "Data",
-   "label": "Previous Company Name"
+   "label": "Previous Company Name",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_address",
    "fieldtype": "Small Text",
-   "label": "Previous Company Address"
+   "label": "Previous Company Address",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_designation",
    "fieldtype": "Data",
-   "label": "Previous Company Designation"
+   "label": "Previous Company Designation",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_department",
    "fieldtype": "Data",
-   "label": "Previous Company Department"
+   "label": "Previous Company Department",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_employee_id",
    "fieldtype": "Data",
-   "label": "Previous Company Employee Id"
+   "label": "Previous Company Employee Id",
+   "reqd": 1
   },
   {
    "fieldname": "previous_esic",
    "fieldtype": "Data",
-   "label": "Previous ESIC"
+   "label": "Previous ESIC",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_uan",
    "fieldtype": "Data",
-   "label": "Previous Company UAN"
+   "label": "Previous Company UAN",
+   "reqd": 1
   },
   {
    "fieldname": "previous_ctc",
    "fieldtype": "Data",
-   "label": "Previous CTC"
+   "label": "Previous CTC",
+   "reqd": 1
   },
   {
    "fieldname": "type_of_employment_in_previous_company",
    "fieldtype": "Select",
    "label": "Type of Employment in previous company",
-   "options": "\nOn Roll\noff Roll"
+   "options": "\nOn Roll\noff Roll",
+   "reqd": 1
   },
   {
    "fieldname": "previous_company_date_of_joining",
    "fieldtype": "Date",
-   "label": "Previous Company Date of Joining"
+   "label": "Previous Company Date of Joining",
+   "reqd": 1
   },
   {
    "fieldname": "last_working_day",
    "fieldtype": "Date",
-   "label": "Last Working Day"
+   "label": "Last Working Day",
+   "reqd": 1
   },
   {
    "fieldname": "resignation_acceptance_mail",
    "fieldtype": "Attach",
-   "label": "Resignation Acceptance Mail"
+   "label": "Resignation Acceptance Mail",
+   "reqd": 1
   },
   {
    "fieldname": "passport_size_photo",
    "fieldtype": "Attach Image",
-   "label": "Passport Size Photo"
+   "label": "Passport Size Photo",
+   "reqd": 1
   },
   {
    "fieldname": "hr_compliance_form",
    "fieldtype": "Attach",
-   "label": "HR Compliance Form"
+   "label": "HR Compliance Form",
+   "reqd": 1
   },
   {
    "fieldname": "marital_status",
    "fieldtype": "Select",
    "label": "Marital Status",
-   "options": "\nMarried\nSingle\nDivorced\nWidowed\nSeparated"
+   "options": "\nMarried\nSingle\nDivorced\nWidowed\nSeparated",
+   "reqd": 1
   },
   {
    "fieldname": "date_of_marriage",
@@ -369,7 +422,8 @@
    "fieldname": "family_details",
    "fieldtype": "Table",
    "label": "Family Details",
-   "options": "Family Details"
+   "options": "Family Details",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_w2fzj",
@@ -390,7 +444,8 @@
   {
    "fieldname": "residential_address",
    "fieldtype": "Small Text",
-   "label": "Residential Address"
+   "label": "Residential Address",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_d8nir",
@@ -403,13 +458,15 @@
   {
    "fieldname": "permanent_address",
    "fieldtype": "Small Text",
-   "label": "Permanent Address"
+   "label": "Permanent Address",
+   "reqd": 1
   },
   {
    "fieldname": "religion",
    "fieldtype": "Link",
    "label": "Religion",
-   "options": "Religion"
+   "options": "Religion",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_2v0bj",
@@ -454,7 +511,8 @@
    "fieldname": "opt_mediclaim",
    "fieldtype": "Select",
    "label": "Opt Mediclaim",
-   "options": "\nSingle Parent\nDouble Parents\nI do not want to opt for Parent's Mediclaim"
+   "options": "\nSingle Parent\nDouble Parents\nI do not want to opt for Parent's Mediclaim",
+   "reqd": 1
   },
   {
    "fieldname": "single_parent",
@@ -553,11 +611,17 @@
    "fieldtype": "Data",
    "label": "Series",
    "options": "EPJ/.YYYY./.MM./.#####"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-03-05 15:47:45.502989",
+ "modified": "2024-04-05 14:16:48.777767",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
@@ -574,6 +638,14 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "if_owner": 1,
+   "read": 1,
+   "role": "Employee Pre Joining",
+   "set_user_permissions": 1,
    "write": 1
   }
  ],
