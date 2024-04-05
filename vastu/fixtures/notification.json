@@ -478,5 +478,45 @@
   "slack_webhook_url": null,
   "subject": "Notice of Employment Termination",
   "value_changed": null
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.status ==\"Accepted\" and doc.date_of_joining and doc.applicant_user",
+  "date_changed": "date_of_joining",
+  "days_in_advance": 30,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Job Offer",
+  "enabled": 1,
+  "event": "Submit",
+  "is_standard": 0,
+  "message": "<p> Dear {{doc.applicant_name}} </p>\n\n\n<p> We're excited to have you onboard. As part of our onboarding process, we kindly ask you to complete the following form \nto ensure that we have all the necessary information to get you started smoothly.</p>\n\n<p>Forms</p>\n<p> 1. Employee Pre Joining </p>\n\n<p> Please use below credentials to Login </p>\n\n<p> link : https://vhfc-uat.frappe.cloud/#login </p>\n<p> email: {{doc.applicant_user}} </p>\n<p> password: {{doc.applicant_pass}} </p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>\n\n\n",
+  "method": null,
+  "modified": "2024-04-05 17:58:18.719374",
+  "module": null,
+  "name": "Notification_fill_prejoining_form",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Notification_fill_prejoining_form",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "applicant_email",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 0,
+  "send_to_all_assignees": 0,
+  "sender": "Notifications",
+  "sender_email": "sukrut.j@indictranstech.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Notification:Please complete the Pre Joining Form.",
+  "value_changed": null
  }
 ]
