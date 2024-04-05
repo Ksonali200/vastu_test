@@ -1,8 +1,102 @@
 # Copyright (c) 2024, Indictarns and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
+import re
+
+from numpy import true_divide
+
+
+PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
+AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
+IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
+
 
 class EmployeePreJoining(Document):
-	pass
+	@frappe.whitelist(allow_guest=True)
+	def after_insert(self):
+		user_role = frappe.get_roles(self.user)
+		user_permissions = frappe.get_all(
+								
+								"User Permission", 
+								filters={'user': self.user, 'for_value': self.name, 'applicable_for':self.doctype}, 
+								fields=['name']
+								)
+		print(user_permissions)
+		print(user_role)
+		
+		if not user_permissions and "Employee Pre Joining" in user_role:
+			user_permission_doc = frappe.new_doc("User Permission")
+			user_permission_doc.user = self.user
+			user_permission_doc.allow = self.doctype
+			user_permission_doc.for_value = self.name
+			user_permission_doc.apply_to_all_doctypes = 0
+			user_permission_doc.hide_descendants = 1
+			user_permission_doc.applicable_for = self.doctype
+			user_permission_doc.save()
+
+
+
+
+	def validate(self):
+		self.validate_fields()
+		self.user=frappe.session.user
+		
+    
+	def validate_fields(self):
+		for data_field in self.meta.get_data_fields():
+			data = self.get(data_field.fieldname)
+			data_field_options = data_field.get("options")
+
+			if data_field_options == "PAN":
+				self.afs_validate_pan_number(data, throw=True)
+
+			if data_field_options == "Aadhar":
+				self.afs_validate_aadhar_number(data, throw=True)
+
+			if data_field_options == "Ifsc":
+				self.afs_validate_ifsc_code(data, throw=True)	
+
+					
+
+
+	def afs_validate_pan_number(self ,pan_card_number, throw=False):
+		if not pan_card_number:
+			return False
+
+		pan = pan_card_number.strip()
+		match = PAN_NUMBER_PATTERN.match(pan_card_number)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid PAN Number").format(pan_card_number), frappe.InvalidPhoneNumberError
+			)
+
+		return bool(match)
+
+
+	def afs_validate_aadhar_number(self,aadhar_number, throw=False):
+		if not aadhar_number:
+			return False
+
+		aadhar_number = aadhar_number.strip()
+		match = AADHAR_NUMBER_PATTERN.match(aadhar_number)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid Aadhar Number").format(aadhar_number), frappe.InvalidPhoneNumberError
+			)
+
+		return bool(match)
+
+	def afs_validate_ifsc_code(self,bank_ifsc_code, throw=False):
+		if not bank_ifsc_code:
+			return False
+
+		bank_ifsc_code = bank_ifsc_code.strip()
+		match = IFSC_CODE_PATTERN.match(bank_ifsc_code)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid IFSC Code ").format(bank_ifsc_code), frappe.InvalidPhoneNumberError
+			)
+
+		return bool(match)				
