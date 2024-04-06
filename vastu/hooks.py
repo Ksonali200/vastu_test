@@ -9,14 +9,6 @@ app_license = "MIT"
 
 # ------------------
 
-scheduler_events = {
-	"cron": {
-	 	"1 0 * * *": [
-     	"vastu.api.check_abcent_employee"
-   		 ],
-	}
-}
-
 # include js, css files in header of desk.html
 # app_include_css = "/assets/vastu/css/vastu.css"
 # app_include_js = "/assets/vastu/js/vastu.js"
@@ -334,4 +326,11 @@ scheduler_events = {
   # "monthly": [
   #     "vastu.tasks.monthly"
   # ],
+"cron": {
+	 	"1 0 * * *": [
+     	"vastu.api.check_abcent_employee"
+   		 ],
+	}
+
+
 }
