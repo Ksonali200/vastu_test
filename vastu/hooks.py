@@ -6,6 +6,7 @@ app_email = "indictrans@info.com"
 app_license = "MIT"
 
 # Includes in <head>
+
 # ------------------
 
 # include js, css files in header of desk.html
@@ -256,6 +257,8 @@ fixtures = [
                     	'HR Head',
                     	'L1 Manager',
                     	'L2 Manager',
+                    	'Employee Pre Joining',
+
                     ],
                 ]
             }
@@ -284,6 +287,19 @@ fixtures = [
             }
     },
 
+    {"dt":"Custom DocPerm","filters":
+        {"name": ["in",
+                  [
+                      '1653aa1d08',
+                      '053d7a33f7',
+                      '564fe981db',
+                      'c4a1363cdb',
+                      '3bbb5b27c2',
+                  ]
+
+        ]}
+    },
+
 ]
 
 override_doctype_dashboards = {
@@ -310,4 +326,11 @@ scheduler_events = {
   # "monthly": [
   #     "vastu.tasks.monthly"
   # ],
+"cron": {
+	 	"1 0 * * *": [
+     	"vastu.api.check_abcent_employee"
+   		 ],
+	}
+
+
 }

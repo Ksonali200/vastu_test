@@ -2,9 +2,25 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Employee Absconding', {
-	// refresh: function(frm) {
+	refresh: function(frm) {
 
-	// }
+		if (frm.doc.docstatus == 1){
+
+			frm.add_custom_button(__('Employee Termination'), () => {
+				frappe.model.open_mapped_doc({
+					method: "vastu.api.create_employee_terminations",
+					frm: cur_frm
+				})
+			});
+		}
+
+
+
+	}
+
+
+
+	
 });
 
 cur_frm.fields_dict["employee"].get_query = function (doc) {
