@@ -205,16 +205,17 @@
    "label": "Third Warning"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "\nLetter Sent\nPending"
+   "options": "\nWarning 1\nWarning 2\nWarning 3"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-08 11:36:05.950276",
+ "modified": "2024-04-08 18:26:59.302013",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
