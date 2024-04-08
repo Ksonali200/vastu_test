@@ -621,7 +621,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-05 14:16:48.777767",
+ "modified": "2024-04-08 14:10:44.797348",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
@@ -637,6 +637,7 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "select": 1,
    "share": 1,
    "write": 1
   },
@@ -644,7 +645,8 @@
    "create": 1,
    "if_owner": 1,
    "read": 1,
-   "role": "Employee Pre Joining",
+   "role": "Applicant",
+   "select": 1,
    "set_user_permissions": 1,
    "write": 1
   }

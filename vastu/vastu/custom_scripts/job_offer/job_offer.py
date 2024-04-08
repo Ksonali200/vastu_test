@@ -7,14 +7,16 @@ from frappe.utils.password import update_password
 from frappe.utils import getdate, get_datetime, flt, nowdate, cstr, today
 
 
-def on_submit(doc,method):
+def before_submit(doc,method):
 	try:
 		if doc:
 			user_doc = create_user(doc)
 			if user_doc:
-				doc.applicant_user = user_doc.get('name')
-				doc.applicant_pass = doc.new_pass
-				doc.save()
+				doc.db_set("applicant_user",  user_doc.get('name'))
+				doc.db_set("applicant_pass", doc.new_pass)
+				# doc.applicant_user = user_doc.get('name')
+				# doc.applicant_pass = doc.new_pass
+				# doc.save()
 				frappe.db.commit()
 	except Exception as e:
 		frappe.log_error(e)
@@ -24,7 +26,9 @@ def create_user(doc):
 	try:
 		if not frappe.db.exists("User", doc.get('applicant_email')):
 			name = doc.get('applicant_name').split(" ")[0]
+
 			doc.new_pass = name+'*'+ str(getdate(doc.get('offer_date')).day) +'#'
+
 			user_doc = frappe.new_doc("User")
 			user_doc.email = doc.get('applicant_email')
 			user_doc.first_name = doc.get('applicant_name')
@@ -37,6 +41,11 @@ def create_user(doc):
 			user_doc.append('roles', {"doctype": "Has Role", "role": "Applicant"})
 			user_doc.insert(ignore_permissions=True)
 			update_password(user=user_doc.name, pwd=doc.new_pass)
+
 			return user_doc
+		# else:
+		# 	user_doc = frappe.get_doc("User", doc.get('applicant_email'))
+		# 	update_password(user=user_doc.name, pwd=doc.new_pass)
+		# 	return
 	except Exception as e:
 		frappe.log_error(e)
