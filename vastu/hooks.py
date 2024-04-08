@@ -220,6 +220,9 @@ doc_events = {
     "Employee": {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
+    },
+    "Job Offer": {
+        "on_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.on_submit"],
     }
 }
 
@@ -229,8 +232,6 @@ doctype_js = {
 	"Employee" : "vastu/custom_scripts/employee/employee.js",
 	"Employee Onboarding" : "vastu/custom_scripts/employee_onboarding/employee_onboarding.js",
     "Employee Separation" : "vastu/custom_scripts/employee_separation/employee_separation.js",
-    
-	
 }
 
 
@@ -258,7 +259,7 @@ fixtures = [
                     	'L1 Manager',
                     	'L2 Manager',
                     	'Employee Pre Joining',
-
+                        'Applicant'
                     ],
                 ]
             }
@@ -282,6 +283,7 @@ fixtures = [
                     'Employee Termination',
                     'Employee Termination',
                     'Employee Performance Improvement Plan',
+                    'Job Offer'
                     ],
                 ]
             }

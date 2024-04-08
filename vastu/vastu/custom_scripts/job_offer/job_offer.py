@@ -1,0 +1,42 @@
+import frappe
+from frappe.model.document import Document
+from frappe.utils import nowdate,getdate
+from frappe.utils import add_months,add_days
+from frappe.desk.form.utils import  add_comment
+from frappe.utils.password import update_password
+from frappe.utils import getdate, get_datetime, flt, nowdate, cstr, today
+
+
+def on_submit(doc,method):
+	try:
+		if doc:
+			user_doc = create_user(doc)
+			if user_doc:
+				doc.applicant_user = user_doc.get('name')
+				doc.applicant_pass = doc.new_pass
+				doc.save()
+				frappe.db.commit()
+	except Exception as e:
+		frappe.log_error(e)
+	
+@frappe.whitelist()
+def create_user(doc):
+	try:
+		if not frappe.db.exists("User", doc.get('applicant_email')):
+			name = doc.get('applicant_name').split(" ")[0]
+			doc.new_pass = name+'*'+ str(getdate(doc.get('offer_date')).day) +'#'
+			user_doc = frappe.new_doc("User")
+			user_doc.email = doc.get('applicant_email')
+			user_doc.first_name = doc.get('applicant_name')
+			user_doc.send_welcome_email = 0
+			user_doc.document_follow_notify = 0
+			dates =  str(getdate(doc.get('offer_date')).day) + str(getdate(doc.get('offer_date')).month)
+			user_doc.username = str(name)+ str(dates)
+			user_doc.document_follow_frequency = "Hourly"
+			user_doc.user_type ='System User'
+			user_doc.append('roles', {"doctype": "Has Role", "role": "Applicant"})
+			user_doc.insert(ignore_permissions=True)
+			update_password(user=user_doc.name, pwd=doc.new_pass)
+			return user_doc
+	except Exception as e:
+		frappe.log_error(e)
