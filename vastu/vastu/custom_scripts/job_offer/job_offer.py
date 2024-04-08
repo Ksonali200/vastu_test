@@ -43,6 +43,7 @@ def create_user(doc):
 			update_password(user=user_doc.name, pwd=doc.new_pass)
 
 			return user_doc
+		
 		# else:
 		# 	user_doc = frappe.get_doc("User", doc.get('applicant_email'))
 		# 	update_password(user=user_doc.name, pwd=doc.new_pass)
