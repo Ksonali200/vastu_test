@@ -329,7 +329,7 @@ scheduler_events = {
   #     "vastu.tasks.monthly"
   # ],
 "cron": {
-	 	"*/2 * * * *": [
+	 	"1 0 * * *": [
      	"vastu.api.check_abcent_employee"
    		 ],
 	}
