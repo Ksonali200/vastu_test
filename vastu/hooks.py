@@ -222,7 +222,7 @@ doc_events = {
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
     },
     "Job Offer": {
-        "on_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.on_submit"],
+        "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
     }
 }
 

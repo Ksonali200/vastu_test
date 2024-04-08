@@ -20,6 +20,7 @@
   "personal_email",
   "column_break_dygfv",
   "cell_number",
+  "status",
   "section_break_svy9u",
   "designation",
   "column_break_lhbyy",
@@ -202,12 +203,18 @@
    "fieldname": "third_warning",
    "fieldtype": "Date",
    "label": "Third Warning"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nLetter Sent\nPending"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-06 12:32:02.475564",
+ "modified": "2024-04-08 11:36:05.950276",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",

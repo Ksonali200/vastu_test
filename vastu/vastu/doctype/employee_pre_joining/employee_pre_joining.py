@@ -14,6 +14,8 @@ IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
 
 class EmployeePreJoining(Document):
 	@frappe.whitelist(allow_guest=True)
+
+
 	def after_insert(self):
 		user_role = frappe.get_roles(self.user)
 		user_permissions = frappe.get_all(
@@ -25,15 +27,17 @@ class EmployeePreJoining(Document):
 		print(user_permissions)
 		print(user_role)
 		
-		if not user_permissions and "Employee Pre Joining" in user_role:
-			user_permission_doc = frappe.new_doc("User Permission")
-			user_permission_doc.user = self.user
-			user_permission_doc.allow = self.doctype
-			user_permission_doc.for_value = self.name
-			user_permission_doc.apply_to_all_doctypes = 0
-			user_permission_doc.hide_descendants = 1
-			user_permission_doc.applicable_for = self.doctype
-			user_permission_doc.save()
+		if not user_permissions:
+			if "Employee Pre Joining" in user_role or "Applicant" in user_role:
+				user_permission_doc = frappe.new_doc("User Permission")
+				user_permission_doc.user = self.user
+				user_permission_doc.allow = self.doctype
+
+				user_permission_doc.for_value = self.name
+				user_permission_doc.apply_to_all_doctypes = 0
+				user_permission_doc.hide_descendants = 1
+				user_permission_doc.applicable_for = self.doctype
+				user_permission_doc.save()
 
 
 
