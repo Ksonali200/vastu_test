@@ -35,16 +35,28 @@ def create_employee_terminations(source_name, target_doc=None):
 
 
 
-def check_abcent_employee():
-    current_date = date.today().isoformat()
+def check_absent_employee(X_date=None):
+    if X_date:
+        current_date = X_date
+    else:
+        current_date = date.today().isoformat()
 
-    start_before = (date.today() - timedelta(days=1)).isoformat()
-    start_before_1 = datetime.strptime(start_before, '%Y-%m-%d').date()
-    end_before = (date.today() - timedelta(days=3)).isoformat()
+
+        
+    if type(current_date) == str:
+        current_date = datetime.strptime(current_date, '%Y-%m-%d').date()
+
+
+
+    print(",,,,,,,,current_date,,,,,,,,,,",current_date)
+    print(",,,,,,,,current_date,,,,,,,,,,",type(current_date))
+    print(",,,,,,,,date........................,,,,,,,,,",type(date))
+    start_before = (current_date - timedelta(days=1)).isoformat()
+    end_before = (current_date - timedelta(days=3)).isoformat()
     end_before_1 = datetime.strptime(end_before, '%Y-%m-%d').date()
 
     emp_list= frappe.get_all("Employee" , filters={'status':'Active'})
-    print(emp_list,"........................................")
+    print(emp_list,"..............emp_list......................................................................................")
     for i in emp_list:
         emp_doc= frappe.get_doc("Employee", i.name)
 
