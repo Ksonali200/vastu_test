@@ -26,9 +26,14 @@
   "resignation_type",
   "reason_of_separation",
   "future_hire",
+  "hold_salary",
+  "exit_manager",
+  "functional_head",
   "column_break_6drwp",
   "expected_relieving_date",
   "approved_relieving_date",
+  "recover_days",
+  "waive_off",
   "documents",
   "section_break_trhlg",
   "undertaking",
@@ -240,12 +245,38 @@
    "fieldtype": "Data",
    "label": "Applied Role",
    "read_only": 1
+  },
+  {
+   "fieldname": "hold_salary",
+   "fieldtype": "Data",
+   "label": "Hold Salary"
+  },
+  {
+   "fieldname": "recover_days",
+   "fieldtype": "Data",
+   "label": "Recover Days"
+  },
+  {
+   "fieldname": "waive_off",
+   "fieldtype": "Select",
+   "label": " waive off",
+   "options": "\nYes\nNo"
+  },
+  {
+   "fieldname": "exit_manager",
+   "fieldtype": "Data",
+   "label": "Exit Manager"
+  },
+  {
+   "fieldname": "functional_head",
+   "fieldtype": "Data",
+   "label": "Functional Head "
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-19 14:19:42.089404",
+ "modified": "2024-04-09 15:34:54.542840",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

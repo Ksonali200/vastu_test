@@ -19,6 +19,7 @@
   "designation",
   "parent_designation",
   "company_email",
+  "hold_salary",
   "section_break_9jrpu",
   "notice_date",
   "column_break_t7gm7",
@@ -253,12 +254,17 @@
    "fieldname": "terms",
    "fieldtype": "Text Editor",
    "label": "Terms and Conditions Details"
+  },
+  {
+   "fieldname": "hold_salary",
+   "fieldtype": "Data",
+   "label": "Hold Salary"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-03 12:04:38.571057",
+ "modified": "2024-04-09 12:18:02.311224",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",

@@ -27,6 +27,7 @@
   "section_break_4tse1",
   "absconding_date",
   "last_working_day",
+  "hold_salary",
   "document",
   "column_break_t7gm7",
   "absconding_type",
@@ -210,12 +211,17 @@
    "fieldtype": "Select",
    "label": "Status",
    "options": "\nWarning 1\nWarning 2\nWarning 3"
+  },
+  {
+   "fieldname": "hold_salary",
+   "fieldtype": "Data",
+   "label": "Hold Salary"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-08 18:26:59.302013",
+ "modified": "2024-04-09 12:17:03.700229",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
