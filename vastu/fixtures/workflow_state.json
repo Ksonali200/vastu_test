@@ -133,5 +133,14 @@
   "name": "Draft",
   "style": "",
   "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-09 13:46:44.855345",
+  "name": "pending with Exit Manager",
+  "style": "",
+  "workflow_state_name": "pending with Exit Manager"
  }
 ]
