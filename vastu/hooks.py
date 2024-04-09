@@ -236,6 +236,7 @@ doctype_js = {
 
 
 fixtures = [
+    
 	{"dt":"Web Form","filters":
 		{"doc_type": "Employee Pre Joining"}
 	},
@@ -270,6 +271,9 @@ fixtures = [
     {"dt":"Print Format","filters":
         {"module": "Vastu"}
     },
+
+    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+
     {"dt":"Workspace","filters":
         {"name": "Employee Lifecycle"}
     },
@@ -330,7 +334,7 @@ scheduler_events = {
   # ],
 "cron": {
 	 	"1 0 * * *": [
-     	"vastu.api.check_abcent_employee"
+     	"vastu.api.check_absent_employee"
    		 ],
 	}
 

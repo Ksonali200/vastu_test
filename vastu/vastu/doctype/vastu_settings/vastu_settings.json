@@ -8,6 +8,10 @@
  "engine": "InnoDB",
  "field_order": [
   "probation_extension",
+  "column_break_olvfz",
+  "date",
+  "column_break_mxhrr",
+  "send_mail",
   "section_break_4mdjx",
   "employee_confirmation_abbreviates",
   "schedulers_section",
@@ -62,12 +66,31 @@
    "fieldtype": "Table",
    "label": "Employee Confirmation Abbreviates",
    "options": "Employee Confirmation Abbreviates"
+  },
+  {
+   "fieldname": "column_break_olvfz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "column_break_mxhrr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "send_mail",
+   "fieldtype": "Button",
+   "label": "Send Mail",
+   "options": "send_mail"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-04-02 10:52:41.466935",
+ "modified": "2024-04-09 09:51:14.120886",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",

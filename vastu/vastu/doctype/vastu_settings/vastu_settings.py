@@ -3,9 +3,16 @@
 
 import frappe
 from frappe.model.document import Document
+from datetime import date, timedelta, datetime
 
 class VastuSettings(Document):
-	pass
+	@frappe.whitelist()
+	def send_mail(self):
+		from vastu.api import check_absent_employee
+		if self.date:
+			check_absent_employee(self.date)
+		else:
+			check_absent_employee()
 
 @frappe.whitelist()
 def add_tree_view_to_designation():
@@ -49,4 +56,9 @@ def make_workorder_connection_link():
 			frappe.db.commit()
 	except Exception as e:
 		frappe.log_erroe(e)
+
+
+
+
+
 	
