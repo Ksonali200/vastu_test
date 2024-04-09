@@ -51,8 +51,10 @@ def check_absent_employee(X_date=None):
     print(",,,,,,,,current_date,,,,,,,,,,",current_date)
     print(",,,,,,,,current_date,,,,,,,,,,",type(current_date))
     print(",,,,,,,,date........................,,,,,,,,,",type(date))
+
     start_before = (current_date - timedelta(days=1)).isoformat()
     end_before = (current_date - timedelta(days=3)).isoformat()
+    
     end_before_1 = datetime.strptime(end_before, '%Y-%m-%d').date()
 
     emp_list= frappe.get_all("Employee" , filters={'status':'Active'})

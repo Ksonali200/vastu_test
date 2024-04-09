@@ -5,11 +5,15 @@ import frappe
 from frappe.model.document import Document
 from frappe.utils import add_days,nowdate
 from frappe.model.mapper import get_mapped_doc
+from dateutil import relativedelta
+from datetime import datetime,  date, timedelta
+
 
 
 
 class EmployeeResignation(Document):
 	def validate(self):
+
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -17,6 +21,15 @@ class EmployeeResignation(Document):
 			frappe.throw("Please upload Undertaking")
 
 		# self.check_resignation_already_exists()
+		
+
+		expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
+
+		approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+
+		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		self.recover_days = total_days.days
+
 
 	def after_insert(self):
 		if self.employee:

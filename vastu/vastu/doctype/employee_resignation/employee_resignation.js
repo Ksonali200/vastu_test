@@ -6,6 +6,35 @@ frappe.ui.form.on('Employee Resignation', {
 		if (!frm.doc.resignation_date){
 			frm.set_value('resignation_date', frappe.datetime.nowdate());
 		}
+		
+
+		if(frappe.user.has_role('Employee'))
+		{
+			frm.set_df_property("future_hire","reqd",0)
+			frm.set_df_property("future_hire","hidden",1)
+
+			frm.set_df_property("hold_salary","hidden",0)
+			// frm.set_df_property("exit_manager","hidden",0)
+
+			frm.set_df_property("recover_days","hidden",1)
+			frm.set_df_property("waive_off","hidden",1)
+		}
+
+		if(frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager') || frappe.user.has_role('Exit Function Manager'))
+		{
+			frm.set_df_property("recover_days","hidden",0)
+			frm.set_df_property("waive_off","hidden",0)
+			frm.set_df_property("future_hire","hidden",0)
+		}
+
+		if(frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager') || frappe.user.has_role('Exit Function Manager') || frappe.user.has_role('HR Head'))
+		{
+			frm.set_df_property("approved_relieving_date","read_only",0)
+		}
+
+
+
+
 
 		if (frappe.user.has_role('HR Manager')) {
 			// frm.set_df_property('resignation_type', 'reqd', 1);

@@ -235,16 +235,16 @@ doctype_js = {
 }
 
 
-fixtures = [
+# fixtures = [
     
-	{"dt":"Web Form","filters":
-		{"doc_type": "Employee Pre Joining"}
-	},
-	{"dt":"Workflow State"},
-	{"dt":"Workflow Action Master"},
-	{"dt":"Workflow"},
+# 	{"dt":"Web Form","filters":
+# 		{"doc_type": "Employee Pre Joining"}
+# 	},
+# 	{"dt":"Workflow State"},
+# 	{"dt":"Workflow Action Master"},
+# 	{"dt":"Workflow"},
 	
-]
+# ]
 
 
 fixtures = [
@@ -259,6 +259,7 @@ fixtures = [
                     	'HR Head',
                     	'L1 Manager',
                     	'L2 Manager',
+                        'Exit Function Manager',
                     	'Employee Pre Joining',
                         'Applicant'
                     ],
@@ -274,6 +275,7 @@ fixtures = [
 
     {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
+    
     {"dt":"Workspace","filters":
         {"name": "Employee Lifecycle"}
     },
