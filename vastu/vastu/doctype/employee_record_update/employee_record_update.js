@@ -22,6 +22,7 @@ frappe.ui.form.on('Employee Record Update', {
 			}
 			frappe.call({
 				method: 'vastu.vastu.doctype.employee_record_update.employee_record_update.get_employee_fields_label',
+				args: {employee: frm.doc.employee},
 				callback: function(r) {
 					if(r.message){
 						show_dialog(frm, 'update_details', r.message);
@@ -32,20 +33,35 @@ frappe.ui.form.on('Employee Record Update', {
 	}
 });
 var show_dialog = function(frm, table, field_labels) {
+	console.log("field_labels",field_labels)
 	var d = new frappe.ui.Dialog({
 		title: "Update Property",
 		fields: [
 			{fieldname: "property", label: __('Select Property'), fieldtype:"Select", options: field_labels},
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
-			{fieldname: "field_html", fieldtype: "HTML"}
-		],
+			{fieldname: "field_html", fieldtype: "HTML"},
+			{fieldname: "seb1", fieldtype: "Section Break"},
+			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
+			{fieldname: "cb1", fieldtype: "Column Break"},
+			{fieldname: "attachment", fieldtype: "Attach"},
+		], 
 		primary_action_label: __('Add to Details'),
 		primary_action: () => {
+			var dataValues = d.get_values();
+			console.log(dataValues)
+			if (dataValues['require_attachment'] ===1){
+				if (!('attachment' in dataValues)) {
+					frappe.throw('Please add a supporting document for changing the value of this property.');
+				}
+			}
+			
+
 			d.get_primary_btn().attr('disabled', true);
 			if(d.data) {
 				var input = $('[data-fieldname="field_html"] input');
 				d.data.new = input.val();
 				$(input).remove();
+
 				add_to_details(frm, d, 'update_details');
 			}
 		}
@@ -62,6 +78,9 @@ var show_dialog = function(frm, table, field_labels) {
 					d.data.current = r.message.value;
 					d.data.property = r.message.label;
 					d.fields_dict.field_html.$wrapper.html("");
+					const field = field_labels.find(field => field.value === property);
+					console.log(field.attachment)
+					d.set_value('require_attachment', field.attachment);
 					d.set_value('current', r.message.value);
 					render_dynamic_field(d, r.message.datatype, r.message.options, property);
 					d.get_primary_btn().attr('disabled', false);
@@ -97,7 +116,7 @@ var add_to_details = function(frm, d, table) {
 			return false;
 		}
 		if (data.current == data.new) {
-			frappe.show_alert({message:__("Nothing to change"), indicator:'orange'});
+			fappe.show_alert({message:__("Nothing to change"), indicator:'orange'});
 			d.get_primary_btn().attr('disabled', false);
 			return false;
 		}

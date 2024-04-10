@@ -35,7 +35,7 @@
    "fieldname": "update_details",
    "fieldtype": "Table",
    "label": "Update Details",
-   "options": "Employee Property History"
+   "options": "Employee Property"
   },
   {
    "fieldname": "amended_from",
@@ -64,7 +64,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-02 11:49:22.835372",
+ "modified": "2024-04-08 11:37:10.698034",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Record Update",
