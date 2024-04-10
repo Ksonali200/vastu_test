@@ -3,6 +3,24 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2024-04-10 15:42:45.934590",
+  "name": "Retain",
+  "style": "",
+  "workflow_state_name": "Retain"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-10 16:01:32.506115",
+  "name": "Pending With Exit Function Manager",
+  "style": "",
+  "workflow_state_name": "Pending With Exit Function Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-04-10 14:01:39.386825",
   "name": "Send for Approval",
   "style": "",

@@ -20,7 +20,7 @@
   "personal_email",
   "column_break_dygfv",
   "cell_number",
-  "status",
+  "absconding_letter",
   "section_break_svy9u",
   "designation",
   "column_break_lhbyy",
@@ -206,22 +206,23 @@
    "label": "Third Warning"
   },
   {
-   "allow_on_submit": 1,
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "label": "Status",
-   "options": "\nWarning 1\nWarning 2\nWarning 3"
-  },
-  {
    "fieldname": "hold_salary",
    "fieldtype": "Data",
    "label": "Hold Salary"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "absconding_letter",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "status",
+   "options": "\nWarning 1\nWarning 2\nWarning 3"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-09 12:17:03.700229",
+ "modified": "2024-04-10 17:05:31.495861",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",

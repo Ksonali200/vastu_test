@@ -14,3 +14,9 @@ def get_actual_joinig_date(job_applicant):
 			return joing_date_confirmation.get('actual_joining_date')
 		else:
 			return 0
+		
+@frappe.whitelist()
+def get_pre_joining_data(data):
+	print("data.......", data)
+	doc = frappe.get_doc("Employee Pre Joining", data)
+	return doc

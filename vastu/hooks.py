@@ -305,7 +305,8 @@ fixtures = [
                     'Employee Termination',
                     'Employee Termination',
                     'Employee Performance Improvement Plan',
-                    'Job Offer'
+                    'Job Offer',
+                    'Employee Pre Joining',
                     ],
                 ]
             }

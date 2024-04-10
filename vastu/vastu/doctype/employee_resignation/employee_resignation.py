@@ -22,10 +22,17 @@ class EmployeeResignation(Document):
 
 		# self.check_resignation_already_exists()
 		
+		print("..........................",self.expected_relieving_date)
+		print("..........................",type(self.expected_relieving_date))
+		if type(self.expected_relieving_date) != str:
+			expected_relieving_date = self.expected_relieving_date
+		else:
+			expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
 
-		expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
-
-		approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+		if type(self.approved_relieving_date) != str:
+			approved_relieving_date = self.approved_relieving_date
+		else:		
+			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
 		self.recover_days = total_days.days
