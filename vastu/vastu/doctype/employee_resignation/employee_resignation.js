@@ -27,10 +27,10 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property("future_hire","hidden",0)
 		}
 
-		if(frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager') || frappe.user.has_role('Exit Function Manager') || frappe.user.has_role('HR Head'))
-		{
-			frm.set_df_property("approved_relieving_date","read_only",0)
-		}
+		// if(frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager') || frappe.user.has_role('Exit Function Manager') || frappe.user.has_role('HR Head'))
+		// {
+		// 	frm.set_df_property("approved_relieving_date","read_only",0)
+		// }
 
 
 

@@ -14,8 +14,8 @@
   "employee_name",
   "first_name",
   "mothers_maiden_full_name",
-  "formers_name",
   "gender",
+  "formers_name",
   "column_break_lu83b",
   "personal_email_id",
   "middle_name",
@@ -152,6 +152,7 @@
    "fieldname": "formers_name",
    "fieldtype": "Data",
    "label": "Former(s) Name (Only for Married Female Candidates)",
+   "mandatory_depends_on": "eval:doc.gender==\"Female\" && doc.marital_status=='Married';",
    "reqd": 1
   },
   {
@@ -622,7 +623,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-10 15:12:17.846664",
+ "modified": "2024-04-10 19:11:01.555172",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
@@ -652,6 +653,7 @@
    "write": 1
   }
  ],
+ "search_fields": "employee_name",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []
