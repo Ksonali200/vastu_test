@@ -615,13 +615,14 @@
   {
    "fieldname": "user",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "User",
    "options": "User"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-08 14:10:44.797348",
+ "modified": "2024-04-10 15:12:17.846664",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

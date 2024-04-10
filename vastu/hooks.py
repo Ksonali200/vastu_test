@@ -251,6 +251,7 @@ fixtures = [
 	{"dt":"Workflow State"},
 	{"dt":"Workflow Action Master"},
 	{"dt":"Workflow"},
+    
 	{"dt":"Role", 
 		"filters":
 			{"name":
@@ -266,6 +267,21 @@ fixtures = [
                 ]
             }
     },
+
+    {"dt":"Notification", 
+		"filters":
+			{"name":
+                ["in",
+                    [
+                    	'Warning-1 on Employee Absent',
+                        'Warning - After 7 Days',
+                        'Absent Notification  Warning  After 15 Days'
+                    ],
+                ]
+            }
+    },
+
+
     {"dt":"Report","filters":
         {"module": "Vastu"}
     },
