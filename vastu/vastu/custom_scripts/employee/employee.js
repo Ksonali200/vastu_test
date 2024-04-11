@@ -1,4 +1,8 @@
 frappe.ui.form.on("Employee",{
+
+
+
+
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
@@ -29,7 +33,81 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 
-	}
+	},
+
+	refresh: function(frm){
+		frm.add_custom_button(__('Fetch Employee Pre Joining Data'), function () {
+			// alert("ok..........");
+			frappe.call({
+				// doc : frm.doc,
+				method: "vastu.vastu.custom_scripts.employee.employee.get_pre_joining_data",
+				args: {
+					data:frm.doc.custom_employee_pre_joning,
+				},
+				callback: function (r) {
+
+					frm.doc.name_as_per_aadhar = r.message.employee_name;
+					frm.doc.first_name = r.message.first_name;
+					frm.doc.middle_name = r.message.middle_name;
+					frm.doc.last_name = r.message.last_name;
+					frm.doc.personal_email = r.message.personal_email_id;
+					frm.doc.date_of_joining = r.message.expected_doj;
+					frm.doc.gender = r.message.gender;
+					frm.doc.fathers_name = r.message.father_full_name;
+					frm.doc.date_of_birth = r.message.date_of_birth;
+					frm.doc.cell_number = r.message.contact_number;
+					frm.doc.emergency_phone_number = r.message.emergency_contact_name;
+					frm.doc.aadhar_number = r.message.aadhar_number;
+					frm.doc.pan_number = r.message.pan_card_number;
+					frm.doc.current_address = r.message.residential_address;
+					frm.doc.permanent_address = r.message.permanent_address;
+					frm.doc.city = r.message.city;
+					frm.doc.state = r.message.state;
+					frm.doc.bank_name = r.message.bank_name;
+					frm.doc.bank_ac_no = r.message.bank_account_number;
+					frm.doc.ifsc_code = r.message.ifsc_code;
+					frm.doc.marital_status = r.message.marital_status;
+					frm.doc.marriage_date = r.message.date_of_marriage;
+
+
+					frm.refresh_field('name_as_per_aadhar')
+					frm.refresh_field('first_name')
+					frm.refresh_field('middle_name')
+					frm.refresh_field('last_name')
+					frm.refresh_field('personal_email')
+					frm.refresh_field('date_of_joining')
+					frm.refresh_field('gender')
+					frm.refresh_field('fathers_name')
+					frm.refresh_field('date_of_birth')
+					frm.refresh_field('cell_number')
+					frm.refresh_field('emergency_phone_number')
+					frm.refresh_field('aadhar_number')
+					frm.refresh_field('pan_number')
+					frm.refresh_field('blood_group')
+					frm.refresh_field('current_address')
+					frm.refresh_field('permanent_address')
+					frm.refresh_field('city')
+					frm.refresh_field('state')
+					frm.refresh_field('bank_name')
+					frm.refresh_field('bank_ac_no')
+					frm.refresh_field('ifsc_code')
+					frm.refresh_field('marital_status')
+					frm.refresh_field('marriage_date')
+
+
+
+
+				}
+			});	
+
+
+
+		}
+	)}	
+
+
+
+
 });
 
 

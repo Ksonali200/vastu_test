@@ -38,9 +38,9 @@ frappe.ui.form.on('Employee Resignation', {
 
 		if (frappe.user.has_role('HR Manager')) {
 			// frm.set_df_property('resignation_type', 'reqd', 1);
-			// frm.set_df_property('reason_of_separation', 'reqd', 1);
-			// frm.set_df_property('future_hire', 'reqd', 1);
-			// frm.set_df_property('approved_relieving_date', 'reqd', 1);
+			frm.set_df_property('reason_of_separation', 'reqd', 1);
+			frm.set_df_property('future_hire', 'reqd', 1);
+			frm.set_df_property('approved_relieving_date', 'reqd', 1);
 
 			frm.set_df_property('reason_of_leaving', 'read_only', 1);
 			

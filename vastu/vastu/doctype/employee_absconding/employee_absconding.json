@@ -215,14 +215,15 @@
    "fieldname": "absconding_letter",
    "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "status",
+   "in_standard_filter": 1,
+   "label": "Absconding Latter Status",
    "options": "\nWarning 1\nWarning 2\nWarning 3"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-10 17:05:31.495861",
+ "modified": "2024-04-11 12:57:13.360232",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",

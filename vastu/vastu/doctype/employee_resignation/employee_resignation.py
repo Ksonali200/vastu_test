@@ -22,8 +22,6 @@ class EmployeeResignation(Document):
 
 		# self.check_resignation_already_exists()
 		
-		print("..........................",self.expected_relieving_date)
-		print("..........................",type(self.expected_relieving_date))
 		if type(self.expected_relieving_date) != str:
 			expected_relieving_date = self.expected_relieving_date
 		else:
