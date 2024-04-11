@@ -152,7 +152,7 @@
    "fieldname": "formers_name",
    "fieldtype": "Data",
    "label": "Former(s) Name (Only for Married Female Candidates)",
-   "mandatory_depends_on": "eval:doc.gender==\"Female\" && doc.marital_status=='Married';",
+   "mandatory_depends_on": "eval:doc.gender==\"Female\";",
    "reqd": 1
   },
   {
@@ -623,7 +623,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-10 19:11:01.555172",
+ "modified": "2024-04-11 13:02:16.687827",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
