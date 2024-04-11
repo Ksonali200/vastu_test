@@ -169,5 +169,14 @@
   "name": "pending with Exit Manager",
   "style": "",
   "workflow_state_name": "pending with Exit Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-11 09:40:37.072728",
+  "name": "Reject",
+  "style": "",
+  "workflow_state_name": "Reject"
  }
 ]
