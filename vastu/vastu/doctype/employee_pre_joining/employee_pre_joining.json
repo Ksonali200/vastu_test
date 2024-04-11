@@ -15,8 +15,8 @@
   "first_name",
   "mothers_maiden_full_name",
   "gender",
-  "formers_name",
   "marital_status",
+  "formers_name",
   "column_break_lu83b",
   "personal_email_id",
   "middle_name",
@@ -144,7 +144,7 @@
    "fieldname": "formers_name",
    "fieldtype": "Data",
    "label": "Former(s) Name (Only for Married Female Candidates)",
-   "mandatory_depends_on": "eval:doc.gender=='Female';"
+   "mandatory_depends_on": "eval:doc.gender=='Female' && doc.marital_status=='Married';"
   },
   {
    "fieldname": "date_of_birth",
@@ -623,7 +623,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-11 17:31:47.840903",
+ "modified": "2024-04-11 20:27:50.311372",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
@@ -650,6 +650,32 @@
    "role": "Applicant",
    "select": 1,
    "set_user_permissions": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "select": 1,
+   "share": 1,
    "write": 1
   }
  ],

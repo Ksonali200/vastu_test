@@ -20,6 +20,10 @@ def before_validate(doc,method):
 		if l2_manager != doc.get('l2_manager'):
 			doc.previous_l2_manager = l2_manager
 
+		exit_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"exit_manager")
+		if exit_manager != doc.get('exit_manager'):
+			doc.previous_exit_manager = exit_manager
+
 	if doc.get('abbreviates'):
 		employee_confirmation_abbreviates = get_employee_confirmation_abbreviates() 
 		if len(employee_confirmation_abbreviates) > 0 :
@@ -55,6 +59,21 @@ def on_update(doc,method=None):
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
 				if employee_user_permission_exists:
 					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
+
+		if doc.get('exit_manager'):
+			print("////////////////////////////////")
+			employee_user_permission_exists = frappe.db.exists(
+					"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('exit_manager')})
+			if not employee_user_permission_exists:
+				add_user_permission("Employee", doc.name, doc.get('exit_manager'))
+
+			if doc.get('exit_manager') != doc.get('previous_exit_manager'):
+				employee_user_permission_exists = frappe.db.exists("User Permission", 
+						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_exit_manager')})
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_exit_manager'))
+
+
 	except Exception as e:
 		frappe.error_log(e)
 
