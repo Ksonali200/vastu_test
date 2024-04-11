@@ -7,8 +7,14 @@ from frappe.utils import nowdate,getdate,now
 
 class EmployeeRecordUpdate(Document):
 	def validate(self):
+		if self.workflow_state in ['Draft']:
+			for i in self.update_details:
+				if i.get('require_attachment') == 1:
+					file_name = self.get_attachment(i)
+					if file_name:
+						self.add_as_attachment(file_name)
 
-		if self.workflow_state in['Submitted','Rejected']:
+		if self.workflow_state in ['Submitted']:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
 				user_id = employee_doc.get('hr_manager')
@@ -32,9 +38,44 @@ class EmployeeRecordUpdate(Document):
 									'uploaded_on':now(),
 									'document_attachment': i.add_attachment
 								})
+								file_name = self.get_attachment(i)
+								if file_name:
+									self.add_attachment_to_employee_master(file_name)
 					employee_doc.save()
 					frappe.msgprint("Employee record properties updated successfully")
 
+	def get_attachment(self,record):
+		if record.add_attachment:
+			file_name = frappe.get_value("File",{'file_url':record.add_attachment},"name")
+			return file_name if file_name else 0
+			
+	def add_attachment_to_employee_master(self,file_name):
+		if file_name:
+			file_doc = frappe.get_doc("File",file_name)
+			if file_doc:
+				attach_doc = frappe.new_doc("File")
+				attach_doc.file_name = file_doc.file_name
+				attach_doc.file_type = file_doc.file_type
+				attach_doc.file_size = file_doc.file_size
+				attach_doc.file_url = file_doc.file_url
+				attach_doc.content_hash = file_doc.content_hash
+				attach_doc.attached_to_doctype = "Employee"
+				attach_doc.attached_to_name = self.employee
+				attach_doc.attached_to_field = "document_attachment"
+				attach_doc.is_private = file_doc.is_private
+				attach_doc.save()
+				frappe.db.commit()
+
+	def add_as_attachment(self,file_name):
+		if file_name:
+			file_doc = frappe.get_doc("File",file_name)
+			if file_doc:
+				file_doc.attached_to_doctype = "Employee Record Update"
+				file_doc.attached_to_name = self.name
+				file_doc.attached_to_field = "add_attachment"
+				file_doc.save()
+				frappe.db.commit()
+			
 	def on_submit(self):
 		pass
 
@@ -116,15 +157,6 @@ def get_employee_fields_label(employee):
 					if df.fieldname not in not_allowed_field:
 						fields.append({"value": df.fieldname, "label": df.label})
 			return fields
-
-		elif frappe.session.user == "Administrator":
-			fields = []
-			for df in frappe.get_meta("Employee").get("fields"):			
-				if df.fieldtype in fieldtype:
-					if df.fieldname not in not_allowed_field:
-						fields.append({"value": df.fieldname, "label": df.label})
-			return fields
-
 	else:
 		frappe.throw("Please select Employee")
 
