@@ -262,7 +262,8 @@ fixtures = [
                     	'L2 Manager',
                         'Exit Function Manager',
                     	'Employee Pre Joining',
-                        'Applicant'
+                        'Applicant',
+                    
                     ],
                 ]
             }
@@ -293,11 +294,11 @@ fixtures = [
 
     
     {"dt":"Workspace","filters":
-        {"name": "Employee Lifecycle"}
+        {"name": ["in", ["Pre Joining","Employee Lifecycle"]]}
     },
     {"dt":"Notification",
         "filters":
-            {"document_type":
+            {"document_type":   
                 ["in",
                     [
                     'Employee',
@@ -307,8 +308,11 @@ fixtures = [
                     'Employee Performance Improvement Plan',
                     'Job Offer',
                     'Employee Pre Joining',
+                    'Job Offer',
+                    'Employee Resignation',
+                    'Employee Absconding',
                     ],
-                ]
+                ]                      
             }
     },
 

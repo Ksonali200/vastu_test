@@ -73,6 +73,7 @@
   },
   {
    "fetch_from": "job_applicant.phone_number",
+   "fetch_if_empty": 1,
    "fieldname": "phone_number",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -83,7 +84,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-03-25 16:52:44.096954",
+ "modified": "2024-04-11 19:45:55.959595",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",

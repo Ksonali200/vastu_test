@@ -69,6 +69,23 @@ frappe.ui.form.on("Employee",{
 					frm.doc.marital_status = r.message.marital_status;
 					frm.doc.marriage_date = r.message.date_of_marriage;
 
+					frm.doc.custom_cibil_report = r.message.cibil_report;
+					frm.doc.custom_medical_fitness_certificate = r.message.medical_fitness_certificate;
+					frm.doc.custom_resignation_acceptance_mail = r.message.resignation_acceptance_mail;
+					frm.doc.custom_self_declaration = r.message.self_declaration;
+					frm.doc.custom_cancelled_chequepassbook = r.message.cancelled_chequepassbook;
+					frm.doc.custom_highest_education_certificate__marksheet = r.message.highest_education_certificate__marksheet;
+					frm.doc.custom_hr_compliance_form = r.message.hr_compliance_form;
+					frm.doc.custom_passport_size_photo = r.message.passport_size_photo;
+
+					frm.refresh_field('custom_cibil_report')
+					frm.refresh_field('custom_medical_fitness_certificate')
+					frm.refresh_field('custom_resignation_acceptance_mail')
+					frm.refresh_field('custom_self_declaration')
+					frm.refresh_field('custom_cancelled_chequepassbook')
+					frm.refresh_field('custom_highest_education_certificate__marksheet')
+					frm.refresh_field('custom_hr_compliance_form')
+					frm.refresh_field('custom_passport_size_photo')
 
 					frm.refresh_field('name_as_per_aadhar')
 					frm.refresh_field('first_name')
@@ -143,6 +160,15 @@ cur_frm.fields_dict["hr_manager"].get_query = function(doc){
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
 		filters: {
 			'role': "HR Manager",
+		}
+	}
+}
+
+cur_frm.fields_dict["exit_manager"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
+		filters: {
+			'role': "Exit Function Manager",
 		}
 	}
 }

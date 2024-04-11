@@ -37,7 +37,7 @@ class EmployeePreJoining(Document):
 				user_permission_doc.apply_to_all_doctypes = 0
 				user_permission_doc.hide_descendants = 1
 				user_permission_doc.applicable_for = self.doctype
-				user_permission_doc.save()
+				user_permission_doc.insert(ignore_permissions=True)
 
 
 
