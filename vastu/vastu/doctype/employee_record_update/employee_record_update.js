@@ -1,7 +1,6 @@
 // Copyright (c) 2022, Indictrans and contributors
 // For license information, please see license.txt
 
-{% include 'hrms/hr/employee_property_update.js' %}
 
 frappe.ui.form.on('Employee Record Update', {
 	setup: function(frm) {
@@ -20,11 +19,13 @@ frappe.ui.form.on('Employee Record Update', {
 				frappe.msgprint(__("Please select Employee"));
 				return;
 			}
+			console.log("Calling")
 			frappe.call({
 				method: 'vastu.vastu.doctype.employee_record_update.employee_record_update.get_employee_fields_label',
 				args: {employee: frm.doc.employee},
 				callback: function(r) {
 					if(r.message){
+						console.log("r.message",r.message)
 						show_dialog(frm, 'update_details', r.message);
 					}
 				}
@@ -32,8 +33,8 @@ frappe.ui.form.on('Employee Record Update', {
 		})
 	}
 });
+
 var show_dialog = function(frm, table, field_labels) {
-	console.log("field_labels",field_labels)
 	var d = new frappe.ui.Dialog({
 		title: "Update Property",
 		fields: [
@@ -48,7 +49,6 @@ var show_dialog = function(frm, table, field_labels) {
 		primary_action_label: __('Add to Details'),
 		primary_action: () => {
 			var dataValues = d.get_values();
-			console.log(dataValues)
 			if (dataValues['require_attachment'] ===1){
 				if (!('attachment' in dataValues)) {
 					frappe.throw('Please add a supporting document for changing the value of this property.');
@@ -60,6 +60,10 @@ var show_dialog = function(frm, table, field_labels) {
 			if(d.data) {
 				var input = $('[data-fieldname="field_html"] input');
 				d.data.new = input.val();
+				d.data.require_attachment = dataValues['require_attachment']
+				if (dataValues['require_attachment']){
+					d.data.attachment = dataValues['attachment']
+				}
 				$(input).remove();
 
 				add_to_details(frm, d, 'update_details');
@@ -110,6 +114,7 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 
 var add_to_details = function(frm, d, table) {
 	let data = d.data;
+	console.log("2",data)
 	if (data.fieldname) {
 		if (validate_duplicate(frm, table, data.fieldname)) {
 			frappe.show_alert({message:__("Property already added"), indicator:'orange'});
@@ -124,7 +129,9 @@ var add_to_details = function(frm, d, table) {
 			fieldname: data.fieldname,
 			property: data.property,
 			current: data.current,
-			new: data.new
+			new: data.new,
+			require_attachment :data.require_attachment,
+			add_attachment :data.attachment,
 		});
 		frm.refresh_field(table);
 		frm.fields_dict[table].grid.wrapper.find(".grid-add-row").hide();
@@ -132,8 +139,13 @@ var add_to_details = function(frm, d, table) {
 		d.fields_dict.field_html.$wrapper.html("");
 		d.set_value("property", "");
 		d.set_value('current', "");
+		d.set_value('require_attachment',0);
+		d.set_value('attachment',"");
+		
 		frappe.show_alert({message:__("Added to details"),indicator:'green'});
 		d.data = {};
+		d.hide()
+		frm.save()
 	} else {
 		frappe.show_alert({message:__("Value missing"),indicator:'red'});
 	}
