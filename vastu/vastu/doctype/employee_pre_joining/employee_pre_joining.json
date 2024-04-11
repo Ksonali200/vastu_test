@@ -9,13 +9,14 @@
  "engine": "InnoDB",
  "field_order": [
   "user",
-  "entity",
+  "company",
   "section_break_w2fzj",
   "employee_name",
   "first_name",
   "mothers_maiden_full_name",
   "gender",
   "formers_name",
+  "marital_status",
   "column_break_lu83b",
   "personal_email_id",
   "middle_name",
@@ -40,18 +41,19 @@
   "section_break_yqvzi",
   "bank_name",
   "bank_branch",
-  "cancelled_chequepassbook",
-  "self_declaration",
   "column_break_2v0bj",
   "bank_account_number",
   "bank_ifsc_code",
+  "section_break_7dosc",
   "cibil_report",
   "medical_fitness_certificate",
+  "resignation_acceptance_mail",
+  "self_declaration",
   "section_break_svomm",
+  "cancelled_chequepassbook",
   "highest_education_certificate__marksheet",
-  "column_break_qrkhe",
-  "graduated",
-  "fresher",
+  "hr_compliance_form",
+  "passport_size_photo",
   "section_break_q13fy",
   "previous_company_name",
   "previous_company_designation",
@@ -62,14 +64,12 @@
   "previous_company_uan",
   "previous_company_date_of_joining",
   "column_break_qy3p9",
+  "graduated",
+  "fresher",
   "previous_company_address",
   "type_of_employment_in_previous_company",
   "last_working_day",
-  "resignation_acceptance_mail",
-  "passport_size_photo",
-  "hr_compliance_form",
   "family_details_section",
-  "marital_status",
   "spouse_name",
   "spouse_gender",
   "column_break_kk0si",
@@ -101,14 +101,6 @@
   "naming_series"
  ],
  "fields": [
-  {
-   "fieldname": "entity",
-   "fieldtype": "Select",
-   "in_list_view": 1,
-   "label": "Entity",
-   "options": "\nVHFC\nVFIPL",
-   "reqd": 1
-  },
   {
    "fieldname": "employee_name",
    "fieldtype": "Data",
@@ -152,8 +144,7 @@
    "fieldname": "formers_name",
    "fieldtype": "Data",
    "label": "Former(s) Name (Only for Married Female Candidates)",
-   "mandatory_depends_on": "eval:doc.gender==\"Female\";",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.gender=='Female';"
   },
   {
    "fieldname": "date_of_birth",
@@ -221,15 +212,15 @@
   },
   {
    "fieldname": "city",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "label": "City",
+   "options": "City",
    "reqd": 1
   },
   {
    "fieldname": "blood_group",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "Blood Group",
-   "options": "Blood Group",
    "reqd": 1
   },
   {
@@ -475,15 +466,11 @@
   },
   {
    "fieldname": "section_break_svomm",
-   "fieldtype": "Section Break"
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "section_break_q13fy",
    "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "column_break_qrkhe",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "column_break_qy3p9",
@@ -619,11 +606,24 @@
    "hidden": 1,
    "label": "User",
    "options": "User"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_7dosc",
+   "fieldtype": "Section Break",
+   "label": "Documents"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-11 13:02:16.687827",
+ "modified": "2024-04-11 17:31:47.840903",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

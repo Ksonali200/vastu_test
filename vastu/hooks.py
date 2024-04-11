@@ -307,8 +307,9 @@ fixtures = [
                     'Employee Performance Improvement Plan',
                     'Job Offer',
                     'Employee Pre Joining',
+                    'Job Offer',
                     ],
-                ]
+                ]                      
             }
     },
 
