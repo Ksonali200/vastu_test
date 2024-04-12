@@ -33,7 +33,11 @@ class EmployeeResignation(Document):
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
-		self.recover_days = total_days.days
+		if total_days.days < 0:
+			self.recover_days = abs(total_days.days)
+		else:
+			self.recover_days = 0
+
 
 
 	def after_insert(self):
