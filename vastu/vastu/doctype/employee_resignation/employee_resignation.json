@@ -47,6 +47,7 @@
   "for_self",
   "amended_from",
   "section_break_givaa",
+  "user_id",
   "l1_manager",
   "l1_manager_name",
   "column_break_o62xw",
@@ -89,6 +90,7 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_zz2qk",
    "fieldtype": "Section Break"
   },
@@ -215,6 +217,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_trhlg",
    "fieldtype": "Section Break",
    "label": "Please download undertaking "
@@ -224,6 +227,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_d7mvs",
    "fieldtype": "Section Break"
   },
@@ -238,6 +242,7 @@
    "hidden": 1
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_mpnur",
    "fieldtype": "Section Break"
   },
@@ -258,8 +263,9 @@
   },
   {
    "fieldname": "hold_salary",
-   "fieldtype": "Data",
-   "label": "Hold Salary"
+   "fieldtype": "Select",
+   "label": "Hold Salary",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "recover_days",
@@ -269,7 +275,7 @@
   {
    "fieldname": "waive_off",
    "fieldtype": "Select",
-   "label": " waive off",
+   "label": "Waive off",
    "options": "\nYes\nNo"
   },
   {
@@ -281,7 +287,8 @@
   },
   {
    "fieldname": "section_break_givaa",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "hidden": 1
   },
   {
    "fieldname": "column_break_o62xw",
@@ -339,12 +346,19 @@
    "fieldname": "exit_manager_name",
    "fieldtype": "Data",
    "label": "exit_manager_name"
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fieldname": "user_id",
+   "fieldtype": "Link",
+   "label": "user_id",
+   "options": "User"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-12 13:41:13.020229",
+ "modified": "2024-04-12 16:16:50.596272",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",
