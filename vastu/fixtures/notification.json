@@ -123,6 +123,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -136,7 +137,7 @@
   "is_standard": 0,
   "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by L1 Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-11 14:01:31.455622",
+  "modified": "2024-04-12 14:40:58.408471",
   "module": null,
   "name": "Notification : Approval For Employee Resignation L2 Manager",
   "print_format": null,
@@ -153,7 +154,7 @@
     "receiver_by_role": "L2 Manager"
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": null,
   "sender_email": null,
@@ -163,6 +164,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L1\"",
@@ -176,7 +178,7 @@
   "is_standard": 0,
   "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b>, is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-11 14:01:12.036121",
+  "modified": "2024-04-12 14:41:04.396051",
   "module": null,
   "name": "Notification : Approval For Employee Resignation to L1 Manager",
   "print_format": null,
@@ -193,7 +195,7 @@
     "receiver_by_role": "L1 Manager"
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": null,
   "sender_email": null,
@@ -203,6 +205,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With Exit Function Manager\"",
@@ -216,7 +219,7 @@
   "is_standard": 0,
   "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by L2 Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-11 14:02:46.681195",
+  "modified": "2024-04-12 14:40:49.479971",
   "module": null,
   "name": "Notification : Approval For Employee Resignation to Exit Function Manager",
   "print_format": null,
@@ -233,7 +236,7 @@
     "receiver_by_role": "Exit Function Manager"
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": null,
   "sender_email": null,
@@ -243,6 +246,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -256,7 +260,7 @@
   "is_standard": 0,
   "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by Exit Function Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-11 14:04:04.031542",
+  "modified": "2024-04-12 14:39:35.143811",
   "module": null,
   "name": "Notification : Approval For Employee Resignation to HR Manager",
   "print_format": null,
@@ -273,7 +277,7 @@
     "receiver_by_role": "HR Manager"
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": null,
   "sender_email": null,
@@ -763,6 +767,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.status ==\"Accepted\" and doc.date_of_joining and doc.applicant_user",
@@ -776,7 +781,7 @@
   "is_standard": 0,
   "message": "<p> Dear {{doc.applicant_name}} </p>\n\n\n<p> We're excited to have you onboard. As part of our onboarding process, we kindly ask you to complete the following form \nto ensure that we have all the necessary information to get you started smoothly.</p>\n\n<p>Forms</p>\n<p> 1. Employee Pre Joining </p>\n\n<p> Please use below credentials to Login </p>\n\n<p> link : https://vhfc-uat.frappe.cloud/#login </p>\n<p> User Name : {{doc.applicant_user}} </p>\n<p> password : {{doc.applicant_pass}} </p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>\n\n\n",
   "method": null,
-  "modified": "2024-04-11 17:26:55.386801",
+  "modified": "2024-04-12 14:41:26.563585",
   "module": null,
   "name": "Notification_fill_prejoining_form",
   "print_format": null,
@@ -793,7 +798,7 @@
     "receiver_by_role": null
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": "Notifications",
   "sender_email": "sukrut.j@indictranstech.com",
@@ -803,6 +808,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send for Approval\"",
@@ -816,7 +822,7 @@
   "is_standard": 0,
   "message": "Approval For Pre joining Form",
   "method": null,
-  "modified": "2024-04-10 20:23:52.057171",
+  "modified": "2024-04-12 14:42:49.560177",
   "module": null,
   "name": "Notification : Approval For Employee Pre Joining",
   "print_format": null,
@@ -833,7 +839,7 @@
     "receiver_by_role": "HR Manager"
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": "Anju",
   "sender_email": "anjukakran999@gmail.com",
