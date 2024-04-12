@@ -221,9 +221,14 @@ doc_events = {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
     },
+
     "Job Offer": {
         "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
-    }
+    },
+
+    "Employee Separation": {
+        "on_submit" :["vastu.vastu.custom_scripts.employee_separation.employee_separation.on_submit"],
+    },
 }
 
 # include js in doctype views
