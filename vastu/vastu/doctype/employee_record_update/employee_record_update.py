@@ -7,6 +7,7 @@ from frappe.utils import nowdate,getdate,now
 
 class EmployeeRecordUpdate(Document):
 	def validate(self):
+
 		if self.workflow_state in ['Draft']:
 			for i in self.update_details:
 				if i.get('require_attachment') == 1:
@@ -44,6 +45,7 @@ class EmployeeRecordUpdate(Document):
 					employee_doc.save()
 					frappe.msgprint("Employee record properties updated successfully")
 
+
 	def get_attachment(self,record):
 		if record.add_attachment:
 			file_name = frappe.get_value("File",{'file_url':record.add_attachment},"name")
@@ -54,6 +56,7 @@ class EmployeeRecordUpdate(Document):
 			file_doc = frappe.get_doc("File",file_name)
 			if file_doc:
 				attach_doc = frappe.new_doc("File")
+				print("file_doc.file_url",file_doc.file_url)
 				attach_doc.file_name = file_doc.file_name
 				attach_doc.file_type = file_doc.file_type
 				attach_doc.file_size = file_doc.file_size
@@ -78,6 +81,7 @@ class EmployeeRecordUpdate(Document):
 			
 	def on_submit(self):
 		pass
+
 
 @frappe.whitelist()
 def get_user_id(employee):
@@ -157,6 +161,15 @@ def get_employee_fields_label(employee):
 					if df.fieldname not in not_allowed_field:
 						fields.append({"value": df.fieldname, "label": df.label})
 			return fields
+
+		elif frappe.session.user == "Administrator":
+			fields = []
+			for df in frappe.get_meta("Employee").get("fields"):			
+				if df.fieldtype in fieldtype:
+					if df.fieldname not in not_allowed_field:
+						fields.append({"value": df.fieldname, "label": df.label})
+			return fields
+
 	else:
 		frappe.throw("Please select Employee")
 
