@@ -18,12 +18,15 @@ frappe.ui.form.on('Employee Resignation', {
 
 			frm.set_df_property("recover_days","hidden",1)
 			frm.set_df_property("waive_off","hidden",1)
+
 		}
 
 		if(frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager') || frappe.user.has_role('Exit Function Manager'))
 		{
 			frm.set_df_property("recover_days","hidden",0)
 			frm.set_df_property("waive_off","hidden",0)
+			
+			frm.set_df_property("future_hire","reqd",1)
 			frm.set_df_property("future_hire","hidden",0)
 		}
 
@@ -49,8 +52,8 @@ frappe.ui.form.on('Employee Resignation', {
 			if(frappe.user.has_role('Employee')){
 				frm.set_df_property('resignation_date', 'read_only', 1);
 				frm.set_df_property('expected_relieving_date', 'read_only', 1);
-				// frm.set_df_property('reason_of_leaving', 'reqd', 1);
-				// frm.set_df_property('resignee_comment', 'reqd', 1);
+				frm.set_df_property('reason_of_leaving', 'reqd', 1);
+				frm.set_df_property('resignee_comment', 'reqd', 1);
 				// frm.set_df_property('upload_undertaking', 'reqd', 1);
 				// frm.set_df_property('declaration', 'reqd', 1);
 				frm.set_df_property("section_break_pvjb9","collapsible",1)

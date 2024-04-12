@@ -38,6 +38,7 @@ def create_user(doc):
 			user_doc.username = str(name)+ str(dates)
 			user_doc.document_follow_frequency = "Hourly"
 			user_doc.user_type ='System User'
+			user_doc.module_profile = 'Pre Joining'
 			user_doc.append('roles', {"doctype": "Has Role", "role": "Applicant"})
 			user_doc.insert(ignore_permissions=True)
 			update_password(user=user_doc.name, pwd=doc.new_pass)
