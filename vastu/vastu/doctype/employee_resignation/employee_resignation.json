@@ -27,8 +27,6 @@
   "reason_of_separation",
   "future_hire",
   "hold_salary",
-  "exit_manager",
-  "functional_head",
   "column_break_6drwp",
   "expected_relieving_date",
   "approved_relieving_date",
@@ -47,7 +45,20 @@
   "company",
   "applied_role",
   "for_self",
-  "amended_from"
+  "amended_from",
+  "section_break_givaa",
+  "user_id",
+  "l1_manager",
+  "l1_manager_name",
+  "column_break_o62xw",
+  "l2_manager",
+  "l2_manager_name",
+  "column_break_0wzwq",
+  "exit_manager",
+  "exit_manager_name",
+  "column_break_v344d",
+  "hr_manager",
+  "hr_manager_name"
  ],
  "fields": [
   {
@@ -79,6 +90,7 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_zz2qk",
    "fieldtype": "Section Break"
   },
@@ -205,6 +217,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_trhlg",
    "fieldtype": "Section Break",
    "label": "Please download undertaking "
@@ -214,6 +227,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_d7mvs",
    "fieldtype": "Section Break"
   },
@@ -228,6 +242,7 @@
    "hidden": 1
   },
   {
+   "depends_on": "eval:doc.employee;",
    "fieldname": "section_break_mpnur",
    "fieldtype": "Section Break"
   },
@@ -248,8 +263,9 @@
   },
   {
    "fieldname": "hold_salary",
-   "fieldtype": "Data",
-   "label": "Hold Salary"
+   "fieldtype": "Select",
+   "label": "Hold Salary",
+   "options": "\nYes\nNo"
   },
   {
    "fieldname": "recover_days",
@@ -259,24 +275,90 @@
   {
    "fieldname": "waive_off",
    "fieldtype": "Select",
-   "label": " waive off",
+   "label": "Waive off",
    "options": "\nYes\nNo"
   },
   {
+   "fetch_from": "employee.exit_manager",
    "fieldname": "exit_manager",
-   "fieldtype": "Data",
-   "label": "Exit Manager"
+   "fieldtype": "Link",
+   "label": "exit_manager",
+   "options": "User"
   },
   {
-   "fieldname": "functional_head",
+   "fieldname": "section_break_givaa",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_o62xw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_0wzwq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "employee.l1_manager",
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "l1_manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
    "fieldtype": "Data",
-   "label": "Functional Head "
+   "label": "l1_manager_name"
+  },
+  {
+   "fetch_from": "employee.l2_manager",
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "l2_manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l2_manager.full_name",
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "l2_manager_name"
+  },
+  {
+   "fetch_from": "employee.hr_manager",
+   "fieldname": "hr_manager",
+   "fieldtype": "Link",
+   "label": "hr_manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "hr_manager.full_name",
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "hr_manager_name"
+  },
+  {
+   "fieldname": "column_break_v344d",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "exit_manager.full_name",
+   "fieldname": "exit_manager_name",
+   "fieldtype": "Data",
+   "label": "exit_manager_name"
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fieldname": "user_id",
+   "fieldtype": "Link",
+   "label": "user_id",
+   "options": "User"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-09 15:34:54.542840",
+ "modified": "2024-04-12 16:16:50.596272",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",
