@@ -282,6 +282,17 @@ fixtures = [
             }
     },
 
+   {"dt":"Module Profile", 
+		"filters":
+			{"name":
+                ["in",
+                    [
+                    	'Pre Joining'
+                    ],
+                ]
+            }
+    },
+
 
     {"dt":"Report","filters":
         {"module": "Vastu"}

@@ -219,8 +219,9 @@
   },
   {
    "fieldname": "blood_group",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "label": "Blood Group",
+   "options": "\nA+\nA-\nB+\nB-\nAB+\nAB-\nO+\nO-",
    "reqd": 1
   },
   {
@@ -603,9 +604,9 @@
   {
    "fieldname": "user",
    "fieldtype": "Link",
-   "hidden": 1,
    "label": "User",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "company",
@@ -623,7 +624,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-11 20:27:50.311372",
+ "modified": "2024-04-12 14:57:40.449040",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
