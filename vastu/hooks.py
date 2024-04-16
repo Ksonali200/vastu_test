@@ -279,19 +279,6 @@ fixtures = [
             }
     },
 
-    {"dt":"Notification", 
-		"filters":
-			{"name":
-                ["in",
-                    [
-                    	'Warning-1 on Employee Absent',
-                        'Warning - After 7 Days',
-                        'Absent Notification  Warning  After 15 Days'
-                    ],
-                ]
-            }
-    },
-
    {"dt":"Module Profile", 
 		"filters":
 			{"name":
@@ -337,18 +324,18 @@ fixtures = [
             }
     },
 
-    {"dt":"Custom DocPerm","filters":
-        {"name": ["in",
-                  [
-                      '1653aa1d08',
-                      '053d7a33f7',
-                      '564fe981db',
-                      'c4a1363cdb',
-                      '3bbb5b27c2',
-                  ]
+    # {"dt":"Custom DocPerm","filters":
+    #     {"name": ["in",
+    #               [
+    #                   '1653aa1d08',
+    #                   '053d7a33f7',
+    #                   '564fe981db',
+    #                   'c4a1363cdb',
+    #                   '3bbb5b27c2',
+    #               ]
 
-        ]}
-    },
+    #     ]}
+    # },
 
 ]
 

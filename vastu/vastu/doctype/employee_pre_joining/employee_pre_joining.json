@@ -44,6 +44,10 @@
   "column_break_2v0bj",
   "bank_account_number",
   "bank_ifsc_code",
+  "section_break_vfwuw",
+  "graduated",
+  "column_break_fja74",
+  "fresher",
   "section_break_7dosc",
   "cibil_report",
   "medical_fitness_certificate",
@@ -57,18 +61,16 @@
   "section_break_q13fy",
   "previous_company_name",
   "previous_company_designation",
-  "previous_company_employee_id",
-  "previous_company_department",
   "previous_esic",
   "previous_ctc",
   "previous_company_uan",
   "previous_company_date_of_joining",
   "column_break_qy3p9",
-  "graduated",
-  "fresher",
-  "previous_company_address",
+  "previous_company_employee_id",
+  "previous_company_department",
   "type_of_employment_in_previous_company",
   "last_working_day",
+  "previous_company_address",
   "family_details_section",
   "spouse_name",
   "spouse_gender",
@@ -76,19 +78,25 @@
   "date_of_marriage",
   "spouse_date_of_birth",
   "section_break_wfeqm",
-  "family_details",
+  "custom_family_details",
   "section_break_nfqv9",
   "insurance_details_html",
   "opt_mediclaim",
+  "section_break_ymk3u",
   "single_parent",
   "single_parent_sum_insured",
-  "sp_nominee_relation_with_the_member",
-  "column_break_ycr14",
-  "sp_nominee_name",
-  "sp_nominees_date_of_birth",
-  "sp_nominees_gender",
+  "column_break_cyh89",
   "double_parents",
   "dp_sum_insured",
+  "section_break_vweub",
+  "sp_nominee_relation_with_the_member",
+  "sp_nominee_name",
+  "column_break_ycr14",
+  "sp_nominees_date_of_birth",
+  "sp_nominees_gender",
+  "section_break_nbspp",
+  "custom_nominees",
+  "section_break_hlbn7",
   "dp_nominee_1_name",
   "dp_nominee_1_relation_with_the_member",
   "dp_nominee_1_date_of_birth",
@@ -393,6 +401,7 @@
   {
    "fieldname": "family_details_section",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Family Details"
   },
   {
@@ -410,13 +419,6 @@
    "fieldname": "spouse_date_of_birth",
    "fieldtype": "Date",
    "label": "Spouse Date Of Birth"
-  },
-  {
-   "fieldname": "family_details",
-   "fieldtype": "Table",
-   "label": "Family Details",
-   "options": "Family Details",
-   "reqd": 1
   },
   {
    "fieldname": "section_break_w2fzj",
@@ -492,9 +494,9 @@
   },
   {
    "fieldname": "insurance_details_html",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "insurance Details"
+   "fieldtype": "HTML",
+   "label": "insurance Details",
+   "options": " <div class=\"card\">   \n<img alt=\"Medical Insurance Details\" src=\" /files/insurance.png\" style=\"width: 100%;\">    \n</div>"
   },
   {
    "fieldname": "opt_mediclaim",
@@ -504,8 +506,9 @@
    "reqd": 1
   },
   {
+   "depends_on": "eval:doc.opt_mediclaim ==\"Single Parent\";",
    "fieldname": "single_parent",
-   "fieldtype": "Section Break",
+   "fieldtype": "Heading",
    "label": "Parents Mediclaim - Single Parent"
   },
   {
@@ -513,11 +516,13 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.opt_mediclaim ==\"Double Parents\";",
    "fieldname": "double_parents",
-   "fieldtype": "Section Break",
+   "fieldtype": "Heading",
    "label": "Parents Mediclaim - Double Parents"
   },
   {
+   "depends_on": "eval:doc.opt_mediclaim ==\"Single Parent\";",
    "fieldname": "single_parent_sum_insured",
    "fieldtype": "Select",
    "label": "Sum Insured",
@@ -545,9 +550,11 @@
    "options": "Gender"
   },
   {
+   "depends_on": "eval:doc.opt_mediclaim ==\"Double Parents\";",
    "fieldname": "dp_sum_insured",
-   "fieldtype": "Data",
-   "label": "Sum Insured"
+   "fieldtype": "Select",
+   "label": "Sum Insured",
+   "options": "\n3,00,000\n6,00,000"
   },
   {
    "fieldname": "dp_nominee_1_name",
@@ -598,6 +605,7 @@
   {
    "fieldname": "naming_series",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Series",
    "options": "EPJ/.YYYY./.MM./.#####"
   },
@@ -620,11 +628,54 @@
    "fieldname": "section_break_7dosc",
    "fieldtype": "Section Break",
    "label": "Documents"
+  },
+  {
+   "fieldname": "section_break_nbspp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_hlbn7",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "section_break_ymk3u",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_vweub",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_cyh89",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_vfwuw",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_fja74",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "custom_nominees",
+   "fieldtype": "Table",
+   "label": "Nominees",
+   "options": "Nominees"
+  },
+  {
+   "fieldname": "custom_family_details",
+   "fieldtype": "Table",
+   "label": "Family Details",
+   "options": "Family Details",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-12 14:57:40.449040",
+ "modified": "2024-04-15 19:46:02.440987",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

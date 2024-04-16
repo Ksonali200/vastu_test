@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-04-15 17:15:41.152508",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nominee_name",
+  "nominee_relation",
+  "column_break_zjpqi",
+  "nominee_dob",
+  "nominee_gender",
+  "nominee_"
+ ],
+ "fields": [
+  {
+   "fieldname": "nominee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nominee Name"
+  },
+  {
+   "fieldname": "nominee_relation",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Nominee Relation",
+   "options": "\nSpouse\nFather\nMother\nSon\nDaughter"
+  },
+  {
+   "fieldname": "nominee_dob",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Nominee Dob"
+  },
+  {
+   "fieldname": "nominee_gender",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Nominee Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "nominee_",
+   "fieldtype": "Percent",
+   "label": "Nominee %"
+  },
+  {
+   "fieldname": "column_break_zjpqi",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-15 18:46:12.221566",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Nominees",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
