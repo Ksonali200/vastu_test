@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-04-16 09:51:29.268935",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "questions",
+  "answers"
+ ],
+ "fields": [
+  {
+   "fieldname": "questions",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Questions",
+   "options": "\nI enjoyed working at Vastu\nI was clear what I need to do to perform my job\nI was performing well in my Job at Vastu the last 6 months\nMy Manager was supportive and motivated me to do my job well.\nI was happy with my compensation\nMy Team Members were helpful and supportive\nI am happy to re join the company\nI am leaving Vastu because of"
+  },
+  {
+   "fieldname": "answers",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Answers",
+   "options": "\nYes\nNo\nHigher compenstaion\nHigher Role / Promotion\nVastu Work Environment\nManager Rude / Negative Behaviour\nBetter Work Life Balance - Late hours of working\nNo recognition / award for good performance\nDifficulty in Working as no Policies / processes\nUnispiring Leadership Team\nBetter Compensation\nRelationship with Manager\nMismatch in Profile\nShift Constraints\nMedical Reason\nHigher Studies\nMaternity\nChange of Industry\nMarriage\nBetter Role\nChallenges in Technology usage\nChallenges in Process\nChallenges in Culture\nLocation Constraint"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-04-16 14:28:22.193246",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Questionnaire",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
