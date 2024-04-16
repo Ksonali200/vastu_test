@@ -11,7 +11,7 @@ def on_submit(doc,method):
     exit_interview.department=emp_doc.department
     exit_interview.company=doc.company
     exit_interview.designation=emp_doc.designation
-    exit_interview.reports_to=emp_doc.reports_to
+    exit_interview.custom_reports_to=emp_doc.reports_to
     exit_interview.relieving_date=emp_doc.relieving_date
     exit_interview.date_of_joining=emp_doc.date_of_joining
     exit_interview.date=today()
