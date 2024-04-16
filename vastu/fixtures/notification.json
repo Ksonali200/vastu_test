@@ -1,6 +1,5 @@
 [
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": null,
@@ -41,7 +40,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": null,
@@ -82,7 +80,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": null,
@@ -123,7 +120,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -135,9 +131,9 @@
   "enabled": 1,
   "event": "Save",
   "is_standard": 0,
-  "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by L1 Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "message": "<p>Dear {{doc.l2_manager_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by L1 Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-12 14:40:58.408471",
+  "modified": "2024-04-15 11:22:25.245005",
   "module": null,
   "name": "Notification : Approval For Employee Resignation L2 Manager",
   "print_format": null,
@@ -150,8 +146,8 @@
     "parent": "Notification : Approval For Employee Resignation L2 Manager",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": null,
-    "receiver_by_role": "L2 Manager"
+    "receiver_by_document_field": "l2_manager",
+    "receiver_by_role": ""
    }
   ],
   "send_system_notification": 1,
@@ -164,7 +160,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L1\"",
@@ -176,9 +171,9 @@
   "enabled": 1,
   "event": "Save",
   "is_standard": 0,
-  "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b>, is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "message": "<p>Dear {{doc.l1_manager_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b>, is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-12 14:41:04.396051",
+  "modified": "2024-04-15 11:35:02.999152",
   "module": null,
   "name": "Notification : Approval For Employee Resignation to L1 Manager",
   "print_format": null,
@@ -191,8 +186,8 @@
     "parent": "Notification : Approval For Employee Resignation to L1 Manager",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": null,
-    "receiver_by_role": "L1 Manager"
+    "receiver_by_document_field": "l1_manager",
+    "receiver_by_role": ""
    }
   ],
   "send_system_notification": 1,
@@ -205,7 +200,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With Exit Function Manager\"",
@@ -217,9 +211,9 @@
   "enabled": 1,
   "event": "Save",
   "is_standard": 0,
-  "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by L2 Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "message": "<p>Dear {{doc.exit_manager_name}},<p> \n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by L2 Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-12 14:40:49.479971",
+  "modified": "2024-04-15 11:32:38.115997",
   "module": null,
   "name": "Notification : Approval For Employee Resignation to Exit Function Manager",
   "print_format": null,
@@ -232,8 +226,8 @@
     "parent": "Notification : Approval For Employee Resignation to Exit Function Manager",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": null,
-    "receiver_by_role": "Exit Function Manager"
+    "receiver_by_document_field": "exit_manager",
+    "receiver_by_role": ""
    }
   ],
   "send_system_notification": 1,
@@ -246,7 +240,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -258,9 +251,9 @@
   "enabled": 1,
   "event": "Save",
   "is_standard": 0,
-  "message": "<p>Dear Sir/Ma'am ,<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by Exit Function Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "message": "<p>Dear {{doc.hr_manager_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Resignation for <b>{{doc.employee_name}}</b> is approved by Exit Function Manager and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-12 14:39:35.143811",
+  "modified": "2024-04-15 11:20:27.546056",
   "module": null,
   "name": "Notification : Approval For Employee Resignation to HR Manager",
   "print_format": null,
@@ -273,8 +266,8 @@
     "parent": "Notification : Approval For Employee Resignation to HR Manager",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": null,
-    "receiver_by_role": "HR Manager"
+    "receiver_by_document_field": "hr_manager",
+    "receiver_by_role": ""
    }
   ],
   "send_system_notification": 1,
@@ -767,7 +760,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.status ==\"Accepted\" and doc.date_of_joining and doc.applicant_user",
@@ -808,7 +800,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send for Approval\"",
