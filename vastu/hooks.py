@@ -221,9 +221,18 @@ doc_events = {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
     },
+
     "Job Offer": {
         "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
-    }
+    },
+
+    "Employee Separation": {
+        "on_submit" :["vastu.vastu.custom_scripts.employee_separation.employee_separation.on_submit"],
+    },
+
+     "Exit Interview": {
+        "on_submit" :["vastu.vastu.custom_scripts.exit_interview.exit_interview.on_submit"],
+    },
 }
 
 # include js in doctype views
@@ -232,6 +241,7 @@ doctype_js = {
 	"Employee" : "vastu/custom_scripts/employee/employee.js",
 	"Employee Onboarding" : "vastu/custom_scripts/employee_onboarding/employee_onboarding.js",
     "Employee Separation" : "vastu/custom_scripts/employee_separation/employee_separation.js",
+    "Exit Interview" : "vastu/custom_scripts/exit_interview/exit_interview.js",
 }
 
 
