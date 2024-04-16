@@ -4,12 +4,18 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils.data import today
 
 def on_submit(doc,method):
+    emp_doc = frappe.get_doc("Employee", doc.employee)
     exit_interview = frappe.new_doc("Exit Interview")
     exit_interview.employee=doc.employee
     exit_interview.company=doc.company
+    exit_interview.department=emp_doc.department
+    exit_interview.company=doc.company
+    exit_interview.designation=emp_doc.designation
+    exit_interview.reports_to=emp_doc.reports_to
+    exit_interview.relieving_date=emp_doc.relieving_date
+    exit_interview.date_of_joining=emp_doc.date_of_joining
     exit_interview.date=today()
     question=  frappe.get_all("Exit Interview Questions")
-
     for i in question:
         exit_interview.append("custom_questionnaire",{
             "questions": i.name
