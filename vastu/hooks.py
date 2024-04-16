@@ -269,19 +269,6 @@ fixtures = [
             }
     },
 
-    {"dt":"Notification", 
-		"filters":
-			{"name":
-                ["in",
-                    [
-                    	'Warning-1 on Employee Absent',
-                        'Warning - After 7 Days',
-                        'Absent Notification  Warning  After 15 Days'
-                    ],
-                ]
-            }
-    },
-
    {"dt":"Module Profile", 
 		"filters":
 			{"name":
