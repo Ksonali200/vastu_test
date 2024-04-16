@@ -1,6 +1,5 @@
 [
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": null,
@@ -41,7 +40,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": null,
@@ -82,7 +80,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": null,
@@ -123,7 +120,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -164,7 +160,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L1\"",
@@ -205,7 +200,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With Exit Function Manager\"",
@@ -246,7 +240,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -767,7 +760,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.status ==\"Accepted\" and doc.date_of_joining and doc.applicant_user",
@@ -808,7 +800,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send for Approval\"",
