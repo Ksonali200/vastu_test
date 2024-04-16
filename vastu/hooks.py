@@ -319,6 +319,7 @@ fixtures = [
                     'Job Offer',
                     'Employee Resignation',
                     'Employee Absconding',
+                    'Employee Separation',
                     ],
                 ]                      
             }
