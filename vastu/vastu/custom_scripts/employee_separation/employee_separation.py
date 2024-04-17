@@ -4,6 +4,7 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.utils.data import today
 
 def on_submit(doc,method):
+
     emp_doc = frappe.get_doc("Employee", doc.employee)
     exit_interview = frappe.new_doc("Exit Interview")
     exit_interview.employee=doc.employee
@@ -14,6 +15,7 @@ def on_submit(doc,method):
     exit_interview.custom_reports_to=emp_doc.reports_to
     exit_interview.relieving_date=emp_doc.relieving_date
     exit_interview.date_of_joining=emp_doc.date_of_joining
+    exit_interview.custom_employee_separations=doc.name
     exit_interview.date=today()
     question=  frappe.get_all("Exit Interview Questions")
     for i in question:
@@ -25,4 +27,13 @@ def on_submit(doc,method):
     
     
 
+@frappe.whitelist()
+def fetch_task_status(doc_name):
+	if frappe.db.exists("Employee Separation", {"name":doc_name}):
+		doc = frappe.get_doc("Employee Separation", doc_name)
+		if doc.activities:
+			for i in doc.activities:
+				task_status=frappe.get_value("Task", i.task,"Status")
+				i.db_set("custom_status",task_status)
+				frappe.db.commit()
  

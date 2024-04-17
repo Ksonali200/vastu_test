@@ -14,6 +14,7 @@ frappe.ui.form.on('Exit Interview', {
             };    
         }
 },
+
     // refresh: function(frm ,cdt, cdn) {
     //     for (let i = 0; i < frm.doc.custom_questionnaire.length; i++) {
     //         console.log(frm.doc.custom_questionnaire[i].questions)
