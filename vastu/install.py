@@ -3,8 +3,8 @@ from frappe import _
 
 
 
-def after_install():
-	set_user_permissions()
+# def after_install():
+# 	set_user_permissions()
 	
     
 def set_user_permissions():
