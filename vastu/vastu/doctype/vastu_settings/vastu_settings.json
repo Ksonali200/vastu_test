@@ -19,7 +19,10 @@
   "employee_confirmation_daily_reminder",
   "column_break_uapes",
   "add_tree_view_to_designation",
-  "section_break_dgbof"
+  "section_break_dgbof",
+  "upload_role_file",
+  "execute",
+  "last_executed_time"
  ],
  "fields": [
   {
@@ -55,7 +58,8 @@
   {
    "collapsible": 1,
    "fieldname": "section_break_dgbof",
-   "fieldtype": "Section Break"
+   "fieldtype": "Section Break",
+   "label": "Role Permission"
   },
   {
    "fieldname": "section_break_4mdjx",
@@ -85,12 +89,28 @@
    "fieldtype": "Button",
    "label": "Send Mail",
    "options": "send_mail"
+  },
+  {
+   "fieldname": "upload_role_file",
+   "fieldtype": "Attach",
+   "label": "Upload Role File"
+  },
+  {
+   "fieldname": "execute",
+   "fieldtype": "Button",
+   "label": "Execute",
+   "options": "exeute_upload_process"
+  },
+  {
+   "fieldname": "last_executed_time",
+   "fieldtype": "Data",
+   "label": "Last Executed Time"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-04-09 09:51:14.120886",
+ "modified": "2024-04-17 09:55:31.562523",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
