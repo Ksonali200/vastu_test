@@ -215,7 +215,7 @@ app_license = "MIT"
 # 	"vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.install.after_install"
+after_migrate = "vastu.install.after_install"
 
 doc_events = {
     "Employee": {
