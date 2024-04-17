@@ -217,6 +217,9 @@ app_license = "MIT"
 
 after_migrate = "vastu.install.after_install"
 
+
+
+
 doc_events = {
     "Employee": {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
