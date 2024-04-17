@@ -215,6 +215,7 @@ app_license = "MIT"
 # 	"vastu.auth.validate"
 # ]
 
+after_migrate = "vastu.install.after_install"
 
 doc_events = {
     "Employee": {
@@ -319,7 +320,7 @@ fixtures = [
                     'Job Offer',
                     'Employee Resignation',
                     'Employee Absconding',
-                    'Employee Separation',
+                    'Exit Interview',
                     ],
                 ]                      
             }
