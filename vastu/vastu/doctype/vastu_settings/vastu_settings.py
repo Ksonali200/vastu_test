@@ -14,6 +14,7 @@ class VastuSettings(Document):
 		if not self.upload_role_file:
 			return
 		url = frappe.utils.get_url()
+		# url = "http://localhost:8000/"
 		data = pd.read_csv(url+self.upload_role_file)
 
 		df = pd.DataFrame(data)
