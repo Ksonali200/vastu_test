@@ -323,7 +323,7 @@ fixtures = [
                     'Job Offer',
                     'Employee Resignation',
                     'Employee Absconding',
-                    'Exit Interview',
+                  
                     ],
                 ]                      
             }
