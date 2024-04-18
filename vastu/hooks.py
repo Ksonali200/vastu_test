@@ -228,6 +228,7 @@ doc_events = {
 
     "Job Offer": {
         "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
+        "on_update_after_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.on_update_after_submit"],
     },
 
     "Employee Separation": {

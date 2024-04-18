@@ -7,9 +7,21 @@ from frappe.utils.password import update_password
 from frappe.utils import getdate, get_datetime, flt, nowdate, cstr, today
 
 
+
+def on_update_after_submit(doc,method):
+	print("--------------------------------")
+	if doc.status == "Back Out":
+		print(".......status.........",doc.status)
+
+		user_doc = frappe.get_doc("User", doc.get('applicant_email'))
+		print(".......user_doc.........",user_doc)
+
+		user_doc.db_set("enabled", 0)
+		print(".......enabled.........",user_doc.db_set("enabled", 0))
+
 def before_submit(doc,method):
 	try:
-		if doc:
+		if doc and doc.status=="Accepted":
 			user_doc = create_user(doc)
 			if user_doc:
 				doc.db_set("applicant_user",  user_doc.get('name'))
@@ -25,6 +37,7 @@ def before_submit(doc,method):
 def create_user(doc):
 	try:
 		if not frappe.db.exists("User", doc.get('applicant_email')):
+			
 			name = doc.get('applicant_name').split(" ")[0]
 
 			doc.new_pass = name+'*'+ str(getdate(doc.get('offer_date')).day) +'#'
@@ -44,10 +57,5 @@ def create_user(doc):
 			update_password(user=user_doc.name, pwd=doc.new_pass)
 
 			return user_doc
-		
-		# else:
-		# 	user_doc = frappe.get_doc("User", doc.get('applicant_email'))
-		# 	update_password(user=user_doc.name, pwd=doc.new_pass)
-		# 	return
 	except Exception as e:
 		frappe.log_error(e)

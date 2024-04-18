@@ -17,8 +17,10 @@ def create_employee_terminations(source_name, target_doc=None):
             target.parent_designation = employee_doc.get('parent_designation')
             target.personal_email = employee_doc.get('personal_email')
             target.company_email = employee_doc.get('company_email')
-            
-        
+         
+         
+
+         
     doclist = get_mapped_doc("Employee Absconding",
         source_name,{
             "Employee Absconding": {

@@ -838,45 +838,5 @@
   "slack_webhook_url": null,
   "subject": "Notification : Approval For Employee Pre Joining",
   "value_changed": null
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
-  "condition": "",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Exit Interview",
-  "enabled": 1,
-  "event": "New",
-  "is_standard": 0,
-  "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the Exit Interview was created please check and fill rather information and get back to us.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
-  "method": null,
-  "modified": "2024-04-17 09:43:32.771419",
-  "module": null,
-  "name": "Notification : Employee Exit Interview",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": null,
-    "condition": null,
-    "parent": "Notification : Employee Exit Interview",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "email",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Anju",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Employee Exit Interview",
-  "value_changed": null
  }
 ]

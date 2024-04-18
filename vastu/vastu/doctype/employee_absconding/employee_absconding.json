@@ -207,8 +207,9 @@
   },
   {
    "fieldname": "hold_salary",
-   "fieldtype": "Data",
-   "label": "Hold Salary"
+   "fieldtype": "Select",
+   "label": "Hold Salary",
+   "options": "\nYes\nNo"
   },
   {
    "allow_on_submit": 1,
@@ -224,7 +225,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-12 14:33:53.708415",
+ "modified": "2024-04-18 12:05:41.616582",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
