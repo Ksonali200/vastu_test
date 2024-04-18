@@ -141,7 +141,8 @@ def calculate_age(doc):
 		frappe.error_log(e)
 
 @frappe.whitelist()
-def get_pre_joining_data(data):
-	doc = frappe.get_doc("Employee Pre Joining", data)
-	return doc		
+def get_pre_joining_data(data=None):
+	if data:
+		doc = frappe.get_doc("Employee Pre Joining", data)
+		return doc		
 	

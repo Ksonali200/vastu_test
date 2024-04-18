@@ -179,3 +179,32 @@ def record_employee_absconding(source_name, target_doc=None):
 			},
 		})
 		return target_doc
+
+
+
+
+@frappe.whitelist()
+def create_employee_separation(source_name, target_doc=None):
+	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
+		def set_missing_values(source, target):
+			employee_doc = frappe.get_doc("Employee",source.employee)
+			if employee_doc:
+				target.resignation_letter_date = employee_doc.get('resignation_letter_date')
+				target.designation = employee_doc.get('designation')
+				target.company_email = employee_doc.get('company_email')
+
+				
+		doclist = get_mapped_doc("Employee Resignation",
+			source_name,{
+				"Employee Resignation": {
+					"doctype": "Employee Separation",
+					"field_map": {
+						"employee": "employee",
+					},
+				}
+			},
+			target_doc,
+			set_missing_values,
+			ignore_permissions=True)
+		return doclist
+		

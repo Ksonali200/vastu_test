@@ -257,14 +257,15 @@
   },
   {
    "fieldname": "hold_salary",
-   "fieldtype": "Data",
-   "label": "Hold Salary"
+   "fieldtype": "Select",
+   "label": "Hold Salary",
+   "options": "\nYes\nNo"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-09 12:18:02.311224",
+ "modified": "2024-04-18 12:07:52.557807",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
