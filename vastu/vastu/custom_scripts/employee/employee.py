@@ -8,7 +8,7 @@ from frappe.permissions import (
 )
 from frappe.utils import nowdate,getdate
 from datetime import date
-
+from frappe.utils.background_jobs import enqueue
 
 def before_validate(doc,method):
 	if doc:
@@ -36,32 +36,32 @@ def before_validate(doc,method):
 
 def on_update(doc,method=None):
 	try:
+		ignore_permissions= True
 		if doc.get('hr_manager'):
 			employee_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('hr_manager')})
 			if not employee_user_permission_exists:
-				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'))
+				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'),ignore_permissions =True)
 
 			if doc.get('hr_manager') != doc.get('previous_hr_manager'):
 				employee_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_hr_manager')})
-				if employee_user_permission_exists:
-					remove_user_permission("Employee", doc.get('name'), doc.get('previous_hr_manager'))
+				# if employee_user_permission_exists:
+				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_hr_manager'))
 
 		if doc.get('l2_manager'):
 			employee_user_permission_exists = frappe.db.exists(
 					"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('l2_manager')})
 			if not employee_user_permission_exists:
-				add_user_permission("Employee", doc.name, doc.get('l2_manager'))
+				add_user_permission("Employee", doc.name, doc.get('l2_manager'),ignore_permissions =True)
 
 			if doc.get('l2_manager') != doc.get('previous_l2_manager'):
 				employee_user_permission_exists = frappe.db.exists("User Permission", 
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
-				if employee_user_permission_exists:
-					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
+				# if employee_user_permission_exists:
+				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
 
 		if doc.get('exit_manager'):
-			print("////////////////////////////////")
 			employee_user_permission_exists = frappe.db.exists(
 					"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('exit_manager')})
 			if not employee_user_permission_exists:
@@ -70,9 +70,8 @@ def on_update(doc,method=None):
 			if doc.get('exit_manager') != doc.get('previous_exit_manager'):
 				employee_user_permission_exists = frappe.db.exists("User Permission", 
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_exit_manager')})
-				if employee_user_permission_exists:
-					remove_user_permission("Employee", doc.get('name'), doc.get('previous_exit_manager'))
-
+				# if employee_user_permission_exists:
+				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_exit_manager'))
 
 	except Exception as e:
 		frappe.error_log(e)
@@ -91,7 +90,6 @@ def get_user_id(employee):
 		user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
 		return user_id if user_id else False
 	
-
 @frappe.whitelist()
 def get_branch(branch,company):
 	if branch and company:
@@ -107,8 +105,6 @@ def get_reports_to(user):
 		employee_doc = frappe.get_doc("Employee",{'user_id':user},"name")
 		if employee_doc:
 			return employee_doc.get('name')
-
-
 
 @frappe.whitelist()
 def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
@@ -146,3 +142,4 @@ def get_pre_joining_data(data=None):
 		doc = frappe.get_doc("Employee Pre Joining", data)
 		return doc		
 	
+
