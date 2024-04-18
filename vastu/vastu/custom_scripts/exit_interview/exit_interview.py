@@ -20,7 +20,9 @@ def on_submit(doc,method):
 
     if doc.status =="Completed":
         emp_doc =frappe.get_doc("Employee", doc.employee)  
-        emp_doc.db_set("status", "Left")     
+        emp_doc.db_set("status", "Left")
+        frappe.db.commit()
+     
 
 
 
