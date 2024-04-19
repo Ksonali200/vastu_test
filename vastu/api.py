@@ -2,9 +2,21 @@
 from dataclasses import fields
 import frappe
 from frappe.model.document import Document
-from frappe.utils import add_days,nowdate
+from frappe.utils import (
+    add_days,
+    cint,
+    cstr,
+    format_date,
+    get_datetime,
+    get_link_to_form,
+    getdate,
+    nowdate,
+)
 from frappe.model.mapper import get_mapped_doc
 from datetime import date, timedelta, datetime
+import json
+import requests
+
 
 @frappe.whitelist()
 def create_employee_terminations(source_name, target_doc=None):	
@@ -86,3 +98,106 @@ def check_absent_employee(X_date=None):
                         subject = "Notification: Employee Absent",
                         now=True,
                         )
+
+
+
+@frappe.whitelist(methods = ["POST"])
+def mark_attendance(data = None):
+    try:
+        user = frappe.session.user
+        
+        data = json.loads(frappe.request.data)
+        
+        emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
+
+        emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+
+        api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
+
+        api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
+
+        site_url = frappe.utils.get_url()
+
+        url = f"{site_url}/api/method/vastu.api.mark_attendance"
+
+        keys = 'token {0}:{1}'.format(api_key,api_secret)
+        
+        headers = {
+            'contentType':'application/json',
+            'charset': 'utf-8',
+            'Authorization': keys
+        }
+        
+        check_attendance = frappe.db.sql("""SELECT name from `tabAttendance` where employee = '{0}' and docstatus = 1 and attendance_date = CURRENT_DATE() """.format(emp_id), as_dict=1)
+
+
+        if check_attendance:
+            data = {'Note':'Attendance is already marked.'}
+            response = requests.post(url,json=data, headers=headers)
+            if response.status_code == 200:
+                return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is already marked"}}
+            else:
+                pass
+        else:
+            attendance = frappe.new_doc("Attendance")
+            attendance.employee = emp_id
+            attendance.company = emp_company
+            attendance.attendance_date = getdate(nowdate())
+            attendance.status = 'Present'
+            attendance.shift = 'Normal'
+            attendance.save(ignore_permissions=True)
+            frappe.db.commit()
+            attendance.submit()
+            response = requests.post(url,json=data, headers=headers)
+            if response.status_code == 200:
+                return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is marked"}}
+            else:
+                pass
+    except Exception as e:
+        raise e
+
+
+    
+    
+
+
+# login API
+@frappe.whitelist(allow_guest=True)
+def login(data=None):
+    data = json.loads(frappe.request.data)
+    
+    site_url = frappe.utils.get_url()
+
+    url = f"{site_url}/api/method/login"
+    
+    response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+    if response.status_code == 200:
+        response_text = json.loads(response.text)
+        token=generate_token(data)      
+        response_text["Authorization"] = token.get("Authorization")
+        response_text["email_id"] = frappe.db.get_value("User", data.get("username"), "email")
+        # response_text["sid"] = frappe.session.sid
+        if "System Manager" in frappe.get_roles(data.get("username")) :
+            response_text["role_profile_name"] = "Administrator"
+        else:
+             response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
+        response_text["user_id"] = frappe.db.get_value("User Details",{"user_email":data.get("username")},"name")
+        
+        return {"status_code":200, "success":True, "error":"", "data":response_text}
+    else:
+        return {"status_code":401, "success":False, "error":"Invalid Username or Password"}
+
+
+def generate_token(data=None):
+    user_details = frappe.get_doc("User", data.get("username"))
+    api_secret = frappe.generate_hash(length=15)
+    # if api key is not set generate api key
+    if not user_details.api_key:
+        api_key = frappe.generate_hash(length=15)
+        user_details.api_key = api_key
+    user_details.api_secret = api_secret
+    user_details.save(ignore_permissions=True)
+
+    generated_secret = frappe.utils.password.get_decrypted_password("User", data.get("username"), fieldname='api_secret')
+    api_key = frappe.db.get_value("User", data.get("username"), "api_key")
+    return {"status":200, "Authorization": "token {}:{}".format(api_key, generated_secret), "response":"Successfully"}
