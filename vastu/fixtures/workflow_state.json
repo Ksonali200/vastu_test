@@ -178,5 +178,14 @@
   "name": "Reject",
   "style": "",
   "workflow_state_name": "Reject"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-19 16:06:09.756658",
+  "name": "Send For Pre joining approver",
+  "style": "",
+  "workflow_state_name": "Send For Pre joining approver"
  }
 ]

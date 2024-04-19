@@ -5,7 +5,8 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 	refresh: function(frm) {
 
 
-		if (frm.doc.docstatus == 1){
+		if (frm.doc.pip_state == "PIP 2")
+		{
 
 			frm.add_custom_button(__('Employee Termination'), () => {
 				frappe.model.open_mapped_doc({

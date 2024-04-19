@@ -238,6 +238,9 @@ doc_events = {
      "Exit Interview": {
         "on_submit" :["vastu.vastu.custom_scripts.exit_interview.exit_interview.on_submit"],
     },
+     "Employee Transfer": {
+        "on_submit" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_submit"],
+    },
 }
 
 # include js in doctype views
