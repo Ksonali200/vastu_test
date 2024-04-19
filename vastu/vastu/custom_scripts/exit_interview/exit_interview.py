@@ -8,6 +8,7 @@ def on_submit(doc,method):
         if not i.answers:
             frappe.throw("Please Fill Custom Questionnaire")
     
+    
     emp_sep_doc = frappe.get_doc("Employee Separation", doc.custom_employee_separations)
     for j in emp_sep_doc.activities:
         if j.custom_is_exit_interview == 1:
@@ -16,7 +17,16 @@ def on_submit(doc,method):
             task_doc.db_set("status", "Completed")
             task_doc.db_set("completed_on", today())
             frappe.db.commit()
-        
+
+    if doc.status =="Completed":
+        emp_doc =frappe.get_doc("Employee", doc.employee)  
+        emp_doc.db_set("status", "Left")
+        frappe.db.commit()
+     
+
+
+
+
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def get_answers_filters(doctype, txt, searchfield, start, page_len, filters):

@@ -79,16 +79,27 @@ frappe.ui.form.on("Employee",{
 					frm.doc.custom_passport_size_photo = r.message.passport_size_photo;
 
 
-					// // Family Details Table
-					// frm.doc.custom_family_details = [];
-					// for (let i = 0; i < r.message.custom_family_details.length; i++) {
-					// frm.add_child('custom_family_details', {
-					// 	'full_name': r.message.custom_family_details[i].full_name,
-					// 	'date_of_birth': r.message.custom_family_details[i].date_of_birth,
-					// 	'age': r.message.custom_family_details[i].age,
-					// 	'gender': r.message.custom_family_details[i].gender,
-					// 	'relation': r.message.custom_family_details[i].relation,
-					// })}
+					// Family Details Table
+					frm.doc.custom_family_details = [];
+					for (let i = 0; i < r.message.custom_family_details.length; i++) {
+					frm.add_child('custom_family_details', {
+						'full_name': r.message.custom_family_details[i].full_name,
+						'date_of_birth': r.message.custom_family_details[i].date_of_birth,
+						'age': r.message.custom_family_details[i].age,
+						'gender': r.message.custom_family_details[i].gender,
+						'relation': r.message.custom_family_details[i].relation,
+					})}
+
+					// Nominees Details Table
+					frm.doc.custom_nominees = [];
+					for (let i = 0; i < r.message.custom_nominees.length; i++) {
+					frm.add_child('custom_nominees', {
+						'nominee_name': r.message.custom_nominees[i].nominee_name,
+						'nominee_relation': r.message.custom_nominees[i].nominee_relation,
+						'nominee_dob': r.message.custom_nominees[i].nominee_dob,
+						'nominee_gender': r.message.custom_nominees[i].nominee_gender,
+						'nominee_': r.message.custom_nominees[i].nominee_,
+					})}
 
 					frm.refresh_field('custom_cibil_report')
 					frm.refresh_field('custom_medical_fitness_certificate')
@@ -122,7 +133,8 @@ frappe.ui.form.on("Employee",{
 					frm.refresh_field('ifsc_code')
 					frm.refresh_field('marital_status')
 					frm.refresh_field('marriage_date')
-					// frm.refresh_field('custom_family_details')
+					frm.refresh_field('custom_family_details')
+					frm.refresh_field('custom_nominees')
 				}
 			});	
 
