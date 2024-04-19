@@ -183,11 +183,11 @@
    "label": "hr_manager_name"
   },
   {
-   "default": "PIP Initiated",
+   "default": "PIP 1",
    "fieldname": "pip_state",
    "fieldtype": "Select",
    "label": "PIP State",
-   "options": "\nPIP Initiated\nPIP Warning\nTermination",
+   "options": "\nPIP 1\nPIP 2\nTermination",
    "read_only": 1
   },
   {
@@ -244,7 +244,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-03 07:56:12.773074",
+ "modified": "2024-04-19 11:14:27.531988",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",

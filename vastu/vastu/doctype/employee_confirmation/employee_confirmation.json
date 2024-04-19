@@ -12,6 +12,7 @@
   "confirmation_status",
   "column_break_zfipw",
   "employee_name",
+  "personal_email",
   "final_confirmation_date",
   "section_break_dkhfw",
   "key_achievement",
@@ -234,12 +235,20 @@
    "fieldtype": "Select",
    "label": "Engaging & Inclusive",
    "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+  },
+  {
+   "fetch_from": "employee.personal_email",
+   "fieldname": "personal_email",
+   "fieldtype": "Link",
+   "label": "Personal Email",
+   "options": "User",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-03 17:52:42.952567",
+ "modified": "2024-04-19 16:29:38.614076",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",

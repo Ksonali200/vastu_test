@@ -96,5 +96,12 @@
   "modified": "2024-04-02 12:42:24.410781",
   "name": "Submit",
   "workflow_action_name": "Submit"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-04-19 16:08:07.138795",
+  "name": "Send for Pre joining approver",
+  "workflow_action_name": "Send for Pre joining approver"
  }
 ]
