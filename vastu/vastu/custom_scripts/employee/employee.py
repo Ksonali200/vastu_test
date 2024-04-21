@@ -31,6 +31,10 @@ def before_validate(doc,method):
 				doc.confirmation_status = 'Confirmed'
 				doc.final_confirmation_date = nowdate()
 
+	if doc.get('job_requisition'):
+		job_requisition_doc = frappe.get_doc("Job Requisition", doc.get('job_requisition'))
+		doc.custom_requested_by_name = job_requisition_doc.requested_by_name
+		doc.custom_requested_by_email = frappe.get_value("Employee", job_requisition_doc.requested_by, "personal_email")
 	doc.age = calculate_age(doc)
 
 

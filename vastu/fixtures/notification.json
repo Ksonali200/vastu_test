@@ -918,5 +918,45 @@
   "slack_webhook_url": null,
   "subject": "Notification: Probation extended letter",
   "value_changed": null
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": null,
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee",
+  "enabled": 1,
+  "event": "New",
+  "is_standard": 0,
+  "message": "<p>Dear {{ doc.requested_by_name }},</p>\n<p>Inform you to employee {{ doc.employee_name }} has joined, kindly update date of joining.<p>\n<p>Thank You.<p>",
+  "method": null,
+  "modified": "2024-04-21 15:10:41.491063",
+  "module": null,
+  "name": "Notification : Inform to Job Requisition",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Notification : Inform to Job Requisition",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "custom_requested_by_email",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 0,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Update Employee Joining Date",
+  "value_changed": null
  }
 ]
