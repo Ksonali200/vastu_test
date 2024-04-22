@@ -109,9 +109,9 @@ app_license = "MIT"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
+}
 
 # Document Events
 # ---------------
@@ -238,9 +238,9 @@ doc_events = {
      "Exit Interview": {
         "on_submit" :["vastu.vastu.custom_scripts.exit_interview.exit_interview.on_submit"],
     },
-     "Employee Transfer": {
-        "on_submit" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_submit"],
-    },
+    #  "Employee Transfer": {
+    #     "on_submit" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_submit"],
+    # },
 }
 
 # include js in doctype views
@@ -349,7 +349,7 @@ fixtures = [
 ]
 
 override_doctype_dashboards = {
-	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee"
+	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee",
 }
 
 
