@@ -281,6 +281,7 @@ fixtures = [
                         'Exit Function Manager',
                     	'Employee Pre Joining',
                         'Applicant',
+                        'Pre joining approver'
                     
                     ],
                 ]
@@ -327,6 +328,7 @@ fixtures = [
                     'Job Offer',
                     'Employee Resignation',
                     'Employee Absconding',
+                    'Employee Record Update',
                   
                     ],
                 ]                      
