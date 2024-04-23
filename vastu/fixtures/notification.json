@@ -973,7 +973,7 @@
   "is_standard": 0,
   "message": "<p>Dear {{doc.hr_manager_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Record Updated by  <b>{{doc.employee_name}}</b> and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-04-22 18:13:01.027921",
+  "modified": "2024-04-22 18:46:04.801057",
   "module": null,
   "name": "Notification : Approval For Employee Record Update",
   "print_format": null,
@@ -990,7 +990,7 @@
     "receiver_by_role": null
    }
   ],
-  "send_system_notification": 0,
+  "send_system_notification": 1,
   "send_to_all_assignees": 0,
   "sender": null,
   "sender_email": null,
