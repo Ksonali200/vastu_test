@@ -8,6 +8,7 @@ from frappe.utils import nowdate,getdate,now
 class EmployeeRecordUpdate(Document):
 	def validate(self):
 
+
 		if self.workflow_state in ['Draft']:
 			for i in self.update_details:
 				if i.get('require_attachment') == 1:
@@ -42,9 +43,12 @@ class EmployeeRecordUpdate(Document):
 								file_name = self.get_attachment(i)
 								if file_name:
 									self.add_attachment_to_employee_master(file_name)
+								
 					employee_doc.save()
+					self.upate_family_details()	
 					frappe.msgprint("Employee record properties updated successfully")
 
+       
 
 	def get_attachment(self,record):
 		if record.add_attachment:
@@ -83,6 +87,28 @@ class EmployeeRecordUpdate(Document):
 		pass
 
 
+	@frappe.whitelist()
+	def get_family_details(self, employee):
+		doc = frappe.get_doc('Employee', employee)
+		return doc
+    
+	@frappe.whitelist()
+	def upate_family_details(self):
+		doc = frappe.get_doc('Employee', self.employee)
+		print(doc)
+
+		doc.custom_family_details = []
+		for i in self.family_details:
+			doc.append("custom_family_details",{
+				"full_name":i.full_name,
+				"date_of_birth":i.date_of_birth,
+				"age":i.age,
+				"gender":i.gender,
+				"relation":i.relation,
+				
+		})
+		doc.save()	
+
 @frappe.whitelist()
 def get_user_id(employee):
 	if employee:
@@ -113,7 +139,7 @@ def get_employee_fields_label(employee):
 				'person_to_be_contacted','custom_mother_tongue']
 
 			atachment_mandatory_fields ={ 
-				'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 1,
+				'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
 				'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
 				'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
 				'person_to_be_contacted': 0,'custom_mother_tongue': 0

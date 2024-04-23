@@ -13,7 +13,18 @@ frappe.ui.form.on('Employee Termination', {
 			});
 		}
 
-	}
+	},
+
+	// filter employee dropdown as per employee resignation Submited record
+    setup: function(frm) {
+        
+        frm.set_query("employee", function() {
+            return {
+                query: "vastu.vastu.doctype.employee_termination.employee_termination.filter_employee",
+            };
+        });
+
+    },  
 });
 
 

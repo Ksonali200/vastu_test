@@ -23,9 +23,9 @@ frappe.ui.form.on('Employee Separation', {
         });
 
     },
-
+     // filter employee dropdown as per employee resignation Submited record
     setup: function(frm) {
-        // filter employee dropdown as per employee resignation created record
+
         frm.set_query("employee", function() {
             return {
                 query: "vastu.vastu.custom_scripts.employee_separation.employee_separation.filter_employee",

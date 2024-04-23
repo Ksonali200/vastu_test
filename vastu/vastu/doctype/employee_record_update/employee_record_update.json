@@ -14,6 +14,12 @@
   "section_break_ofmkl",
   "update_details",
   "section_break_fgkfg",
+  "get_family_detail",
+  "family_details",
+  "section_break_oquhk",
+  "nominees",
+  "section_break_emlri",
+  "education",
   "amended_from",
   "section_break_dej10",
   "l1_manager",
@@ -53,8 +59,7 @@
   },
   {
    "fieldname": "section_break_fgkfg",
-   "fieldtype": "Section Break",
-   "hidden": 1
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "column_break_sumpq",
@@ -86,12 +91,46 @@
    "fieldtype": "Link",
    "label": "hr_manager",
    "options": "User"
+  },
+  {
+   "fieldname": "nominees",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Nominees",
+   "options": "Nominees"
+  },
+  {
+   "fieldname": "family_details",
+   "fieldtype": "Table",
+   "label": "Family Details",
+   "options": "Family Details"
+  },
+  {
+   "fieldname": "section_break_oquhk",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_emlri",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "education",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Education",
+   "options": "Employee Education"
+  },
+  {
+   "fieldname": "get_family_detail",
+   "fieldtype": "Button",
+   "label": "Get Family Detail",
+   "options": "get_family_details"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-11 17:29:56.588655",
+ "modified": "2024-04-23 17:45:39.683788",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Record Update",
