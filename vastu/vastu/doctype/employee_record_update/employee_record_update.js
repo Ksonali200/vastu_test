@@ -41,14 +41,15 @@ var show_dialog = function(frm, table, field_labels) {
 			{fieldname: "property", label: __('Select Property'), fieldtype:"Select", options: field_labels},
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
 			{fieldname: "field_html", fieldtype: "HTML"},
+			{fieldname: "marrige_date", fieldtype: "Date", label:__('Marrige Date')},
 			{fieldname: "seb1", fieldtype: "Section Break"},
 			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
 			{fieldname: "cb1", fieldtype: "Column Break"},
 			{fieldname: "attachment", fieldtype: "Attach"},
+			
 		], 
 		primary_action_label: __('Add to Details'),
 		primary_action: () => {
-			var dataValues = d.get_values();
 			if (dataValues['require_attachment'] ===1){
 				if (!('attachment' in dataValues)) {
 					frappe.throw('Please add a supporting document for changing the value of this property.');
@@ -161,3 +162,32 @@ var validate_duplicate =  function(frm, table, fieldname){
 	});
 	return duplicate;
 };
+
+
+frappe.ui.form.on('Employee Record Update', 'get_family_detail' ,function(frm,  cdt, cdn){
+	frappe.call({
+		doc : frm.doc,
+        method: 'get_family_details',
+        args: {
+
+            'employee': frm.doc.employee,
+			
+        },
+		callback: function (r) {
+			
+			// family_details Table
+			frm.doc.family_details = [];
+			for (let i = 0; i < r.message.custom_family_details.length; i++) {
+			frm.add_child('family_details', {
+				'full_name': r.message.custom_family_details[i].full_name,
+				'date_of_birth': r.message.custom_family_details[i].date_of_birth,
+				'age': r.message.custom_family_details[i].age,
+				'gender': r.message.custom_family_details[i].gender,
+				'relation': r.message.custom_family_details[i].relation,
+			})}
+
+			frm.refresh_field('family_details')
+		}
+	});
+
+})	
