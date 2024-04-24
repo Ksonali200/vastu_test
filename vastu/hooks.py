@@ -375,9 +375,8 @@ scheduler_events = {
   #     "vastu.tasks.monthly"
   # ],
 "cron": {
-	 	"1 0 * * *": [
-     	"vastu.api.check_absent_employee"
-   		 ],
+	 	"1 0 * * *": ["vastu.api.check_absent_employee"],
+        "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
 	}
 
 
