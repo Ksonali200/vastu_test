@@ -329,6 +329,8 @@ fixtures = [
                     'Employee Resignation',
                     'Employee Absconding',
                     'Employee Record Update',
+                    'Task',
+                    'Employee Joining Date Confirmation',
                   
                     ],
                 ]                      
