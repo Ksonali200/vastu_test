@@ -208,3 +208,99 @@ def generate_token(data=None):
     generated_secret = frappe.utils.password.get_decrypted_password("User", data.get("username"), fieldname='api_secret')
     api_key = frappe.db.get_value("User", data.get("username"), "api_key")
     return {"status":200, "Authorization": "token {}:{}".format(api_key, generated_secret), "response":"Successfully"}
+
+
+
+@frappe.whitelist(methods = ["POST"])
+def employees_checkin(data=None):
+    try:
+        user = frappe.session.user
+        data = json.loads(frappe.request.data)
+        emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
+
+        for d in data.values():
+            if d == emp_id:
+                emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+
+                api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
+
+                api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
+
+                site_url = frappe.utils.get_url()
+
+                url = f"{site_url}/api/method/vastu.api.employees_checkin"
+
+                keys = 'token {0}:{1}'.format(api_key,api_secret)
+                
+                headers = {
+                    'contentType':'application/json',
+                    'charset': 'utf-8',
+                    'Authorization': keys
+                }
+
+                get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and date(time) = CURRENT_DATE() """.format(emp_id))
+
+                if get_employee_checkin:
+                    return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
+                else:
+                    employee_checkin = frappe.new_doc("Employee Checkin")
+                    employee_checkin.employee = emp_id
+                    employee_checkin.time = datetime.now()
+                    employee_checkin.log_type = 'IN'
+                    employee_checkin.save(ignore_permissions=True)
+                    if employee_checkin.name != 'None':
+                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
+                    else:
+                        pass
+            else:
+                return {"error":"User is not matching with employee company ID"}
+    except Exception as e:
+        raise e
+
+
+
+@frappe.whitelist(methods = ["POST"])
+def employees_checkout(data=None):
+    try:
+        user = frappe.session.user
+        data = json.loads(frappe.request.data)
+        emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
+
+        for d in data.values():
+            if d == emp_id:
+                emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+
+                api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
+
+                api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
+
+                site_url = frappe.utils.get_url()
+
+                url = f"{site_url}/api/method/vastu.api.employees_checkin"
+
+                keys = 'token {0}:{1}'.format(api_key,api_secret)
+                
+                headers = {
+                    'contentType':'application/json',
+                    'charset': 'utf-8',
+                    'Authorization': keys
+                }
+
+                get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'OUT' and date(time) = CURRENT_DATE() """.format(emp_id))
+
+                if get_employee_checkin:
+                    return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
+                else:
+                    employee_checkout = frappe.new_doc("Employee Checkin")
+                    employee_checkout.employee = emp_id
+                    employee_checkout.time = datetime.now()
+                    employee_checkout.log_type = 'OUT'
+                    employee_checkout.save(ignore_permissions=True)
+                    if employee_checkout.name != 'None':
+                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
+                    else:
+                        pass
+            else:
+                return {"error":"User is not matching with employee company ID"}
+    except Exception as e:
+        raise e

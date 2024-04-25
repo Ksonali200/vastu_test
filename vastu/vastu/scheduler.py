@@ -55,7 +55,7 @@ def send_pre_incubation_offer_email(doc):
 @frappe.whitelist()
 def allocate_wellness_leaves():
 	#allocate leaves only to female employees
-	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` """,as_dict=1)
+	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Active' """,as_dict=1)
 	get_female_emp_list = [item.name for item in get_female_emp]
 	todays_date = date.today() 
 	print(todays_date, todays_date.day, todays_date.month, todays_date.year)
@@ -77,3 +77,43 @@ def allocate_wellness_leaves():
 			leave_allocation.save()
 			leave_allocation.submit()
 			frappe.msgprint('Leaves are allocated to this employee.')
+
+
+
+@frappe.whitelist()
+def allocate_maternity_leave():
+	get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status = 'Active' and confirmation_status = 'Confirmed' """,as_dict=1)
+	get_female_emp_list = [item.name for item in get_female_emp]
+	todays_date = date.today() 
+
+	for row in get_female_emp:
+		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+		check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+		if check_leave_allocation != None or check_leave_allocation1 != None:
+			print('11111111111111')
+			frappe.msgprint('Leaves are allocated to this employee:{0}'.format(row.get('name')))
+		else:
+			print('1111')
+			get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+			leave_allocation = frappe.new_doc('Leave Allocation')
+			leave_allocation.employee = row.get('name')
+			leave_allocation.from_date = todays_date
+			leave_allocation.to_date = datetime(2099, 12, 31).date()
+			leave_allocation.leave_type = 'Maternity Leave'
+			leave_allocation.new_leaves_allocated = get_leaves
+			leave_allocation.save()
+			leave_allocation.submit()
+			frappe.msgprint('Leaves are allocated to this employee.')
+
+
+
+
+@frappe.whitelist()
+def scheduler_for_normal_shift():
+	today = datetime.today()
+	doc = frappe.get_doc('Shift Type',{'name':'Normal'})
+	doc.last_sync_of_checkin = today
+	frappe.db.set_value('Shift Type',{'name':'Normal'}, 'last_sync_of_checkin',today)
+	frappe.db.commit()
+	doc.reload()
+    
