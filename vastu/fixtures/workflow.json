@@ -930,7 +930,7 @@
   "doctype": "Workflow",
   "document_type": "Employee Pre Joining",
   "is_active": 1,
-  "modified": "2024-04-19 16:10:00.877950",
+  "modified": "2024-04-25 14:02:30.124332",
   "name": "Employee Pre Joining",
   "override_status": 0,
   "send_email_alert": 1,
