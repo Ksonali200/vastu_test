@@ -16,6 +16,8 @@ from frappe.model.mapper import get_mapped_doc
 from datetime import date, timedelta, datetime
 import json
 import requests
+import pytz
+from pytz import timezone
 
 
 
@@ -214,6 +216,9 @@ def generate_token(data=None):
 @frappe.whitelist(methods = ["POST"])
 def employees_checkin(data=None):
     try:
+        get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
+        todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+        print(')))))))))))))))', todays_datetime)
         user = frappe.session.user
         data = json.loads(frappe.request.data)
         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
@@ -245,7 +250,7 @@ def employees_checkin(data=None):
                 else:
                     employee_checkin = frappe.new_doc("Employee Checkin")
                     employee_checkin.employee = emp_id
-                    employee_checkin.time = datetime.now()
+                    employee_checkin.time = todays_datetime
                     employee_checkin.log_type = 'IN'
                     employee_checkin.save(ignore_permissions=True)
                     if employee_checkin.name != 'None':
@@ -262,6 +267,9 @@ def employees_checkin(data=None):
 @frappe.whitelist(methods = ["POST"])
 def employees_checkout(data=None):
     try:
+        get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
+        todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+        print(')))))))))))))))', todays_datetime)
         user = frappe.session.user
         data = json.loads(frappe.request.data)
         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
@@ -293,7 +301,7 @@ def employees_checkout(data=None):
                 else:
                     employee_checkout = frappe.new_doc("Employee Checkin")
                     employee_checkout.employee = emp_id
-                    employee_checkout.time = datetime.now()
+                    employee_checkout.time = todays_datetime
                     employee_checkout.log_type = 'OUT'
                     employee_checkout.save(ignore_permissions=True)
                     if employee_checkout.name != 'None':

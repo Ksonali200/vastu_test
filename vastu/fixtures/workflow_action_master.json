@@ -103,5 +103,33 @@
   "modified": "2024-04-19 16:08:07.138795",
   "name": "Send for Pre joining approver",
   "workflow_action_name": "Send for Pre joining approver"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-04-24 11:26:24.871337",
+  "name": "Approval from L1",
+  "workflow_action_name": "Approval from L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-04-24 11:26:58.204159",
+  "name": "Rejected by L1",
+  "workflow_action_name": "Rejected by L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-04-24 11:27:11.956530",
+  "name": "Rejected from L1",
+  "workflow_action_name": "Rejected from L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-04-24 11:28:02.306094",
+  "name": "Rejected from L2",
+  "workflow_action_name": "Rejected from L2"
  }
 ]
