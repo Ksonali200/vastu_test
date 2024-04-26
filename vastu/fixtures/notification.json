@@ -987,7 +987,7 @@
  {
   "attach_print": 0,
   "channel": "Email",
-  "condition": "doc.workflow_state == \"Approve\"",
+  "condition": "doc.workflow_state == \"Approved\"",
   "date_changed": null,
   "days_in_advance": 0,
   "docstatus": 0,
@@ -1000,7 +1000,7 @@
   "message": "<p>Dear {{ doc.requested_by_name }},</p>\n\n<p>Inform you to employee {{ doc.employee_name }} has pre Joining Approved, kindly confirm  date of joining.<p>\n\n<p>Thank You.<p>",
 
   "method": null,
-  "modified": "2024-04-25 17:29:02.550299",
+  "modified": "2024-04-26 07:40:41.865750",
   "module": null,
   "name": "Notification : Inform to Job Requisition",
   "print_format": null,
