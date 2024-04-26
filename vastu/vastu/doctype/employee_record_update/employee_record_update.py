@@ -4,6 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import nowdate,getdate,now
+from datetime import datetime
 
 class EmployeeRecordUpdate(Document):
 	def validate(self):
@@ -32,6 +33,10 @@ class EmployeeRecordUpdate(Document):
 					for i in self.update_details:
 						if i.fieldname == 'date_of_joining':
 							employee_doc.update({i.fieldname:datetime.strptime(i.new, '%d-%m-%Y')})
+						elif i.fieldname == 'marital_status':
+							employee_doc.update({i.fieldname:i.new})
+							employee_doc.update({'marriage_date':i.marriage_date})
+
 						else:
 							employee_doc.update({i.fieldname:i.new})
 							if i.get('require_attachment') == 1:
