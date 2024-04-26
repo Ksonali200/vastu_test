@@ -93,12 +93,44 @@ var show_dialog = function(frm, table, field_labels) {
 			}
 		});
 	};
+	//  d.fields_dict["field_html"].df.onchange = () => {
+	// 		let field_html = d.get_values().field_html;
+	// 		console.log("------------****", field_html)
+			
+	// 	};
+
+
 	d.get_primary_btn().attr('disabled', true);
 	d.data = {};
 	d.show();
 };
 
 var render_dynamic_field = function(d, fieldtype, options, fieldname) {
+	// frappe.run_serially([
+	// 	() => {
+	// 		console.log("fieldname", fieldname);
+	// 		d.data.new = null;
+	// 		var dynamic_field = frappe.ui.form.make_control({
+	// 			df: {
+	// 				"fieldtype": fieldtype,
+	// 				"fieldname": fieldname,
+	// 				"options": options || ''
+	// 			},
+	// 			parent: d.fields_dict.field_html.wrapper,
+	// 			only_input: false
+	// 		});
+	// 		dynamic_field.make_input();
+	// 		$(dynamic_field.label_area).text(__("New"));
+	// 	},
+	// 	() => {
+	// 		d.fields_dict["field_html"].df.onchange = () => {
+	// 			let field_html = d.get_values().field_html;
+	// 			console.log("------------****", field_html)
+				
+	// 		};
+	// 	}
+	// ])
+	console.log("fieldname", fieldname);
 	d.data.new = null;
 	var dynamic_field = frappe.ui.form.make_control({
 		df: {
@@ -111,9 +143,19 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 	});
 	dynamic_field.make_input();
 	$(dynamic_field.label_area).text(__("New"));
+	console.log("////")
+	// console.log(d.fields_dict["field_html"])
+	// d.fields_dict["field_html"].df.onchange = () => {
+	// 	let field_html = d.get_values().field_html;
+	// 	console.log("------------****", field_html)
+		
+	// };
 };
 
 var add_to_details = function(frm, d, table) {
+	console.log("--------------------------")
+	console.log(d)
+	console.log("--------------------------")
 	let data = d.data;
 	console.log("2",data)
 	if (data.fieldname) {
