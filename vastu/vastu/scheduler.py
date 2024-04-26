@@ -4,6 +4,7 @@ from frappe import _
 from frappe.utils.background_jobs import enqueue
 from datetime import *
 import calendar
+from hrms.hr.doctype.shift_type.shift_type import *
 
 
 @frappe.whitelist()
@@ -124,6 +125,9 @@ def scheduler_for_normal_shift():
 	doc = frappe.get_doc('Shift Type',{'name':'Normal'})
 	doc.last_sync_of_checkin = today
 	frappe.db.set_value('Shift Type',{'name':'Normal'}, 'last_sync_of_checkin',today)
+	doc.process_auto_attendance()
+	doc.reload()
+	doc.save(ignore_permissions=True)
 	frappe.db.commit()
 	doc.reload()
     

@@ -297,7 +297,7 @@ def employees_checkout(data=None):
                 get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'OUT' and date(time) = CURRENT_DATE() """.format(emp_id))
 
                 if get_employee_checkin:
-                    return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
+                    return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkout is already marked"}}
                 else:
                     employee_checkout = frappe.new_doc("Employee Checkin")
                     employee_checkout.employee = emp_id
