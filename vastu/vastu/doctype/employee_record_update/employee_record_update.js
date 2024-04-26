@@ -1,7 +1,24 @@
 // Copyright (c) 2022, Indictrans and contributors
 // For license information, please see license.txt
 
+	
 
+function onchange_load() {
+	// alert("ok")
+	if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+		  $("[data-fieldname='marriage_date']").show()
+	  }else{
+		   $("[data-fieldname='marriage_date']").hide()
+	  }
+	  
+}
+$("[data-fieldname='marital_status']").on('change', function() {
+	if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+		$("[data-fieldname='marriage_date']").show()
+	}else{
+		$("[data-fieldname='marriage_date']").hide()	
+	}
+  });
 frappe.ui.form.on('Employee Record Update', {
 	setup: function(frm) {
 		frm.set_query("employee", function() {
@@ -26,7 +43,11 @@ frappe.ui.form.on('Employee Record Update', {
 				callback: function(r) {
 					if(r.message){
 						console.log("r.message",r.message)
-						show_dialog(frm, 'update_details', r.message);
+						frappe.run_serially([
+							() => show_dialog(frm, 'update_details', r.message),
+							() => onchange_load()
+						])
+						
 					}
 				}
 			});
@@ -41,7 +62,7 @@ var show_dialog = function(frm, table, field_labels) {
 			{fieldname: "property", label: __('Select Property'), fieldtype:"Select", options: field_labels},
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
 			{fieldname: "field_html", fieldtype: "HTML"},
-			{fieldname: "marrige_date", fieldtype: "Date", label:__('Marrige Date')},
+			{fieldname: "marriage_date", fieldtype: "Date", label:__('Marrige Date')},
 			{fieldname: "seb1", fieldtype: "Section Break"},
 			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
 			{fieldname: "cb1", fieldtype: "Column Break"},
@@ -50,6 +71,13 @@ var show_dialog = function(frm, table, field_labels) {
 		], 
 		primary_action_label: __('Add to Details'),
 		primary_action: () => {
+			if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+				if($("[data-fieldname='marriage_date']")[1].value == undefined || $("[data-fieldname='marriage_date']")[1].value == '' || $("[data-fieldname='marriage_date']")[1].value == null){
+					frappe.throw("Please Enter Marrige Date")
+				}
+			}
+			
+			var dataValues = d.get_values();
 			if (dataValues['require_attachment'] ===1){
 				if (!('attachment' in dataValues)) {
 					frappe.throw('Please add a supporting document for changing the value of this property.');
@@ -60,11 +88,14 @@ var show_dialog = function(frm, table, field_labels) {
 			d.get_primary_btn().attr('disabled', true);
 			if(d.data) {
 				var input = $('[data-fieldname="field_html"] input');
+				console.log("**********")
+				console.log(input)
 				d.data.new = input.val();
 				d.data.require_attachment = dataValues['require_attachment']
 				if (dataValues['require_attachment']){
 					d.data.attachment = dataValues['attachment']
 				}
+				d.data.marriage_date = dataValues['marriage_date']
 				$(input).remove();
 
 				add_to_details(frm, d, 'update_details');
@@ -80,15 +111,20 @@ var show_dialog = function(frm, table, field_labels) {
 			args: {employee: frm.doc.employee, fieldname: property},
 			callback: function(r) {
 				if(r.message){
-					d.data.current = r.message.value;
-					d.data.property = r.message.label;
-					d.fields_dict.field_html.$wrapper.html("");
-					const field = field_labels.find(field => field.value === property);
-					console.log(field.attachment)
-					d.set_value('require_attachment', field.attachment);
-					d.set_value('current', r.message.value);
-					render_dynamic_field(d, r.message.datatype, r.message.options, property);
-					d.get_primary_btn().attr('disabled', false);
+					frappe.run_serially([
+						() => {d.data.current = r.message.value;
+							d.data.property = r.message.label;
+							d.fields_dict.field_html.$wrapper.html("");
+							const field = field_labels.find(field => field.value === property);
+							console.log(field.attachment)
+							d.set_value('require_attachment', field.attachment);
+							d.set_value('current', r.message.value);
+							render_dynamic_field(d, r.message.datatype, r.message.options, property);
+							d.get_primary_btn().attr('disabled', false);
+						},
+						() => onchange_load()
+					])
+					
 				}
 			}
 		});
@@ -102,59 +138,47 @@ var show_dialog = function(frm, table, field_labels) {
 
 	d.get_primary_btn().attr('disabled', true);
 	d.data = {};
-	d.show();
+	frappe.run_serially([
+		() => d.show(),
+		// () => onchange_load()
+	])
+	// d.show();
+	
 };
 
 var render_dynamic_field = function(d, fieldtype, options, fieldname) {
-	// frappe.run_serially([
-	// 	() => {
-	// 		console.log("fieldname", fieldname);
-	// 		d.data.new = null;
-	// 		var dynamic_field = frappe.ui.form.make_control({
-	// 			df: {
-	// 				"fieldtype": fieldtype,
-	// 				"fieldname": fieldname,
-	// 				"options": options || ''
-	// 			},
-	// 			parent: d.fields_dict.field_html.wrapper,
-	// 			only_input: false
-	// 		});
-	// 		dynamic_field.make_input();
-	// 		$(dynamic_field.label_area).text(__("New"));
-	// 	},
-	// 	() => {
-	// 		d.fields_dict["field_html"].df.onchange = () => {
-	// 			let field_html = d.get_values().field_html;
-	// 			console.log("------------****", field_html)
-				
-	// 		};
-	// 	}
-	// ])
-	console.log("fieldname", fieldname);
-	d.data.new = null;
-	var dynamic_field = frappe.ui.form.make_control({
-		df: {
-			"fieldtype": fieldtype,
-			"fieldname": fieldname,
-			"options": options || ''
+	frappe.run_serially([
+		() => {
+			console.log("fieldname", fieldname);
+			d.data.new = null;
+			var dynamic_field = frappe.ui.form.make_control({
+				df: {
+					"fieldtype": fieldtype,
+					"fieldname": fieldname,
+					"options": options || '',
+				},
+				parent: d.fields_dict.field_html.wrapper,
+				only_input: false
+			});
+			dynamic_field.make_input();
+			$(dynamic_field.label_area).text(__("New"));
 		},
-		parent: d.fields_dict.field_html.wrapper,
-		only_input: false
-	});
-	dynamic_field.make_input();
-	$(dynamic_field.label_area).text(__("New"));
-	console.log("////")
-	// console.log(d.fields_dict["field_html"])
-	// d.fields_dict["field_html"].df.onchange = () => {
-	// 	let field_html = d.get_values().field_html;
-	// 	console.log("------------****", field_html)
-		
-	// };
+		() => {
+			$("[data-fieldname='marital_status']").on('change', function() {
+				if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+					$("[data-fieldname='marriage_date']").show()
+				}else{
+					$("[data-fieldname='marriage_date']").hide()	
+				}
+			  });
+		}
+	])
+	
 };
 
 var add_to_details = function(frm, d, table) {
 	console.log("--------------------------")
-	console.log(d)
+	console.log(d.data.new)
 	console.log("--------------------------")
 	let data = d.data;
 	console.log("2",data)
@@ -175,6 +199,7 @@ var add_to_details = function(frm, d, table) {
 			new: data.new,
 			require_attachment :data.require_attachment,
 			add_attachment :data.attachment,
+			marriage_date :data.marriage_date,
 		});
 		frm.refresh_field(table);
 		frm.fields_dict[table].grid.wrapper.find(".grid-add-row").hide();
@@ -184,6 +209,7 @@ var add_to_details = function(frm, d, table) {
 		d.set_value('current', "");
 		d.set_value('require_attachment',0);
 		d.set_value('attachment',"");
+		d.set_value('marriage_date',"");
 		
 		frappe.show_alert({message:__("Added to details"),indicator:'green'});
 		d.data = {};

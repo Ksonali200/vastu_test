@@ -1,6 +1,5 @@
 import frappe
-
-
+from frappe.model.mapper import get_mapped_doc
 @frappe.whitelist()
 def get_actual_joinig_date(job_applicant):
 	if job_applicant:
@@ -33,3 +32,32 @@ def fetch_task_status(doc_name):
 				task_status=frappe.get_value("Task", i.task,"Status")
 				i.db_set("custom_status",task_status)
 				frappe.db.commit()
+
+
+@frappe.whitelist()
+def make_employee(source_name, target_doc=None):
+	doc = frappe.get_doc("Employee Onboarding", source_name)
+	doc.validate_employee_creation()
+
+	def set_missing_values(source, target):
+		target.personal_email = frappe.db.get_value("Job Applicant", source.job_applicant, "email_id")
+		target.status = "Active"
+
+	doc = get_mapped_doc(
+		"Employee Onboarding",
+		source_name,
+		{
+			"Employee Onboarding": {
+				"doctype": "Employee",
+				"field_map": {
+					"first_name": "employee_name",
+					"employee_grade": "grade",
+				},
+			}
+		},
+		target_doc,
+		set_missing_values,
+		ignore_permissions=True
+	)
+
+	return doc

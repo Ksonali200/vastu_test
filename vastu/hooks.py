@@ -385,3 +385,9 @@ scheduler_events = {
 
 
 }
+
+override_whitelisted_methods = {
+    # "frappe.desk.doctype.event.event.get_events": "al_ansari.event.get_events"
+    "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
+}
+
