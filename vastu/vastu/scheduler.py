@@ -5,6 +5,8 @@ from frappe.utils.background_jobs import enqueue
 from datetime import *
 import calendar
 from hrms.hr.doctype.shift_type.shift_type import *
+import pytz
+from pytz import timezone
 
 
 @frappe.whitelist()
@@ -121,13 +123,13 @@ def allocate_maternity_leave():
 
 @frappe.whitelist()
 def scheduler_for_normal_shift():
-	today = datetime.today()
+	get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
+	todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
 	doc = frappe.get_doc('Shift Type',{'name':'Normal'})
-	doc.last_sync_of_checkin = today
-	frappe.db.set_value('Shift Type',{'name':'Normal'}, 'last_sync_of_checkin',today)
-	doc.process_auto_attendance()
-	doc.reload()
+	doc.last_sync_of_checkin = todays_datetime
 	doc.save(ignore_permissions=True)
+	frappe.db.set_value('Shift Type',{'name':'Normal'}, 'last_sync_of_checkin',todays_datetime)
 	frappe.db.commit()
+	doc.process_auto_attendance()
 	doc.reload()
     
