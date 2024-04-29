@@ -225,6 +225,10 @@ def employees_checkin(data=None):
         for d in data.values():
             if d == emp_id:
                 emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+                
+                shift = frappe.db.get_value('Employee', {'user_id':str(user)},'default_shift')
+
+                print('11111111111111111', shift)
 
                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
 
@@ -252,8 +256,12 @@ def employees_checkin(data=None):
                         employee_checkin.employee = emp_id
                         employee_checkin.time = data['Punch Time']
                         employee_checkin.log_type = data['Punch Type']
+                        employee_checkin.shift = str(shift)
                         employee_checkin.save(ignore_permissions=True)
                         if employee_checkin.name != 'None':
+                            get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
+                            get_doc.fetch_shift()
+                            get_doc.reload()
                             return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
                         else:
                             pass    
@@ -262,8 +270,12 @@ def employees_checkin(data=None):
                     employee_checkout.employee = emp_id
                     employee_checkout.time = data['Punch Time']
                     employee_checkout.log_type = 'OUT'
+                    employee_checkout.shift = str(shift)
                     employee_checkout.save(ignore_permissions=True)
                     if employee_checkout.name != 'None':
+                        get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
+                        get_doc.fetch_shift()
+                        get_doc.reload()
                         return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
                     else:
                         pass
