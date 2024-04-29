@@ -15,6 +15,9 @@
   "phone_number",
   "actual_joining_date",
   "branch",
+  "branch_hr_manager",
+  "branch_hr_manager_name",
+  "company_email",
   "section_break_acrkt",
   "amended_from"
  ],
@@ -79,12 +82,31 @@
    "in_list_view": 1,
    "label": "Phone Number",
    "reqd": 1
+  },
+  {
+   "fieldname": "branch_hr_manager",
+   "fieldtype": "Data",
+   "label": "Branch HR Manager",
+   "read_only": 1
+  },
+  {
+   "fieldname": "branch_hr_manager_name",
+   "fieldtype": "Data",
+   "label": "Branch HR Manager Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "company_email",
+   "fieldtype": "Link",
+   "label": " Company Email",
+   "options": "User",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-11 19:45:55.959595",
+ "modified": "2024-04-29 12:46:26.338689",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",

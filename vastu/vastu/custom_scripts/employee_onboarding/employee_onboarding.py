@@ -1,5 +1,15 @@
+from warnings import filters
 import frappe
 from frappe.model.mapper import get_mapped_doc
+
+def validate(doc,method):
+	jonig_date_conf_lis= frappe.get_all("Employee Joining Date Confirmation",filters={'job_applicant' :doc.job_applicant})
+	for i in jonig_date_conf_lis:
+		jonig_date_conf_doc=frappe.get_doc("Employee Joining Date Confirmation" , i.name)
+		doc.branch =jonig_date_conf_doc.branch
+		doc.custom_branch_hr_manager =jonig_date_conf_doc.branch_hr_manager
+
+
 @frappe.whitelist()
 def get_actual_joinig_date(job_applicant):
 	if job_applicant:
