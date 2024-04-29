@@ -218,7 +218,6 @@ def employees_checkin(data=None):
     try:
         get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
         todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
-        print(')))))))))))))))', todays_datetime)
         user = frappe.session.user
         data = json.loads(frappe.request.data)
         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
@@ -250,13 +249,18 @@ def employees_checkin(data=None):
                 else:
                     employee_checkin = frappe.new_doc("Employee Checkin")
                     employee_checkin.employee = emp_id
-                    employee_checkin.time = todays_datetime
-                    employee_checkin.log_type = 'IN'
-                    employee_checkin.save(ignore_permissions=True)
-                    if employee_checkin.name != 'None':
-                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
+                    employee_checkin.time = data['Punch Time']
+                    if data['Punch Type'] == 'IN' or data['Punch Type'] == 'OUT':
+                        employee_checkin.log_type = data['Punch Type']
+                        employee_checkin.save(ignore_permissions=True)
+                        if employee_checkin.name != 'None':
+                            return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
+                        else:
+                            pass
                     else:
-                        pass
+                        return {"error":"Punch Type is not correct"}
+
+                    
             else:
                 return {"error":"User is not matching with employee company ID"}
     except Exception as e:
@@ -294,20 +298,15 @@ def employees_checkout(data=None):
                     'Authorization': keys
                 }
 
-                get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'OUT' and date(time) = CURRENT_DATE() """.format(emp_id))
-
-                if get_employee_checkin:
-                    return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkout is already marked"}}
+                employee_checkout = frappe.new_doc("Employee Checkin")
+                employee_checkout.employee = emp_id
+                employee_checkout.time = todays_datetime
+                employee_checkout.log_type = 'OUT'
+                employee_checkout.save(ignore_permissions=True)
+                if employee_checkout.name != 'None':
+                    return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
                 else:
-                    employee_checkout = frappe.new_doc("Employee Checkin")
-                    employee_checkout.employee = emp_id
-                    employee_checkout.time = todays_datetime
-                    employee_checkout.log_type = 'OUT'
-                    employee_checkout.save(ignore_permissions=True)
-                    if employee_checkout.name != 'None':
-                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
-                    else:
-                        pass
+                    pass
             else:
                 return {"error":"User is not matching with employee company ID"}
     except Exception as e:
