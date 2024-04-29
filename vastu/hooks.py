@@ -112,6 +112,7 @@ app_license = "MIT"
 override_doctype_class = {
 	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
 }
+     
 
 # Document Events
 # ---------------
@@ -224,6 +225,7 @@ doc_events = {
     "Employee": {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
+    	"before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
     },
 
     "Job Offer": {
@@ -400,5 +402,5 @@ scheduler_events = {
 override_whitelisted_methods = {
     # "frappe.desk.doctype.event.event.get_events": "al_ansari.event.get_events"
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
-}
+}    
 
