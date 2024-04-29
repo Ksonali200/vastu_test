@@ -1051,9 +1051,9 @@
   "enabled": 1,
   "event": "Submit",
   "is_standard": 0,
-  "message": "<p>Dear Sir/Ma'am,</p>\n\n<p>Inform you to Joining Date Confirmation Updated , kindly create the Employee OnBording of {{doc.applicant_name}}.<p>\n\n<p>Thank You.<p>",
+  "message": "<p>Dear {{doc.branch_hr_manager_name}}</p>\n\n<p>Inform you to Joining Date Confirmation Updated , kindly create the Employee OnBording of {{doc.applicant_name}}.<p>\n\n<p>Thank You.<p>",
   "method": null,
-  "modified": "2024-04-25 18:21:47.650591",
+  "modified": "2024-04-29 12:54:04.476789",
   "module": null,
   "name": "Notification : Joining Date Confirmation Updated",
   "print_format": null,
@@ -1066,8 +1066,8 @@
     "parent": "Notification : Joining Date Confirmation Updated",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": null,
-    "receiver_by_role": "HR Manager"
+    "receiver_by_document_field": "company_email",
+    "receiver_by_role": ""
    }
   ],
   "send_system_notification": 1,
