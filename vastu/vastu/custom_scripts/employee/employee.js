@@ -71,7 +71,7 @@ frappe.ui.form.on("Employee",{
 					frm.doc.state = r.message.state;
 					frm.doc.bank_name = r.message.bank_name;
 					frm.doc.bank_ac_no = r.message.bank_account_number;
-					frm.doc.ifsc_code = r.message.ifsc_code;
+					frm.doc.ifsc_code = r.message.bank_ifsc_code;
 					frm.doc.marital_status = r.message.marital_status;
 					frm.doc.marriage_date = r.message.date_of_marriage;
 
