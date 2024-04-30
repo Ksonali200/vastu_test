@@ -3,6 +3,42 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2024-04-24 11:24:26.234197",
+  "name": "Approved by L1",
+  "style": "",
+  "workflow_state_name": "Approved by L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-24 11:25:16.115170",
+  "name": "Rejected by L1",
+  "style": "",
+  "workflow_state_name": "Rejected by L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-24 11:25:27.099129",
+  "name": "Approved by L2",
+  "style": "",
+  "workflow_state_name": "Approved by L2"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-04-24 11:25:38.531243",
+  "name": "Approved by HR",
+  "style": "",
+  "workflow_state_name": "Approved by HR"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-04-10 15:42:45.934590",
   "name": "Retain",
   "style": "",
