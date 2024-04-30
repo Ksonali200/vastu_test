@@ -228,8 +228,6 @@ def employees_checkin(data=None):
                 
                 shift = frappe.db.get_value('Employee', {'user_id':str(user)},'default_shift')
 
-                print('11111111111111111', shift)
-
                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
 
                 api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')

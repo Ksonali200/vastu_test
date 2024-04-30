@@ -141,6 +141,27 @@ def allocate_paternity_leave():
 			leave_allocation.submit()
 
 
+@frappe.whitelist()
+def allocate_general_leave_policy():
+	get_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Active' and confirmation_status = 'Confirmed' """, as_dict=1)
+	for row in get_emp:
+		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Privilege Leave for Confirmed Employees','docstatus':1}, 'name')
+		if check_leave_allocation:
+			pass
+		else:
+			get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Privilege Leave for Confirmed Employees'}, 'max_leaves_allowed')
+			leave_allocation = frappe.new_doc('Leave Allocation')
+			leave_allocation.employee = row.get('name')
+			leave_allocation.from_date = todays_date
+			leave_allocation.to_date = datetime(2099, 12, 31).date()
+			leave_allocation.leave_type = 'Privilege Leave for Confirmed Employees'
+			leave_allocation.new_leaves_allocated = get_leaves
+			leave_allocation.save()
+			leave_allocation.submit()
+
+
+
+
 
 @frappe.whitelist()
 def scheduler_for_normal_shift():
