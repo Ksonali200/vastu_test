@@ -45,21 +45,21 @@ def on_update(doc,method=None):
 	# return
 	try:
 		ignore_permissions= True
-
-		brach_user_permission_exists = frappe.db.exists(
-			"User Permission", {"allow": "Branch", "for_value": doc.branch, "user": doc.get('user_id')})
-		if not brach_user_permission_exists:
-			doc = frappe.get_doc(
-				dict(
-					doctype="User Permission",
-					user=doc.get('user_id'),
-					allow="Branch",
-					for_value=doc.branch,
-					is_default=0,
-					applicable_for=None,
-					apply_to_all_doctypes=1,
-					hide_descendants=0,
-				)).insert(ignore_permissions=ignore_permissions)
+		if doc.get('branch') and doc.get('user_id'):
+			brach_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Branch", "for_value": doc.branch, "user": doc.get('user_id')})
+			if not brach_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=doc.get('user_id'),
+						allow="Branch",
+						for_value=doc.branch,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
 
 		if doc.get('hr_manager'):
 			employee_user_permission_exists = frappe.db.exists(
