@@ -142,7 +142,8 @@ def allocate_paternity_leave():
 
 
 @frappe.whitelist()
-def allocate_general_leave_policy():
+def allocate_privilege_leave():
+	#allocate privilege leave to the employees who became permanent today
 	get_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Active' and confirmation_status = 'Confirmed' """, as_dict=1)
 	todays_date = date.today()
 	for row in get_emp:
