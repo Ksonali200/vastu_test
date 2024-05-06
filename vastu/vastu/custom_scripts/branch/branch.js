@@ -1,5 +1,5 @@
 frappe.ui.form.on('Branch', 'city' ,function(frm,  cdt, cdn){
-    alert("ok")
+    
 	frappe.call({
 		// doc : frm.doc,
         method: "vastu.vastu.custom_scripts.branch.branch.fetch_entity_manager",

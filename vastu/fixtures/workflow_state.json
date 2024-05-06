@@ -223,5 +223,32 @@
   "name": "Send For Pre joining approver",
   "style": "",
   "workflow_state_name": "Send For Pre joining approver"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-05-06 16:27:37.297159",
+  "name": "Pending with HR Manager",
+  "style": "",
+  "workflow_state_name": "Pending with HR Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-05-06 16:28:52.184197",
+  "name": "Rejected with HR Manager",
+  "style": "",
+  "workflow_state_name": "Rejected with HR Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-05-06 17:18:46.764702",
+  "name": "Accepted",
+  "style": "",
+  "workflow_state_name": "Accepted"
  }
 ]
