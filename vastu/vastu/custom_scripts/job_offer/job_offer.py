@@ -59,3 +59,17 @@ def create_user(doc):
 			return user_doc
 	except Exception as e:
 		frappe.log_error(e)
+
+
+
+@frappe.whitelist()
+def salary_calculator(custom_ctc_per_annum, custom_state):
+	print('*************************', custom_ctc_per_annum, custom_state)
+	salary_calculator_dict = {}
+	if custom_state == 'Maharashtra':
+		custom_basic_per_annum = (int(custom_ctc_per_annum))*(40/100) 
+		custom_basic = int(custom_basic_per_annum)/12
+		custom_hra_per_annum = (int(custom_ctc_per_annum))*(50/100)
+		custom_hra = int(custom_hra_per_annum)/12
+		salary_calculator_dict.update({'custom_basic_per_annum':custom_basic_per_annum, 'custom_basic':custom_basic, 'custom_hra_per_annum':custom_hra_per_annum, 'custom_hra':custom_hra})
+	return salary_calculator_dict
