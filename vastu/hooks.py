@@ -257,7 +257,7 @@ doctype_js = {
 	"Employee Onboarding" : "vastu/custom_scripts/employee_onboarding/employee_onboarding.js",
     "Employee Separation" : "vastu/custom_scripts/employee_separation/employee_separation.js",
     "Exit Interview" : "vastu/custom_scripts/exit_interview/exit_interview.js",
-
+    "Job Offer":"vastu/custom_scripts/job_offer/job_offer.js",
     "Branch" : "vastu/custom_scripts/branch/branch.js",
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
 }
