@@ -244,9 +244,15 @@ doc_events = {
      "Exit Interview": {
         "on_submit" :["vastu.vastu.custom_scripts.exit_interview.exit_interview.on_submit"],
     },
+    
      "Branch": {
         "validate" :["vastu.vastu.custom_scripts.branch.branch.validate"],
     },
+    
+     "Job Requisition": {
+        "validate" :["vastu.vastu.custom_scripts.job_requisition.job_requisition.validate"],
+    },
+
 }
 
 # include js in doctype views
@@ -332,7 +338,7 @@ fixtures = [
                     'Employee Termination',
                     'Employee Termination',
                     'Employee Performance Improvement Plan',
-                    'Job Offer',
+                    'Job Offer',    
                     'Employee Pre Joining',
                     'Job Offer',
                     'Employee Resignation',
@@ -340,7 +346,7 @@ fixtures = [
                     'Employee Record Update',
                     'Task',
                     'Employee Joining Date Confirmation',
-                  
+                    'Job Requisition',
                     ],
                 ]                      
             }
