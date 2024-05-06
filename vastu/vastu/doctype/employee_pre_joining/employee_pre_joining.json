@@ -641,8 +641,7 @@
   },
   {
    "fieldname": "section_break_hlbn7",
-   "fieldtype": "Section Break",
-   "hidden": 1
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "section_break_ymk3u",
@@ -681,21 +680,18 @@
   {
    "fieldname": "job_requisition",
    "fieldtype": "Data",
-   "label": "Job Requisition",
-   "read_only": 1
+   "label": "Job Requisition"
   },
   {
    "fieldname": "requested_by_email",
    "fieldtype": "Data",
    "label": "Requested By Email",
-   "options": "Email",
-   "read_only": 1
+   "options": "Email"
   },
   {
    "fieldname": "requested_by_name",
    "fieldtype": "Data",
-   "label": "Requested by Name",
-   "read_only": 1
+   "label": "Requested by Name"
   },
   {
    "fieldname": "section_break_js8qf",
@@ -713,7 +709,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-25 23:16:01.558881",
+ "modified": "2024-05-06 13:09:23.514889",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

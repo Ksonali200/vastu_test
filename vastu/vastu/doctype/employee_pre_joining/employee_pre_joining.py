@@ -49,17 +49,14 @@ class EmployeePreJoining(Document):
 
 	def fetch_job_requisition(self):
 		job_ofr_list=frappe.get_all("Job Offer",filters={'applicant_email': self.personal_email_id})	
-		print(".....job_ofr_list......",job_ofr_list)
 		for i in job_ofr_list:
 			job_ofr_doc=frappe.get_doc("Job Offer" ,i.name)
-			print(".....job_ofr_doc......",job_ofr_doc)
 
 			job_req_doc=frappe.get_doc("Job Requisition" ,job_ofr_doc.job_requisition)
-			print(".....job_req_doc......",job_req_doc)
 
 			self.job_requisition = job_req_doc.name
 			self.requested_by_name = job_req_doc.requested_by_name
-			self.requested_by_email = frappe.get_value("Employee", job_req_doc.requested_by, "personal_email")
+			self.requested_by_email = frappe.get_value("Employee", job_req_doc.requested_by, "company_email")
 
 		
     
