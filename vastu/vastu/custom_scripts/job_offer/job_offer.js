@@ -22,7 +22,6 @@ frappe.ui.form.on("Job Offer",{
 
 
 function salary_calculator(frm){
-	console.log(')))))))))))))))))))))))))))')
 	frappe.call({
         method: "vastu.vastu.custom_scripts.job_offer.job_offer.salary_calculator",
         args: 
@@ -33,11 +32,25 @@ function salary_calculator(frm){
         {
             if(r.message)
             {
-            	console.log("r.message==>",r.message)
+            	console.log("r.message==>",r.message['custom_fixed_ctc_per_annum'], r.message['custom_fixed_ctc'])
             	frm.set_value('custom_basic_per_annum',r.message['custom_basic_per_annum'])
             	frm.set_value('custom_hra_per_annum',r.message['custom_hra_per_annum'])
             	frm.set_value('custom_basic',r.message['custom_basic'])
             	frm.set_value('custom_hra',r.message['custom_hra'])
+            	frm.set_value('custom_state_bonus_per_annum',r.message['custom_state_bonus_per_annum'])
+            	frm.set_value('custom_state_bonus',r.message['custom_state_bonus'])
+            	frm.set_value('custom_gratuity_per_annum',r.message['custom_gratuity_per_annum'])
+            	frm.set_value('custom_gratuity_',r.message['custom_gratuity'])
+            	frm.set_value('custom_other_allowance_fixed_pm_gross', r.message['custom_other_allowance_fixed_pm_gross'])
+            	frm.set_value('custom_esic_employer_per_annum',r.message['custom_esic_employer_per_annum'])
+            	frm.set_value('custom_esic_employer',r.message['custom_esic_employer'])
+            	frm.set_value('custom_pf_employer_per_annum',r.message['custom_pf_employer_per_annum'])
+            	frm.set_value('custom_pf_employer',r.message['custom_pf_employer'])
+            	frm.set_value('custom_fixed_ctc_per_annum',r.message['custom_fixed_ctc_per_annum'])
+            	frm.set_value('custom_fixed_ctc',r.message['custom_fixed_ctc'])
+            	frm.set_value('custom_total_ctc',r.message['custom_total_ctc'])
+            	frm.set_value('custom_total_ctc_per_annum',r.message['custom_total_ctc_per_annum'])
+       			
 			}
 		}
 	});
