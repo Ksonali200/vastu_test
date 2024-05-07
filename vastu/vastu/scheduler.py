@@ -85,7 +85,7 @@ def allocate_wellness_leaves():
 
 @frappe.whitelist()
 def allocate_maternity_leave():
-	get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status = 'Active' and confirmation_status = 'Confirmed' and gender = 'Female' and marital_status = 'Married' """,as_dict=1)
+	get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status = 'Active' and gender = 'Female' and marital_status = 'Married' """,as_dict=1)
 	get_female_emp_list = [item.name for item in get_female_emp]
 	todays_date = date.today() 
 
@@ -122,7 +122,7 @@ def allocate_maternity_leave():
 
 @frappe.whitelist()
 def allocate_paternity_leave():
-	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where confirmation_status = 'Confirmed' and gender = 'Male' and marital_status = 'Married' """,as_dict=1)
+	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' """,as_dict=1)
 	todays_date = date.today()
 
 	for row in get_male_emp:
