@@ -319,7 +319,7 @@
    "creation": "2024-05-06 15:59:01.998220",
    "default": null,
    "depends_on": null,
-   "description": null,
+   "description": "branch",
    "docstatus": 0,
    "dt": "Job Requisition",
    "fetch_from": null,
