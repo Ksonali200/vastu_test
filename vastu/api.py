@@ -106,64 +106,64 @@ def check_absent_employee(X_date=None):
 
 
 
-@frappe.whitelist(methods = ["POST"])
-def mark_attendance(data = None):
-    try:
-        user = frappe.session.user
+# @frappe.whitelist(methods = ["POST"])
+# def mark_attendance(data = None):
+#     try:
+#         user = frappe.session.user
         
-        data = json.loads(frappe.request.data)
+#         data = json.loads(frappe.request.data)
 
-        emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
+#         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
 
-        for d in data.values():
-            if d == emp_id:
-                emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+#         for d in data.values():
+#             if d == emp_id:
+#                 emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
 
-                api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
+#                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
 
-                api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
+#                 api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
 
-                site_url = frappe.utils.get_url()
+#                 site_url = frappe.utils.get_url()
 
-                url = f"{site_url}/api/method/vastu.api.mark_attendance"
+#                 url = f"{site_url}/api/method/vastu.api.mark_attendance"
 
-                keys = 'token {0}:{1}'.format(api_key,api_secret)
+#                 keys = 'token {0}:{1}'.format(api_key,api_secret)
                 
-                headers = {
-                    'contentType':'application/json',
-                    'charset': 'utf-8',
-                    'Authorization': keys
-                }
+#                 headers = {
+#                     'contentType':'application/json',
+#                     'charset': 'utf-8',
+#                     'Authorization': keys
+#                 }
                 
-                check_attendance = frappe.db.sql("""SELECT name from `tabAttendance` where employee = '{0}' and docstatus = 1 and attendance_date = CURRENT_DATE() """.format(emp_id), as_dict=1)
+#                 check_attendance = frappe.db.sql("""SELECT name from `tabAttendance` where employee = '{0}' and docstatus = 1 and attendance_date = CURRENT_DATE() """.format(emp_id), as_dict=1)
 
 
-                if check_attendance:
-                    data = {'Note':'Attendance is already marked.'}
-                    response = requests.post(url,json=data, headers=headers)
-                    if response.status_code == 200:
-                        return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is already marked"}}
-                    else:
-                        pass
-                else:
-                    attendance = frappe.new_doc("Attendance")
-                    attendance.employee = emp_id
-                    attendance.company = emp_company
-                    attendance.attendance_date = getdate(nowdate())
-                    attendance.status = 'Present'
-                    attendance.shift = 'Normal'
-                    attendance.save(ignore_permissions=True)
-                    frappe.db.commit()
-                    attendance.submit()
-                    if attendance.name != None:
-                        response = requests.post(url,json=data, headers=headers)
-                        return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is marked", "reference Id":attendance.name}}
-                    else:
-                        pass
-            else:
-                return {"error":"User is not matching with employee company ID"}
-    except Exception as e:
-        raise e
+#                 if check_attendance:
+#                     data = {'Note':'Attendance is already marked.'}
+#                     response = requests.post(url,json=data, headers=headers)
+#                     if response.status_code == 200:
+#                         return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is already marked"}}
+#                     else:
+#                         pass
+#                 else:
+#                     attendance = frappe.new_doc("Attendance")
+#                     attendance.employee = emp_id
+#                     attendance.company = emp_company
+#                     attendance.attendance_date = getdate(nowdate())
+#                     attendance.status = 'Present'
+#                     attendance.shift = 'Normal'
+#                     attendance.save(ignore_permissions=True)
+#                     frappe.db.commit()
+#                     attendance.submit()
+#                     if attendance.name != None:
+#                         response = requests.post(url,json=data, headers=headers)
+#                         return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is marked", "reference Id":attendance.name}}
+#                     else:
+#                         pass
+#             else:
+#                 return {"error":"User is not matching with employee company ID"}
+#     except Exception as e:
+#         raise e
 
 
     
@@ -225,6 +225,8 @@ def employees_checkin(data=None):
         for d in data.values():
             if d == emp_id:
                 emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+                
+                shift = frappe.db.get_value('Employee', {'user_id':str(user)},'default_shift')
 
                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
 
@@ -242,72 +244,87 @@ def employees_checkin(data=None):
                     'Authorization': keys
                 }
 
-                get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and date(time) = CURRENT_DATE() """.format(emp_id))
+                if data['Punch Type'] == 'IN':
+                    get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and date(time) = CURRENT_DATE() """.format(emp_id))
 
-                if get_employee_checkin:
-                    return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
-                else:
-                    employee_checkin = frappe.new_doc("Employee Checkin")
-                    employee_checkin.employee = emp_id
-                    employee_checkin.time = data['Punch Time']
-                    if data['Punch Type'] == 'IN' or data['Punch Type'] == 'OUT':
+                    if get_employee_checkin:
+                        return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
+                    else:
+                        employee_checkin = frappe.new_doc("Employee Checkin")
+                        employee_checkin.employee = emp_id
+                        employee_checkin.time = data['Punch Time']
                         employee_checkin.log_type = data['Punch Type']
+                        employee_checkin.shift = str(shift)
                         employee_checkin.save(ignore_permissions=True)
                         if employee_checkin.name != 'None':
+                            get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
+                            get_doc.fetch_shift()
+                            get_doc.reload()
                             return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
                         else:
-                            pass
+                            pass    
+                elif data['Punch Type'] == 'OUT':
+                    employee_checkout = frappe.new_doc("Employee Checkin")
+                    employee_checkout.employee = emp_id
+                    employee_checkout.time = data['Punch Time']
+                    employee_checkout.log_type = 'OUT'
+                    employee_checkout.shift = str(shift)
+                    employee_checkout.save(ignore_permissions=True)
+                    if employee_checkout.name != 'None':
+                        get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
+                        get_doc.fetch_shift()
+                        get_doc.reload()
+                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
                     else:
-                        return {"error":"Punch Type is not correct"}
-
-                    
-            else:
-                return {"error":"User is not matching with employee company ID"}
-    except Exception as e:
-        raise e
-
-
-
-@frappe.whitelist(methods = ["POST"])
-def employees_checkout(data=None):
-    try:
-        get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
-        todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
-        print(')))))))))))))))', todays_datetime)
-        user = frappe.session.user
-        data = json.loads(frappe.request.data)
-        emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
-
-        for d in data.values():
-            if d == emp_id:
-                emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
-
-                api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
-
-                api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
-
-                site_url = frappe.utils.get_url()
-
-                url = f"{site_url}/api/method/vastu.api.employees_checkin"
-
-                keys = 'token {0}:{1}'.format(api_key,api_secret)
-                
-                headers = {
-                    'contentType':'application/json',
-                    'charset': 'utf-8',
-                    'Authorization': keys
-                }
-
-                employee_checkout = frappe.new_doc("Employee Checkin")
-                employee_checkout.employee = emp_id
-                employee_checkout.time = todays_datetime
-                employee_checkout.log_type = 'OUT'
-                employee_checkout.save(ignore_permissions=True)
-                if employee_checkout.name != 'None':
-                    return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
+                        pass
                 else:
-                    pass
+                    return {"error":"Punch Type is not correct"}
             else:
                 return {"error":"User is not matching with employee company ID"}
     except Exception as e:
         raise e
+
+
+
+# @frappe.whitelist(methods = ["POST"])
+# def employees_checkout(data=None):
+#     try:
+#         get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
+#         todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+#         user = frappe.session.user
+#         data = json.loads(frappe.request.data)
+#         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
+
+#         for d in data.values():
+#             if d == emp_id:
+#                 emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
+
+#                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
+
+#                 api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
+
+#                 site_url = frappe.utils.get_url()
+
+#                 url = f"{site_url}/api/method/vastu.api.employees_checkin"
+
+#                 keys = 'token {0}:{1}'.format(api_key,api_secret)
+                
+#                 headers = {
+#                     'contentType':'application/json',
+#                     'charset': 'utf-8',
+#                     'Authorization': keys
+#                 }
+
+#                 employee_checkout = frappe.new_doc("Employee Checkin")
+#                 employee_checkout.employee = emp_id
+#                 employee_checkout.time = todays_datetime
+#                 employee_checkout.log_type = 'OUT'
+#                 employee_checkout.save(ignore_permissions=True)
+#                 if employee_checkout.name != 'None':
+#                     return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
+#                 else:
+#                     pass
+#             else:
+#                 return {"error":"User is not matching with employee company ID"}
+#     except Exception as e:
+#         raise e
