@@ -8,7 +8,7 @@ class EmployeeSurvey(Document):
 	@frappe.whitelist()
 	def fetch_employee_survey_details(self):
 		self.employee_survey_details = []
-		
+
 		survay_details=	[
 							'The interview process was smooth and well managed.',
 							'The Role Expectations were clearly explained by the interviewer.',
@@ -29,6 +29,10 @@ class EmployeeSurvey(Document):
 			self.append("employee_survey_details",{
 			'questiona': i,
 			})
+
+
+
+
 
 
 
