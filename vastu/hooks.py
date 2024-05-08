@@ -347,6 +347,7 @@ fixtures = [
                     'Task',
                     'Employee Joining Date Confirmation',
                     'Job Requisition',
+                    
                     ],
                 ]                      
             }

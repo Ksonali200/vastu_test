@@ -1,0 +1,512 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
+ "creation": "2024-05-08 14:43:36.770960",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "email_id",
+  "entity",
+  "column_break_frrdv",
+  "company_roll",
+  "business_vertical",
+  "candidates_details_section",
+  "first_name",
+  "gender",
+  "personal_email_id",
+  "highest_qualification",
+  "column_break_c5ooe",
+  "last_name",
+  "pan_number",
+  "attach_pan_card",
+  "column_break_xrmok",
+  "date_of_birth",
+  "aadhar_card_number",
+  "attach_aadhar_card",
+  "approval_for_undergraduate",
+  "approval_on_undergraduate_from_crocoo",
+  "type_of_hiring_section",
+  "type_of_hiring",
+  "column_break_5etrp",
+  "l1_manager",
+  "l1_manager_name",
+  "column_break_uf6yd",
+  "l2_manager",
+  "l2_manager_name",
+  "replacement_details_of_ex_employee",
+  "employee_code_of_ex_employee",
+  "column_break_n32nz",
+  "employee_name_of_ex_employee",
+  "nature_of_employment_section",
+  "nature_of_employment",
+  "experience_information_section",
+  "total_experience_years",
+  "housing_finance_experience_years",
+  "proposed_ctc",
+  "appointment_letter",
+  "salary_slip_1",
+  "column_break_ygcni",
+  "current_organization",
+  "department",
+  "current_ctc",
+  "salary_slip_2",
+  "column_break_whxl7",
+  "tenure_in_current_organization",
+  "hike",
+  "increment_letter",
+  "salary_slip_3",
+  "interview_information_approvals_and_documents_section",
+  "interview_done_by",
+  "hiring_approved_by__functional_state_head",
+  "hiring_approval_document_from_function_state_head",
+  "column_break_6jmoe",
+  "tentative_date_of_joining",
+  "resume_cv",
+  "column_break_cewq9",
+  "departments",
+  "designation",
+  "location_information_section",
+  "branch_cost_center",
+  "column_break_9tbeq",
+  "region_zone",
+  "column_break_ogrzx",
+  "state",
+  "spoke_location_section",
+  "spoke",
+  "naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Email Id",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "entity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Entity",
+   "options": "\nVastu Housing Finance Corporation Limited\nVastu Finserve India Private Limited",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company_roll",
+   "fieldtype": "Select",
+   "label": "Company Roll",
+   "options": "\nOn Roll\nOff Roll",
+   "reqd": 1
+  },
+  {
+   "fieldname": "business_vertical",
+   "fieldtype": "Select",
+   "label": "Business Vertical",
+   "options": "\nAPF\nBuilder\nCo-Lending\nHousing\nLAP\nMicro - MSME\nMicrohousing\nMSME\nBusiness Instalment Loans\nCommercial\nUsed Car Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "personal_email_id",
+   "fieldtype": "Data",
+   "label": "Personal Email Id",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "\nMale\nFemale\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date of Birth ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "aadhar_card_number",
+   "fieldtype": "Data",
+   "label": "Aadhar Card Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attach_aadhar_card",
+   "fieldtype": "Attach Image",
+   "label": "Attach AADHAR Card ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pan_number",
+   "fieldtype": "Data",
+   "label": "PAN Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attach_pan_card",
+   "fieldtype": "Attach",
+   "label": "Attach PAN Card",
+   "reqd": 1
+  },
+  {
+   "fieldname": "highest_qualification",
+   "fieldtype": "Select",
+   "label": "Highest Qualification",
+   "options": "\nUndergraduate\nGraduate\nMasters/Professional/P.H.D",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_for_undergraduate",
+   "fieldtype": "Section Break",
+   "label": "Approval for Undergraduate"
+  },
+  {
+   "fieldname": "approval_on_undergraduate_from_crocoo",
+   "fieldtype": "Attach",
+   "label": "Approval on Undergraduate from CRO/COO",
+   "reqd": 1
+  },
+  {
+   "fieldname": "type_of_hiring",
+   "fieldtype": "Select",
+   "label": "Type of Hiring",
+   "options": "\nFresh\nReplacement"
+  },
+  {
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "L1 Manager",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "L1 Manager Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "L2 Manager",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "l2_manager.full_name",
+   "fetch_if_empty": 1,
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "L2 Manager Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "replacement_details_of_ex_employee",
+   "fieldtype": "Section Break",
+   "label": "Replacement Details of Ex-employee"
+  },
+  {
+   "fieldname": "employee_code_of_ex_employee",
+   "fieldtype": "Link",
+   "label": "Employee Code of Ex-Employee",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee_code_of_ex_employee.full_name",
+   "fetch_if_empty": 1,
+   "fieldname": "employee_name_of_ex_employee",
+   "fieldtype": "Data",
+   "label": "Employee Name of Ex-Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nature_of_employment",
+   "fieldtype": "Select",
+   "label": "Nature of Employment",
+   "options": "\nFresher\nExperienced",
+   "reqd": 1
+  },
+  {
+   "fieldname": "candidates_details_section",
+   "fieldtype": "Section Break",
+   "label": "Candidates Details"
+  },
+  {
+   "fieldname": "column_break_frrdv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "type_of_hiring_section",
+   "fieldtype": "Section Break",
+   "label": "Type of Hiring"
+  },
+  {
+   "fieldname": "nature_of_employment_section",
+   "fieldtype": "Section Break",
+   "label": "Nature of Employment"
+  },
+  {
+   "fieldname": "column_break_c5ooe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_xrmok",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_5etrp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_uf6yd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_n32nz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "experience_information_section",
+   "fieldtype": "Section Break",
+   "label": "Experience Information"
+  },
+  {
+   "fieldname": "total_experience_years",
+   "fieldtype": "Data",
+   "label": "Total Experience (Years)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "housing_finance_experience_years",
+   "fieldtype": "Data",
+   "label": "Housing Finance Experience (Years)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "current_organization",
+   "fieldtype": "Data",
+   "label": "Current Organization",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tenure_in_current_organization",
+   "fieldtype": "Data",
+   "label": "Tenure in Current Organization"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "reqd": 1
+  },
+  {
+   "fieldname": "current_ctc",
+   "fieldtype": "Data",
+   "label": "Current CTC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "increment_letter",
+   "fieldtype": "Attach",
+   "label": "Increment letter"
+  },
+  {
+   "fieldname": "hike",
+   "fieldtype": "Data",
+   "label": "%Hike",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proposed_ctc",
+   "fieldtype": "Data",
+   "label": "Proposed CTC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "appointment_letter",
+   "fieldtype": "Attach",
+   "label": "Appointment letter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "salary_slip_1",
+   "fieldtype": "Attach",
+   "label": "Salary Slip - 1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "salary_slip_2",
+   "fieldtype": "Attach",
+   "label": "Salary Slip  - 2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "salary_slip_3",
+   "fieldtype": "Attach",
+   "label": "Salary Slip  - 3",
+   "reqd": 1
+  },
+  {
+   "fieldname": "interview_information_approvals_and_documents_section",
+   "fieldtype": "Section Break",
+   "label": "Interview Information, Approvals and Documents"
+  },
+  {
+   "fieldname": "interview_done_by",
+   "fieldtype": "Data",
+   "label": "Interview Done by",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hiring_approved_by__functional_state_head",
+   "fieldtype": "Data",
+   "label": "Hiring Approved By (Functional/State Head)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "hiring_approval_document_from_function_state_head",
+   "fieldtype": "Attach",
+   "label": "Hiring Approval document from Function/State Head",
+   "reqd": 1
+  },
+  {
+   "fieldname": "resume_cv",
+   "fieldtype": "Attach",
+   "label": "Resume/CV",
+   "reqd": 1
+  },
+  {
+   "fieldname": "departments",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "reqd": 1
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tentative_date_of_joining",
+   "fieldtype": "Date",
+   "label": "Tentative Date of Joining",
+   "reqd": 1
+  },
+  {
+   "fieldname": "location_information_section",
+   "fieldtype": "Section Break",
+   "label": "Location Information"
+  },
+  {
+   "fetch_from": "branch_cost_center.state",
+   "fieldname": "state",
+   "fieldtype": "Link",
+   "label": "State",
+   "options": "State",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "branch_cost_center.zone",
+   "fieldname": "region_zone",
+   "fieldtype": "Data",
+   "label": "Region/Zone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "branch_cost_center",
+   "fieldtype": "Link",
+   "label": "Branch/Cost Center",
+   "options": "Branch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "spoke_location_section",
+   "fieldtype": "Section Break",
+   "label": "SPOKE Location"
+  },
+  {
+   "fieldname": "spoke",
+   "fieldtype": "Data",
+   "label": "Spoke",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ygcni",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_whxl7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_6jmoe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_cewq9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_9tbeq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_ogrzx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Naming Series",
+   "options": "HF/.YYYY./.MM./.#####",
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-05-08 16:06:19.252836",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Hiring Form",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
