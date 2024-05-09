@@ -103,12 +103,13 @@
    "fetch_from": "employee.company",
    "fieldname": "company",
    "fieldtype": "Data",
-   "label": "Company"
+   "label": "Company",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-05-08 18:22:07.757318",
+ "modified": "2024-05-09 09:17:28.040981",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Warning",

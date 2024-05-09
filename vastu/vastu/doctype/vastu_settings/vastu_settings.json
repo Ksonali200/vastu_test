@@ -78,6 +78,7 @@
   {
    "fieldname": "date",
    "fieldtype": "Date",
+   "hidden": 1,
    "label": "Date"
   },
   {
@@ -87,6 +88,7 @@
   {
    "fieldname": "send_mail",
    "fieldtype": "Button",
+   "hidden": 1,
    "label": "Send Mail",
    "options": "send_mail"
   },
@@ -110,7 +112,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-04-17 09:55:31.562523",
+ "modified": "2024-05-09 12:19:24.498272",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
