@@ -152,6 +152,4 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 	
 	salary_calculator_dict.update({'custom_basic_per_annum':custom_basic_per_annum, 'custom_basic':custom_basic, 'custom_hra_per_annum':custom_hra_per_annum, 'custom_hra':custom_hra, 'custom_state_bonus_per_annum':custom_state_bonus_per_annum,'custom_state_bonus':custom_state_bonus,'custom_gratuity_per_annum':custom_gratuity_per_annum, 'custom_gratuity':custom_gratuity, 'custom_pf_employer':custom_pf_employer,'custom_pf_employer_per_annum':custom_pf_employer_per_annum, 'custom_esic_employer_per_annum':custom_esic_employer_per_annum, 'custom_esic_employer':custom_esic_employer,'custom_other_allowance_fixed_pm_gross':custom_other_allowance_fixed_pm_gross,'custom_fixed_ctc':custom_fixed_ctc, 'custom_fixed_ctc_per_annum':custom_fixed_ctc_per_annum, 'custom_total_ctc':custom_total_ctc, 'custom_total_ctc_per_annum':custom_total_ctc_per_annum,'custom_lunch_allow_per_annum':get_doc.custom_lunch_allow_per_annum})
 
-	print('ssssssssssssssssss', salary_calculator_dict)
-
 	return salary_calculator_dict

@@ -182,15 +182,12 @@ def scheduler_for_normal_shift():
 
 @frappe.whitelist()
 def schedular_of_retired_employees():
-	print('11111111111111111')
 	todays_datetime = datetime.now()
 	print(todays_datetime.year)
 	get_emp = frappe.db.sql("""SELECT name, employee_name, date_of_birth from `tabEmployee` """, as_dict =1)
 	print(get_emp)
 
 	get_days = frappe.get_doc('Vastu Settings')
-
-	print('gggggggggggggg', get_days.retirement_notification_in_days)
 
 	hr_user = frappe.db.sql("""SELECT parent from `tabHas Role` where role in ('HR User','HR Manager') and parenttype = 'User' """, as_dict =1)
 	hr_user_list = [item.parent for item in hr_user]
