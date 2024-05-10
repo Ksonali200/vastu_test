@@ -177,3 +177,35 @@ def scheduler_for_normal_shift():
 	doc.process_auto_attendance()
 	doc.reload()
     
+
+
+
+@frappe.whitelist()
+def schedular_of_retired_employees():
+	print('11111111111111111')
+	todays_datetime = datetime.now()
+	print(todays_datetime.year)
+	get_emp = frappe.db.sql("""SELECT name, employee_name, date_of_birth from `tabEmployee` """, as_dict =1)
+	print(get_emp)
+
+	get_days = frappe.get_doc('Vastu Settings')
+
+	print('gggggggggggggg', get_days.retirement_notification_in_days)
+
+	hr_user = frappe.db.sql("""SELECT parent from `tabHas Role` where role in ('HR User','HR Manager') and parenttype = 'User' """, as_dict =1)
+	hr_user_list = [item.parent for item in hr_user]
+
+	for row in get_emp:
+		end_date = row.get('date_of_birth') + timedelta(get_days.retirement_notification_in_days)
+		start_date = todays_datetime.date()
+		difference  = start_date - end_date
+		difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+		print(row.get('employee_name'),difference, difference_in_years)
+
+		subject = 'Employee Retirement Notification'
+
+		message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
+
+		if difference_in_years == 60:
+			for i in hr_user_list:
+				frappe.sendmail(recipients = i ,sender = None,subject = subject,message =message)

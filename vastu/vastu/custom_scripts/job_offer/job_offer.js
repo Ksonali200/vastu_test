@@ -26,7 +26,7 @@ function salary_calculator(frm){
         method: "vastu.vastu.custom_scripts.job_offer.job_offer.salary_calculator",
         args: 
         {
-        	custom_ctc_per_annum:frm.doc.custom_ctc_per_annum, 'custom_state':frm.doc.custom_state
+        	custom_ctc_per_annum:frm.doc.custom_ctc_per_annum, 'custom_state':frm.doc.custom_state,'name':frm.doc.name
         },
         callback: function(r) 
         {
@@ -50,6 +50,8 @@ function salary_calculator(frm){
             	frm.set_value('custom_fixed_ctc',r.message['custom_fixed_ctc'])
             	frm.set_value('custom_total_ctc',r.message['custom_total_ctc'])
             	frm.set_value('custom_total_ctc_per_annum',r.message['custom_total_ctc_per_annum'])
+            	frm.set_value('custom_lunch_allow_per_annum',r.message['custom_lunch_allow_per_annum'])
+            	
        			
 			}
 		}
