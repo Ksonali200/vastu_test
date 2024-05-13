@@ -60,7 +60,7 @@ function salary_calculator(frm){
         {
             if(r.message)
             {
-            	console.log("r.message==>",r.message['custom_fixed_ctc_per_annum'], r.message['custom_fixed_ctc'])
+            	console.log("r.message==>",r.message['custom_lta_per_annum'], r.message['custom_lta'])
             	frm.set_value('custom_basic_per_annum',r.message['custom_basic_per_annum'])
             	frm.set_value('custom_hra_per_annum',r.message['custom_hra_per_annum'])
             	frm.set_value('custom_basic',r.message['custom_basic'])
@@ -81,7 +81,9 @@ function salary_calculator(frm){
             	frm.set_value('custom_lunch_allow_per_annum',r.message['custom_lunch_allow_per_annum'])
             	frm.set_value('custom_other_allowance',r.message['custom_other_allowance'])
             	frm.set_value('custom_other_allowance_per_annum',r.message['custom_other_allowance_per_annum'])
-            	
+            	frm.set_value('custom_lta_per_annum',r.message['custom_lta_per_annum'])
+            	frm.set_value('custom_lta',r.message['custom_lta'])
+
             	
        			
 			}
