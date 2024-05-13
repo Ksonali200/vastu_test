@@ -217,3 +217,17 @@ def sending_notification_of_employee_survey():
 	#this method sends notification to submit the form of employee survey to the new joinee.
 	todays_datetime = datetime.now()
 	print(todays_datetime.month)
+	prev_month = int(todays_datetime.month) - 1
+	print(prev_month)
+	get_emp = frappe.db.sql("""SELECT name,company_email, employee_name from `tabEmployee` where month(date_of_joining) = {0}""".format(prev_month), as_dict=1)
+
+	for row in get_emp:
+		subject = 'Employee survey notification'
+
+		message = '''<p>Please fill up the employee survey form.</p>'''
+
+		frappe.sendmail(recipients = row.get('company_email') ,sender = None,subject = subject,message =message)
+
+
+
+
