@@ -183,9 +183,9 @@ def scheduler_for_normal_shift():
 @frappe.whitelist()
 def schedular_of_retired_employees():
 	todays_datetime = datetime.now()
-	print(todays_datetime.year)
+	
 	get_emp = frappe.db.sql("""SELECT name, employee_name, date_of_birth from `tabEmployee` """, as_dict =1)
-	print(get_emp)
+	
 
 	get_days = frappe.get_doc('Vastu Settings')
 
@@ -193,7 +193,11 @@ def schedular_of_retired_employees():
 	hr_user_list = [item.parent for item in hr_user]
 
 	for row in get_emp:
-		end_date = row.get('date_of_birth') + timedelta(get_days.retirement_notification_in_days)
+		if get_days.retirement_notification_in_days != None:
+			end_date = row.get('date_of_birth') + timedelta(get_days.retirement_notification_in_days)
+		else:
+			end_date = row.get('date_of_birth') + timedelta(60)
+		
 		start_date = todays_datetime.date()
 		difference  = start_date - end_date
 		difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
@@ -206,3 +210,10 @@ def schedular_of_retired_employees():
 		if difference_in_years == 60:
 			for i in hr_user_list:
 				frappe.sendmail(recipients = i ,sender = None,subject = subject,message =message)
+
+
+
+def sending_notification_of_employee_survey():
+	#this method sends notification to submit the form of employee survey to the new joinee.
+	todays_datetime = datetime.now()
+	print(todays_datetime.month)
