@@ -99,12 +99,12 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 	custom_lta_per_annum = 0
 
 	salary_calculator_dict = {}
-	custom_basic_per_annum = (int(custom_ctc_per_annum))*(40/100) 
-	custom_basic = int(custom_basic_per_annum)/12
-	custom_hra_per_annum = (int(custom_ctc_per_annum))*(50/100)
+	custom_basic_per_annum = round((int(custom_ctc_per_annum))*(40/100),0)
+	custom_basic = round(int(custom_basic_per_annum)/12,0)
+	custom_hra_per_annum = round((int(custom_basic_per_annum))*(50/100),0)
 	custom_hra = int(custom_hra_per_annum)/12
 	custom_gratuity_per_annum = int(custom_basic_per_annum)*(4.81/100)
-	custom_gratuity = int(custom_gratuity_per_annum)/12
+	custom_gratuity = round(int(custom_gratuity_per_annum)/12, 0)
 
 
 
@@ -128,6 +128,7 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 
 
 	if int(int(custom_fixed_ctc) - int(custom_hra)) <15000:
+		print('1111111111111111111')
 		custom_pf_employer = int(int(custom_fixed_ctc) - int(custom_hra))*(12/100)
 		custom_pf_employer_per_annum = int(custom_pf_employer) * 12
 	else:
@@ -147,11 +148,11 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 	
 
 
-	custom_fixed_ctc_per_annum = int(custom_ctc_per_annum)-int(custom_basic)- int(custom_hra) - int(get_doc.custom_lunch_allow) - int(custom_gratuity) - int(custom_esic_employer) - int(custom_lta)
+	custom_fixed_ctc_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic)- int(custom_hra) - int(get_doc.custom_lunch_allow) - int(custom_gratuity) - int(custom_esic_employer) - int(custom_lta), 0)
 
 	custom_fixed_ctc = round(int(custom_fixed_ctc_per_annum)/12,0)
 
-	custom_other_allowance_per_annum = int(custom_ctc_per_annum)-int(custom_basic_per_annum)- int(custom_hra_per_annum) - int(get_doc.custom_lunch_allow_per_annum) - int(custom_pf_employer_per_annum)-int(custom_gratuity_per_annum) - int(custom_esic_employer_per_annum) - int(custom_lta_per_annum)
+	custom_other_allowance_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic_per_annum)- int(custom_hra_per_annum) - int(get_doc.custom_lunch_allow_per_annum) - int(custom_pf_employer_per_annum)-int(custom_gratuity_per_annum) - int(custom_esic_employer_per_annum) - int(custom_lta_per_annum), 0)
 	
 	custom_other_allowance = int(custom_other_allowance_per_annum)/12
 

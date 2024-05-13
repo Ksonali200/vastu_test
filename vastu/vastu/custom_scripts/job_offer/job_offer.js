@@ -17,6 +17,34 @@ frappe.ui.form.on("Job Offer",{
 				salary_calculator(frm)
 			}
 		}
+	},
+	custom_lunch_allow_per_annum:function(frm){
+		if(frm.doc.custom_state){
+			if(frm.doc.custom_ctc_per_annum){
+				salary_calculator(frm)
+			}
+		}
+	},
+	custom_lunch_allow:function(frm){
+		if(frm.doc.custom_state){
+			if(frm.doc.custom_ctc_per_annum){
+				salary_calculator(frm)
+			}
+		}
+	},
+	custom_pf_employer_per_annum:function(frm){
+		if(frm.doc.custom_state){
+			if(frm.doc.custom_ctc_per_annum){
+				salary_calculator(frm)
+			}
+		}
+	},
+	custom_pf_employer:function(frm){
+		if(frm.doc.custom_state){
+			if(frm.doc.custom_ctc_per_annum){
+				salary_calculator(frm)
+			}
+		}
 	}
 });
 
