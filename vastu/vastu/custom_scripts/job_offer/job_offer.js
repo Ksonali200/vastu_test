@@ -51,6 +51,9 @@ function salary_calculator(frm){
             	frm.set_value('custom_total_ctc',r.message['custom_total_ctc'])
             	frm.set_value('custom_total_ctc_per_annum',r.message['custom_total_ctc_per_annum'])
             	frm.set_value('custom_lunch_allow_per_annum',r.message['custom_lunch_allow_per_annum'])
+            	frm.set_value('custom_other_allowance',r.message['custom_other_allowance'])
+            	frm.set_value('custom_other_allowance_per_annum',r.message['custom_other_allowance_per_annum'])
+            	
             	
        			
 			}
