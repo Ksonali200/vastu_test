@@ -82,11 +82,9 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 		custom_lta_per_annum = int(50000)
 		custom_lta = int(50000/12)
 	elif int(custom_ctc_per_annum) >= int(custom_ctc_per_annum):
-		print('22222222222222222222222222222333')
 		custom_lta_per_annum = int(150000)
 		custom_lta = int(custom_lta_per_annum)/12
 	else:
-		print('*********************')
 		custom_lta_per_annum = 0
 		custom_lta = 0
 
@@ -122,7 +120,7 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 		custom_state_bonus_per_annum = (int(7000))*(8.33/100)
 		custom_state_bonus = int(custom_basic)/12
 
-	custom_other_allowance_fixed_pm_gross = int(custom_basic) + int(custom_hra) + int(custom_other_allowance)+int(custom_state_bonus) + int(custom_lta)
+	
 
 	custom_fixed_ctc_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic)- int(custom_hra) - int(get_doc.custom_lunch_allow) - int(custom_gratuity) - int(custom_esic_employer) - int(custom_lta),0)
 
@@ -131,12 +129,25 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 
 
 	if int(int(custom_fixed_ctc) - int(custom_hra)) <15000:
-		print('1111111111111111111')
 		custom_pf_employer = int(int(custom_fixed_ctc) - int(custom_hra))*(12/100)
 		custom_pf_employer_per_annum = int(custom_pf_employer) * 12
 	else:
 		custom_pf_employer= 1800
 		custom_pf_employer_per_annum = 1800*12
+	
+
+	custom_other_allowance_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic_per_annum)- int(custom_hra_per_annum) - int(get_doc.custom_lunch_allow_per_annum) - int(custom_pf_employer_per_annum)-int(custom_gratuity_per_annum) - int(custom_esic_employer_per_annum) - int(custom_lta_per_annum), 0)
+	
+	custom_other_allowance = round(int(custom_other_allowance_per_annum)/12, 0)
+	
+	custom_fixed_ctc_per_annum = round(int(custom_basic_per_annum) + int(custom_hra_per_annum) - int(get_doc.custom_lunch_allow_per_annum) + int(custom_other_allowance_per_annum) + int(custom_lta_per_annum) + int(custom_state_bonus_per_annum), 0)
+
+
+	custom_fixed_ctc = round(int(custom_fixed_ctc_per_annum)/12,0)
+
+	
+
+	custom_other_allowance_fixed_pm_gross = int(custom_basic) + int(custom_hra) + int(custom_other_allowance)+int(custom_state_bonus) + int(custom_lta)
 
 	if int(custom_other_allowance_fixed_pm_gross) < 21000:
 		custom_esic_employer = int(custom_other_allowance_fixed_pm_gross) * (3.25/100)
@@ -148,16 +159,6 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 	custom_total_ctc = int(custom_fixed_ctc) + int(custom_pf_employer) + int(custom_esic_employer) + int(custom_gratuity)
 
 	custom_total_ctc_per_annum = int(custom_fixed_ctc_per_annum) + int(custom_pf_employer_per_annum) + int(custom_esic_employer_per_annum) + int(custom_gratuity_per_annum)
-	
-
-
-	custom_fixed_ctc_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic)- int(custom_hra) - int(get_doc.custom_lunch_allow) - int(custom_gratuity) - int(custom_esic_employer) - int(custom_lta), 0)
-
-	custom_fixed_ctc = round(int(custom_fixed_ctc_per_annum)/12,0)
-
-	custom_other_allowance_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic_per_annum)- int(custom_hra_per_annum) - int(get_doc.custom_lunch_allow_per_annum) - int(custom_pf_employer_per_annum)-int(custom_gratuity_per_annum) - int(custom_esic_employer_per_annum) - int(custom_lta_per_annum), 0)
-	
-	custom_other_allowance = round(int(custom_other_allowance_per_annum)/12, 0)
 	
 	salary_calculator_dict.update({'custom_basic_per_annum':custom_basic_per_annum, 'custom_basic':custom_basic, 'custom_hra_per_annum':custom_hra_per_annum, 'custom_hra':custom_hra, 'custom_state_bonus_per_annum':custom_state_bonus_per_annum,'custom_state_bonus':custom_state_bonus,'custom_gratuity_per_annum':custom_gratuity_per_annum, 'custom_gratuity':custom_gratuity, 'custom_pf_employer':custom_pf_employer,'custom_pf_employer_per_annum':custom_pf_employer_per_annum, 'custom_esic_employer_per_annum':custom_esic_employer_per_annum, 'custom_esic_employer':custom_esic_employer,'custom_other_allowance_fixed_pm_gross':custom_other_allowance_fixed_pm_gross,'custom_other_allowance_per_annum':custom_other_allowance_per_annum,'custom_other_allowance':custom_other_allowance,'custom_fixed_ctc':custom_fixed_ctc, 'custom_fixed_ctc_per_annum':custom_fixed_ctc_per_annum, 'custom_total_ctc':custom_total_ctc, 'custom_total_ctc_per_annum':custom_total_ctc_per_annum,'custom_lunch_allow_per_annum':get_doc.custom_lunch_allow_per_annum,'custom_lta':custom_lta, 'custom_lta_per_annum':custom_lta_per_annum})
 
