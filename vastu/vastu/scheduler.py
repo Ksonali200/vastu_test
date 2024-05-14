@@ -213,6 +213,7 @@ def schedular_of_retired_employees():
 
 
 
+@frappe.whitelist()
 def sending_notification_of_employee_survey():
 	#this method sends notification to submit the form of employee survey to the new joinee.
 	todays_datetime = datetime.now()
@@ -231,3 +232,32 @@ def sending_notification_of_employee_survey():
 
 
 
+@frappe.whitelist()
+def calculate_age_of_employee():
+	todays_datetime = datetime.now()
+	
+	month = todays_datetime.month
+	
+	year = todays_datetime.year
+	
+	day = todays_datetime.day
+
+	print(type(day), type(month))
+
+	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` """, as_dict=1)
+	
+	for row in get_emp_data:
+		if row.get('month') == int(month):
+			if row.get('day') == int(day):
+				start_date = todays_datetime.date()
+				difference  = start_date - row.get('date_of_birth')
+				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+				get_doc = frappe.get_doc('Employee', row.get('name'))
+				get_doc.age = "{0}".format(difference_in_years)
+				get_doc.save(ignore_permissions= True)
+				frappe.db.commit()
+				get_doc.reload()
+			else:
+				pass
+		else:
+			pass

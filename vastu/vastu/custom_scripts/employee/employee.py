@@ -38,7 +38,7 @@ def before_validate(doc,method):
 		job_requisition_doc = frappe.get_doc("Job Requisition", doc.get('job_requisition'))
 		doc.custom_requested_by_name = job_requisition_doc.requested_by_name
 		doc.custom_requested_by_email = frappe.get_value("Employee", job_requisition_doc.requested_by, "personal_email")
-	doc.age = calculate_age(doc)
+	# doc.age = calculate_age(doc)
 
 
 def on_update(doc,method=None):
@@ -174,25 +174,26 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 				{"role":filters.get('role'), "parenttype": "User"})
 	return users
 
-@frappe.whitelist()
-def calculate_age(doc):
-	try:
-		if doc.get('date_of_birth') and doc.get('date_of_joining'):
-			birthdate = getdate(doc.get('date_of_birth'))
-			date_of_joining = getdate(doc.get('date_of_joining'))
-			years = date_of_joining.year - birthdate.year
-			months = date_of_joining.month - birthdate.month
 
-			if date_of_joining.day < birthdate.day:
-				months -= 1
-			if months < 0:
-				years -= 1
-				months += 12
-			age = "{0}:{1}".format(years,months)
-			return age
+# @frappe.whitelist()
+# def calculate_age(doc):
+# 	try:
+# 		if doc.get('date_of_birth') and doc.get('date_of_joining'):
+# 			birthdate = getdate(doc.get('date_of_birth'))
+# 			date_of_joining = getdate(doc.get('date_of_joining'))
+# 			years = date_of_joining.year - birthdate.year
+# 			months = date_of_joining.month - birthdate.month
 
-	except Exception as e:
-		frappe.error_log(e)
+# 			if date_of_joining.day < birthdate.day:
+# 				months -= 1
+# 			if months < 0:
+# 				years -= 1
+# 				months += 12
+# 			age = "{0}:{1}".format(years,months)
+# 			return age
+
+# 	except Exception as e:
+# 		frappe.error_log(e)
 
 @frappe.whitelist()
 def get_pre_joining_data(data=None):
