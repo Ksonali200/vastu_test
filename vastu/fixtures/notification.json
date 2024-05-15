@@ -834,7 +834,7 @@
   "message": "<p> Dear {{doc.applicant_name}} </p>\n\n\n<p> We're excited to have you onboard. As part of our onboarding process, we kindly ask you to complete the following form \nto ensure that we have all the necessary information to get you started smoothly.</p>\n\n<p>Forms</p>\n<p> 1. Employee Pre Joining </p>\n\n<p> Please use below credentials to Login </p>\n\n<p> link : https://vhfc-uat.frappe.cloud/#login </p>\n<p> User Name : {{doc.applicant_user}} </p>\n<p> password : {{doc.applicant_pass}} </p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>\n\n\n",
   "message_type": null,
   "method": null,
-  "modified": "2024-04-19 11:09:31.394748",
+  "modified": "2024-05-13 13:33:30.504996",
   "module": null,
   "name": "Notification_fill_prejoining_form",
   "print_format": null,
@@ -1268,6 +1268,47 @@
   "set_property_after_alert": null,
   "slack_webhook_url": null,
   "subject": "Rejected Job Requisition From Zonal HR Manager",
+  "value_changed": null
+ },
+ {
+  "attach_print": 1,
+  "channel": "Email",
+  "condition": "doc.status == 'Awaiting Response'",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Job Offer",
+  "enabled": 1,
+  "event": "Save",
+  "is_standard": 0,
+  "message": "Please find the attached job offer.",
+  "message_type": "Markdown",
+  "method": null,
+  "modified": "2024-05-13 13:36:09.898802",
+  "module": null,
+  "name": "Job Offer Notification",
+  "print_format": "Job Offer print",
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": "",
+    "condition": null,
+    "parent": "Job Offer Notification",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "applicant_email",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 0,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Job Offer : {{doc.name}}",
   "value_changed": null
  }
 ]
