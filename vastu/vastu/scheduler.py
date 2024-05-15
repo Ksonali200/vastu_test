@@ -234,6 +234,7 @@ def sending_notification_of_employee_survey():
 
 @frappe.whitelist()
 def calculate_age_of_employee():
+	print('**')
 	todays_datetime = datetime.now()
 	
 	month = todays_datetime.month
