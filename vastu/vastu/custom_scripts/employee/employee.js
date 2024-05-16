@@ -34,7 +34,11 @@ frappe.ui.form.on("Employee",{
 		});
 
 	},
-
+	resignation_letter_date:function(frm){
+		if(frm.doc.resignation_letter_date){
+			frm.set_value('confirmation_status', 'Resigned')
+		}
+	},
 	refresh: function(frm){
 
 		if (frappe.user.has_role('HR Manager')) {
