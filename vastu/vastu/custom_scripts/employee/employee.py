@@ -7,7 +7,7 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 from frappe.utils import nowdate,getdate
-from datetime import date
+from datetime import *
 from frappe.utils.background_jobs import enqueue
 
 def before_save(doc, method):
@@ -175,25 +175,19 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 	return users
 
 
-# @frappe.whitelist()
-# def calculate_age(doc):
-# 	try:
-# 		if doc.get('date_of_birth') and doc.get('date_of_joining'):
-# 			birthdate = getdate(doc.get('date_of_birth'))
-# 			date_of_joining = getdate(doc.get('date_of_joining'))
-# 			years = date_of_joining.year - birthdate.year
-# 			months = date_of_joining.month - birthdate.month
+@frappe.whitelist()
+def calculate_age_of_employee(date_of_birth):
+	try:
+		if date_of_birth != None:
+			todays_datetime = datetime.now()
+			start_date = todays_datetime.date()
+			difference  = start_date - getdate(date_of_birth)
+			years = int((difference.days + difference.seconds/86400)/365.2425)
+			age = "{0}".format(years)
+			return age
+	except Exception as e:
+		frappe.error_log(e)
 
-# 			if date_of_joining.day < birthdate.day:
-# 				months -= 1
-# 			if months < 0:
-# 				years -= 1
-# 				months += 12
-# 			age = "{0}:{1}".format(years,months)
-# 			return age
-
-# 	except Exception as e:
-# 		frappe.error_log(e)
 
 @frappe.whitelist()
 def get_pre_joining_data(data=None):

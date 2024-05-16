@@ -1,15 +1,23 @@
 frappe.ui.form.on("Employee",{
-
-
-
-
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
 		}
 	},
-	branch:function(frm){
+	date_of_birth:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.calculate_age_of_employee",
+			args: {date_of_birth:frm.doc.date_of_birth, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('age', r.message)
+				}
+			},
+		});
 
+	},
+	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
 			args: {
