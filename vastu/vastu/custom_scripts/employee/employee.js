@@ -15,8 +15,8 @@ frappe.ui.form.on("Employee",{
 				}
 			},
 		});
-
 	},
+
 	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
@@ -40,11 +40,49 @@ frappe.ui.form.on("Employee",{
 				frm.set_value('reports_to',r.message)
 			},
 		});
-
+	},
+	marital_status:function(frm){
+		if(frm.doc.marital_status == 'Single'){
+			frm.set_df_property("marriage_date", "hidden", 1);
+			frm.set_df_property("custom_number_of_children", "hidden", 1);
+			frm.set_df_property("marriage_date", "reqd", 0);
+		}
+		else if(frm.doc.marital_status == 'Married'){
+			frm.set_df_property("marriage_date", "hidden", 0);
+			frm.set_df_property("marriage_date", "reqd", 1);
+			frm.set_df_property("custom_number_of_children", "hidden", 0);
+		}
+		else{
+			frm.set_df_property("marriage_date", "hidden", 1);
+			frm.set_df_property("marriage_date", "reqd", 0);
+			frm.set_df_property("custom_number_of_children", "hidden", 1);
+		}
 	},
 	resignation_letter_date:function(frm){
 		if(frm.doc.resignation_letter_date){
 			frm.set_value('confirmation_status', 'Resigned')
+		}
+	},
+	setup:function(frm){
+		frm.fields_dict['department'].get_query = function(doc, cdt, cdn) { 
+            return {
+                filters: [
+                    ['Department','is_group', '=', 1]
+                ]
+            }
+        }
+        frm.fields_dict['sub_department'].get_query = function(doc, cdt, cdn) { 
+            return {
+                filters: [
+                    ['Department','parent_department', '=', frm.doc.department]
+                ]
+            }
+        }
+		if(frappe.user.has_role('HR Manager')){
+			frm.set_df_property("custom_abbreviates", "hidden", 0);
+		}
+		else{
+			frm.set_df_property("custom_abbreviates", "hidden", 1);
 		}
 	},
 	refresh: function(frm){
