@@ -108,9 +108,10 @@ app_license = "MIT"
 # DocType Class
 # ---------------
 # Override standard doctype classes
+
 override_doctype_class = {
 	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
-    "Job Requisition": "infrabeat_portal.infrabeat_portal.custom.job_requisition.job_requisition.JobRequisition",
+    "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
 }
      
 
