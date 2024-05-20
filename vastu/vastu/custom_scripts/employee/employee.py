@@ -196,3 +196,12 @@ def get_pre_joining_data(data=None):
 		return doc		
 	
 
+
+@frappe.whitelist()
+def get_department(sub_department):
+	print('sub_department')
+	get_department = frappe.db.get_value('Department', {'name':sub_department}, 'parent_department')
+	if get_department:
+		return get_department
+	else:
+		pass
