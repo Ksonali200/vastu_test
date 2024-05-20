@@ -71,18 +71,25 @@ frappe.ui.form.on("Employee",{
                 ]
             }
         }
-        frm.fields_dict['sub_department'].get_query = function(doc, cdt, cdn) { 
-            return {
-                filters: [
-                    ['Department','parent_department', '=', frm.doc.department]
-                ]
-            }
-        }
 		if(frappe.user.has_role('HR Manager')){
 			frm.set_df_property("custom_abbreviates", "hidden", 0);
 		}
 		else{
 			frm.set_df_property("custom_abbreviates", "hidden", 1);
+		}
+	},
+	sub_department:function(frm){
+		if(frm.doc.sub_department){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.get_department",
+				args: {'sub_department':frm.doc.sub_department},
+				callback: function (r) {
+					if(r.message){
+						console.log('*********')
+						frm.set_value('department', r.message)
+					}
+				},
+			});
 		}
 	},
 	refresh: function(frm){
