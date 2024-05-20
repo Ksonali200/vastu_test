@@ -1,4 +1,15 @@
 import frappe
+from hrms.hr.doctype.job_requisition.job_requisition import *
+
+class JobRequisition(Document):
+	def validate(self):
+		self.set_time_to_fill()
+
+	def set_time_to_fill(self):
+		if self.status == "Filled" and self.completed_on:
+			self.time_to_fill = time_diff_in_seconds(self.completed_on, self.posting_date)
+
+
 
 def validate(doc,method):
     branch_doc = frappe.get_doc("Branch" , doc.location)
