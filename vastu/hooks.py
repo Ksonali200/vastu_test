@@ -256,6 +256,7 @@ doc_events = {
 
 }
 
+
 # include js in doctype views
 doctype_js = {
 	"Designation" : "vastu/custom_scripts/designation/designation.js",
@@ -267,6 +268,7 @@ doctype_js = {
     "Job Offer":"vastu/custom_scripts/job_offer/job_offer.js",
     "Branch" : "vastu/custom_scripts/branch/branch.js",
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
+    "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
 }
 
 
