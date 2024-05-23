@@ -253,8 +253,15 @@ doc_events = {
      "Job Requisition": {
         "validate" :["vastu.vastu.custom_scripts.job_requisition.job_requisition.validate"],
     },
+
      "Travel Request": {
         "on_submit" :["vastu.vastu.custom_scripts.travel_request.travel_request.on_submit"],
+    },
+     "Job Opening": {
+        "validate" :["vastu.vastu.custom_scripts.job_opening.job_opening.validate"],
+    },
+     "Job Applicant": {
+        "validate" :["vastu.vastu.custom_scripts.job_applicant.job_applicant.validate"],
     },
 
 }
