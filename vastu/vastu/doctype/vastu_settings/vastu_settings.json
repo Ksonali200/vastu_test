@@ -22,7 +22,9 @@
   "section_break_dgbof",
   "upload_role_file",
   "execute",
-  "last_executed_time"
+  "last_executed_time",
+  "section_break_pu8mu",
+  "retirement_notification_in_days"
  ],
  "fields": [
   {
@@ -107,12 +109,22 @@
    "fieldname": "last_executed_time",
    "fieldtype": "Data",
    "label": "Last Executed Time"
+  },
+  {
+   "fieldname": "section_break_pu8mu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "retirement_notification_in_days",
+   "fieldtype": "Int",
+   "label": "Retirement Notification (in days)"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-05-09 12:19:24.498272",
+ "modified": "2024-05-10 18:15:27.979034",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",

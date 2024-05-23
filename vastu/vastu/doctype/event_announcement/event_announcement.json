@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-05-15 14:20:56.692506",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "event_name",
+  "event_start_date",
+  "event_note",
+  "section_break_ahyoo",
+  "event_subject",
+  "event_end_date",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "event_name",
+   "fieldtype": "Data",
+   "label": "Event Name"
+  },
+  {
+   "fieldname": "event_start_date",
+   "fieldtype": "Datetime",
+   "label": "Event Start Date"
+  },
+  {
+   "fieldname": "event_note",
+   "fieldtype": "Text",
+   "label": "Event Description"
+  },
+  {
+   "fieldname": "section_break_ahyoo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "event_end_date",
+   "fieldtype": "Datetime",
+   "label": "Event End Date"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Event Announcement",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "event_subject",
+   "fieldtype": "Data",
+   "label": "Event Subject"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-05-15 14:23:42.365015",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Event Announcement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_seen": 1
+}

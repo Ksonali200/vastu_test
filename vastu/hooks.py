@@ -111,6 +111,7 @@ app_license = "MIT"
 
 override_doctype_class = {
 	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
+    "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
 }
      
 
@@ -265,6 +266,7 @@ doc_events = {
 
 }
 
+
 # include js in doctype views
 doctype_js = {
 	"Designation" : "vastu/custom_scripts/designation/designation.js",
@@ -276,6 +278,7 @@ doctype_js = {
     "Job Offer":"vastu/custom_scripts/job_offer/job_offer.js",
     "Branch" : "vastu/custom_scripts/branch/branch.js",
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
+    "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
 }
 
 
@@ -405,12 +408,15 @@ scheduler_events = {
   # ],
 "cron": {
 	 	"1 0 * * *": ["vastu.api.check_absent_employee", "vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
-        "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves",],
+        "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.calculate_age_of_employee"],
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
+        "30 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees"],
         "0 0 * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
+        "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
+        "*/30 * * * *":["vastu.vastu.scheduler.calculate_age_of_employee"],
         "*/10 * * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.scheduler_for_normal_shift","vastu.vastu.scheduler.allocate_paternity_leave"]
 	}
 

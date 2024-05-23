@@ -177,3 +177,87 @@ def scheduler_for_normal_shift():
 	doc.process_auto_attendance()
 	doc.reload()
     
+
+
+
+@frappe.whitelist()
+def schedular_of_retired_employees():
+	todays_datetime = datetime.now()
+	
+	get_emp = frappe.db.sql("""SELECT name, employee_name, date_of_birth from `tabEmployee` """, as_dict =1)
+	
+
+	get_days = frappe.get_doc('Vastu Settings')
+
+	hr_user = frappe.db.sql("""SELECT parent from `tabHas Role` where role in ('HR User','HR Manager') and parenttype = 'User' """, as_dict =1)
+	hr_user_list = [item.parent for item in hr_user]
+
+	for row in get_emp:
+		if get_days.retirement_notification_in_days != None:
+			end_date = row.get('date_of_birth') + timedelta(get_days.retirement_notification_in_days)
+		else:
+			end_date = row.get('date_of_birth') + timedelta(60)
+		
+		start_date = todays_datetime.date()
+		difference  = start_date - end_date
+		difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+		print(row.get('employee_name'),difference, difference_in_years)
+
+		subject = 'Employee Retirement Notification'
+
+		message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
+
+		if difference_in_years == 60:
+			for i in hr_user_list:
+				frappe.sendmail(recipients = i ,sender = None,subject = subject,message =message)
+
+
+
+@frappe.whitelist()
+def sending_notification_of_employee_survey():
+	#this method sends notification to submit the form of employee survey to the new joinee.
+	todays_datetime = datetime.now()
+	print(todays_datetime.month)
+	prev_month = int(todays_datetime.month) - 1
+	print(prev_month)
+	get_emp = frappe.db.sql("""SELECT name,company_email, employee_name from `tabEmployee` where month(date_of_joining) = {0}""".format(prev_month), as_dict=1)
+
+	for row in get_emp:
+		subject = 'Employee survey notification'
+
+		message = '''<p>Please fill up the employee survey form.</p>'''
+
+		frappe.sendmail(recipients = row.get('company_email') ,sender = None,subject = subject,message =message)
+
+
+
+
+@frappe.whitelist()
+def calculate_age_of_employee():
+	todays_datetime = datetime.now()
+	
+	month = todays_datetime.month
+	
+	year = todays_datetime.year
+	
+	day = todays_datetime.day
+
+	print(type(day), type(month))
+
+	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` """, as_dict=1)
+	
+	for row in get_emp_data:
+		if row.get('month') == int(month):
+			if row.get('day') == int(day):
+				start_date = todays_datetime.date()
+				difference  = start_date - row.get('date_of_birth')
+				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+				get_doc = frappe.get_doc('Employee', row.get('name'))
+				get_doc.age = "{0}".format(difference_in_years)
+				get_doc.save(ignore_permissions= True)
+				frappe.db.commit()
+				get_doc.reload()
+			else:
+				pass
+		else:
+			pass

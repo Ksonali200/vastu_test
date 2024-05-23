@@ -13,6 +13,7 @@
   "column_break_fsblj",
   "employee_name",
   "branch",
+  "remarks",
   "first_name",
   "last_name",
   "section_break_9jrpu",
@@ -220,12 +221,17 @@
    "label": "Absconding Latter Status",
    "options": "\nWarning 1\nWarning 2\nWarning 3",
    "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-18 12:05:41.616582",
+ "modified": "2024-05-10 18:23:44.204509",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",

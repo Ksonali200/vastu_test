@@ -7,7 +7,7 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 from frappe.utils import nowdate,getdate
-from datetime import date
+from datetime import *
 from frappe.utils.background_jobs import enqueue
 
 def before_save(doc, method):
@@ -38,7 +38,7 @@ def before_validate(doc,method):
 		job_requisition_doc = frappe.get_doc("Job Requisition", doc.get('job_requisition'))
 		doc.custom_requested_by_name = job_requisition_doc.requested_by_name
 		doc.custom_requested_by_email = frappe.get_value("Employee", job_requisition_doc.requested_by, "personal_email")
-	doc.age = calculate_age(doc)
+	# doc.age = calculate_age(doc)
 
 
 def on_update(doc,method=None):
@@ -174,25 +174,20 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 				{"role":filters.get('role'), "parenttype": "User"})
 	return users
 
+
 @frappe.whitelist()
-def calculate_age(doc):
+def calculate_age_of_employee(date_of_birth):
 	try:
-		if doc.get('date_of_birth') and doc.get('date_of_joining'):
-			birthdate = getdate(doc.get('date_of_birth'))
-			date_of_joining = getdate(doc.get('date_of_joining'))
-			years = date_of_joining.year - birthdate.year
-			months = date_of_joining.month - birthdate.month
-
-			if date_of_joining.day < birthdate.day:
-				months -= 1
-			if months < 0:
-				years -= 1
-				months += 12
-			age = "{0}:{1}".format(years,months)
+		if date_of_birth != None:
+			todays_datetime = datetime.now()
+			start_date = todays_datetime.date()
+			difference  = start_date - getdate(date_of_birth)
+			years = int((difference.days + difference.seconds/86400)/365.2425)
+			age = "{0}".format(years)
 			return age
-
 	except Exception as e:
 		frappe.error_log(e)
+
 
 @frappe.whitelist()
 def get_pre_joining_data(data=None):
@@ -201,3 +196,12 @@ def get_pre_joining_data(data=None):
 		return doc		
 	
 
+
+@frappe.whitelist()
+def get_department(sub_department):
+	print('sub_department')
+	get_department = frappe.db.get_value('Department', {'name':sub_department}, 'parent_department')
+	if get_department:
+		return get_department
+	else:
+		pass

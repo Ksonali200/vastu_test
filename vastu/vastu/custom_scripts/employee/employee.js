@@ -1,15 +1,23 @@
 frappe.ui.form.on("Employee",{
-
-
-
-
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
 		}
 	},
-	branch:function(frm){
+	date_of_birth:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.calculate_age_of_employee",
+			args: {date_of_birth:frm.doc.date_of_birth, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('age', r.message)
+				}
+			},
+		});
+	},
 
+	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
 			args: {
@@ -32,9 +40,58 @@ frappe.ui.form.on("Employee",{
 				frm.set_value('reports_to',r.message)
 			},
 		});
-
 	},
-
+	marital_status:function(frm){
+		if(frm.doc.marital_status == 'Single'){
+			frm.set_df_property("marriage_date", "hidden", 1);
+			frm.set_df_property("custom_number_of_children", "hidden", 1);
+			frm.set_df_property("marriage_date", "reqd", 0);
+		}
+		else if(frm.doc.marital_status == 'Married'){
+			frm.set_df_property("marriage_date", "hidden", 0);
+			frm.set_df_property("marriage_date", "reqd", 1);
+			frm.set_df_property("custom_number_of_children", "hidden", 0);
+		}
+		else{
+			frm.set_df_property("marriage_date", "hidden", 1);
+			frm.set_df_property("marriage_date", "reqd", 0);
+			frm.set_df_property("custom_number_of_children", "hidden", 1);
+		}
+	},
+	resignation_letter_date:function(frm){
+		if(frm.doc.resignation_letter_date){
+			frm.set_value('confirmation_status', 'Resigned')
+		}
+	},
+	setup:function(frm){
+		frm.fields_dict['department'].get_query = function(doc, cdt, cdn) { 
+            return {
+                filters: [
+                    ['Department','is_group', '=', 1]
+                ]
+            }
+        }
+		if(frappe.user.has_role('HR Manager')){
+			frm.set_df_property("custom_abbreviates", "hidden", 0);
+		}
+		else{
+			frm.set_df_property("custom_abbreviates", "hidden", 1);
+		}
+	},
+	sub_department:function(frm){
+		if(frm.doc.sub_department){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.get_department",
+				args: {'sub_department':frm.doc.sub_department},
+				callback: function (r) {
+					if(r.message){
+						console.log('*********')
+						frm.set_value('department', r.message)
+					}
+				},
+			});
+		}
+	},
 	refresh: function(frm){
 
 		if (frappe.user.has_role('HR Manager')) {
