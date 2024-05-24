@@ -189,6 +189,8 @@ def schedular_of_retired_employees():
 
 	get_days = frappe.get_doc('Vastu Settings')
 
+
+
 	hr_user = frappe.db.sql("""SELECT parent from `tabHas Role` where role in ('HR User','HR Manager') and parenttype = 'User' """, as_dict =1)
 	hr_user_list = [item.parent for item in hr_user]
 
@@ -201,15 +203,18 @@ def schedular_of_retired_employees():
 		start_date = todays_datetime.date()
 		difference  = start_date - end_date
 		difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
-		print(row.get('employee_name'),difference, difference_in_years)
+
+		main_hr_user = frappe.db.get_value('Employee', {'name':row.get('name')}, 'hr_manager')
 
 		subject = 'Employee Retirement Notification'
 
 		message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
 
 		if difference_in_years == 60:
-			for i in hr_user_list:
-				frappe.sendmail(recipients = i ,sender = None,subject = subject,message =message)
+			if main_hr_user:
+				frappe.sendmail(recipients = main_hr_user ,sender = None,subject = subject,message =message)
+			else:
+				frappe.msgprint('HR Manager is not assigned to employee:{0}'.row.get('name'))
 
 
 
