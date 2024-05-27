@@ -19,8 +19,11 @@ def validate(doc,method):
         doc.custom_zonal_branch_manager_id = i.company_email
 
     
-
-
+@frappe.whitelist()
+def get_emp_from_user(user):
+	empList = frappe.get_all("Employee", filters={"user_id": user})
+	if empList:
+		return empList[0].name
 
 
 
