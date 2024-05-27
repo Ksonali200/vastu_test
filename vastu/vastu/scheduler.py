@@ -7,6 +7,7 @@ import calendar
 from hrms.hr.doctype.shift_type.shift_type import *
 import pytz
 from pytz import timezone
+import calendar
 
 
 @frappe.whitelist()
@@ -266,3 +267,113 @@ def calculate_age_of_employee():
 				pass
 		else:
 			pass
+
+
+@frappe.whitelist()
+def employee_attachments():
+	employee_attachments = frappe.db.sql("""SELECT eq.name,r.recipient, eq.attachments from `tabEmail Queue` eq join `tabEmail Queue Recipient` r on eq.name = r.parent LIMIT 100""", as_dict=1)
+	for row in employee_attachments:
+		print('type', type(row.get('attachments')), row.get('attachments'), row.get('name'))
+		for i in row.get('attachments'):
+			print('iiiiiiiiiiii',type(i))
+
+
+
+@frappe.whitelist()
+def employee_leave_policy_assignment():
+	vastu_settings = frappe.get_doc('Vastu Settings')
+	todays_date = date.today()
+	get_emp = frappe.db.sql("""SELECT name, employee_name, confirmation_status from `tabEmployee` """, as_dict=1)
+
+	for row in get_emp:
+		if row.get('confirmation_status') == None:
+			pass
+		elif row.get('confirmation_status') == 'Confirmed':
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Privilege Leave for Confirmed Employees','docstatus':1}, 'name')
+
+			check_leave_policy = frappe.db.get_value('Leave Policy Assignment', {'employee':row.get('name'), 'leave_policy':vastu_settings.leave_policy_for_confirmed_employees,'docstatus':1}, 'name')
+
+			if check_leave_policy:
+				pass
+			else:
+				if check_leave_allocation:
+					pass
+				else:
+					vastu_settings = frappe.get_doc('Vastu Settings')
+					assign_leave_policy = frappe.new_doc('Leave Policy Assignment')
+					assign_leave_policy.employee = row.get('name')
+					assign_leave_policy.employee_name = row.get('employee_name')
+					assign_leave_policy.assignment_based_on = 'Leave Period'
+					assign_leave_policy.leave_period = vastu_settings.current_leave_period
+					assign_leave_policy.leave_policy = vastu_settings.leave_policy_for_confirmed_employees
+					assign_leave_policy.carry_forward = 1
+					assign_leave_policy.save(ignore_permissions= True)
+					assign_leave_policy.submit()
+					frappe.db.commit()
+		elif row.get('confirmation_status') == 'On Probation':
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Privilege Leave for Employees on Probation','docstatus':1}, 'name')
+
+			check_leave_policy = frappe.db.get_value('Leave Policy Assignment', {'employee':row.get('name'), 'leave_policy':vastu_settings.leave_policy_for_employees_on_probation,'docstatus':1}, 'name')
+
+			if check_leave_policy:
+				pass
+			else:
+				if check_leave_allocation:
+					pass
+				else:
+					get_joining_date = frappe.get_value('Employee', {'name':row.get('name')},'date_of_joining')
+					todays_date = date.today()
+					month = get_joining_date.month - 1
+					if month == 0:
+						effective_to = date(date.today().year, 12, 31)
+						assign_leave_policy = frappe.new_doc('Leave Policy Assignment')
+						assign_leave_policy.employee = row.get('name')
+						assign_leave_policy.employee_name = row.get('employee_name')
+						assign_leave_policy.assignment_based_on = 'Joining Date'
+						assign_leave_policy.effective_to = effective_to
+						assign_leave_policy.leave_policy = vastu_settings.leave_policy_for_employees_on_probation
+						assign_leave_policy.carry_forward = 1
+						assign_leave_policy.save(ignore_permissions= True)
+						assign_leave_policy.submit()
+						frappe.db.commit()
+					else:
+						last_day = list(calendar.monthrange(get_joining_date.year+1, month))
+						effective_to = date(get_joining_date.year + 1, month, last_day[1])
+						assign_leave_policy = frappe.new_doc('Leave Policy Assignment')
+						assign_leave_policy.employee = row.get('name')
+						assign_leave_policy.employee_name = row.get('employee_name')
+						assign_leave_policy.assignment_based_on = 'Joining Date'
+						assign_leave_policy.effective_to = effective_to
+						assign_leave_policy.leave_policy = vastu_settings.leave_policy_for_employees_on_probation
+						assign_leave_policy.carry_forward = 1
+						assign_leave_policy.save(ignore_permissions= True)
+						assign_leave_policy.submit()
+						frappe.db.commit()
+		else:
+			get_emp_confirmation = frappe.get_value('Employee Confirmation', {'employee':row.get('name')}, 'name')
+			if get_emp_confirmation:
+				check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Privilege Leave for Confirmed Employees','docstatus':1}, 'name')
+
+			check_leave_policy = frappe.db.get_value('Leave Policy Assignment', {'employee':row.get('name'), 'leave_policy':vastu_settings.leave_policy_for_confirmed_employees,'docstatus':1}, 'name')
+
+			if check_leave_policy:
+				pass
+			else:
+				if check_leave_allocation:
+					pass
+				else:
+					vastu_settings = frappe.get_doc('Vastu Settings')
+					current_leave_period = vastu_settings.current_leave_period
+					to_date = frappe.get_value('Leave Period', {'name':current_leave_period}, 'to_date')
+					assign_leave_policy = frappe.new_doc('Leave Policy Assignment')
+					assign_leave_policy.employee = row.get('name')
+					assign_leave_policy.employee_name = row.get('employee_name')
+					assign_leave_policy.assignment_based_on = None
+					assign_leave_policy.effective_from = todays_date
+					assign_leave_policy.effective_to = to_date
+					assign_leave_policy.leave_period = vastu_settings.current_leave_period
+					assign_leave_policy.leave_policy = vastu_settings.leave_policy_for_confirmed_employees
+					assign_leave_policy.carry_forward = 1
+					assign_leave_policy.save(ignore_permissions= True)
+					assign_leave_policy.submit()
+					frappe.db.commit()
