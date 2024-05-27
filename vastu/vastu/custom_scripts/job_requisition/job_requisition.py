@@ -19,4 +19,10 @@ def validate(doc,method):
         doc.custom_zonal_branch_manager_id = i.company_email
 
     
+
+
+
+
+
+    
     
