@@ -1,12 +1,32 @@
+// frappe.ui.form.on("Job Requisition", {
+// 	onload:function(frm){
+//         if( frm.doc.__islocal == 1){
+//             frm.set_value("requested_by", frappe.session.user)
+//         }
+//         frm.refresh_field("requested_by");
+//     }
+// });
+
+
+
 frappe.ui.form.on("Job Requisition", {
 	onload:function(frm){
         if( frm.doc.__islocal == 1){
-            frm.set_value("requested_by", frappe.session.user)
+            frappe.call({
+                method: "vastu.vastu.custom_scripts.job_requisition.job_requisition.get_emp_from_user",
+                args: 
+                {
+                     user : frappe.session.user
+                },
+                callback: function(r) 
+                {
+                    if(r.message)
+                    {
+                        frm.set_value("requested_by", r.message) 
+                        frm.refresh_field("requested_by");
+                    }
+                }
+            })
         }
-        frm.refresh_field("requested_by");
     }
 });
-
-
-
-
