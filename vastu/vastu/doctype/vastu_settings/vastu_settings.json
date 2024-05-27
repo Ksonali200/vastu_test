@@ -24,7 +24,11 @@
   "execute",
   "last_executed_time",
   "section_break_pu8mu",
-  "retirement_notification_in_days"
+  "retirement_notification_in_days",
+  "leave_policy_for_employees_on_probation",
+  "leave_policy_for_confirmed_employees",
+  "column_break_30equ",
+  "current_leave_period"
  ],
  "fields": [
   {
@@ -119,12 +123,34 @@
    "fieldname": "retirement_notification_in_days",
    "fieldtype": "Int",
    "label": "Retirement Notification (in days)"
+  },
+  {
+   "fieldname": "leave_policy_for_confirmed_employees",
+   "fieldtype": "Link",
+   "label": "Leave Policy for Confirmed Employees",
+   "options": "Leave Policy"
+  },
+  {
+   "fieldname": "leave_policy_for_employees_on_probation",
+   "fieldtype": "Link",
+   "label": "Leave Policy for employees on probation",
+   "options": "Leave Policy"
+  },
+  {
+   "fieldname": "column_break_30equ",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_leave_period",
+   "fieldtype": "Link",
+   "label": "Current Leave Period",
+   "options": "Leave Period"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-05-10 18:15:27.979034",
+ "modified": "2024-05-26 23:08:29.325056",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
