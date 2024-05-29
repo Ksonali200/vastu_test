@@ -376,13 +376,17 @@ def employee_leave_policy_assignment():
 						assign_leave_policy.submit()
 						frappe.db.commit()
 					else:
+						final_confirmation_date = frappe.get_value('Employee', {'name':row.get('name')}, 'final_confirmation_date')
 						last_day = list(calendar.monthrange(get_joining_date.year+1, month))
 						effective_to = date(get_joining_date.year + 1, month, last_day[1])
 						assign_leave_policy = frappe.new_doc('Leave Policy Assignment')
 						assign_leave_policy.employee = row.get('name')
 						assign_leave_policy.employee_name = row.get('employee_name')
 						assign_leave_policy.assignment_based_on = 'Joining Date'
-						assign_leave_policy.effective_to = effective_to
+						if final_confirmation_date:
+							assign_leave_policy.effective_to = final_confirmation_date
+						else:
+							assign_leave_policy.effective_to = effective_to
 						assign_leave_policy.leave_policy = vastu_settings.leave_policy_for_employees_on_probation
 						assign_leave_policy.carry_forward = 1
 						assign_leave_policy.save(ignore_permissions= True)
