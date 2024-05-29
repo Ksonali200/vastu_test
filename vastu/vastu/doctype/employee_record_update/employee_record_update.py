@@ -8,8 +8,14 @@ from datetime import datetime
 
 class EmployeeRecordUpdate(Document):
 	def validate(self):
+    # Limit For Employee Record Update
 
+		x = self.date
+		y = x.split('-')
+		if int(y[2]) > 15:
+			frappe.throw("User Can not Allow Update Record After 15th date of the Month")
 
+     
 		if self.workflow_state in ['Draft']:
 			for i in self.update_details:
 				if i.get('require_attachment') == 1:
