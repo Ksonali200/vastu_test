@@ -21,13 +21,13 @@ $("[data-fieldname='marital_status']").on('change', function() {
   });
 frappe.ui.form.on('Employee Record Update', {
 	setup: function(frm) {
-		frm.set_query("employee", function() {
-			return {
-				filters: {
-					"status": "Active"
-				}
-			};
-		});
+		// frm.set_query("employee", function() {
+		// 	return {
+		// 		filters: {
+		// 			"status": "Active"
+		// 		}
+		// 	};
+		// });
 	},
 	refresh: function(frm) {
 		cur_frm.fields_dict['update_details'].grid.wrapper.find('.grid-add-row').hide();

@@ -141,71 +141,71 @@ def get_employee_fields_label(employee):
 		]
 		not_allowed_field =["lft","rgt","old_parent","create_user_permission","user_id","sent_confirmation"]
 
-		if frappe.session.user == user_id:
+		# if frappe.session.user == user_id:
 
-			allowed_fields_for_employee = [
-				'first_name','middle_name','last_name','date_of_birth','gender',
-				'marital_status','marriage_date','personal_email','cell_number','pan_number','aadhar_number',
-				'name_as_per_aadhar','is_disabled','blood_group','current_address','permanent_address',
-				'person_to_be_contacted','custom_mother_tongue']
+		allowed_fields_for_employee = [
+			'first_name','middle_name','last_name','date_of_birth','gender',
+			'marital_status','marriage_date','personal_email','cell_number','pan_number','aadhar_number',
+			'name_as_per_aadhar','is_disabled','blood_group','current_address','permanent_address',
+			'person_to_be_contacted','custom_mother_tongue']
 
-			atachment_mandatory_fields ={ 
-				'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
-				'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
-				'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
-				'person_to_be_contacted': 0,'custom_mother_tongue': 0
-			}			
-			
-			fields = []
-
-			for df in frappe.get_meta("Employee").get("fields"):
-				if df.fieldname in allowed_fields_for_employee:
-					if df.fieldtype in fieldtype:
-						if df.fieldname not in not_allowed_field:
-							attach = atachment_mandatory_fields.get(df.fieldname)
-							fields.append({"value": df.fieldname, "label": df.label,"attachment":attach})
-			return fields
+		atachment_mandatory_fields ={ 
+			'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
+			'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
+			'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
+			'person_to_be_contacted': 0,'custom_mother_tongue': 0
+		}			
 		
-		elif frappe.session.user == l1_manager:
-			
-			fields = []
-			allowed_fields_for_l1_manager =['l1_manager','l2_manager']
+		fields = []
 
-			for df in frappe.get_meta("Employee").get("fields"):
-				if df.fieldname in allowed_fields_for_l1_manager:			
-					if df.fieldtype in fieldtype:
-						if df.fieldname not in not_allowed_field:
-							fields.append({"value": df.fieldname, "label": df.label})
-			return fields
-
-		elif frappe.session.user == l2_manager:
-			
-			fields = []
-			allowed_fields_for_l1_manager =['l1_manager','l2_manager']
-
-			for df in frappe.get_meta("Employee").get("fields"):
-				if df.fieldname in allowed_fields_for_l1_manager:			
-					if df.fieldtype in fieldtype:
-						if df.fieldname not in not_allowed_field:
-							fields.append({"value": df.fieldname, "label": df.label})
-			return fields
-
-		elif frappe.session.user == hr_manager:
-		
-			fields = []
-			for df in frappe.get_meta("Employee").get("fields"):			
+		for df in frappe.get_meta("Employee").get("fields"):
+			if df.fieldname in allowed_fields_for_employee:
 				if df.fieldtype in fieldtype:
 					if df.fieldname not in not_allowed_field:
-						fields.append({"value": df.fieldname, "label": df.label})
-			return fields
+						attach = atachment_mandatory_fields.get(df.fieldname)
+						fields.append({"value": df.fieldname, "label": df.label,"attachment":attach})
+		return fields
+	
+		# elif frappe.session.user == l1_manager:
+			
+		# 	fields = []
+		# 	allowed_fields_for_l1_manager =['l1_manager','l2_manager']
 
-		elif frappe.session.user == "Administrator":
-			fields = []
-			for df in frappe.get_meta("Employee").get("fields"):			
-				if df.fieldtype in fieldtype:
-					if df.fieldname not in not_allowed_field:
-						fields.append({"value": df.fieldname, "label": df.label})
-			return fields
+		# 	for df in frappe.get_meta("Employee").get("fields"):
+		# 		if df.fieldname in allowed_fields_for_l1_manager:			
+		# 			if df.fieldtype in fieldtype:
+		# 				if df.fieldname not in not_allowed_field:
+		# 					fields.append({"value": df.fieldname, "label": df.label})
+		# 	return fields
+
+		# elif frappe.session.user == l2_manager:
+			
+		# 	fields = []
+		# 	allowed_fields_for_l1_manager =['l1_manager','l2_manager']
+
+		# 	for df in frappe.get_meta("Employee").get("fields"):
+		# 		if df.fieldname in allowed_fields_for_l1_manager:			
+		# 			if df.fieldtype in fieldtype:
+		# 				if df.fieldname not in not_allowed_field:
+		# 					fields.append({"value": df.fieldname, "label": df.label})
+		# 	return fields
+
+		# elif frappe.session.user == hr_manager:
+		
+		# 	fields = []
+		# 	for df in frappe.get_meta("Employee").get("fields"):			
+		# 		if df.fieldtype in fieldtype:
+		# 			if df.fieldname not in not_allowed_field:
+		# 				fields.append({"value": df.fieldname, "label": df.label})
+		# 	return fields
+
+		# elif frappe.session.user == "Administrator":
+		# 	fields = []
+		# 	for df in frappe.get_meta("Employee").get("fields"):			
+		# 		if df.fieldtype in fieldtype:
+		# 			if df.fieldname not in not_allowed_field:
+		# 				fields.append({"value": df.fieldname, "label": df.label})
+		# 	return fields
 
 	else:
 		frappe.throw("Please select Employee")

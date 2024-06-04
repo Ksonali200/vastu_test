@@ -82,15 +82,18 @@ def make_employee(source_name, target_doc=None):
 	doc.fathers_name = pre_join_doc.father_full_name
 	doc.date_of_birth = pre_join_doc.date_of_birth
 	doc.cell_number = pre_join_doc.contact_number
-	doc.emergency_phone_number = pre_join_doc.emergency_contact_name
+	doc.emergency_phone_number = pre_join_doc.emergency_contact_number
 	doc.aadhar_number = pre_join_doc.aadhar_number
 	doc.pan_number = pre_join_doc.pan_card_number
 	doc.current_address = pre_join_doc.residential_address
 	doc.permanent_address = pre_join_doc.permanent_address
 	doc.city = pre_join_doc.city
 	doc.state = pre_join_doc.state
+
 	doc.bank_name = pre_join_doc.bank_name
+	doc.bank_ac_no = pre_join_doc.bank_account_number
 	doc.ifsc_code = pre_join_doc.bank_ifsc_code
+
 	doc.marital_status = pre_join_doc.marital_status
 	doc.marriage_date = pre_join_doc.date_of_marriage
 
