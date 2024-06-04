@@ -119,16 +119,19 @@ frappe.ui.form.on("Employee",{
 					frm.doc.fathers_name = r.message.father_full_name;
 					frm.doc.date_of_birth = r.message.date_of_birth;
 					frm.doc.cell_number = r.message.contact_number;
-					frm.doc.emergency_phone_number = r.message.emergency_contact_name;
+					frm.doc.emergency_phone_number = r.message.emergency_contact_number;
 					frm.doc.aadhar_number = r.message.aadhar_number;
 					frm.doc.pan_number = r.message.pan_card_number;
+					frm.doc.blood_group = r.message.blood_group;
 					frm.doc.current_address = r.message.residential_address;
 					frm.doc.permanent_address = r.message.permanent_address;
 					frm.doc.city = r.message.city;
 					frm.doc.state = r.message.state;
+
 					frm.doc.bank_name = r.message.bank_name;
 					frm.doc.bank_ac_no = r.message.bank_account_number;
 					frm.doc.ifsc_code = r.message.bank_ifsc_code;
+					
 					frm.doc.marital_status = r.message.marital_status;
 					frm.doc.marriage_date = r.message.date_of_marriage;
 

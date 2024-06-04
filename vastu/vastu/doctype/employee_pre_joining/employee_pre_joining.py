@@ -5,10 +5,13 @@ import frappe
 from frappe.model.document import Document
 import re
 
+from frappe.utils import PHONE_NUMBER_PATTERN
+
 
 
 PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
 AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
+PHONE_NUMBER_PATTERN = re.compile(r"([0-9]){10,10}$")
 IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
 
 
@@ -39,13 +42,21 @@ class EmployeePreJoining(Document):
 				user_permission_doc.applicable_for = self.doctype
 				user_permission_doc.insert(ignore_permissions=True)
 
-
-
-
 	def validate(self):
 		self.validate_fields()
 		self.user=frappe.session.user
 		self.fetch_job_requisition()
+		self.limit_validate_nominees()
+    
+	def limit_validate_nominees(self):
+		if self.opt_mediclaim =="Single Parent":
+			if len(self.custom_nominees) != 1:
+				frappe.throw("You Can Add Only One Nominee")
+
+		if self.opt_mediclaim =="Double Parents":
+			if len(self.custom_nominees) != 2:
+				frappe.throw("You Can Add Only Two Nominees")		
+   		
 
 	def fetch_job_requisition(self):
 		job_ofr_list=frappe.get_all("Job Offer",filters={'applicant_email': self.personal_email_id})	
@@ -57,11 +68,11 @@ class EmployeePreJoining(Document):
 			self.job_requisition = job_req_doc.name
 			self.requested_by_name = job_req_doc.requested_by_name
 			self.requested_by_email = frappe.get_value("Employee", job_req_doc.requested_by, "company_email")
-
 		
     
 	def validate_fields(self):
 		for data_field in self.meta.get_data_fields():
+			print(data_field.get("fieldname"))
 			data = self.get(data_field.fieldname)
 			data_field_options = data_field.get("options")
 
@@ -72,7 +83,11 @@ class EmployeePreJoining(Document):
 				self.afs_validate_aadhar_number(data, throw=True)
 
 			if data_field_options == "Ifsc":
-				self.afs_validate_ifsc_code(data, throw=True)	
+				self.afs_validate_ifsc_code(data, throw=True)
+
+			if data_field_options == "Phone":
+				self.afs_validate_phone_mnumber(data, data_field.get("label"), throw=True)		
+				
 
 					
 
@@ -116,3 +131,17 @@ class EmployeePreJoining(Document):
 			)
 
 		return bool(match)				
+    
+	def afs_validate_phone_mnumber(self,contact_number, field_name,throw=False):
+		if not contact_number:
+			return False
+
+		contact_number = contact_number.strip()
+		match = PHONE_NUMBER_PATTERN.match(contact_number)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid {1}").format(contact_number, field_name), frappe.InvalidPhoneNumberError
+			)
+
+		return bool(match)
+	

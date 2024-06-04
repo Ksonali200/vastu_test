@@ -13,3 +13,24 @@ frappe.ui.form.on('Employee Pre Joining', {
 		}
 	}
 });
+
+
+frappe.ui.form.on('Employee Pre Joining', {
+
+	setup:function(frm){
+		// if (frm.doc.employee_name)
+			{
+			if (frappe.user.has_role('Pre joining approver')){	
+				
+				frm.set_df_property('comments', 'read_only', 0);
+			}
+
+			else{
+			
+				frm.set_df_property('comments', 'read_only', 1);	
+			}
+		
+		}
+	},
+	
+});
