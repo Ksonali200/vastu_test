@@ -413,10 +413,11 @@ scheduler_events = {
         "0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
-        "30 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees"],
+        "*/30 * * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
+        "30 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees", "vastu.vastu.scheduler.employee_backdated_attendance"],
         "0 0 * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
-        "*/30 * * * *":["vastu.vastu.scheduler.calculate_age_of_employee"],
+        "*/15 * * * *":["vastu.vastu.scheduler.calculate_age_of_employee","vastu.vastu.scheduler.schedular_of_retired_employees", "vastu.vastu.scheduler.employee_leave_policy_assignment"],
         "*/10 * * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.scheduler_for_normal_shift","vastu.vastu.scheduler.allocate_paternity_leave"]
 	}
 
