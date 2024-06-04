@@ -16,21 +16,24 @@
   "mothers_maiden_full_name",
   "gender",
   "marital_status",
+  "marriage_date",
   "formers_name",
+  "religion",
   "column_break_lu83b",
   "personal_email_id",
   "middle_name",
   "father_full_name",
   "contact_number",
+  "pan_card_number",
   "aadhar_number",
   "column_break_0g9la",
   "expected_doj",
   "last_name",
   "date_of_birth",
   "emergency_contact_name",
-  "pan_card_number",
+  "emergency_contact_number",
+  "emergency_contact_relation",
   "blood_group",
-  "religion",
   "section_break_nej6w",
   "residential_address",
   "city",
@@ -78,6 +81,7 @@
   "column_break_cyh89",
   "double_parents",
   "dp_sum_insured",
+  "parents",
   "section_break_vweub",
   "sp_nominee_relation_with_the_member",
   "sp_nominee_name",
@@ -97,6 +101,8 @@
   "hr_compliance_form",
   "passport_size_photo",
   "section_break_hlbn7",
+  "comments",
+  "section_break_inpml",
   "job_requisition",
   "column_break_6v8nu",
   "requested_by_email",
@@ -132,8 +138,7 @@
   {
    "fieldname": "middle_name",
    "fieldtype": "Data",
-   "label": "Middle Name",
-   "reqd": 1
+   "label": "Middle Name"
   },
   {
    "fieldname": "last_name",
@@ -189,6 +194,7 @@
    "fieldname": "contact_number",
    "fieldtype": "Data",
    "label": "Contact Number",
+   "options": "Phone",
    "reqd": 1
   },
   {
@@ -208,7 +214,8 @@
    "fieldname": "pan_card_number",
    "fieldtype": "Data",
    "label": "PAN Card Number",
-   "options": "PAN"
+   "options": "PAN",
+   "reqd": 1
   },
   {
    "fieldname": "nationality",
@@ -272,8 +279,8 @@
   {
    "fieldname": "cibil_report",
    "fieldtype": "Attach",
-   "label": "CIBIL Report",
-   "reqd": 1
+   "hidden": 1,
+   "label": "CIBIL Report"
   },
   {
    "fieldname": "highest_education_certificate__marksheet",
@@ -308,71 +315,82 @@
    "reqd": 1
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_name",
    "fieldtype": "Data",
    "label": "Previous Company Name",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_address",
    "fieldtype": "Small Text",
    "label": "Previous Company Address",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_designation",
    "fieldtype": "Data",
    "label": "Previous Company Designation",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_department",
    "fieldtype": "Data",
    "label": "Previous Company Department",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_employee_id",
    "fieldtype": "Data",
    "label": "Previous Company Employee Id",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_esic",
    "fieldtype": "Data",
    "label": "Previous ESIC",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_uan",
    "fieldtype": "Data",
    "label": "Previous Company UAN",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_ctc",
    "fieldtype": "Data",
    "label": "Previous CTC",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "type_of_employment_in_previous_company",
    "fieldtype": "Select",
    "label": "Type of Employment in previous company",
-   "options": "\nOn Roll\noff Roll",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";",
+   "options": "\nOn Roll\noff Roll"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_date_of_joining",
    "fieldtype": "Date",
    "label": "Previous Company Date of Joining",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
+   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "last_working_day",
    "fieldtype": "Date",
    "label": "Last Working Day",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
   },
   {
    "fieldname": "resignation_acceptance_mail",
@@ -665,6 +683,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval:doc.opt_mediclaim !=\"I do not want to opt for Parent's Mediclaim\";",
    "fieldname": "custom_nominees",
    "fieldtype": "Table",
    "label": "Nominees",
@@ -705,11 +724,47 @@
   {
    "fieldname": "column_break_tkrus",
    "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.opt_mediclaim ==\"Double Parents\";",
+   "fieldname": "parents",
+   "fieldtype": "Select",
+   "label": "Parents",
+   "options": "\nParents\nParent in-laws"
+  },
+  {
+   "fieldname": "emergency_contact_number",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Number",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "emergency_contact_relation",
+   "fieldtype": "Data",
+   "label": "Emergency Contact Relation",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.marital_status ==\"Married\";",
+   "fieldname": "marriage_date",
+   "fieldtype": "Date",
+   "label": "Marriage Date ",
+   "mandatory_depends_on": "eval:doc.marital_status ==\"Married\";"
+  },
+  {
+   "fieldname": "comments",
+   "fieldtype": "Small Text",
+   "label": "Comments"
+  },
+  {
+   "fieldname": "section_break_inpml",
+   "fieldtype": "Section Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-05-06 13:09:23.514889",
+ "modified": "2024-06-03 15:11:15.020882",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
