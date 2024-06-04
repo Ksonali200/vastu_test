@@ -4,6 +4,24 @@ frappe.ui.form.on("Employee",{
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
 		}
 	},
+
+	confirmation_status:function(frm){
+		if(frm.doc.confirmation_status == 'On Probation'){
+			frm.set_value("notice_number_of_days", 60);
+		}
+
+		if(frm.doc.confirmation_status == 'Probation extended'){
+			frm.set_value("notice_number_of_days", 60);
+		}
+
+		if(frm.doc.confirmation_status == 'Confirmed'){
+			frm.set_value("notice_number_of_days", 90);
+		}
+		if(frm.doc.confirmation_status == 'Resigned'){
+			frm.set_value("notice_number_of_days", 0);
+		}
+	},
+
 	date_of_birth:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.calculate_age_of_employee",
