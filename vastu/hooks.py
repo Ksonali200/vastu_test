@@ -9,9 +9,10 @@ app_license = "MIT"
 
 # ------------------
 
+
 # include js, css files in header of desk.html
 # app_include_css = "/assets/vastu/css/vastu.css"
-# app_include_js = "/assets/vastu/js/vastu.js"
+app_include_js = "/assets/vastu/js/api.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/vastu/css/vastu.css"
