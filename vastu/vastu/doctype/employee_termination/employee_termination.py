@@ -24,8 +24,8 @@ def create_employee_separation(source_name, target_doc=None):
 		return target_doc
 
 
-@frappe.whitelist()
-@frappe.validate_and_sanitize_search_inputs
-def filter_employee(doctype, txt, searchfield, start, page_len, filters):
-	return frappe.db.sql("""Select employee, employee_name from `tabEmployee Resignation` where workflow_state = 'Submitted' GROUP BY employee""")
+# @frappe.whitelist()
+# @frappe.validate_and_sanitize_search_inputs
+# def filter_employee(doctype, txt, searchfield, start, page_len, filters):
+# 	return frappe.db.sql("""Select employee, employee_name from `tabEmployee Resignation` where workflow_state = 'Submitted' GROUP BY employee""")
 	
