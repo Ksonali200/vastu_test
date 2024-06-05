@@ -407,7 +407,7 @@ scheduler_events = {
   #     "vastu.tasks.monthly"
   # ],
 "cron": {
-	 	"1 0 * * *": ["vastu.api.check_absent_employee", "vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
+	 	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
         "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.calculate_age_of_employee"],
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],

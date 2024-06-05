@@ -1,0 +1,83 @@
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th class="bg-info">Particulars</th>
+      <th class="bg-info" scope="col">Per month</th>
+      <th class="bg-info" scope="col">Fixed pm gross</th>
+      <th class="bg-info" scope="col">Per year</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th class="bg-info" scope="row">Basic</th>
+       {%if doc.custom_basic%}
+      <td class="bg-info">{{doc.custom_basic}}</td>{%else%}<td class="bg-info">0</td>{%endif%}
+      <td class="bg-info">0</td>
+      {%if doc.custom_basic_per_annum%}
+      <td class="bg-info">{{doc.custom_basic_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">HRA</th>
+      {%if doc.custom_hra%}<td class="bg-info">{{doc.custom_hra}}</td>{%else%}<td class="bg-info">0</td>{%endif%}<td class="bg-info">0</td>{%if doc.custom_hra_per_annum%}<td class="bg-info">{{doc.custom_hra_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">Other Allowance</th>
+      {%if doc.custom_other_allowance%}<td class="bg-info">{{doc.custom_other_allowance}}</td>{%else%}<td class="bg-info">0</td>{%endif%}
+      {%if doc.custom_other_allowance_fixed_pm_gross%}
+      <td class="bg-info">{{doc.custom_other_allowance_fixed_pm_gross}}</td>{%else%}<td class="bg-info">0</td>{%endif%}{%if doc.custom_other_allowance_per_annum%}<td class="bg-info">{{doc.custom_other_allowance_per_annum}}</td>{% else %} <td class="bg-info">0</td> {% endif %}
+    </tr>
+    <tr>
+      <th class="bg-info" scope="row">State Bonus</th>
+      {%if doc.custom_state_bonus%}
+      <td class="bg-info">{{doc.custom_state_bonus}}</td>{%else%}<td class="bg-info">0</td>{%endif%}
+      <td class="bg-info">0</td>{%if doc.custom_state_bonus_per_annum%}<td class="bg-info">{{doc.custom_state_bonus_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">Lunch Allow</th>
+      {%if doc.custom_lunch_allow %}
+      <td class="bg-info">{{doc.custom_lunch_allow}}</td>{% else %}<td class="bg-info">0</td>{%endif%}
+      <td class="bg-info">0</td>{%if doc.custom_lunch_allow_per_annum%}<td class="bg-info">{{doc.custom_lunch_allow_per_annum}}</td>{% else %}<td class="bg-info">0</td>{% endif %}</tr>
+    <tr>
+      <th class="bg-info" scope="row">LTA</th>
+      {%if doc.custom_lta%}<td class="bg-info">{{doc.custom_lta}}</td>{%else%}<td class="bg-info">0</td>{%endif%}<td class="bg-info">0</td>
+      {%if doc.custom_lta_per_annum%}<td class="bg-info">{{doc.custom_lta_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">Fuel Allowance</th>
+      <td class="bg-info">0</td>
+      <td class="bg-info">0</td>
+      <td class="bg-info">0</td>
+    </tr>
+    <tr>
+      <th class="bg-info" scope="row">Driver Reimbursement</th>
+      <td class="bg-info">0</td>
+      <td class="bg-info">0</td>
+      <td class="bg-info">0</td>
+    </tr>
+    <tr>
+      <th class="bg-info" scope="row">Petrol Reimbursement</th>
+      <td class="bg-info">0</td>
+      <td class="bg-info">0</td>
+      <td class="bg-info">0</td>
+    </tr>
+    <tr>
+      <th class="bg-info" scope="row">Fixed CTC</th>
+      {%if doc.custom_fixed_ctc%}<td class="bg-info">{{doc.custom_fixed_ctc}}</td>{%else%}<td class="bg-info">0</td>{%endif%}<td class="bg-info">0</td>{%if doc.custom_fixed_ctc_per_annum%}<td class="bg-info">{{doc.custom_fixed_ctc_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">PF Employer</th>
+      {%if doc.custom_pf_employer%}<td class="bg-info">{{doc.custom_pf_employer}}</td>{%else%}<td class="bg-info">0</td>{%endif%}<td class="bg-info">0</td>{%if doc.custom_pf_employer_per_annum%}<td class="bg-info">{{doc.custom_pf_employer_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">Gratuity</th>
+      {%if doc.custom_gratuity_ %}<td class="bg-info">{{doc.custom_gratuity_}}</td>{%else%}<td class="bg-info">0</td>{% endif %}
+      <td class="bg-info">0</td>{%if doc.custom_gratuity_per_annum%}<td class="bg-info">{{doc.custom_gratuity_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}</tr>
+    <tr>
+      <th class="bg-info" scope="row">ESIC Employer</th>
+      {%if doc.custom_esic_employer %}<td class="bg-info">{{doc.custom_esic_employer}}</td>{% else %}<td class="bg-info">0</td> {% endif %}<td class="bg-info">0</td>
+      {%if doc.custom_esic_employer_per_annum%}<td class="bg-info">{{doc.custom_esic_employer_per_annum}}</td>{%else%}<td class="bg-info">0</td>{% endif %}</tr>
+    <tr>
+      <th class="bg-info" scope="row">Total CTC</th>
+      {%if doc.custom_total_ctc%}
+      <td class="bg-info">{{doc.custom_total_ctc}}</td>{%else%}<td class="bg-info">0</td>{%endif%}
+      <td class="bg-info">0</td>
+     {%if doc.custom_total_ctc_per_annum%}
+      <td class="bg-info">{{doc.custom_total_ctc_per_annum}}</td>{%else%}<td class="bg-info">0</td>{%endif%}
+    </tr>
+  </tbody>
+</table>
+
