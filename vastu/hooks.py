@@ -395,9 +395,11 @@ scheduler_events = {
   # "all": [
   #     "vastu.tasks.all"
   # ],
-  "daily": [
-      "vastu.vastu.scheduler.employee_confirmation_daily_reminder"
-  ],
+
+#   "daily": [
+#       "vastu.vastu.scheduler.employee_confirmation_daily_reminder"
+#   ],
+
   # "hourly": [
   #     "vastu.tasks.hourly"
   # ],
@@ -421,7 +423,7 @@ scheduler_events = {
         "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
         "*/15 * * * *":["vastu.vastu.scheduler.calculate_age_of_employee","vastu.vastu.scheduler.schedular_of_retired_employees", "vastu.vastu.scheduler.employee_leave_policy_assignment"],
         "*/10 * * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.scheduler_for_normal_shift","vastu.vastu.scheduler.allocate_paternity_leave"],
-        "30 * * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
+        "05 * * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
 	}
 
 

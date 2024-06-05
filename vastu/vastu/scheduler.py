@@ -58,16 +58,16 @@ def employee_confirmation_daily_reminder():
 
 
 @frappe.whitelist()
-def send_pre_incubation_offer_email(doc):
+def send_pre_incubation_offer_email(emp_get_doc):
 	try:
 		email_doc = frappe.get_doc("Email Account","Notifications")
 		if email_doc:
 			email_args = {
-				"recipients": doc.l1_manager,
+				"recipients": emp_get_doc.l1_manager,
 				# "cc" : [doc.l2_manager,doc.hr_manager],
 				"sender": email_doc.email_id,
-				"subject": "Notification: Completion of Probation Period of {0}".format(doc.get("employee_name")),
-				"message": frappe.render_template("templates/email/employee_confirmation_daily_reminder.html", {"doc": doc}),
+				"subject": "Notification: Completion of Probation Period of {0}".format(emp_get_doc.get("employee_name")),
+				"message": frappe.render_template("templates/email/employee_confirmation_daily_reminder.html", {"doc": emp_get_doc}),
 				"now": True,
 			}
 		enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
