@@ -3,6 +3,7 @@ from hrms.hr.doctype.employee_transfer.employee_transfer import EmployeeTransfer
 from hrms.hr.utils import update_employee_work_history
 
 class CustomEmployeeTransfer(EmployeeTransfer):
+
     def on_submit(self):
         employee = frappe.get_doc("Employee", self.employee)
         if self.create_new_employee_id:
@@ -16,6 +17,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                 new_employee.internal_work_history = []
                 new_employee.date_of_joining = self.transfer_date
                 new_employee.company = self.new_company
+                
             # move user_id to new employee before insert
             if employee.user_id and not self.validate_user_in_details():
                 new_employee.user_id = employee.user_id
