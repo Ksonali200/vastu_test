@@ -424,12 +424,11 @@ scheduler_events = {
         "*/10 * * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.scheduler_for_normal_shift","vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
 	}
-
-
 }
 
+
+
 override_whitelisted_methods = {
-    # "frappe.desk.doctype.event.event.get_events": "al_ansari.event.get_events"
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
 }    
 
