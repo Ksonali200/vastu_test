@@ -2,8 +2,11 @@
 <p>Dear {{doc.reports_to_name}},<p>
 
 <p>
-This is an automated notification to inform you that employee <b> {{doc.name}}, 
-    {{doc.employee_name}} </b>,will complete his probation period , has completed his probation period before, Please Confirmed his Employee Confirmation. 
-
+    This is an automated notification to inform you that employee <b> {{doc.name}}, 
+        {{doc.employee_name}} </b>, {% if datediff > 0 %}will complete his probation period in 
+        {{datediff }} days on {{doc.final_confirmation_date.strftime("%B %d, %Y")}}.{% else %}has 
+        completed his probation period before  {{ datediff|abs }} days on {{doc.final_confirmation_date.strftime("%B %d, %Y")}}.{% endif %}.
 <p>Regards,<br>
 {{doc.company}} Team</p>
+
+
