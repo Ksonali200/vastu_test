@@ -281,7 +281,7 @@ def employees_checkin(data=None):
 
 
 @frappe.whitelist(methods = ["POST"])
-def employees_cration(data=None):
+def employee_creation(data=None):
     try:
         data = json.loads(frappe.request.data)
         create_employee = frappe.new_doc('Employee')
@@ -322,6 +322,19 @@ def employees_cration(data=None):
                 return {"status_code":401, "success":False, "error":""}
         else:
             return {"status_code":401, "success":False, "error":"Invalid status/status not found"}
+    except Exception as e:
+        raise e
+
+
+@frappe.whitelist(methods = ["POST"])
+def employee_updation(data=None):
+    try:
+        data = json.loads(frappe.request.data)
+        if data['name']:
+            get_doc = frappe.get_doc('Employee', data['name'])
+            print('gggggg', get_doc, )
+        else:
+            return {"status_code":401, "success":False, "error":"Employee ID not found"}
     except Exception as e:
         raise e
 
