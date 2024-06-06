@@ -280,6 +280,51 @@ def employees_checkin(data=None):
         raise e
 
 
+@frappe.whitelist(methods = ["POST"])
+def employees_cration(data=None):
+    try:
+        data = json.loads(frappe.request.data)
+        create_employee = frappe.new_doc('Employee')
+        create_employee.naming_series = "HR-EMP-"
+        create_employee.company = "Vastu Housing Finance Corporation Limited"
+
+        if data['date_of_birth']:
+            create_employee.date_of_birth = data['date_of_birth'] 
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid date of birth/date of birth not found"}
+        
+        if data['first_name']:
+            create_employee.first_name = data['first_name']
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid first name/first name not found"}
+
+        if data['gender']:
+            create_employee.gender = data['gender']
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid gender/gender not found"}
+        
+        if data['date_of_joining']:
+            create_employee.date_of_joining = data['date_of_joining']
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid date of joining/date of joining not found"}
+        
+        if data['name_as_per_aadhar']:
+            create_employee.name_as_per_aadhar = data['name_as_per_aadhar'] 
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid name as per aadhar/name as per aadhar not found"}
+        
+        if data['status']:
+            create_employee.status = data['status']
+            create_employee.save(ignore_permissions=True)
+            if create_employee.name != None:
+                return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":create_employee.name}}
+            else:
+                return {"status_code":401, "success":False, "error":""}
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid status/status not found"}
+    except Exception as e:
+        raise e
+
 
 # @frappe.whitelist(methods = ["POST"])
 # def employees_checkout(data=None):
