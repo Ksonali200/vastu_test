@@ -12,13 +12,25 @@ class EmployeeConfirmation(Document):
 	
 	def validate(self):
 		self.validate_workflow()
+		self.update_employee_confirmation()
+
+	def update_employee_confirmation(self):
+		emp_doc = frappe.get_doc("Employee",self.employee)
+		if self.confirmation_status == "Confirmed":
+			if self.workflow_state == "Pending With HR":
+				content = "Employee confirmation status updated to <b> confirmed </b>"
+				emp_doc.confirmation_status = 'Confirmed'
+				emp_doc.save()
+				add_comment("Employee",emp_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+				frappe.db.commit()
+
 
 	def validate_workflow(self):
 		if self.workflow_state == "Draft" and not self.l1_additional_feedback:
 			frappe.throw("L1 Additional Feedback is mandatory prior to <b> Approval From L2 </b>")
 
-		if self.workflow_state == "Pending With HR" and not self.l2_additional_feedback:
-			frappe.throw("L2 additional feedback is mandatory prior to <b> Approve </b>")
+		# if self.workflow_state == "Pending With HR" and not self.l2_additional_feedback:
+		# 	frappe.throw("L2 additional feedback is mandatory prior to <b> Approve </b>")
 
 		if self.confirmation_status =="Extend":
 
@@ -86,12 +98,14 @@ class EmployeeConfirmation(Document):
 						add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 						frappe.db.commit()
 
-				if self.confirmation_status == "Confirmed":
-					content = "Employee confirmation status updated to <b> confirmed </b>"
-					employee_doc.confirmation_status = 'Confirmed'
-					employee_doc.save()
-					add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
-					frappe.db.commit()
+
+
+				# if self.confirmation_status == "Confirmed":
+				# 	content = "Employee confirmation status updated to <b> confirmed </b>"
+				# 	employee_doc.confirmation_status = 'Confirmed'
+				# 	employee_doc.save()
+				# 	add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
+				# 	frappe.db.commit()
 		except Exception as e:
 			raise e
 
