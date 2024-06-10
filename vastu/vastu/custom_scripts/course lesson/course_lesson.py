@@ -13,6 +13,10 @@ def validate_lesson_courese(doc, method):
                 allowfullscreen>
                 </iframe>""".format(doc.custom_course_video_link)
         doc.body = data
+
+
+
+        
        
         
 		    
