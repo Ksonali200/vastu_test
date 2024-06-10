@@ -1,5 +1,45 @@
 [
  {
+  "attach_print": 1,
+  "channel": "Email",
+  "condition": "",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Performance Improvement Plan",
+  "enabled": 1,
+  "event": "Submit",
+  "is_standard": 0,
+  "message": "<p>Dear {{doc.hr_manager_name}},</p>\n\n<p>\n    I hope this message finds you well. Following Information to you  recent discussed With {{doc.employee_name}} in the {{doc.department}} regarding  performance at {{doc.company}}, .\n</P>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "method": null,
+  "modified": "2024-06-06 11:49:34.489249",
+  "module": null,
+  "name": "Notification : Performance Improvement Plan",
+  "print_format": "Performance Improvement Plan",
+  "property_value": "PIP 2",
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": "{{doc.l1_manager}},{{doc.l2_manager}},{{doc.hr_manager}},",
+    "condition": null,
+    "parent": "Notification : Performance Improvement Plan",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "hr_manager",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": "pip_state",
+  "slack_webhook_url": null,
+  "subject": "Notification : Performance Improvement Plan for {{doc.employee_name}}",
+  "value_changed": null
+ },
+ {
   "attach_print": 0,
   "channel": "Email",
   "condition": "",
@@ -708,10 +748,14 @@
   "enabled": 1,
   "event": "Submit",
   "is_standard": 0,
+<<<<<<< HEAD
   "message": "<p>Dear {{doc.employee_name}},</p>\n\n<p>\nI hope this message finds you well. Following our recent discussions regarding your performance at {{doc.company}}, we have decided to initiate a Performance Improvement Plan (PIP) to support your work and progress in the {{doc.department}}. This plan is not a punitive measure but a constructive step towards helping you achieve the expected performance levels and ensuring your continued success within our team.\n</P>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "message_type": null,
+=======
+  "message": "<p>Dear {{doc.employee_name}},</p>\n\n<p>\nI hope this message finds you well. Following our recent discussions regarding your performance at {{doc.company}},\nwe have decided to initiate a Performance Improvement Plan (PIP) to support your work and progress in the {{doc.department}}. \nThis plan is not a punitive measure but a constructive step towards helping you achieve the expected performance levels and ensuring your \ncontinued success within our team.\n</P>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+>>>>>>> cec0d19e2f047a71a38eed9b7fc6d95c118c8fe1
   "method": null,
-  "modified": "2024-04-25 12:44:33.012069",
+  "modified": "2024-06-05 15:02:41.990577",
   "module": null,
   "name": "PIP Submit",
   "print_format": "Performance Improvement Plan",
@@ -1309,6 +1353,46 @@
   "set_property_after_alert": null,
   "slack_webhook_url": null,
   "subject": "Job Offer : {{doc.name}}",
+  "value_changed": null
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Draft\"",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Pre Joining",
+  "enabled": 1,
+  "event": "Save",
+  "is_standard": 0,
+  "message": "<p>Dear Ma'am/Sir,</p>\n\n<p>Inform you to, {{ doc.employee_name }} kkkkkkkkkkkkkkkkkkkkkkkk.<p>\n\n<p>Thank You.<p><p>Dear Ma'am/Sir,</p>\n\n<p>Inform you to, {{ doc.employee_name }} has pre Joining Form Decline, Please Try Again .<p>\n\n<p>Thank You.<p>",
+  "method": null,
+  "modified": "2024-06-05 09:01:39.520433",
+  "module": null,
+  "name": "Notification : Send Back For Employee Pre Joining",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Notification : Send Back For Employee Pre Joining",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "owner",
+    "receiver_by_role": ""
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Notification : Send Back For Employee Pre Joining",
   "value_changed": null
  }
 ]

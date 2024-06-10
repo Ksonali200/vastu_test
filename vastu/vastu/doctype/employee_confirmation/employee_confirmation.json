@@ -124,8 +124,8 @@
    "fetch_from": "employee.final_confirmation_date",
    "fieldname": "final_confirmation_date",
    "fieldtype": "Date",
-   "hidden": 1,
-   "label": "Confirmation Date"
+   "label": "Confirmation Date",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_tpi6w",
@@ -247,8 +247,14 @@
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
- "links": [],
- "modified": "2024-04-19 16:29:38.614076",
+ "links": [
+  {
+   "group": "Lifecycle",
+   "link_doctype": "Employee Confirmation",
+   "link_fieldname": "employee"
+  }
+ ],
+ "modified": "2024-06-05 15:22:39.904852",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
