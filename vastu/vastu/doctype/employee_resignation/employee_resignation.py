@@ -93,6 +93,8 @@ class EmployeeResignation(Document):
 				create_employee_separation(self.employee,boarding_begins_on)
 		except Exception as e:
 			raise e
+    
+
 
 @frappe.whitelist(allow_guest=True)
 def validate_employee(employee):
