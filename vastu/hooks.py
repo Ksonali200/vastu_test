@@ -284,6 +284,7 @@ doctype_js = {
     "Branch" : "vastu/custom_scripts/branch/branch.js",
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
     "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
+    "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
 }
 
 
@@ -414,13 +415,14 @@ scheduler_events = {
   #     "vastu.tasks.monthly"
   # ],
 "cron": {
-	 	"1 0 * * *": ["vastu.api.check_absent_employee", "vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
+	 	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
         "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.calculate_age_of_employee"],
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "*/30 * * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
+        "0 17 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
         "30 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees", "vastu.vastu.scheduler.employee_backdated_attendance"],
         "0 0 * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],

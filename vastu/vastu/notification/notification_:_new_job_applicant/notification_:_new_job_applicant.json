@@ -1,0 +1,30 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "creation": "2024-06-10 12:00:31.458838",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Job Applicant",
+ "enabled": 1,
+ "event": "New",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "Notification : New Job Applicant {{doc.name}}",
+ "message_type": "Markdown",
+ "modified": "2024-06-10 12:00:31.458838",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Notification : New Job Applicant",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_role": "HR Manager"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Vastu Notification",
+ "sender_email": "anjukakran999@gmail.com",
+ "subject": "Notification : New Job Applicant {{doc.name}}"
+}

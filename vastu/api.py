@@ -280,6 +280,130 @@ def employees_checkin(data=None):
         raise e
 
 
+@frappe.whitelist(methods = ["POST"])
+def employee_creation(data=None):
+    try:
+        data = json.loads(frappe.request.data)
+        create_employee = frappe.new_doc('Employee')
+        create_employee.naming_series = "HR-EMP-"
+        create_employee.company = "Vastu Housing Finance Corporation Limited"
+
+        if data['date_of_birth']:
+            create_employee.date_of_birth = data['date_of_birth'] 
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid date of birth/date of birth not found"}
+        
+        if data['first_name']:
+            create_employee.first_name = data['first_name']
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid first name/first name not found"}
+
+        if data['gender']:
+            create_employee.gender = data['gender']
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid gender/gender not found"}
+        
+        if data['date_of_joining']:
+            create_employee.date_of_joining = data['date_of_joining']
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid date of joining/date of joining not found"}
+        
+        if data['name_as_per_aadhar']:
+            create_employee.name_as_per_aadhar = data['name_as_per_aadhar'] 
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid name as per aadhar/name as per aadhar not found"}
+        
+        if data['status']:
+            create_employee.status = data['status']
+            create_employee.save(ignore_permissions=True)
+            if create_employee.name != None:
+                return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":create_employee.name}}
+            else:
+                return {"status_code":401, "success":False, "error":""}
+        else:
+            return {"status_code":401, "success":False, "error":"Invalid status/status not found"}
+    except Exception as e:
+        raise e
+
+
+@frappe.whitelist(methods = ["GET"])
+def employee_updation(data=None):
+    try:
+        data = json.loads(frappe.request.data)
+        if data['employee_id']:
+            print('dddddddddddddddd', data['employee_id'])
+            get_doc = frappe.get_doc('Employee', str(data['employee_id']))
+            if get_doc:
+                emp_dict = {}
+                emp_dict['confirmation_status'] = get_doc.confirmation_status
+                emp_dict['l1_manager_code'] = get_doc.l1_manager
+                emp_dict['gender'] = get_doc.gender
+                emp_dict['notice_period'] = get_doc.notice_number_of_days
+                emp_dict['workcenter'] = get_doc.business_vertical
+                emp_dict['designation_name'] = get_doc.designation
+                emp_dict['hr_manager_code'] = get_doc.hr_manager
+                emp_dict['esi_applicableOnOT'] = get_doc.esic_applicable
+                emp_dict['pf_applicable'] = get_doc.pf_applicable
+                emp_dict['citizenship'] = get_doc.custom_citizenship
+                emp_dict['nps_no'] = get_doc.nps_account_number
+                emp_dict['disability_type'] = get_doc.type_of_disability
+                emp_dict['mother_tongue'] = get_doc.custom_mother_tongue
+                emp_dict['employee_category_type'] =get_doc.abbreviates
+                emp_dict['is_disabled'] = get_doc.is_disabled
+                emp_dict['offered_date'] = get_doc.scheduled_confirmation_date
+                emp_dict['unitname'] = get_doc.sub_function
+                emp_dict['esi_number'] = get_doc.esi_number
+                emp_dict['pf_account_number'] = get_doc.provident_fund_account
+                emp_dict['employee_code'] = get_doc.name
+                emp_dict['contract_end_date'] = get_doc.contract_end_date
+                emp_dict['first_name'] = get_doc.first_name
+                emp_dict['group_doj'] = get_doc.date_of_joining
+                emp_dict['religion'] = get_doc.custom_religion
+                emp_dict['confirmation_date'] = get_doc.final_confirmation_date
+                emp_dict['pan_no'] = get_doc.pan_number
+                emp_dict['org_unit2'] = get_doc.company
+                emp_dict['personal_email'] = get_doc.personal_email
+                emp_dict['probation_period'] = get_doc.custom_probation_period
+                emp_dict['fathers_name'] = get_doc.fathers_name
+                emp_dict['aadhar_number'] = get_doc.aadhar_number
+                emp_dict['employment_type'] = get_doc.employment_type
+                emp_dict['l2_manager_code'] = get_doc.l2_manager
+                emp_dict['l1_manager_name'] = get_doc.reports_to_name
+                emp_dict['employment_status'] = get_doc.status
+                emp_dict['date_of_relieving'] = get_doc.relieving_date
+                emp_dict['branch_number'] = get_doc.branch
+                emp_dict['marital_status'] = get_doc.marital_status
+                emp_dict['last_name'] = get_doc.last_name
+                emp_dict['birth_date'] = get_doc.date_of_birth
+                emp_dict['blood_group'] = get_doc.blood_group
+                emp_dict['l2_manager_name'] = get_doc.l2_manager_name
+                emp_dict['disability_percentage'] = get_doc.custom_percentage_of_disability
+                emp_dict['work_site4'] = get_doc.zone
+                emp_dict['work_site5'] = get_doc.state
+                emp_dict['uan_number'] = get_doc.uan_number
+                emp_dict['title'] = get_doc.salutation
+                emp_dict['middle_name'] = get_doc.middle_name
+                emp_dict['official_mail_id'] = get_doc.company_email
+                if get_doc.marriage_date:
+                    emp_dict['marriage_date'] = get_doc.marriage_date
+
+                emp_dict['hr_manager_name'] = get_doc.hr_manager_name
+                emp_dict['employee_name'] = get_doc.employee_name
+                emp_dict['area_code'] = get_doc.area
+                emp_dict['spoke_person'] = get_doc.spoke
+                emp_dict['job_role'] = get_doc.state_bifurcation
+                
+                if emp_dict:
+                    return {"status_code":200, "success":True, "data":emp_dict}
+                else:
+                    return {"status_code":500, "success":False, "error":"No employee data available!"}
+            else:
+                return {"status_code":500, "success":False, "error":"No employee record found!"}
+        else:
+            return {"status_code":401, "success":False, "error":"Employee id not found"}
+    except Exception as e:
+        raise e
+
 
 # @frappe.whitelist(methods = ["POST"])
 # def employees_checkout(data=None):

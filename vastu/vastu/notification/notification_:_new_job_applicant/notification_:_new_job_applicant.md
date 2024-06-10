@@ -1,0 +1,1 @@
+Notification : New Job Applicant {{doc.name}}
