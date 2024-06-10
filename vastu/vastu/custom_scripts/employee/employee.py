@@ -1,3 +1,4 @@
+
 import frappe
 from frappe.permissions import (
 	add_user_permission,
@@ -134,6 +135,11 @@ def on_update(doc,method=None):
 	except Exception as e:
 		frappe.error_log(e)
 
+@frappe.whitelist()
+def get_employee_code(user):
+	emp_list = frappe.get_all("Employee" , filters={"user_id" : user})
+	if len(emp_list) > 0:
+		return emp_list[0].name
 
 @frappe.whitelist()
 def get_employee_confirmation_abbreviates():
