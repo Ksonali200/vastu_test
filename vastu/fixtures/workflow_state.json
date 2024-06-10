@@ -3,15 +3,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2024-06-03 15:57:21.161819",
-  "name": "Send Back",
-  "style": "",
-  "workflow_state_name": "Send Back"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2024-04-24 11:24:26.234197",
   "name": "Approved by L1",
   "style": "",
@@ -259,5 +250,77 @@
   "name": "Accepted",
   "style": "",
   "workflow_state_name": "Accepted"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 12:32:55.427056",
+  "name": "Send to state/functional head",
+  "style": "",
+  "workflow_state_name": "Send to state/functional head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 12:33:46.419857",
+  "name": "Approved by state/functional head",
+  "style": "",
+  "workflow_state_name": "Approved by state/functional head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 12:34:39.262028",
+  "name": "Rejected by state/functional head",
+  "style": "",
+  "workflow_state_name": "Rejected by state/functional head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 12:35:25.788608",
+  "name": "Approved by CXO",
+  "style": "",
+  "workflow_state_name": "Approved by CXO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 12:35:35.235226",
+  "name": "Rejected by CXO",
+  "style": "",
+  "workflow_state_name": "Rejected by CXO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 12:35:56.759024",
+  "name": "Send to CXO",
+  "style": "",
+  "workflow_state_name": "Send to CXO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 14:13:17.799205",
+  "name": "Sent to state/functional head",
+  "style": "",
+  "workflow_state_name": "Sent to state/functional head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 14:17:18.364397",
+  "name": "Sent to CXO",
+  "style": "",
+  "workflow_state_name": "Sent to CXO"
  }
 ]

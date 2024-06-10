@@ -284,6 +284,7 @@ doctype_js = {
     "Branch" : "vastu/custom_scripts/branch/branch.js",
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
     "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
+    "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
 }
 
 
