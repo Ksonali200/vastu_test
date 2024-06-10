@@ -223,6 +223,7 @@ override_doctype_class = {
 
 
 
+
 doc_events = {
     "Employee": {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
