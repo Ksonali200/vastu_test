@@ -4,6 +4,23 @@
 frappe.ui.form.on('Employee Resignation', {
 	refresh: function(frm) {
 
+		if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
+
+			if (frm.doc.resignation_type =="Voluntary"){
+
+				frm.set_query("reason_of_saperation", function() {
+
+					return {
+						filters: {
+							resignation_type: frm.doc.resignation_type
+						}
+					};
+				});
+
+			}
+		}
+
+		
 		if (frm.doc.docstatus == 1){
 			frm.add_custom_button(__('Create Employee Separation'), () => {
 				frappe.model.open_mapped_doc({
@@ -166,6 +183,23 @@ frappe.ui.form.on('Employee Resignation', {
 		}
 	},
 
+	setup: function(frm){
+		if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
+
+			// if (frm.doc.resignation_type =="Voluntary"){
+				frm.set_query("reason_of_separation", function() {
+					return {
+						filters: {
+							resignation_type: frm.doc.resignation_type
+						}
+					};
+				});
+			// }
+				
+		}	
+	},	
+
+
 	undertaking:function (frm) {
 
 		return frappe.call({
@@ -203,3 +237,21 @@ cur_frm.fields_dict["employee"].get_query = function (doc) {
 		},
 	};
 };
+
+// frappe.ui.form.on("Employee Resignation", "resignation_type", function (frm, cdt, cdn) {
+// if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
+// 	alert("2")
+// 	if (frm.doc.resignation_type =="Voluntary"){
+// 		alert("3")
+// 		cur_frm.set_query("reason_of_saperation", function() {
+// 			print("4")
+// 			return {
+// 				filters: {
+// 					resignation_type: frm.doc.resignation_type
+// 				}
+// 			};
+// 		});
+
+// 	}
+// }
+// })
