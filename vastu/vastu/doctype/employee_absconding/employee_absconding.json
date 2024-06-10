@@ -172,9 +172,9 @@
   {
    "fieldname": "last_working_day",
    "fieldtype": "Date",
+   "hidden": 1,
    "in_list_view": 1,
-   "label": "Last Working Day",
-   "reqd": 1
+   "label": "Last Working Day"
   },
   {
    "fetch_from": "employee.company",
@@ -231,7 +231,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-05-10 18:23:44.204509",
+ "modified": "2024-06-07 17:36:46.750222",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
