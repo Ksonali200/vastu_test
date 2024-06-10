@@ -262,10 +262,13 @@ doc_events = {
      "Job Opening": {
         "validate" :["vastu.vastu.custom_scripts.job_opening.job_opening.validate"],
     },
-     "Job Applicant": {
+    "Job Applicant": {
         "validate" :["vastu.vastu.custom_scripts.job_applicant.job_applicant.validate"],
     },
-
+    "Course Lesson": {
+        "validate" :["vastu.vastu.custom_scripts.course lesson.course_lesson.validate_lesson_courese"],
+    },
+    
 }
 
 
