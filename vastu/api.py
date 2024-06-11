@@ -52,52 +52,56 @@ def create_employee_terminations(source_name, target_doc=None):
 
 
 
-# def check_absent_employee(X_date=None):
-#     if X_date:
-#         current_date = X_date
-#     else:
-#         current_date = date.today().isoformat()
+def check_absent_employee(X_date=None):
+    if X_date:
+        current_date = X_date
+    else:
+        current_date = date.today().isoformat()
 
 
-#     if type(current_date) == str:
-#         current_date = datetime.strptime(current_date, '%Y-%m-%d').date()
+    if type(current_date) == str:
+        current_date = datetime.strptime(current_date, '%Y-%m-%d').date()
 
-#     start_before = (current_date - timedelta(days=1)).isoformat()
-#     end_before = (current_date - timedelta(days=3)).isoformat()
+    start_before = (current_date - timedelta(days=1)).isoformat()
+    end_before = (current_date - timedelta(days=3)).isoformat()
     
-#     end_before_1 = datetime.strptime(end_before, '%Y-%m-%d').date()
+    end_before_1 = datetime.strptime(end_before, '%Y-%m-%d').date()
 
-#     emp_list= frappe.get_all("Employee" , filters={'status':'Active'})
-#     for i in emp_list:
-#         emp_doc= frappe.get_doc("Employee", i.name)
+    emp_list= frappe.get_all("Employee" , filters={'status':'Active'})
+    print("..................gggggggg",emp_list)
+    for i in emp_list:
+        emp_doc= frappe.get_doc("Employee", i.name)
+        print("........................kkkkkkkkk",emp_doc)
 
-#         attendance_list = frappe.get_all("Attendance", filters={'employee': emp_doc.name ,'attendance_date' :['between', [end_before, start_before]]})
-#         if len(attendance_list) >= 3:
+        attendance_list = frappe.get_all("Attendance", filters={'employee': emp_doc.name ,'attendance_date' :['between', [end_before, start_before]]})
+        print("................lllll",attendance_list)
+        if len(attendance_list) >= 3:
         
-#             # role_user = ["manjeetkhatri008@gmail.com"]
-#             role_user = []
+            # role_user = ["manjeetkhatri008@gmail.com"]
+            role_user = [emp_doc.l1_manager ,emp_doc.l2_manager ]
+            print("..........rolee.......",role_user)
+            
+            # user_list = frappe.get_all('User')
 
-#             user_list = frappe.get_all('User')
+            # for i in user_list:
+            #     if i.name != 'Administrator':
+            #         if "HR User" in frappe.get_roles(i.name) or "HR Manager" in frappe.get_roles(i.name):
+            #             role_user.append(i.name)
 
-#             for i in user_list:
-#                 if i.name != 'Administrator':
+            msg = """"""
+            msg += """
+                    <p> I hope this message finds you well. It has been observed that <b> {0} </b> were absent from last Three Days without any leave approval.</p>
 
-#                     if "HR User" in frappe.get_roles(i.name) or "HR Manager" in frappe.get_roles(i.name):
-#                         role_user.append(i.name)
-#             msg = """"""
-#             msg += """
-#                 <p> I hope this message finds you well. It has been observed that <b> {0} </b> were absent from last Three Days without any leave approval.</p>
-
-#                 <p>Regards,<br>
-#                 {1} Team</p> """.format(emp_doc.employee_name, emp_doc.company )
+                    <p>Regards,<br>
+                    {1} Team</p> """.format(emp_doc.employee_name, emp_doc.company )
             
             
-#             frappe.sendmail(recipients=role_user,
-#                         sender = 'anjukakran999@gmail.com',
-#                         message=msg,
-#                         subject = "Notification: Employee Absent",
-#                         now=True,
-#                         )
+            frappe.sendmail(recipients=role_user,
+                        sender = 'anjukakran999@gmail.com',
+                        message=msg,
+                        subject = "Notification: Employee Absent",
+                        now=True,
+                        )
 
 
 
