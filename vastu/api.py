@@ -280,6 +280,13 @@ def employees_checkin(data=None):
         raise e
 
 
+
+
+@frappe.whitelist(methods=['POST'], allow_guest=True)
+def check_api(data=None):
+    return 'pass'
+
+
 @frappe.whitelist(methods = ["POST"])
 def employee_creation(data=None):
     try:
