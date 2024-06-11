@@ -84,7 +84,6 @@
   {
    "fieldname": "date",
    "fieldtype": "Date",
-   "hidden": 1,
    "label": "Date"
   },
   {
@@ -150,7 +149,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-05-26 23:08:29.325056",
+ "modified": "2024-06-11 17:05:03.341922",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
