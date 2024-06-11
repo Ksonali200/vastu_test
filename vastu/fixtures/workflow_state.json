@@ -3,6 +3,15 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2024-06-03 15:57:21.161819",
+  "name": "Send Back",
+  "style": "",
+  "workflow_state_name": "Send Back"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-04-24 11:24:26.234197",
   "name": "Approved by L1",
   "style": "",
@@ -322,5 +331,23 @@
   "name": "Sent to CXO",
   "style": "",
   "workflow_state_name": "Sent to CXO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 18:49:30.660917",
+  "name": "Pending With HR  from L1",
+  "style": "",
+  "workflow_state_name": "Pending With HR  from L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-10 18:49:39.213458",
+  "name": "Pending With HR  from L2",
+  "style": "",
+  "workflow_state_name": "Pending With HR  from L2"
  }
 ]

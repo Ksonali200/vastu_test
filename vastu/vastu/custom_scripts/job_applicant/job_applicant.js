@@ -6,6 +6,35 @@
 // for communication
 
 frappe.ui.form.on("Job Applicant", {
+
+	custom_l2_manager:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
+			args: {user:frm.doc.custom_l2_manager, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_l2_manager_code', r.message)
+					frm.refresh_field('custom_l2_manager_code')
+				}
+			},
+		});
+	},
+
+	custom_l1_manager:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
+			args: {user:frm.doc.custom_l1_manager, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_l1_manager_code', r.message)
+					frm.refresh_field('custom_l1_manager_code')
+				}
+			},
+		});
+	},
+
 	custom_assessment_test: function(frm) {
 		console.log('*******************')
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
