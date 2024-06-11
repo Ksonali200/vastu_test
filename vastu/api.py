@@ -283,7 +283,7 @@ def employees_checkin(data=None):
 
 
 @frappe.whitelist(methods=['POST'], allow_guest=True)
-def check_api(data=None):
+def get_test_response_api(data=None):
     return 'pass'
 
 
