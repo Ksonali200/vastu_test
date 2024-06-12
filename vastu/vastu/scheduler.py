@@ -448,12 +448,17 @@ def employee_leave_policy_assignment():
 
 @frappe.whitelist()
 def employee_backdated_attendance():
+	todays_date = datetime.now()
+
+	end_date = todays_date - timedelta(3)
+
 	get_emp_attendance = frappe.db.sql("""SELECT name, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' """,debug=1 ,as_dict=1)
 	
 	emp_list = [item.employee_name for item in get_emp_attendance]
 	
-	get_emp_checkin = frappe.db.sql("""SELECT employee_name,time from `tabEmployee Checkin` where employee_name in {0} """.format(tuple(emp_list)), debug=1,as_dict =1)
+	get_emp_checkin = frappe.db.sql("""SELECT employee_name,time from `tabEmployee Checkin` where employee_name in {0} and time >= '{1}' and time <= '{2}' """.format(tuple(emp_list),end_date.date(), todays_date.date()), debug=1,as_dict =1)
 
+	print('ggg', get_emp_checkin)
 	for row in get_emp_attendance:
 		for row1 in get_emp_checkin:
 			date1 = (row1.get('time')).date()
