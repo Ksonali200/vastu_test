@@ -1583,5 +1583,46 @@
   "slack_webhook_url": null,
   "subject": "Notification : Employee Absconding Information to  L1 Manager",
   "value_changed": null
+ },
+ {
+  "_liked_by": "[\"Administrator\"]",
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Job Opening",
+  "enabled": 1,
+  "event": "New",
+  "is_standard": 0,
+  "message": "<p>Dear {{doc.custom_requested_name}},</p>\n\n<p>\n    I hope this message finds you well. This is Information to you Job Opning is Created for Designation <b>{{doc.designation or \"\"}}</b> - and Department <b>{{doc.department or \"\"}}</b> in <b>{{doc.custom_state or\"\"}}</b> State.\n</P>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "method": null,
+  "modified": "2024-06-12 10:49:24.968333",
+  "module": null,
+  "name": "Notification : Job Opnining Created",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Notification : Job Opnining Created",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "custom_requested_email_id",
+    "receiver_by_role": ""
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Notification : Job Opnining Created",
+  "value_changed": null
  }
 ]
