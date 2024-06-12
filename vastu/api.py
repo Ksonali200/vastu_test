@@ -19,6 +19,25 @@ import requests
 import pytz
 from pytz import timezone
 
+@frappe.whitelist(allow_guest=True)
+def get_job_opening_list(department=None, designation=None,location=None):
+    filter = {"status" : "Open"}
+    if department:
+        filter["department"] = department
+
+    if designation:
+        filter["designation"] = designation
+
+    if location:
+        filter["location"] = location
+
+
+    data = frappe.get_all('Job Opening', filters=filter, fields=["name", "department", "designation", "location"],
+                          start=0, page_length=50000, order_by="name desc")
+    
+    return data
+
+
 
 
 @frappe.whitelist()

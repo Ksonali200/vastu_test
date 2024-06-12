@@ -2,6 +2,21 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Employee Pre Joining', {
+
+
+	// setup : function(frm, cdt, cdn){
+		
+	// 	console.log(opt_mediclaim)
+	// 	if(frm.doc.opt_mediclaim == "Single Parent"){
+	// 		console.log(doc.opt_mediclaim)
+	// 		frm.fields_dict['custom_nominees'].grid.get_field('nominee_relation').get_query = function(doc, cdt, cdn) {
+	// 		var child = locals[cdt][cdn]; 
+	// 			return { 
+	// 				     filters:[ ['name1', 'in', ['Father','Mother']],]
+	// 				   } 
+	// 			}
+	// 	}
+	// },
 	
 	refresh: function(frm) {
 		{
@@ -42,6 +57,45 @@ frappe.ui.form.on('Employee Pre Joining', {
 			}
 		
 		}
+
 	},
+	
+});
+
+
+frappe.ui.form.on('Employee Pre Joining', 'opt_mediclaim',function (frm, cdt, cdn){
+	if(frm.doc.opt_mediclaim == "Single Parent"){
+		// 	console.log(doc.opt_mediclaim)
+			frm.fields_dict['custom_nominees'].grid.get_field('nominee_relation').get_query = function(doc, cdt, cdn) {
+			var child = locals[cdt][cdn]; 
+			
+				return { 
+					     filters:[ ['name1', 'in', ['Father','Mother']],]
+					   } 
+				}
+		}
+	
+});
+
+frappe.ui.form.on('Employee Pre Joining', 'parents',function (frm, cdt, cdn){
+	if(frm.doc.parents == "Parents"){
+			frm.fields_dict['custom_nominees'].grid.get_field('nominee_relation').get_query = function(doc, cdt, cdn) {
+			var child = locals[cdt][cdn]; 
+			
+				return { 
+					     filters:[ ['name1', 'in', ['Father','Mother']],]
+					   } 
+				}
+		}
+
+	if(frm.doc.parents == "Parent in-laws"){
+		frm.fields_dict['custom_nominees'].grid.get_field('nominee_relation').get_query = function(doc, cdt, cdn) {
+		var child = locals[cdt][cdn]; 
+		
+			return { 
+						filters:[ ['name1', 'in', ['Father- in Law','Mother- in Law']],]
+					} 
+			}
+	}	
 	
 });
