@@ -2,7 +2,6 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Employee Pre Joining', {
-	
 	refresh: function(frm) {
 		{
 			if (frappe.user.has_role('Applicant')){	
@@ -14,14 +13,42 @@ frappe.ui.form.on('Employee Pre Joining', {
 				$(".list-unstyled.sidebar-menu.text-muted").hide();
 			}
 		}
-		
 	},
-
 	onload: function(frm){
 		if(!cur_frm.doc.personal_email_id || cur_frm.doc.personal_email_id == null || cur_frm.doc.personal_email_id == undefined){
 			var user = frappe.session.user
 			frm.set_value('personal_email_id', user);
 		}
+	},
+	custom_download_medical_fitness_form:function(frm){
+		return frappe.call({
+			method: "vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.download_medical_fitness",
+			callback: function (r) {
+				let file_url = r.message;
+				file_url = file_url.replace(/#/g, "%23");
+				window.open(file_url);
+			},
+		});
+	},
+	custom_download_self_declaration_form:function(frm){
+		return frappe.call({
+			method: "vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.download_self_declaration_form",
+			callback: function (r) {
+				let file_url = r.message;
+				file_url = file_url.replace(/#/g, "%23");
+				window.open(file_url);
+			},
+		});
+	},
+	custom_download_hr_compliance_form:function(frm){
+		return frappe.call({
+			method: "vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.download_hr_form",
+			callback: function (r) {
+				let file_url = r.message;
+				file_url = file_url.replace(/#/g, "%23");
+				window.open(file_url);
+			},
+		});
 	}
 });
 
