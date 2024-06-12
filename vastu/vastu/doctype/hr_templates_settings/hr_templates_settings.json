@@ -8,9 +8,12 @@
  "engine": "InnoDB",
  "field_order": [
   "undertaking_template",
+  "medical_fitness_form_template",
+  "self_declaration_form_template",
   "column_break_v6fx9",
   "probation_employee_notice_days",
-  "confirm_employee_notice_days"
+  "confirm_employee_notice_days",
+  "hr_compliance_form_template"
  ],
  "fields": [
   {
@@ -31,12 +34,27 @@
    "fieldname": "confirm_employee_notice_days",
    "fieldtype": "Int",
    "label": "Notice Days (Confirmed Employee)"
+  },
+  {
+   "fieldname": "medical_fitness_form_template",
+   "fieldtype": "Attach",
+   "label": "Medical fitness form template "
+  },
+  {
+   "fieldname": "self_declaration_form_template",
+   "fieldtype": "Attach",
+   "label": "Self declaration form template"
+  },
+  {
+   "fieldname": "hr_compliance_form_template",
+   "fieldtype": "Attach",
+   "label": "HR compliance form template"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-03-18 16:20:55.585669",
+ "modified": "2024-06-12 13:19:11.505891",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "HR Templates Settings",
