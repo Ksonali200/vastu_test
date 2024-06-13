@@ -30,7 +30,7 @@ def get_job_opening_list(department=None, designation=None,location=None):
 
     if location:
         filter["location"] = location
-
+    
 
     data = frappe.get_all('Job Opening', filters=filter, fields=["name", "department", "designation", "location"],
                           start=0, page_length=50000, order_by="name desc")

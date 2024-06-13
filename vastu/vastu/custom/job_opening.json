@@ -349,7 +349,7 @@
    "name": "Job Opening-custom_branch",
    "no_copy": 0,
    "non_negative": 0,
-   "options": "Location",
+   "options": "Branch",
    "owner": "Administrator",
    "permlevel": 0,
    "precision": "",
