@@ -12,13 +12,19 @@ class JobRequisition(Document):
 
 
 def validate(doc,method):
-    branch_doc = frappe.get_doc("Branch" , doc.location)
-    for i in branch_doc.custom_entity_manager:
-        doc.custom_zonal_branch_manager = i.manager
-        doc.custom_zonal_branch_manager_name = i.manager_name
-        doc.custom_zonal_branch_manager_id = i.company_email
+	branch_doc = frappe.get_doc("Branch" , doc.location)
+	for i in branch_doc.custom_entity_manager:
+		doc.custom_zonal_branch_manager = i.manager
+		doc.custom_zonal_branch_manager_name = i.manager_name
+		doc.custom_zonal_branch_manager_id = i.company_email
 
-    
+	job_requested = frappe.get_doc("Employee" , doc.requested_by)
+	if job_requested.user_id:
+		user_ids = frappe.get_doc("User" , job_requested.user_id)
+		doc.custom_requested_by_email = user_ids.email
+
+
+
 @frappe.whitelist()
 def get_emp_from_user(user):
 	empList = frappe.get_all("Employee", filters={"user_id": user})

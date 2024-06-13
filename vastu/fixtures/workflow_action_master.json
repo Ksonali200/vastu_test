@@ -2,6 +2,13 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+  "modified": "2024-06-03 16:39:10.306208",
+  "name": "Send Back",
+  "workflow_action_name": "Send Back"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
   "modified": "2024-04-24 11:26:24.871337",
   "name": "Approval from L1",
   "workflow_action_name": "Approval from L1"
@@ -131,33 +138,5 @@
   "modified": "2024-04-19 16:08:07.138795",
   "name": "Send for Pre joining approver",
   "workflow_action_name": "Send for Pre joining approver"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2024-06-10 14:13:39.158716",
-  "name": "Send to state/functional head",
-  "workflow_action_name": "Send to state/functional head"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2024-06-10 14:14:19.115097",
-  "name": "Approved",
-  "workflow_action_name": "Approved"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2024-06-10 14:15:31.983929",
-  "name": "Send back to HR manager",
-  "workflow_action_name": "Send back to HR manager"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
-  "modified": "2024-06-10 14:16:44.232976",
-  "name": "Send to CXO",
-  "workflow_action_name": "Send to CXO"
  }
 ]
