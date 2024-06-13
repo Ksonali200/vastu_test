@@ -10,6 +10,39 @@ from frappe.permissions import (
 from frappe.utils import nowdate,getdate
 from datetime import *
 from frappe.utils.background_jobs import enqueue
+from erpnext.setup.doctype.employee.employee import Employee
+
+class CustomEmployee(Employee):
+	def validate(self):
+		from erpnext.controllers.status_updater import validate_status
+
+		validate_status(self.status, ["Active", "Inactive", "Suspended", "Left","Resigned"])
+
+		self.employee = self.name
+		self.set_employee_name()
+		self.validate_date()
+		self.validate_email()
+		self.validate_status()
+		self.validate_reports_to()
+		self.validate_preferred_email()
+
+		if self.user_id:
+			self.validate_user_details()
+		else:
+			existing_user_id = frappe.db.get_value("Employee", self.name, "user_id")
+			if existing_user_id:
+				user = frappe.get_doc("User", existing_user_id)
+				validate_employee_role(user, ignore_emp_check=True)
+				user.save(ignore_permissions=True)
+				remove_user_permission("Employee", self.name, existing_user_id)
+
+
+
+
+
+
+
+
 
 def before_save(doc, method):
 	pass
