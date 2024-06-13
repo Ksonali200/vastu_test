@@ -113,6 +113,7 @@ app_include_js = "/assets/vastu/js/api.js"
 override_doctype_class = {
 	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
     "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
+    "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
 }
      
 
@@ -285,6 +286,7 @@ doctype_js = {
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
     "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
     "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
+    "Employee Transfer":"vastu/custom_scripts/employee_transfer/employee_transfer.js",
 }
 
 
