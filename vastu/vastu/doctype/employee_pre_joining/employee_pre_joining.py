@@ -145,3 +145,24 @@ class EmployeePreJoining(Document):
 
 		return bool(match)
 	
+
+
+@frappe.whitelist(allow_guest=True)
+def download_medical_fitness():
+	medical_template = frappe.db.get_single_value("HR Templates Settings", "medical_fitness_form_template")
+	if medical_template:
+		return medical_template
+
+
+@frappe.whitelist(allow_guest=True)
+def download_self_declaration_form():
+	self_declaration_template = frappe.db.get_single_value("HR Templates Settings", "self_declaration_form_template")
+	if self_declaration_template:
+		return self_declaration_template
+
+
+@frappe.whitelist(allow_guest=True)
+def download_hr_form():
+	hr_compliance_template = frappe.db.get_single_value("HR Templates Settings", "hr_compliance_form_template")
+	if hr_compliance_template:
+		return hr_compliance_template
