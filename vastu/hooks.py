@@ -113,6 +113,7 @@ app_include_js = "/assets/vastu/js/api.js"
 override_doctype_class = {
 	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
     "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
+    "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
 }
      
 
@@ -285,6 +286,7 @@ doctype_js = {
     "Shift Type" : "vastu/custom_scripts/shift_type/shift_type.js",
     "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
     "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
+    "Employee Transfer":"vastu/custom_scripts/employee_transfer/employee_transfer.js",
 }
 
 
@@ -367,6 +369,7 @@ fixtures = [
                     'Task',
                     'Employee Joining Date Confirmation',
                     'Job Requisition',
+                    'Job Opening',
                     
                     ],
                 ]                      
@@ -429,7 +432,8 @@ scheduler_events = {
         "*/15 * * * *":["vastu.vastu.scheduler.calculate_age_of_employee","vastu.vastu.scheduler.schedular_of_retired_employees", "vastu.vastu.scheduler.employee_leave_policy_assignment", "vastu.vastu.scheduler.employee_backdated_attendance"],
         "*/10 * * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.scheduler_for_normal_shift","vastu.vastu.scheduler.allocate_paternity_leave"],
         # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
-        "*/30 * * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
+        "*/30 * * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
+        "1 0 * * *": ["vastu.api.check_absent_employee"]
 	}
 }
 

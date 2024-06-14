@@ -20,3 +20,11 @@ def set_cxo():
 	get_cxo = frappe.db.sql("""SELECT parent from `tabHas Role` where role = 'CXO' and parenttype = 'User' and parent != 'Administrator' """, as_dict =1)
 	get_cxo_list = [item.parent for item in get_cxo]
 	return get_cxo_list
+
+
+
+@frappe.whitelist()
+def get_employee_code(user):
+	emp_list = frappe.get_all("Employee" , filters={"user_id" : user})
+	if len(emp_list) > 0:
+		return emp_list[0].name

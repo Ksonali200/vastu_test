@@ -1,4 +1,33 @@
 frappe.ui.form.on("Employee",{
+
+	l2_manager:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
+			args: {user:frm.doc.l2_manager, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_l2_manager_code', r.message)
+					frm.refresh_field('custom_l2_manager_code')
+				}
+			},
+		});
+	},
+
+	hr_manager:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
+			args: {user:frm.doc.hr_manager, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_hr_manager_code', r.message)
+					frm.refresh_field('custom_hr_manager_code')
+				}
+			},
+		});
+	},
+
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
