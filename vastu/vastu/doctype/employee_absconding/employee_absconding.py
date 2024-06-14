@@ -11,7 +11,7 @@ class EmployeeAbsconding(Document):
 
 	def after_insert(self):
 		self.first_warning = nowdate()
-		self.second_warning = add_days(nowdate(),7)
+		self.second_warning = add_days(nowdate(),3)
 		self.save()
 		frappe.db.commit()
 

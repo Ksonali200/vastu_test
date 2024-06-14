@@ -3,7 +3,6 @@
 
 frappe.ui.form.on('Employee Absconding', {
 	refresh: function(frm) {
-
 		if (frm.doc.docstatus == 1){
 
 			frm.add_custom_button(__('Employee Termination'), () => {
@@ -14,19 +13,22 @@ frappe.ui.form.on('Employee Absconding', {
 			});
 		}
 
+		
+	},
 
+	// absconding_date :function(frm){
+	// 	if(frm.doc.absconding_date){
+	// 		frm.set_value('reminder_for_pip_2', frappe.datetime.add_days(frm.doc.absconding_date, 1));
+	// 	}
 
-	}
-
-
-
-	
+	// },
 });
 
-cur_frm.fields_dict["employee"].get_query = function (doc) {
-	return {
-		filters: {
-			status: ["not in", ["Left","Inactive","Suspended"]],
-		},
+cur_frm.fields_dict["employee"].get_query = function (doc) 
+	{
+		return {
+			filters: {
+				status: ["not in", ["Left","Inactive","Suspended"]],
+			},
+		};
 	};
-};
