@@ -145,5 +145,26 @@
   "modified": "2024-06-14 15:57:32.957281",
   "name": "Final Approve",
   "workflow_action_name": "Final Approve"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-06-17 11:51:21.965005",
+  "name": "Send to state/functional head",
+  "workflow_action_name": "Send to state/functional head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-06-17 11:52:07.745269",
+  "name": "Send to CXO",
+  "workflow_action_name": "Send to CXO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-06-17 11:54:02.883118",
+  "name": "Send back to HR manager",
+  "workflow_action_name": "Send back to HR manager"
  }
 ]
