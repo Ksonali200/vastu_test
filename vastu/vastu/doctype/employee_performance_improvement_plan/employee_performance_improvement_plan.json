@@ -10,6 +10,8 @@
  "field_order": [
   "employee",
   "pip_state",
+  "pip_1_duration",
+  "pip_2_duration",
   "column_break_zfipw",
   "first_name",
   "employee_name",
@@ -239,12 +241,27 @@
    "fieldtype": "Small Text",
    "label": "Reason for Cancle",
    "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.pip_state == 'PIP 1'",
+   "fieldname": "pip_1_duration",
+   "fieldtype": "Select",
+   "label": "PIP 1 Duration",
+   "options": "\n7 Days\n15 Days\n30 Days"
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.pip_state == 'PIP 2'",
+   "fieldname": "pip_2_duration",
+   "fieldtype": "Select",
+   "label": "PIP 2 Duration",
+   "options": "\n15 Days\n30 Days"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-25 12:46:38.070881",
+ "modified": "2024-06-17 17:39:27.643289",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",
