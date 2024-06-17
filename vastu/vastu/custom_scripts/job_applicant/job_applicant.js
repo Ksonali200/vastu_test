@@ -39,6 +39,40 @@ frappe.ui.form.on("Job Applicant", {
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
 	},
 	setup:function(frm){
+		if(frm.doc.__islocal){
+			console.log(')))')
+		}
+		else{
+			frm.set_df_property("applicant_name", "read_only", 1)
+			frm.set_df_property("email_id", "read_only", 1)
+			frm.set_df_property("job_title", "read_only", 1)
+			frm.set_df_property("custom_department", "read_only", 1)
+			frm.set_df_property("status", "read_only", 1)
+			frm.set_df_property("applicant_name", "read_only", 1)
+			frm.set_df_property("country", "read_only", 1)
+			frm.set_df_property("phone_number", "read_only", 1)
+			frm.set_df_property("applicant_name", "read_only", 1)
+			frm.set_df_property("lower_range", "read_only", 1)
+			frm.set_df_property("upper_range", "read_only", 1)
+			frm.set_df_property("job_requisition", "read_only", 1)
+			frm.set_df_property("custom_company_roll", "read_only", 1)
+			frm.set_df_property("custom_business_vertical", "read_only", 1)
+			frm.set_df_property("custom_first_name", "read_only", 1)
+			frm.set_df_property("custom_last_name", "read_only", 1)
+			frm.set_df_property("custom_gender", "read_only", 1)
+			frm.set_df_property("custom_highest_qualification", "read_only", 1)
+			frm.set_df_property("custom_total_experience", "read_only", 1)
+			frm.set_df_property("custom_housing_finance_experience_years", "read_only", 1)
+			frm.set_df_property("custom_current_organization", "read_only", 1)
+			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 1)
+			frm.set_df_property("custom_hike", "read_only", 1)
+			frm.set_df_property("custom_current_ctc", "read_only", 1)
+			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
+			frm.set_df_property("custom_salary_slip__2", "read_only", 1)
+			frm.set_df_property("custom_salary_slip__1", "read_only", 1)
+			frm.set_df_property("custom_salary_slip__3", "read_only", 1)
+			frm.set_df_property("custom_appointment_letter", "read_only", 1)
+		}
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
 			callback: function(r) {
