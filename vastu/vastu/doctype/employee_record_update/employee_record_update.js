@@ -3,22 +3,41 @@
 
 	
 
-function onchange_load() {
-	// alert("ok")
-	if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
-		  $("[data-fieldname='marriage_date']").show()
-	  }else{
-		   $("[data-fieldname='marriage_date']").hide()
-	  }
-	  
-}
-$("[data-fieldname='marital_status']").on('change', function() {
-	if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+function onchange_load(property) {
+	console.log("||||||||||||||||||||||||||||||", property)
+	if(property == "marital_status"){
 		$("[data-fieldname='marriage_date']").show()
 	}else{
-		$("[data-fieldname='marriage_date']").hide()	
-	}
-  });
+		$("[data-fieldname='marriage_date']").hide()
+	}																																																																		
+	
+	// if ($("[data-fieldname='marital_status']")[1].value == 'Married'){
+	// 	  $("[data-fieldname='marriage_date']").show()
+	//   }else{
+	// 	   $("[data-fieldname='marriage_date']").hide()
+	//   }
+	//   setTimeout(function () {
+	// 	alert("2")
+	// 	$("[data-fieldname='marital_status']").on('change', function() {
+		
+	// 	if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+	// 		$("[data-fieldname='marriage_date']").show()
+	// 	}else{
+	// 		$("[data-fieldname='marriage_date']").hide()	
+	// 	}
+	//   });}, 100)
+	  
+	  
+}
+
+	$("[data-fieldname='property']").on('change', function() {
+		alert("ok")
+		if ($("[data-fieldname='property']").length != 0 && $("[data-fieldname='property']")[1].value == 'Marital Status'){
+			$("[data-fieldname='marriage_date']").show()
+		}else{
+			$("[data-fieldname='marriage_date']").hide()	
+		}
+	  })
 frappe.ui.form.on('Employee Record Update', {
 	setup: function(frm) {
 		// frm.set_query("employee", function() {
@@ -71,11 +90,11 @@ var show_dialog = function(frm, table, field_labels) {
 		], 
 		primary_action_label: __('Add to Details'),
 		primary_action: () => {
-			if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
-				if($("[data-fieldname='marriage_date']")[1].value == undefined || $("[data-fieldname='marriage_date']")[1].value == '' || $("[data-fieldname='marriage_date']")[1].value == null){
-					frappe.throw("Please Enter Marrige Date")
-				}
-			}
+			// if($("[data-fieldname='marital_status']")[1].value == 'Married'){
+			// 	if($("[data-fieldname='marriage_date']")[1].value == undefined || $("[data-fieldname='marriage_date']")[1].value == '' || $("[data-fieldname='marriage_date']")[1].value == null){
+			// 		frappe.throw("Please Enter Marrige Date")
+			// 	}
+			// }
 			
 			var dataValues = d.get_values();
 			if (dataValues['require_attachment'] ===1){
@@ -122,7 +141,7 @@ var show_dialog = function(frm, table, field_labels) {
 							render_dynamic_field(d, r.message.datatype, r.message.options, property);
 							d.get_primary_btn().attr('disabled', false);
 						},
-						() => onchange_load()
+						() => onchange_load(property)
 					])
 					
 				}
@@ -164,10 +183,14 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 			$(dynamic_field.label_area).text(__("New"));
 		},
 		() => {
+			console.log("AAAAAAAAAAAAAAAAAAAAa")
 			$("[data-fieldname='marital_status']").on('change', function() {
+				console.log("111111")
 				if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
+					console.log("222222")
 					$("[data-fieldname='marriage_date']").show()
 				}else{
+					console.log("3333")
 					$("[data-fieldname='marriage_date']").hide()	
 				}
 			  });
