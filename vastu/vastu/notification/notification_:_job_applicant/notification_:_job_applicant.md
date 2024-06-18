@@ -12,7 +12,7 @@
     </tr>
     <tr>
       <th>Age in yrs</th>
-      <td></td>
+      <td>{{doc.custom_age_in_years}}</td>
     </tr>
     <tr>
       <th>Gender</th>
@@ -32,11 +32,11 @@
     </tr>
     <tr>
       <th>No. of Job Changes</th>
-      <td></td>
+      <td>{{doc.custom_no_of_job_changes}}</td>
     </tr>
     <tr>
       <th>Organisations Worked for</th>
-      <td></td>
+      <td>{{doc.custom_organization_worked_for}}</td>
     </tr>
     <tr>
       <th>Current Organization</th>
@@ -60,7 +60,7 @@
     </tr>
     <tr>
       <th>Last Hike</th>
-      <td></td>
+      <td>{{doc.custom_last_hike}}</td>
     </tr>
     <tr>
       <th>Designation Offered</th>
