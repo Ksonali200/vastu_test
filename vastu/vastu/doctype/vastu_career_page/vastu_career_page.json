@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-06-18 12:05:56.489874",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "applicant_name",
+  "email_id",
+  "current_ctc",
+  "upload_cvresume",
+  "column_break_hn0wm",
+  "mobile_number",
+  "preferred_location",
+  "expected_ctc"
+ ],
+ "fields": [
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Applicant Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_hn0wm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mobile Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email Id ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "preferred_location",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": " Preferred Location",
+   "options": "Branch",
+   "reqd": 1
+  },
+  {
+   "fieldname": "current_ctc",
+   "fieldtype": "Data",
+   "label": " Current CTC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expected_ctc",
+   "fieldtype": "Data",
+   "label": " Expected CTC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upload_cvresume",
+   "fieldtype": "Attach",
+   "label": "Upload CV/Resume",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-06-18 12:08:32.952584",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Vastu Career Page",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
