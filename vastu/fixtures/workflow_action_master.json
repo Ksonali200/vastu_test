@@ -2,13 +2,6 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2024-06-17 12:59:27.510496",
-  "name": "Revoke",
-  "workflow_action_name": "Revoke"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow Action Master",
   "modified": "2024-06-03 16:39:10.306208",
   "name": "Send Back",
   "workflow_action_name": "Send Back"
@@ -149,9 +142,9 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2024-06-17 11:46:26.714977",
-  "name": "send PIP 1",
-  "workflow_action_name": "send PIP 1"
+  "modified": "2024-06-14 15:57:32.957281",
+  "name": "Final Approve",
+  "workflow_action_name": "Final Approve"
  },
  {
   "docstatus": 0,
@@ -163,8 +156,22 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
-  "modified": "2024-06-17 17:43:04.539480",
-  "name": "send PIP 2",
-  "workflow_action_name": "send PIP 2"
+  "modified": "2024-06-17 11:52:07.745269",
+  "name": "Send to CXO",
+  "workflow_action_name": "Send to CXO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-06-17 11:54:02.883118",
+  "name": "Send back to HR manager",
+  "workflow_action_name": "Send back to HR manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-06-19 10:09:52.881439",
+  "name": "Send back to HR",
+  "workflow_action_name": "Send back to HR"
  }
 ]
