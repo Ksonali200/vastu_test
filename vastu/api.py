@@ -19,6 +19,28 @@ import requests
 import pytz
 from pytz import timezone
 
+@frappe.whitelist(allow_guest= True)
+def create_vastu_career_page():
+    res = {}
+    try:
+        x = json.loads(frappe.request.data)
+        print(x)
+        vastu_doc = frappe.new_doc("Vastu Career Page")
+
+        vastu_doc.applicant_name = x["applicant_name"]
+        vastu_doc.email_id = x["email"]
+        vastu_doc.current_ctc = x["current_ctc"]
+        vastu_doc.mobile_number = x["mobile_number"]
+        vastu_doc.preferred_location = x["preferred_location"]
+        vastu_doc.expected_ctc = x["expected_ctc"]
+        #  vastu_doc.upload_cvresume = x["upload_cvresume"]
+        vastu_doc.save()
+        res = {'status': 1, 'message': 'Record created successfully'}
+    except Exception as e:
+        frappe.log_error("Error while create stock inward", e)
+        res = {'status': 0, 'message': e}
+        frappe.throw(e)
+    return res
 
 @frappe.whitelist(allow_guest=True)
 def get_job_opening_list(department=None, designation=None,location=None):
