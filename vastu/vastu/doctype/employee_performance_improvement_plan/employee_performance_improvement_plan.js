@@ -37,6 +37,27 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 		}
 	},
 
+	pip_1_duration :function(frm){
+		if(frm.doc.pip_1_duration == '7 Days'){
+			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 7));
+		}
+		if(frm.doc.pip_1_duration == '15 Days'){
+			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 15));
+		}
+		if(frm.doc.pip_1_duration == '30 Days'){
+			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 30));
+		}
+	},
+
+	pip_2_duration :function(frm){
+		if(frm.doc.pip_2_duration == '15 Days'){
+			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 15));
+		}
+		if(frm.doc.pip_2_duration == '30 Days'){
+			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 30));
+		}
+	},
+
 
 	before_workflow_action :function (frm,action) {
 		// Reject

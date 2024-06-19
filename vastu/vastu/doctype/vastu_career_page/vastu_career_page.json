@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "VASTU CAREER PAGE -.####",
  "creation": "2024-06-18 12:05:56.489874",
  "default_view": "List",
  "doctype": "DocType",
@@ -65,16 +66,16 @@
   {
    "fieldname": "upload_cvresume",
    "fieldtype": "Attach",
-   "label": "Upload CV/Resume",
-   "reqd": 1
+   "label": "Upload CV/Resume"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-06-18 12:08:32.952584",
+ "modified": "2024-06-19 11:53:55.536231",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Career Page",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
@@ -86,6 +87,19 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Guest",
+   "select": 1,
    "share": 1,
    "write": 1
   }
