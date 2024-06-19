@@ -6,7 +6,6 @@
 // for communication
 
 frappe.ui.form.on("Job Applicant", {
-
 	custom_l2_manager:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
