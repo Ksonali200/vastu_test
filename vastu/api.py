@@ -19,6 +19,7 @@ import requests
 import pytz
 from pytz import timezone
 
+
 @frappe.whitelist(allow_guest=True)
 def get_job_opening_list(department=None, designation=None,location=None):
     filter = {"status" : "Open"}
