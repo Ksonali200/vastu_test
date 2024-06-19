@@ -1,7 +1,14 @@
 import frappe
+from frappe.model.naming import make_autoname
 
 def validate(doc,method):
-    pass
+    if not doc.job_code:
+        prefix = "JD.#####"
+        x = make_autoname(prefix)
+        doc.job_code = x
+
+
+
     # branch_doc = frappe.get_doc("Branch" , doc.location)
     # for i in branch_doc.custom_entity_manager:
     #     doc.custom_zonal_branch_manager = i.manager

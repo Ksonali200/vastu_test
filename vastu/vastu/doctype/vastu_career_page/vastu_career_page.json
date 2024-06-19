@@ -45,10 +45,9 @@
   },
   {
    "fieldname": "preferred_location",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": " Preferred Location",
-   "options": "Branch",
    "reqd": 1
   },
   {
@@ -71,7 +70,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-06-19 11:53:55.536231",
+ "modified": "2024-06-19 15:00:13.471972",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Career Page",

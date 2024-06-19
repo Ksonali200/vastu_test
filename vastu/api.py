@@ -18,7 +18,9 @@ import json
 import requests
 import pytz
 from pytz import timezone
+from frappe.utils.file_manager import save_file, save_file_on_filesystem
 
+# Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
 def create_vastu_career_page():
     res = {}
@@ -33,15 +35,20 @@ def create_vastu_career_page():
         vastu_doc.mobile_number = x["mobile_number"]
         vastu_doc.preferred_location = x["preferred_location"]
         vastu_doc.expected_ctc = x["expected_ctc"]
-        #  vastu_doc.upload_cvresume = x["upload_cvresume"]
         vastu_doc.save()
+        fil = save_file(fname="resume_1.pdf", content=x["upload_cvresume"], dt="Vastu Career Page",
+                            dn=vastu_doc.name, folder=None, decode=True, is_private=0, df='attechment')
+        # vastu_doc.upload_cvresume = fil
+        # vastu_doc.db_set("upload_cvresume",fil)
         res = {'status': 1, 'message': 'Record created successfully'}
+        
     except Exception as e:
         frappe.log_error("Error while create stock inward", e)
         res = {'status': 0, 'message': e}
         frappe.throw(e)
     return res
 
+# Fetch Vastu Carrer Portal data from selected fields on particular Filter in Job Opning doctype ERP
 @frappe.whitelist(allow_guest=True)
 def get_job_opening_list(department=None, designation=None,location=None):
     filter = {"status" : "Open"}
@@ -53,9 +60,22 @@ def get_job_opening_list(department=None, designation=None,location=None):
 
     if location:
         filter["location"] = location
-    
 
-    data = frappe.get_all('Job Opening', filters=filter, fields=["name", "department", "designation", "location"],
+    data = frappe.get_all('Job Opening', filters=filter, fields=["job_title", "department", "designation", "description","location","job_code","job_type"],
+                          start=0, page_length=50000, order_by="name desc")
+    
+    return data
+
+
+# Fetch Vastu Carrer Portal data from all fields on particular Filter Job Opning doctype ERP
+@frappe.whitelist(allow_guest=True)
+def get_job_opening_list_by_job_code(job_code=None):
+    filter = {"status" : "Open"}
+    
+    if job_code:
+        filter["job_code"] = job_code
+    
+    data = frappe.get_all('Job Opening', filters=filter, fields=["*"],
                           start=0, page_length=50000, order_by="name desc")
     
     return data
