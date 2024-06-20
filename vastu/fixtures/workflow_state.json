@@ -3,6 +3,42 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2024-06-17 11:45:40.769311",
+  "name": "Send PIP 1",
+  "style": "",
+  "workflow_state_name": "Send PIP 1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-17 11:46:51.446862",
+  "name": "Send PIP 2",
+  "style": "",
+  "workflow_state_name": "Send PIP 2"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-17 12:58:38.026557",
+  "name": "Revoke",
+  "style": "",
+  "workflow_state_name": "Revoke"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-17 13:00:58.063801",
+  "name": "Revoked",
+  "style": "",
+  "workflow_state_name": "Revoked"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-06-03 15:57:21.161819",
   "name": "Send Back",
   "style": "",
