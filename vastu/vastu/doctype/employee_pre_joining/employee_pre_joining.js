@@ -22,6 +22,7 @@ frappe.ui.form.on('Employee Pre Joining', {
 	custom_download_medical_fitness_form:function(frm){
 		return frappe.call({
 			method: "vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.download_medical_fitness",
+			args:{'company':frm.doc.company},
 			callback: function (r) {
 				let file_url = r.message;
 				file_url = file_url.replace(/#/g, "%23");
@@ -32,6 +33,7 @@ frappe.ui.form.on('Employee Pre Joining', {
 	custom_download_self_declaration_form:function(frm){
 		return frappe.call({
 			method: "vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.download_self_declaration_form",
+			args:{'company':frm.doc.company},
 			callback: function (r) {
 				let file_url = r.message;
 				file_url = file_url.replace(/#/g, "%23");
@@ -42,6 +44,7 @@ frappe.ui.form.on('Employee Pre Joining', {
 	custom_download_hr_compliance_form:function(frm){
 		return frappe.call({
 			method: "vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.download_hr_form",
+			args:{'company':frm.doc.company},
 			callback: function (r) {
 				let file_url = r.message;
 				file_url = file_url.replace(/#/g, "%23");
