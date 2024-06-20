@@ -9,11 +9,14 @@
  "field_order": [
   "undertaking_template",
   "medical_fitness_form_template",
+  "medical_fitness_form_for_vastu_finserve_india_private_limited",
   "self_declaration_form_template",
+  "self_declaration_form_for_vastu_finserve_india_private_limited",
   "column_break_v6fx9",
   "probation_employee_notice_days",
   "confirm_employee_notice_days",
-  "hr_compliance_form_template"
+  "hr_compliance_form_template",
+  "hr_compliance_form_for_vastu_finserve_india_private_limited"
  ],
  "fields": [
   {
@@ -49,12 +52,27 @@
    "fieldname": "hr_compliance_form_template",
    "fieldtype": "Attach",
    "label": "HR compliance form template"
+  },
+  {
+   "fieldname": "medical_fitness_form_for_vastu_finserve_india_private_limited",
+   "fieldtype": "Attach",
+   "label": "Medical fitness form for Vastu Finserve India Private Limited"
+  },
+  {
+   "fieldname": "self_declaration_form_for_vastu_finserve_india_private_limited",
+   "fieldtype": "Attach",
+   "label": "Self declaration form for Vastu Finserve India Private Limited"
+  },
+  {
+   "fieldname": "hr_compliance_form_for_vastu_finserve_india_private_limited",
+   "fieldtype": "Attach",
+   "label": "HR compliance form for Vastu Finserve India Private Limited"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-06-12 13:19:11.505891",
+ "modified": "2024-06-20 14:25:00.566497",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "HR Templates Settings",

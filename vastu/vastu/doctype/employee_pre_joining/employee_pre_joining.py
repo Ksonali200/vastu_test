@@ -148,21 +148,39 @@ class EmployeePreJoining(Document):
 
 
 @frappe.whitelist(allow_guest=True)
-def download_medical_fitness():
-	medical_template = frappe.db.get_single_value("HR Templates Settings", "medical_fitness_form_template")
-	if medical_template:
-		return medical_template
+def download_medical_fitness(company):
+	if company == 'Vastu Finserve India Private Limited':
+		print('1111111111133333333')
+		medical_template = frappe.db.get_single_value("HR Templates Settings", "medical_fitness_form_for_vastu_finserve_india_private_limited")
+		if medical_template:
+			return medical_template
+	else:
+		medical_template = frappe.db.get_single_value("HR Templates Settings", "medical_fitness_form_template")
+		if medical_template:
+			return medical_template
 
 
 @frappe.whitelist(allow_guest=True)
-def download_self_declaration_form():
-	self_declaration_template = frappe.db.get_single_value("HR Templates Settings", "self_declaration_form_template")
-	if self_declaration_template:
-		return self_declaration_template
+def download_self_declaration_form(company):
+	if company == 'Vastu Finserve India Private Limited':
+		print('11111111111222222')
+		self_declaration_template = frappe.db.get_single_value("HR Templates Settings", "self_declaration_form_for_vastu_finserve_india_private_limited")
+		if self_declaration_template:
+			return self_declaration_template
+	else:
+		self_declaration_template = frappe.db.get_single_value("HR Templates Settings", "self_declaration_form_template")
+		if self_declaration_template:
+			return self_declaration_template
 
 
 @frappe.whitelist(allow_guest=True)
-def download_hr_form():
-	hr_compliance_template = frappe.db.get_single_value("HR Templates Settings", "hr_compliance_form_template")
-	if hr_compliance_template:
-		return hr_compliance_template
+def download_hr_form(company):
+	if company == 'Vastu Finserve India Private Limited':
+		print('11111111111')
+		hr_compliance_template = frappe.db.get_single_value("HR Templates Settings", "hr_compliance_form_for_vastu_finserve_india_private_limited")
+		if hr_compliance_template:
+			return hr_compliance_template
+	else:
+		hr_compliance_template = frappe.db.get_single_value("HR Templates Settings", "hr_compliance_form_template")
+		if hr_compliance_template:
+			return hr_compliance_template
