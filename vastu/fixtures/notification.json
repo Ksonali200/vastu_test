@@ -1,6 +1,5 @@
 [
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "",
@@ -1501,7 +1500,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send PIP 1\"",
@@ -1582,7 +1580,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send PIP 2\"",
@@ -1623,7 +1620,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.pip_state == \"PIP 1\"",
@@ -1664,7 +1660,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.pip_state == \"PIP 2\"",
@@ -1705,7 +1700,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Closed\"",

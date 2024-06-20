@@ -2,6 +2,7 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+
   "modified": "2024-06-10 14:14:19.115097",
   "name": "Approved",
   "workflow_action_name": "Approved"
@@ -9,6 +10,7 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+
   "modified": "2024-06-17 12:59:27.510496",
   "name": "Revoke",
   "workflow_action_name": "Revoke"
