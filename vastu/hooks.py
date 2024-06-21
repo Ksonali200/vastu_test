@@ -270,6 +270,7 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.course lesson.course_lesson.validate_lesson_courese"],
     },
     
+    
 }
 
 
@@ -287,6 +288,7 @@ doctype_js = {
     "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition.js",
     "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
     "Employee Transfer":"vastu/custom_scripts/employee_transfer/employee_transfer.js",
+    "Appointment Letter" : "vastu/custom_scripts/appointment_latter/appointment_latter.js",
 }
 
 
