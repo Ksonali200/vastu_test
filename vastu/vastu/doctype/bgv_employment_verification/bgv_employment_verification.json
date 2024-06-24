@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-06-21 12:50:00.428757",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "establishment_name",
+  "date_of_joining_from",
+  "date_of_exit_to",
+  "verification_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "establishment_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Establishment Name"
+  },
+  {
+   "fieldname": "date_of_joining_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date of Joining (From)"
+  },
+  {
+   "fieldname": "date_of_exit_to",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date of Exit (To)"
+  },
+  {
+   "fieldname": "verification_status",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Verification status"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2024-06-21 12:50:00.428757",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "BGV Employment Verification",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
