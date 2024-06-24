@@ -305,8 +305,17 @@ def employees_checkin(data=None):
 
 
 
-@frappe.whitelist(methods=['POST'], allow_guest=True)
+@frappe.whitelist(methods = ["POST"], allow_guest=True)
 def get_test_response_api(data=None):
+    print('rrrrrrrrrrrrrrrr', data)
+    # site_url = frappe.utils.get_url()
+
+    # url = f"{site_url}/api/method/vastu.api.get_test_response_api"
+    
+    # response=requests.post(url)
+
+    # data1 = json.loads(response.text)
+    # print("data111111111111111111", response)
     return 'pass'
 
 
