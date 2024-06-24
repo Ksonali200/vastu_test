@@ -126,11 +126,10 @@ frappe.ui.form.on("Job Applicant", {
 			}
 		});
 		set_cxo(frm)
-		if (frappe.user.has_role("HR Manager")){
-			frm.set_df_property("custom_assessment_test", "hidden", 0);
-		}
-		else{
-			frm.set_df_property("custom_assessment_test", "hidden", 1);
+	},
+	designation:function(frm){
+		if(frm.doc.designation){
+			set_assessment_test_button(frm)
 		}
 	}
 });
@@ -148,6 +147,23 @@ function set_cxo(frm){
 						}
 					};
 				};
+			}
+		}
+	});
+}
+
+
+
+function set_assessment_test_button(frm){
+	frappe.call({
+		method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_assessment_test_button_as_per_abbreviation",
+		args:{"designation":frm.doc.designation},
+		callback: function(r) {
+			if(r.message){
+				frm.set_df_property("custom_assessment_test", "hidden", 0);
+			}
+			else{
+				frm.set_df_property("custom_assessment_test", "hidden", 1);	
 			}
 		}
 	});

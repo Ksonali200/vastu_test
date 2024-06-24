@@ -102,3 +102,11 @@ def get_permission_query_conditions(user):
 				conditions = ' `tabJob Applicant`.name = "00000" '
 				return conditions
 
+
+
+@frappe.whitelist()
+def set_assessment_test_button_as_per_abbreviation(designation):
+	get_abbreviation = frappe.get_value("Designation",{'name':designation}, 'custom_abbreviates')
+	if get_abbreviation in ['SM','OFCR','FOS']:
+		print("********************")
+		return 'yes'
