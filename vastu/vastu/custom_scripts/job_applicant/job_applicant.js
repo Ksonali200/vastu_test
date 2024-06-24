@@ -127,7 +127,7 @@ frappe.ui.form.on("Job Applicant", {
 		});
 		set_cxo(frm)
 	},
-	designation:function(frm){
+	before_save:function(frm){
 		if(frm.doc.designation){
 			set_assessment_test_button(frm)
 		}
