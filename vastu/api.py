@@ -351,6 +351,9 @@ def employees_checkin(data=None):
 @frappe.whitelist(methods = ["POST"], allow_guest=True)
 def get_test_response_api(data=None):
     print('rrrrrrrrrrrrrrrr', data)
+    #maxMarks = studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
+
+    #print('mmmmmmmmmmmmmmmm', maxMarks)
     # site_url = frappe.utils.get_url()
 
     # url = f"{site_url}/api/method/vastu.api.get_test_response_api"

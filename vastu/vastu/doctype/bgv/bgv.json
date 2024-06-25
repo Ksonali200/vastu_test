@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format: BGV.-#####",
+ "autoname": "format: BGV.-.#####",
  "creation": "2024-06-21 12:34:04.776539",
  "default_view": "List",
  "doctype": "DocType",
@@ -29,8 +29,10 @@
   {
    "fieldname": "employee",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Employee",
-   "options": "Employee"
+   "options": "Employee",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -71,7 +73,8 @@
    "fieldname": "aadhar_authentication",
    "fieldtype": "Table",
    "label": "Aadhar Authentication",
-   "options": "BGV Aadhar Authentication"
+   "options": "BGV Aadhar Authentication",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_bawr7",
@@ -81,7 +84,8 @@
    "fieldname": "education_verification",
    "fieldtype": "Table",
    "label": "Education Verification",
-   "options": "BGV Education Verification"
+   "options": "BGV Education Verification",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_fh907",
@@ -91,7 +95,8 @@
    "fieldname": "reference_checks",
    "fieldtype": "Table",
    "label": "Reference Checks",
-   "options": "BGV Reference Checks for CTC 7 Lakh and above"
+   "options": "BGV Reference Checks for CTC 7 Lakh and above",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_n6p25",
@@ -101,7 +106,8 @@
    "fieldname": "employment_verification",
    "fieldtype": "Table",
    "label": "Employment Verification",
-   "options": "BGV Employment Verification"
+   "options": "BGV Employment Verification",
+   "reqd": 1
   },
   {
    "fieldname": "section_break_jc9is",
@@ -111,13 +117,14 @@
    "fieldname": "executive_summary",
    "fieldtype": "Table",
    "label": "Executive Summary",
-   "options": "BGV Executive Summary"
+   "options": "BGV Executive Summary",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-06-21 12:53:47.070231",
+ "modified": "2024-06-25 10:17:16.543718",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
