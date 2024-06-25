@@ -21,9 +21,10 @@
   },
   {
    "fieldname": "highest_qualification",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Highest Qualification"
+   "label": "Highest Qualification",
+   "options": "\nGraduate\nUnder-graduate\nPost-graduate"
   },
   {
    "fieldname": "university",
@@ -41,7 +42,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-06-21 12:46:24.572896",
+ "modified": "2024-06-25 11:23:32.868670",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV Education Verification",

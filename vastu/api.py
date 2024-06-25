@@ -40,8 +40,7 @@ def create_vastu_career_page():
                             dn=vastu_doc.name, folder=None, decode=True, is_private=0, df='attechment')
         # vastu_doc.upload_cvresume = fil
         # vastu_doc.db_set("upload_cvresume",fil)
-        res = {'status': 1, 'message': 'Record created successfully'}
-        
+        res = {'status': 1, 'message': 'Record created successfully'} 
     except Exception as e:
         frappe.log_error("Error while create stock inward", e)
         res = {'status': 0, 'message': e}
@@ -350,19 +349,17 @@ def employees_checkin(data=None):
 
 @frappe.whitelist(methods = ["POST"], allow_guest=True)
 def get_test_response_api(data=None):
-    print('rrrrrrrrrrrrrrrr', data)
-    #maxMarks = studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
-
-    #print('mmmmmmmmmmmmmmmm', maxMarks)
-    # site_url = frappe.utils.get_url()
-
-    # url = f"{site_url}/api/method/vastu.api.get_test_response_api"
-    
-    # response=requests.post(url)
-
-    # data1 = json.loads(response.text)
-    # print("data111111111111111111", response)
-    return 'pass'
+    res = {}
+    try:
+        print('rrrrrrrrrrrrrrrr', data)
+        maxMarks = studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
+        print('mmmmmmmmmmmmmmmm', maxMarks)
+        res = {'status': 1, 'message': maxMarks} 
+    except Exception as e:
+        frappe.log_error("Error while fetching marks", e)
+        res = {'status': 0, 'message': e}
+        frappe.throw(e)
+    return res
 
 
 @frappe.whitelist(methods = ["POST"])
