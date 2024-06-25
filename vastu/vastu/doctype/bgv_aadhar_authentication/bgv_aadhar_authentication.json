@@ -16,7 +16,8 @@
    "fieldname": "aadhar_number",
    "fieldtype": "Int",
    "in_list_view": 1,
-   "label": "Aadhar Number"
+   "label": "Aadhar Number",
+   "length": 134
   },
   {
    "fieldname": "name_as_per_aadhar",
@@ -40,7 +41,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-06-21 12:45:03.377673",
+ "modified": "2024-06-25 11:24:33.074645",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV Aadhar Authentication",
