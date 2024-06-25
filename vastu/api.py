@@ -19,6 +19,7 @@ import requests
 import pytz
 from pytz import timezone
 from frappe.utils.file_manager import save_file, save_file_on_filesystem
+from functools import reduce
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -349,20 +350,38 @@ def employees_checkin(data=None):
 
 @frappe.whitelist(methods = ["POST"], allow_guest=True)
 def get_test_response_api(data=None):
-    res = {}
-    try:
-        print('rrrrrrrrrrrrrrrr', data)
-        maxMarks = data.studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
-        print('mmmmmmmmmmmmmmmm', maxMarks)
-        frappe.db.set_value('Job Applicant', {'name':'nihalsayed110@gmail.com-1'}, 'custom_max_marks', maxMarks)
-        frappe.db.set_value('Job Applicant', {'name':'nihalsayed110@gmail.com-1'}, 'comments_by_hr', maxMarks)
-        frappe.db.commit()
-        res = {'status': 1, 'message': maxMarks} 
-    except Exception as e:
-        frappe.log_error("Error while fetching marks", e)
-        res = {'status': 0, 'message': e}
-        frappe.throw(e)
-    return res
+    data = json.loads(frappe.request.data)
+    #get max marks obtained
+    maxMarks = sum(int(response['correctAnswerValue']) for response in data['studentResponse']['responses'])
+    #get total marks
+    totalMarks = int(data['studentResponse']['totalMarks'])
+    #get actual marks
+    ActualMarks = int(int(totalMarks)/int(maxMarks)) * 100
+    #get user
+    get_user = str(data['studentResponse']['userData']['email'])
+
+    get_doc = frappe.get_doc("Job Applicant",get_user)
+
+    if get_doc:
+        try:
+            if int(ActualMarks) >= 35:
+                get_doc.custom_max_marks = ActualMarks
+                get_doc.custom_test_result = 'Pass'
+                get_doc.save(ignore_permissions=True)
+                frappe.db.set_value('Job Applicant', {'name':get_doc.name}, 'custom_max_marks', ActualMarks)
+                frappe.db.commit()
+            elif int(ActualMarks) < 35:
+                get_doc.custom_max_marks = ActualMarks
+                get_doc.custom_test_result = 'Fail'
+                get_doc.save(ignore_permissions=True)
+                frappe.db.set_value('Job Applicant', {'name':get_doc.name}, 'custom_max_marks', ActualMarks)
+                frappe.db.commit()
+
+        except Exception as e:
+            frappe.log_error("Error while getting actual marks", e)
+    else:
+        pass
+
 
 
 @frappe.whitelist(methods = ["POST"])
