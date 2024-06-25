@@ -41,7 +41,7 @@ frappe.ui.form.on("Job Applicant", {
 		if(frm.doc.designation){
 			set_assessment_test_button(frm)
 		}
-		
+
 		if(frm.doc.__islocal){
 			console.log(')))')
 		}
@@ -79,6 +79,8 @@ frappe.ui.form.on("Job Applicant", {
 				frm.set_df_property("custom_comments_by_hr", "read_only", 0)
 				frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
 				frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
+				frm.set_df_property("custom_functional_head", "read_only", 0)
+				frm.set_df_property("custom_cxo", "read_only", 0)
 			}
 			else{
 				frm.set_df_property("applicant_name", "read_only", 1)
@@ -113,6 +115,8 @@ frappe.ui.form.on("Job Applicant", {
 				frm.set_df_property("custom_comments_by_hr", "read_only", 0)
 				frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
 				frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
+				frm.set_df_property("custom_functional_head", "read_only", 1)
+				frm.set_df_property("custom_cxo", "read_only", 1)
 			}
 		}
 		frappe.call({
