@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "format: BGV.-.#####",
+ "autoname": "BGV-.#####",
  "creation": "2024-06-21 12:34:04.776539",
  "default_view": "List",
  "doctype": "DocType",
@@ -14,15 +14,31 @@
   "employee_name",
   "date_of_joining",
   "section_break_u9zfk",
+  "aadhar_card_auth",
+  "education_verification_auth",
+  "ref_auth",
+  "emp_auth",
+  "relieving_letter_status",
+  "column_break_xikod",
+  "aadhar_verification_status",
+  "education_verification_status",
+  "reference_verification_status",
+  "employment_verification",
+  "relieving_letter_auth",
+  "column_break_desoa",
+  "aadhar_document",
+  "education_verification_document",
+  "reference_verification_document",
+  "relieving_letter_document",
+  "section_break_kc4uf",
   "aadhar_authentication",
   "section_break_bawr7",
   "education_verification",
   "section_break_fh907",
   "reference_checks",
   "section_break_n6p25",
-  "employment_verification",
+  "employment_verification_table",
   "section_break_jc9is",
-  "executive_summary",
   "amended_from"
  ],
  "fields": [
@@ -72,7 +88,7 @@
   {
    "fieldname": "aadhar_authentication",
    "fieldtype": "Table",
-   "label": "Aadhar Authentication",
+   "label": "Aadhar Authentication Table",
    "options": "BGV Aadhar Authentication",
    "reqd": 1
   },
@@ -83,7 +99,7 @@
   {
    "fieldname": "education_verification",
    "fieldtype": "Table",
-   "label": "Education Verification",
+   "label": "Education Verification Table",
    "options": "BGV Education Verification",
    "reqd": 1
   },
@@ -94,7 +110,7 @@
   {
    "fieldname": "reference_checks",
    "fieldtype": "Table",
-   "label": "Reference Checks",
+   "label": "Reference Checks Table",
    "options": "BGV Reference Checks for CTC 7 Lakh and above",
    "reqd": 1
   },
@@ -104,32 +120,114 @@
   },
   {
    "fieldname": "employment_verification",
-   "fieldtype": "Table",
+   "fieldtype": "Select",
    "label": "Employment Verification",
-   "options": "BGV Employment Verification",
-   "reqd": 1
+   "options": "\nCleared\nMinor Discrepancy\nMajor Discrepancy"
   },
   {
    "fieldname": "section_break_jc9is",
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "executive_summary",
+   "fieldname": "aadhar_card_auth",
+   "fieldtype": "Int",
+   "label": "Aadhar card Authentication",
+   "length": 134,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "education_verification_auth",
+   "fieldtype": "Data",
+   "label": "Education Verification"
+  },
+  {
+   "fieldname": "ref_auth",
+   "fieldtype": "Data",
+   "label": "Reference Verification"
+  },
+  {
+   "fieldname": "emp_auth",
+   "fieldtype": "Data",
+   "label": "Employment Verification"
+  },
+  {
+   "fieldname": "relieving_letter_status",
+   "fieldtype": "Data",
+   "label": "Relieving Letter Status"
+  },
+  {
+   "fieldname": "column_break_xikod",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aadhar_verification_status",
+   "fieldtype": "Select",
+   "label": "Aadhar verification status",
+   "options": "\nCleared\nMinor Discrepancy\nMajor Discrepancy"
+  },
+  {
+   "fieldname": "education_verification_status",
+   "fieldtype": "Select",
+   "label": "Education Verification status",
+   "options": "\nCleared\nMinor Discrepancy\nMajor Discrepancy"
+  },
+  {
+   "fieldname": "reference_verification_status",
+   "fieldtype": "Select",
+   "label": "Reference Verification status",
+   "options": "\nCleared\nMinor Discrepancy\nMajor Discrepancy"
+  },
+  {
+   "fieldname": "relieving_letter_auth",
+   "fieldtype": "Select",
+   "label": "Relieving Letter Status",
+   "options": "\nCleared\nMinor Discrepancy\nMajor Discrepancy"
+  },
+  {
+   "fieldname": "column_break_desoa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "aadhar_document",
+   "fieldtype": "Attach",
+   "label": "Aadhar Document"
+  },
+  {
+   "fieldname": "education_verification_document",
+   "fieldtype": "Attach",
+   "label": "Education Verification document"
+  },
+  {
+   "fieldname": "reference_verification_document",
+   "fieldtype": "Attach",
+   "label": "Reference Verification document"
+  },
+  {
+   "fieldname": "relieving_letter_document",
+   "fieldtype": "Attach",
+   "label": "Relieving Letter document"
+  },
+  {
+   "fieldname": "section_break_kc4uf",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "employment_verification_table",
    "fieldtype": "Table",
-   "label": "Executive Summary",
-   "options": "BGV Executive Summary",
+   "label": "Employment Verification Table",
+   "options": "BGV Employment Verification",
    "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-06-25 10:17:16.543718",
+ "modified": "2024-06-25 12:13:34.220564",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
  "name_case": "UPPER CASE",
- "naming_rule": "Expression",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
