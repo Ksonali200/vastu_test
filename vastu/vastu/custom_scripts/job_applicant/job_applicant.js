@@ -38,6 +38,10 @@ frappe.ui.form.on("Job Applicant", {
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
 	},
 	setup:function(frm){
+		if(frm.doc.designation){
+			set_assessment_test_button(frm)
+		}
+		
 		if(frm.doc.__islocal){
 			console.log(')))')
 		}
