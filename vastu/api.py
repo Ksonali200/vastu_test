@@ -352,7 +352,7 @@ def get_test_response_api(data=None):
     res = {}
     try:
         print('rrrrrrrrrrrrrrrr', data)
-        maxMarks = studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
+        maxMarks = data.studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
         print('mmmmmmmmmmmmmmmm', maxMarks)
         res = {'status': 1, 'message': maxMarks} 
     except Exception as e:
