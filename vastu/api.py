@@ -354,6 +354,9 @@ def get_test_response_api(data=None):
         print('rrrrrrrrrrrrrrrr', data)
         maxMarks = data.studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
         print('mmmmmmmmmmmmmmmm', maxMarks)
+        frappe.db.set_value('Job Applicant', {'name':'nihalsayed110@gmail.com-1'}, 'custom_max_marks', maxMarks)
+        frappe.db.set_value('Job Applicant', {'name':'nihalsayed110@gmail.com-1'}, 'comments_by_hr', maxMarks)
+        frappe.db.commit()
         res = {'status': 1, 'message': maxMarks} 
     except Exception as e:
         frappe.log_error("Error while fetching marks", e)
