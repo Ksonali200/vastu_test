@@ -1284,7 +1284,7 @@
   "doctype": "Workflow",
   "document_type": "Job Applicant",
   "is_active": 1,
-  "modified": "2024-06-26 09:24:45.865808",
+  "modified": "2024-06-26 11:08:04.465627",
   "name": "Job Applicant Workflow",
   "override_status": 0,
   "send_email_alert": 1,
@@ -1498,6 +1498,34 @@
     "state": "Send to CXO",
     "update_field": null,
     "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant Workflow",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Test Fail",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Hiring Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant Workflow",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Test Fail",
+    "update_field": null,
+    "update_value": null
    }
   ],
   "transitions": [
@@ -1511,6 +1539,28 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Draft"
+   },
+   {
+    "action": "Test Fail",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": null,
+    "next_state": "Test Fail",
+    "parent": "Job Applicant Workflow",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Draft"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": null,
+    "next_state": "Rejected",
+    "parent": "Job Applicant Workflow",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Test Fail"
    },
    {
     "action": "Approve",
