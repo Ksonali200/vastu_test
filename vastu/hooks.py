@@ -269,6 +269,9 @@ doc_events = {
     "Course Lesson": {
         "validate" :["vastu.vastu.custom_scripts.course lesson.course_lesson.validate_lesson_courese"],
     },
+    # "Appointment Letter": {
+    #     "after_insert" :["vastu.vastu.custom_scripts.appointment_latter.appointment_latter.after_insert"],
+    # },
     
     
 }
@@ -372,6 +375,7 @@ fixtures = [
                     'Employee Joining Date Confirmation',
                     'Job Requisition',
                     'Job Opening',
+                    'Employee Transfer',
                     
                     ],
                 ]                      
