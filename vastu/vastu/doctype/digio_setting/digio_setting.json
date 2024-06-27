@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2024-06-26 22:44:32.361218",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "select_mode",
+  "production_url",
+  "production_token",
+  "column_break_joa44",
+  "file_path",
+  "sandbox_url",
+  "snadbox_token"
+ ],
+ "fields": [
+  {
+   "fieldname": "select_mode",
+   "fieldtype": "Select",
+   "label": "Select Mode",
+   "options": "\nProduction\nSendbox"
+  },
+  {
+   "fieldname": "production_url",
+   "fieldtype": "Data",
+   "label": "Production URL"
+  },
+  {
+   "fieldname": "production_token",
+   "fieldtype": "Data",
+   "label": "Production Token"
+  },
+  {
+   "fieldname": "column_break_joa44",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sandbox_url",
+   "fieldtype": "Data",
+   "label": "Sandbox URL"
+  },
+  {
+   "fieldname": "snadbox_token",
+   "fieldtype": "Data",
+   "label": "Snadbox Token"
+  },
+  {
+   "fieldname": "file_path",
+   "fieldtype": "Data",
+   "label": "File Path"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2024-06-26 22:45:19.662120",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Digio Setting",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
