@@ -59,8 +59,8 @@ def get_job_opening_list(department=None, designation=None,location=None):
 
     if location:
         filter["location"] = location
-
-    data = frappe.get_all('Job Opening', filters=filter, fields=["job_title", "department", "designation", "description","location","job_code","job_type"],
+    
+    data = frappe.get_all('Job Opening', filters=filter, fields=["job_title", "department", "custom_date", "location", "designation", "description","job_code","job_type"],
                           start=0, page_length=50000, order_by="name desc")
     
     return data
@@ -78,9 +78,6 @@ def get_job_opening_list_by_job_code(job_code=None):
                           start=0, page_length=50000, order_by="name desc")
     
     return data
-
-
-
 
 @frappe.whitelist()
 def create_employee_terminations(source_name, target_doc=None):	
@@ -112,7 +109,6 @@ def create_employee_terminations(source_name, target_doc=None):
     return doclist
 
 
-
 def check_absent_employee(X_date=None):
     if X_date:
         current_date = X_date
@@ -129,18 +125,14 @@ def check_absent_employee(X_date=None):
     end_before_1 = datetime.strptime(end_before, '%Y-%m-%d').date()
 
     emp_list= frappe.get_all("Employee" , filters={'status':'Active'})
-    print("..................gggggggg",emp_list)
     for i in emp_list:
         emp_doc= frappe.get_doc("Employee", i.name)
-        print("........................kkkkkkkkk",emp_doc)
 
         attendance_list = frappe.get_all("Attendance", filters={'employee': emp_doc.name ,'attendance_date' :['between', [end_before, start_before]]})
-        print("................lllll",attendance_list)
         if len(attendance_list) >= 3:
         
             # role_user = ["manjeetkhatri008@gmail.com"]
             role_user = [emp_doc.l1_manager ,emp_doc.l2_manager ]
-            print("..........rolee.......",role_user)
             
             # user_list = frappe.get_all('User')
 
@@ -163,8 +155,6 @@ def check_absent_employee(X_date=None):
                         subject = "Notification: Employee Absent",
                         now=True,
                         )
-
-
 
 # @frappe.whitelist(methods = ["POST"])
 # def mark_attendance(data = None):
@@ -272,7 +262,6 @@ def generate_token(data=None):
     return {"status":200, "Authorization": "token {}:{}".format(api_key, generated_secret), "response":"Successfully"}
 
 
-
 @frappe.whitelist(methods = ["POST"])
 def employees_checkin(data=None):
     try:
@@ -345,24 +334,40 @@ def employees_checkin(data=None):
         raise e
 
 
-
-
 @frappe.whitelist(methods = ["POST"], allow_guest=True)
 def get_test_response_api(data=None):
-    res = {}
-    try:
-        print('rrrrrrrrrrrrrrrr', data)
-        maxMarks = data.studentResponse.responses.map(o=>parseInt(o.correctAnswerValue)).reduce((o,i)=>o+i);
-        print('mmmmmmmmmmmmmmmm', maxMarks)
-        frappe.db.set_value('Job Applicant', {'name':'nihalsayed110@gmail.com-1'}, 'custom_max_marks', maxMarks)
-        frappe.db.set_value('Job Applicant', {'name':'nihalsayed110@gmail.com-1'}, 'comments_by_hr', maxMarks)
-        frappe.db.commit()
-        res = {'status': 1, 'message': maxMarks} 
-    except Exception as e:
-        frappe.log_error("Error while fetching marks", e)
-        res = {'status': 0, 'message': e}
-        frappe.throw(e)
-    return res
+    data = json.loads(frappe.request.data)
+    #get max marks obtained
+    maxMarks = sum(int(response['correctAnswerValue']) for response in data['studentResponse']['responses'])
+    #get total marks
+    totalMarks = int(data['studentResponse']['totalMarks'])
+    #get actual marks
+    ActualMarks = int(int(totalMarks)/int(maxMarks)) * 100
+    #get user
+    get_user = str(data['studentResponse']['userData']['email'])
+
+    get_doc = frappe.get_doc("Job Applicant",get_user)
+
+    if get_doc:
+        try:
+            if int(ActualMarks) >= 35:
+                get_doc.custom_max_marks = ActualMarks
+                get_doc.custom_test_result = 'Pass'
+                get_doc.save(ignore_permissions=True)
+                frappe.db.set_value('Job Applicant', {'name':get_doc.name}, 'custom_max_marks', ActualMarks)
+                frappe.db.commit()
+            elif int(ActualMarks) < 35:
+                get_doc.custom_max_marks = ActualMarks
+                get_doc.custom_test_result = 'Fail'
+                get_doc.save(ignore_permissions=True)
+                frappe.db.set_value('Job Applicant', {'name':get_doc.name}, 'custom_max_marks', ActualMarks)
+                frappe.db.commit()
+
+        except Exception as e:
+            frappe.log_error("Error while getting actual marks", e)
+    else:
+        pass
+
 
 
 @frappe.whitelist(methods = ["POST"])
@@ -416,7 +421,6 @@ def employee_updation(data=None):
     try:
         data = json.loads(frappe.request.data)
         if data['employee_id']:
-            print('dddddddddddddddd', data['employee_id'])
             get_doc = frappe.get_doc('Employee', str(data['employee_id']))
             if get_doc:
                 emp_dict = {}
@@ -488,6 +492,13 @@ def employee_updation(data=None):
             return {"status_code":401, "success":False, "error":"Employee id not found"}
     except Exception as e:
         raise e
+
+# @frappe.whitelist()
+# def send_document_to_digio():
+#     appoint_ltr_list = ("Appointment Letter")
+#     for i in appoint_ltr_list:
+#         appoint_ltr_doc = frappe.get_doc("Appointment Letter", i.name)
+
 
 
 # @frappe.whitelist(methods = ["POST"])
