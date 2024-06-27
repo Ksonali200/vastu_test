@@ -3,13 +3,24 @@
 
 frappe.ui.form.on('BGV', {
 	refresh: function(frm) {
-		console.log('********11***************')
+		/*color_code_aadhar(frm)*/
+		console.log('11')
+		frm.set_df_property('aadhar_verification_status','Select','Data', 'background-color','#29CD42');
+		//$('input[data-fieldname="aadhar_verification_status"]').css("color","red")
+	},
+	aadhar_verification_status:function(frm){
+		color_code_aadhar(frm)
 	}
 });
 
 
-frappe.ui.form.on('Executive Summary',{
-	select_components_verified:function(frm){
-		alert('2222')
+function color_code_aadhar(frm){
+	alert('success')
+	if(frm.doc.aadhar_verification_status == 'Cleared'){
+		frm.set_value('custom_aadhar_color_code', '#29CD42')
+		frm.set_df_property('aadhar_verification_status','Select','Data', 'background-color','#29CD42');
 	}
-});
+	else if(frm.doc.aadhar_verification_status == 'Major Discrepancy'){
+		frm.set_value('custom_aadhar_color_code', '#29CD42')
+	}
+}
