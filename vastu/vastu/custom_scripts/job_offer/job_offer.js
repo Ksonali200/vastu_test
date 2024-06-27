@@ -1,11 +1,7 @@
 frappe.ui.form.on("Job Offer",{
-	setup:function(frm){
-		console.log('***************')
-	},
 	custom_state:function(frm){
 		if(frm.doc.custom_state){
 			if(frm.doc.custom_ctc_per_annum){
-				console.log('11111111111111111111')
 				salary_calculator(frm)
 			}
 		}
@@ -13,7 +9,6 @@ frappe.ui.form.on("Job Offer",{
 	custom_ctc_per_annum:function(frm){
 		if(frm.doc.custom_state){
 			if(frm.doc.custom_ctc_per_annum){
-				console.log('11111111111111111111')
 				salary_calculator(frm)
 			}
 		}
