@@ -12,9 +12,6 @@
   "event": "Value Change",
   "is_standard": 0,
   "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\n    This is an automated notification to inform you Please Fill Exit Survay Form.\n</p>\n<p>Exit Survay Form Link</p>\n<p>\n   <a href=\"https://vhfc-uat.frappe.cloud/app/employee-survey\">Exit Survey</a>\n<p/>\n<p>Regards,<br>\n{{doc.company}} Team</p>",
-
-  "message_type": null,
-
   "method": null,
   "modified": "2024-06-20 15:45:25.046518",
   "module": null,
@@ -43,8 +40,6 @@
   "value_changed": "workflow_state"
  },
  {
-
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -85,7 +80,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -126,7 +120,6 @@
   "value_changed": "workflow_state"
  },
  {
-
   "attach_print": 1,
   "channel": "Email",
   "condition": "",
@@ -2027,7 +2020,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Submitted\"",
@@ -2065,6 +2057,86 @@
   "set_property_after_alert": null,
   "slack_webhook_url": null,
   "subject": "Employee Transfer For {{doc.employee_name}} ",
+  "value_changed": "workflow_state"
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Rejected by L2\"",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Transfer",
+  "enabled": 1,
+  "event": "Value Change",
+  "is_standard": 0,
+  "message": "<p>Dear {{doc.custom_l1_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Rejected By L2 Manager - {{doc.custom_l2_manager_name}}.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "method": null,
+  "modified": "2024-06-27 19:08:16.232366",
+  "module": null,
+  "name": "Employee Transfer Reject For {{doc.employee_name}}",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Employee Transfer Reject For {{doc.employee_name}}",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "custom_l1_manager",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Employee Transfer Reject For {{doc.employee_name}}",
+  "value_changed": "workflow_state"
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Rejected by HR\"",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Transfer",
+  "enabled": 1,
+  "event": "Value Change",
+  "is_standard": 0,
+  "message": "<p>Dear {{doc.custom_l1_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Rejected By HR Manager - {{doc.custom_hr_manager_name}}.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "method": null,
+  "modified": "2024-06-27 19:09:02.080125",
+  "module": null,
+  "name": "Employee Transfer Rejects For {{doc.employee_name}}",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Employee Transfer Rejects For {{doc.employee_name}}",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "custom_l1_manager",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Employee Transfer Reject For {{doc.employee_name}}",
   "value_changed": "workflow_state"
  }
 ]
