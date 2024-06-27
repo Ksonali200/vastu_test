@@ -394,5 +394,14 @@
   "name": "Pending With HR  from L2",
   "style": "",
   "workflow_state_name": "Pending With HR  from L2"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-06-26 11:05:28.158871",
+  "name": "Test Fail",
+  "style": "",
+  "workflow_state_name": "Test Fail"
  }
 ]

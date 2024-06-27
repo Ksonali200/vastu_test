@@ -201,5 +201,12 @@
   "modified": "2024-06-19 10:09:52.881439",
   "name": "Send back to HR",
   "workflow_action_name": "Send back to HR"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-06-26 11:06:16.660873",
+  "name": "Test Fail",
+  "workflow_action_name": "Test Fail"
  }
 ]

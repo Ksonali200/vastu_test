@@ -19,7 +19,6 @@ frappe.ui.form.on("Job Applicant", {
 			},
 		});
 	},
-
 	custom_l1_manager:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
@@ -33,7 +32,6 @@ frappe.ui.form.on("Job Applicant", {
 			},
 		});
 	},
-
 	custom_assessment_test: function(frm) {
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
 	},
@@ -42,83 +40,6 @@ frappe.ui.form.on("Job Applicant", {
 			set_assessment_test_button(frm)
 		}
 
-		if(frm.doc.__islocal){
-			console.log(')))')
-		}
-		else{
-			if (frappe.user.has_role('HR Manager')){
-				frm.set_df_property("applicant_name", "read_only", 0)
-				frm.set_df_property("email_id", "read_only", 0)
-				frm.set_df_property("job_title", "read_only", 0)
-				frm.set_df_property("custom_department", "read_only", 0)
-				frm.set_df_property("status", "read_only", 0)
-				frm.set_df_property("applicant_name", "read_only", 0)
-				frm.set_df_property("country", "read_only", 0)
-				frm.set_df_property("phone_number", "read_only", 0)
-				frm.set_df_property("applicant_name", "read_only", 0)
-				frm.set_df_property("lower_range", "read_only", 0)
-				frm.set_df_property("upper_range", "read_only", 0)
-				frm.set_df_property("job_requisition", "read_only", 0)
-				frm.set_df_property("custom_company_roll", "read_only", 0)
-				frm.set_df_property("custom_business_vertical", "read_only", 0)
-				frm.set_df_property("custom_first_name", "read_only", 0)
-				frm.set_df_property("custom_last_name", "read_only", 0)
-				frm.set_df_property("custom_gender", "read_only", 0)
-				frm.set_df_property("custom_highest_qualification", "read_only", 0)
-				frm.set_df_property("custom_total_experience", "read_only", 0)
-				frm.set_df_property("custom_housing_finance_experience_years", "read_only", 0)
-				frm.set_df_property("custom_current_organization", "read_only", 0)
-				frm.set_df_property("custom_tenure_in_current_organization", "read_only", 0)
-				frm.set_df_property("custom_hike", "read_only", 0)
-				frm.set_df_property("custom_current_ctc", "read_only", 0)
-				frm.set_df_property("custom_proposed_ctc", "read_only", 0)
-				frm.set_df_property("custom_salary_slip__2", "read_only", 0)
-				frm.set_df_property("custom_salary_slip__0", "read_only", 0)
-				frm.set_df_property("custom_salary_slip__3", "read_only", 0)
-				frm.set_df_property("custom_appointment_letter", "read_only", 0)
-				frm.set_df_property("custom_comments_by_hr", "read_only", 0)
-				frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
-				frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
-				frm.set_df_property("custom_functional_head", "read_only", 0)
-				frm.set_df_property("custom_cxo", "read_only", 0)
-			}
-			else{
-				frm.set_df_property("applicant_name", "read_only", 1)
-				frm.set_df_property("email_id", "read_only", 1)
-				frm.set_df_property("job_title", "read_only", 1)
-				frm.set_df_property("custom_department", "read_only", 1)
-				frm.set_df_property("status", "read_only", 1)
-				frm.set_df_property("applicant_name", "read_only", 1)
-				frm.set_df_property("country", "read_only", 1)
-				frm.set_df_property("phone_number", "read_only", 1)
-				frm.set_df_property("applicant_name", "read_only", 1)
-				frm.set_df_property("lower_range", "read_only", 1)
-				frm.set_df_property("upper_range", "read_only", 1)
-				frm.set_df_property("job_requisition", "read_only", 1)
-				frm.set_df_property("custom_company_roll", "read_only", 1)
-				frm.set_df_property("custom_business_vertical", "read_only", 1)
-				frm.set_df_property("custom_first_name", "read_only", 1)
-				frm.set_df_property("custom_last_name", "read_only", 1)
-				frm.set_df_property("custom_gender", "read_only", 1)
-				frm.set_df_property("custom_highest_qualification", "read_only", 1)
-				frm.set_df_property("custom_total_experience", "read_only", 1)
-				frm.set_df_property("custom_housing_finance_experience_years", "read_only", 1)
-				frm.set_df_property("custom_current_organization", "read_only", 1)
-				frm.set_df_property("custom_tenure_in_current_organization", "read_only", 1)
-				frm.set_df_property("custom_hike", "read_only", 1)
-				frm.set_df_property("custom_current_ctc", "read_only", 1)
-				frm.set_df_property("custom_proposed_ctc", "read_only", 1)
-				frm.set_df_property("custom_salary_slip__2", "read_only", 1)
-				frm.set_df_property("custom_salary_slip__1", "read_only", 1)
-				frm.set_df_property("custom_salary_slip__3", "read_only", 1)
-				frm.set_df_property("custom_appointment_letter", "read_only", 1)
-				frm.set_df_property("custom_comments_by_hr", "read_only", 0)
-				frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
-				frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
-				frm.set_df_property("custom_functional_head", "read_only", 1)
-				frm.set_df_property("custom_cxo", "read_only", 1)
-			}
-		}
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
 			callback: function(r) {
@@ -136,8 +57,22 @@ frappe.ui.form.on("Job Applicant", {
 		set_cxo(frm)
 	},
 	before_save:function(frm){
-		if(frm.doc.designation){
-			set_assessment_test_button(frm)
+		if(frm.doc.workflow_state == 'Draft'){
+			if(frm.doc.designation){
+				set_assessment_test_button(frm)
+			}
+		}
+		else{
+			frm.set_df_property("custom_assessment_test", "hidden", 1);	
+		}
+	},
+	onload:function(frm){
+		set_fieldwise_permissions(frm)
+		if(frm.doc.custom_test_result == 'Fail'){
+			frm.set_df_property("custom_allow_to_rejoin_test", "hidden", 0)	
+		}
+		else{
+			frm.set_df_property("custom_allow_to_rejoin_test", "hidden", 1)	
 		}
 	}
 });
@@ -169,10 +104,90 @@ function set_assessment_test_button(frm){
 		callback: function(r) {
 			if(r.message){
 				frm.set_df_property("custom_assessment_test", "hidden", 0);
+				frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 0 : 1);
 			}
 			else{
 				frm.set_df_property("custom_assessment_test", "hidden", 1);	
+				frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);
 			}
 		}
 	});
+}
+
+
+function set_fieldwise_permissions(frm){
+	if(!frm.doc.__islocal){
+		if (frappe.user.has_role('HR Manager')){
+			frm.set_df_property("applicant_name", "read_only", 0)
+			frm.set_df_property("email_id", "read_only", 0)
+			frm.set_df_property("job_title", "read_only", 0)
+			frm.set_df_property("custom_department", "read_only", 0)
+			frm.set_df_property("status", "read_only", 0)
+			frm.set_df_property("applicant_name", "read_only", 0)
+			frm.set_df_property("country", "read_only", 0)
+			frm.set_df_property("phone_number", "read_only", 0)
+			frm.set_df_property("applicant_name", "read_only", 0)
+			frm.set_df_property("lower_range", "read_only", 0)
+			frm.set_df_property("upper_range", "read_only", 0)
+			frm.set_df_property("job_requisition", "read_only", 0)
+			frm.set_df_property("custom_company_roll", "read_only", 0)
+			frm.set_df_property("custom_business_vertical", "read_only", 0)
+			frm.set_df_property("custom_first_name", "read_only", 0)
+			frm.set_df_property("custom_last_name", "read_only", 0)
+			frm.set_df_property("custom_gender", "read_only", 0)
+			frm.set_df_property("custom_highest_qualification", "read_only", 0)
+			frm.set_df_property("custom_total_experience", "read_only", 0)
+			frm.set_df_property("custom_housing_finance_experience_years", "read_only", 0)
+			frm.set_df_property("custom_current_organization", "read_only", 0)
+			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 0)
+			frm.set_df_property("custom_hike", "read_only", 0)
+			frm.set_df_property("custom_current_ctc", "read_only", 0)
+			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
+			frm.set_df_property("custom_salary_slip__2", "read_only", 0)
+			frm.set_df_property("custom_salary_slip__0", "read_only", 0)
+			frm.set_df_property("custom_salary_slip__3", "read_only", 0)
+			frm.set_df_property("custom_appointment_letter", "read_only", 0)
+			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
+			frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
+			frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
+			frm.set_df_property("custom_functional_head", "read_only", 0)
+			frm.set_df_property("custom_cxo", "read_only", 0)
+		}
+		else{
+			frm.set_df_property("applicant_name", "read_only", 1)
+			frm.set_df_property("email_id", "read_only", 1)
+			frm.set_df_property("job_title", "read_only", 1)
+			frm.set_df_property("custom_department", "read_only", 1)
+			frm.set_df_property("status", "read_only", 1)
+			frm.set_df_property("applicant_name", "read_only", 1)
+			frm.set_df_property("country", "read_only", 1)
+			frm.set_df_property("phone_number", "read_only", 1)
+			frm.set_df_property("applicant_name", "read_only", 1)
+			frm.set_df_property("lower_range", "read_only", 1)
+			frm.set_df_property("upper_range", "read_only", 1)
+			frm.set_df_property("job_requisition", "read_only", 1)
+			frm.set_df_property("custom_company_roll", "read_only", 1)
+			frm.set_df_property("custom_business_vertical", "read_only", 1)
+			frm.set_df_property("custom_first_name", "read_only", 1)
+			frm.set_df_property("custom_last_name", "read_only", 1)
+			frm.set_df_property("custom_gender", "read_only", 1)
+			frm.set_df_property("custom_highest_qualification", "read_only", 1)
+			frm.set_df_property("custom_total_experience", "read_only", 1)
+			frm.set_df_property("custom_housing_finance_experience_years", "read_only", 1)
+			frm.set_df_property("custom_current_organization", "read_only", 1)
+			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 1)
+			frm.set_df_property("custom_hike", "read_only", 1)
+			frm.set_df_property("custom_current_ctc", "read_only", 1)
+			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
+			frm.set_df_property("custom_salary_slip__2", "read_only", 1)
+			frm.set_df_property("custom_salary_slip__1", "read_only", 1)
+			frm.set_df_property("custom_salary_slip__3", "read_only", 1)
+			frm.set_df_property("custom_appointment_letter", "read_only", 1)
+			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
+			frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
+			frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
+			frm.set_df_property("custom_functional_head", "read_only", 1)
+			frm.set_df_property("custom_cxo", "read_only", 1)
+		}
+	}
 }

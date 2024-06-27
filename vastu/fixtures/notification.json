@@ -12,6 +12,9 @@
   "event": "Value Change",
   "is_standard": 0,
   "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\n    This is an automated notification to inform you Please Fill Exit Survay Form.\n</p>\n<p>Exit Survay Form Link</p>\n<p>\n   <a href=\"https://vhfc-uat.frappe.cloud/app/employee-survey\">Exit Survey</a>\n<p/>\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+
+  "message_type": null,
+
   "method": null,
   "modified": "2024-06-20 15:45:25.046518",
   "module": null,
@@ -40,6 +43,7 @@
   "value_changed": "workflow_state"
  },
  {
+
   "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
@@ -122,6 +126,7 @@
   "value_changed": "workflow_state"
  },
  {
+
   "attach_print": 1,
   "channel": "Email",
   "condition": "",
