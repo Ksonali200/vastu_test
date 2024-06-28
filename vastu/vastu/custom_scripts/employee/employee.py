@@ -32,7 +32,7 @@ class CustomEmployee(Employee):
 			existing_user_id = frappe.db.get_value("Employee", self.name, "user_id")
 			if existing_user_id:
 				user = frappe.get_doc("User", existing_user_id)
-				validate_employee_role(user, ignore_emp_check=True)
+				# validate_employee_role(user, ignore_emp_check=True)
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
         
