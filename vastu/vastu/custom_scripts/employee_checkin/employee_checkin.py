@@ -14,4 +14,7 @@ from frappe.utils.background_jobs import enqueue
 @frappe.whitelist()
 def fetch_emp_shift(employee):
 	shift = frappe.db.get_value('Employee', {'name':employee},'default_shift')
-	return shift
+	if shift:
+		return shift
+	else:
+		pass

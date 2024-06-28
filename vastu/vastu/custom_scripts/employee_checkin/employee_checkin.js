@@ -25,9 +25,7 @@ function fetch_shift(frm){
         {
             if(r.message)
             {
-            	console.log("r.message==>",r.message)
             	frm.set_value('shift',r.message)
-
 			}
 		}
 	});
