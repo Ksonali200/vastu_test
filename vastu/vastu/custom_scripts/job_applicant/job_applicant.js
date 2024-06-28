@@ -6,6 +6,37 @@
 // for communication
 
 frappe.ui.form.on("Job Applicant", {
+	refresh(frm){
+		if (frappe.user.has_role('HR Manager')){
+			frm.set_df_property("custom_age_years", "read_only", 0)
+			frm.set_df_property("custom_no_of_job_changes", "read_only", 0)
+			frm.set_df_property("custom_organisations_worked_for", "read_only", 0)
+			frm.set_df_property("custom_average_tenure_in_last_company", "read_only", 0)
+			frm.set_df_property("custom_last_hike", "read_only", 0)
+		}
+		else{
+			frm.set_df_property("custom_age_years", "read_only", 1)
+			frm.set_df_property("custom_no_of_job_changes", "read_only", 1)
+			frm.set_df_property("custom_organisations_worked_for", "read_only", 1)
+			frm.set_df_property("custom_average_tenure_in_last_company", "read_only", 1)
+			frm.set_df_property("custom_last_hike", "read_only", 1)
+		}
+	},
+
+
+	custom_date_of_birth:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.calculate_age_of_employee",
+			args: {custom_date_of_birth:frm.doc.custom_date_of_birth, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_age_in_years', r.message)
+				}
+			},
+		});
+	},
+
 	custom_l2_manager:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
@@ -154,6 +185,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_cxo", "read_only", 0)
 		}
 		else{
+			
 			frm.set_df_property("applicant_name", "read_only", 1)
 			frm.set_df_property("email_id", "read_only", 1)
 			frm.set_df_property("job_title", "read_only", 1)
