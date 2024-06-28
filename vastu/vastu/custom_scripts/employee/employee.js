@@ -13,7 +13,6 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
-
 	hr_manager:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
@@ -27,13 +26,11 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
-
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
 		}
 	},
-
 	confirmation_status:function(frm){
 		if(frm.doc.confirmation_status == 'On Probation'){
 			frm.set_value("notice_number_of_days", 60);
@@ -50,7 +47,6 @@ frappe.ui.form.on("Employee",{
 			frm.set_value("notice_number_of_days", 0);
 		}
 	},
-
 	date_of_birth:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.calculate_age_of_employee",
@@ -63,7 +59,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
-
+	
 	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
