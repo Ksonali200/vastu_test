@@ -17,4 +17,4 @@ def fetch_emp_shift(employee):
 	if shift:
 		return shift
 	else:
-		pass
+		frappe.throw('Please add default shift of the employee {0} from Employee master'.format(employee))
