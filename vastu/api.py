@@ -306,6 +306,7 @@ def employees_checkin(data=None):
                     employee_checkin.log_type = data['Punch Type']
                     employee_checkin.shift = str(shift)
                     employee_checkin.save(ignore_permissions=True)
+                    frappe.db.commit()
                     if employee_checkin.name != 'None':
                         get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
                         get_doc.fetch_shift()
@@ -320,6 +321,7 @@ def employees_checkin(data=None):
                 employee_checkout.log_type = 'OUT'
                 employee_checkout.shift = str(shift)
                 employee_checkout.save(ignore_permissions=True)
+                frappe.db.commit()
                 if employee_checkout.name != 'None':
                     get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
                     get_doc.fetch_shift()

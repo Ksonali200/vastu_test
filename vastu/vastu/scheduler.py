@@ -504,26 +504,53 @@ def employee_backdated_attendance():
 
 	end_date = todays_date - timedelta(3)
 
-	get_emp_attendance = frappe.db.sql("""SELECT name, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' """,debug=1 ,as_dict=1)
+	get_emp_attendance = frappe.db.sql("""SELECT name,status, employee, employee_name, attendance_date from `tabAttendance` """,debug=1 ,as_dict=1)
 	
 	emp_list = [item.employee_name for item in get_emp_attendance]
 	
-	get_emp_checkin = frappe.db.sql("""SELECT employee_name,time from `tabEmployee Checkin` where employee_name in {0} and time >= '{1}' and time <= '{2}' """.format(tuple(emp_list),end_date.date(), todays_date.date()), debug=1,as_dict =1)
+	get_emp_checkin = frappe.db.sql("""SELECT employee_name,time from `tabEmployee Checkin` where time >= '{1}' and time <= '{2}' """.format(tuple(emp_list),end_date.date(), todays_date.date()), debug=1,as_dict =1)
 
-	print('ggg', get_emp_checkin)
 	for row in get_emp_attendance:
 		for row1 in get_emp_checkin:
 			date1 = (row1.get('time')).date()
 
-			if row.get('attendance_date') == date1 and row.get('employee_name') == row1.get('employee_name'):
+			if row.get('attendance_date') == date1 and row.get('employee_name') == row1.get('employee_name') and row.get('status') == 'Absent':
 				get_attendance = frappe.get_doc('Attendance', row.get('name'))
 
 				update_attendance = frappe.db.sql("""UPDATE `tabAttendance` SET status = 'Present' where name = '{0}' """.format(row.get('name')))
 				frappe.db.commit()
 				get_doc = frappe.get_doc('Attendance', row.get('name'))
 				get_doc.submit()
-			else:
+			elif row.get('attendance_date') == date1 and row.get('employee_name') == row1.get('employee_name') and row.get('status') == 'Present':
 				pass
+			else:
+				check_absent_attendance = frappe.db.get_value('Attendance', {'employee':row.get('employee'), 'status':'Absent','attendance_date':str(date1),'docstatus':1}, 'name')
+
+				if check_absent_attendance:
+					update_attendance = frappe.db.sql("""UPDATE `tabAttendance` SET status = 'Present' where name = '{0}' """.format(check_absent_attendance))
+					frappe.db.commit()
+					get_doc = frappe.get_doc('Attendance', check_absent_attendance)
+					get_doc.submit()
+				else:
+					check_present_attendance = frappe.db.get_value('Attendance', {'employee':row.get('employee'), 'status':'Present','attendance_date':str(date1),'docstatus':1}, 'name')
+
+					if check_present_attendance:
+						pass
+					else:
+						get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+						get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+
+						attendance = frappe.new_doc('Attendance')
+						attendance.employee = row.get('employee')
+						attendance.employee_name = row.get('employee_name')
+						attendance.attendance_date = str(date1)
+						attendance.status = 'Present'
+						attendance.company = get_company
+						attendance.shift = get_shift
+						attendance.save(ignore_permissions=True)
+						attendance.submit()
+						frappe.db.commit()
+
 
 
 
