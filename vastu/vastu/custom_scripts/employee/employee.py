@@ -35,14 +35,17 @@ class CustomEmployee(Employee):
 				validate_employee_role(user, ignore_emp_check=True)
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
+        
+		if self.user_id:
+			user = frappe.get_doc("User",self.user_id)
+			user.append('roles',{
+					"doctype": "Has Role",
+					"role":"LMS Student"
+					})
+			user.save(ignore_permissions=True)
+			print(".................",user)
 
-
-
-
-
-
-
-
+	
 
 def before_save(doc, method):
 	pass
