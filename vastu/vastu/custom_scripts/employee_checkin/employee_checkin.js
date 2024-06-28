@@ -4,11 +4,15 @@ frappe.ui.form.on("Employee Checkin",{
 	},
 	employee:function(frm){
 		frm.set_df_property("shift", "read_only",0);
-		fetch_shift(frm)
+		if(frm.doc.employee){
+			fetch_shift(frm)
+		}
 	},
 	refresh:function(frm){
 		frm.set_df_property("shift", "read_only",0);
-		fetch_shift(frm)
+		if(frm.doc.employee){
+			fetch_shift(frm)
+		}
 	}
 });
 
@@ -25,9 +29,7 @@ function fetch_shift(frm){
         {
             if(r.message)
             {
-            	console.log("r.message==>",r.message)
             	frm.set_value('shift',r.message)
-
 			}
 		}
 	});
