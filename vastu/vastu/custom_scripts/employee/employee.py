@@ -43,7 +43,16 @@ class CustomEmployee(Employee):
 					"role":"LMS Student"
 					})
 			user.save(ignore_permissions=True)
-			print(".................",user)
+			lms_course_list = frappe.get_all("LMS Course" , filters={'custom_enrollment' : 1})
+			for i in lms_course_list:
+				lms_course_doc = frappe.get_doc("LMS Course",i.name)
+				if not frappe.db.exists("LMS Enrollment", {"course": lms_course_doc.name, "member": user.email }):
+					lms_enroll_new = frappe.new_doc("LMS Enrollment")
+					lms_enroll_new.course = lms_course_doc.name
+					lms_enroll_new.member_type = "Student"
+					lms_enroll_new.member = user.email
+					lms_enroll_new.save(ignore_permissions=True)
+
 
 	
 

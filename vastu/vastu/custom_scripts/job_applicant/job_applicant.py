@@ -1,10 +1,77 @@
 import frappe
+import re
+from datetime import *
+from frappe.utils import nowdate,getdate
+
+PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
+AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
+PHONE_NUMBER_PATTERN = re.compile(r"([0-9]){10,10}$")
+IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
 
 def validate(doc,method):
-    pass
+    validate_fields(doc)
     # branch_doc = frappe.db.get_value("Job Opening", doc.job_title, "custom_zonal_branch_manager_name")
     # doc.custom_reporting_manager = branch_doc
 
+def validate_fields(doc):
+		for data_field in doc.meta.get_data_fields():
+			print(data_field.get("fieldname"))
+			data = doc.get(data_field.fieldname)
+			data_field_options = data_field.get("options")
+
+			if data_field_options == "PAN":
+				afs_validate_pan_number(data, throw=True)
+
+			if data_field_options == "Aadhar":
+				afs_validate_aadhar_number(data, throw=True)
+
+			if data_field_options == "Phone":
+				afs_validate_phone_mnumber(data, throw=True)		
+				
+
+					
+
+
+def afs_validate_pan_number(custom_pan_card, throw=False):
+	if not custom_pan_card:
+		return False
+
+	pan = custom_pan_card.strip()
+	match = PAN_NUMBER_PATTERN.match(custom_pan_card)
+	if not match and throw:
+		frappe.throw(
+			frappe._("{0} is not a valid PAN Number").format(custom_pan_card), frappe.InvalidPhoneNumberError
+		)
+
+	return bool(match)
+
+
+def afs_validate_aadhar_number(custom_adhar_card_number, throw=False):
+	if not custom_adhar_card_number:
+		return False
+
+	custom_adhar_card_number = custom_adhar_card_number.strip()
+	match = AADHAR_NUMBER_PATTERN.match(custom_adhar_card_number)
+	if not match and throw:
+		frappe.throw(
+			frappe._("{0} is not a valid Aadhar Number").format(custom_adhar_card_number), frappe.InvalidPhoneNumberError
+		)
+
+	return bool(match)
+
+	
+def afs_validate_phone_mnumber(phone_number,throw=False):
+	if not phone_number:
+		return False
+
+	phone_number = phone_number.strip()
+	match = PHONE_NUMBER_PATTERN.match(phone_number)
+	if not match and throw:
+		frappe.throw(
+			frappe._("{0} is not a valid Phone Nuber").format(phone_number), frappe.InvalidPhoneNumberError
+		)
+
+	return bool(match)
 
 
 @frappe.whitelist()
@@ -110,3 +177,17 @@ def set_assessment_test_button_as_per_abbreviation(designation):
 	if get_abbreviation in ['SM','OFCR','FOS']:
 		print("********************")
 		return 'yes'
+
+
+@frappe.whitelist()
+def calculate_age_of_employee(custom_date_of_birth):
+	try:
+		if custom_date_of_birth != None:
+			todays_datetime = datetime.now()
+			start_date = todays_datetime.date()
+			difference  = start_date - getdate(custom_date_of_birth)
+			years = int((difference.days + difference.seconds/86400)/365.2425)
+			custom_age_in_years = "{0}".format(years)
+			return custom_age_in_years
+	except Exception as e:
+		frappe.error_log(e)
