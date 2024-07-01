@@ -114,9 +114,11 @@ frappe.ui.form.on("Employee",{
         }
 		if(frappe.user.has_role('HR Manager')){
 			frm.set_df_property("custom_abbreviates", "hidden", 0);
+			frm.set_df_property("custom_is_geo_fencing", "hidden",0);
 		}
 		else{
 			frm.set_df_property("custom_abbreviates", "hidden", 1);
+			frm.set_df_property("custom_is_geo_fencing", "hidden",1);
 		}
 	},
 	sub_department:function(frm){
