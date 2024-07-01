@@ -272,7 +272,10 @@ doc_events = {
     # "Appointment Letter": {
     #     "after_insert" :["vastu.vastu.custom_scripts.appointment_latter.appointment_latter.after_insert"],
     # },
-    
+    "Employee Transfer": {
+        "validate" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.validate"],
+        "on_update" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_update"],
+    },
     
 }
 
