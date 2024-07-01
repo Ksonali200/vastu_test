@@ -172,10 +172,12 @@ def get_permission_query_conditions(user):
 
 
 @frappe.whitelist()
-def set_assessment_test_button_as_per_abbreviation(designation):
+def set_assessment_test_button_as_per_abbreviation(designation, job_applicant):
 	get_abbreviation = frappe.get_value("Designation",{'name':designation}, 'custom_abbreviates')
 	if get_abbreviation in ['SM','OFCR','FOS']:
-		print("********************")
+		subject = "Assessment Test for Vastu"
+		message = f'You are eligible for the test. Kindly log into the app and submit the test.'
+		frappe.sendmail(recipients = job_applicant ,sender = None,subject = subject,message =message)
 		return 'yes'
 
 
