@@ -403,5 +403,23 @@
   "name": "Test Fail",
   "style": "",
   "workflow_state_name": "Test Fail"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-01 16:22:10.762295",
+  "name": "New L1 Manager",
+  "style": "",
+  "workflow_state_name": "New L1 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-01 16:31:27.785750",
+  "name": "New L2 Manager",
+  "style": "",
+  "workflow_state_name": "New L2 Manager"
  }
 ]
