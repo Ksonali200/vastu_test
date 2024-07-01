@@ -1,5 +1,4 @@
 frappe.ui.form.on("Employee",{
-
 	l2_manager:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
@@ -59,7 +58,6 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
-	
 	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
@@ -136,12 +134,10 @@ frappe.ui.form.on("Employee",{
 		}
 	},
 	refresh: function(frm){
-
 		if (frappe.user.has_role('HR Manager')) {
 			frm.set_df_property("abbreviates","hidden",0)
 		}
-
-
+		
 		frm.add_custom_button(__('Fetch Employee Pre Joining Data'), function () {
 			// alert("ok..........");
 			frappe.call({
