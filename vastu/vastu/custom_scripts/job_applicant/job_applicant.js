@@ -22,8 +22,6 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_last_hike", "read_only", 1)
 		}
 	},
-
-
 	custom_date_of_birth:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.calculate_age_of_employee",
@@ -36,7 +34,6 @@ frappe.ui.form.on("Job Applicant", {
 			},
 		});
 	},
-
 	custom_l2_manager:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
@@ -131,7 +128,7 @@ function set_cxo(frm){
 function set_assessment_test_button(frm){
 	frappe.call({
 		method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_assessment_test_button_as_per_abbreviation",
-		args:{"designation":frm.doc.designation},
+		args:{"designation":frm.doc.designation,"job_applicant":frm.doc.email_id},
 		callback: function(r) {
 			if(r.message){
 				frm.set_df_property("custom_assessment_test", "hidden", 0);
