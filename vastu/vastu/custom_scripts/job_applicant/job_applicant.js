@@ -105,8 +105,18 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_assessment_test", "hidden", 1);	
 		}
 	},
+	designation:function(frm){
+		if(!frm.doc.__islocal){
+			if(frm.doc.designation){
+				set_assessment_test_button(frm)
+			}
+		}
+	},
 	onload:function(frm){
 		set_fieldwise_permissions(frm)
+		if(frm.doc.designation){
+			set_assessment_test_button(frm)
+		}
 		if(frm.doc.custom_test_result == 'Fail'){
 			frm.set_df_property("custom_allow_to_rejoin_test", "hidden", 0)	
 		}
@@ -143,11 +153,13 @@ function set_assessment_test_button(frm){
 		callback: function(r) {
 			if(r.message){
 				frm.set_df_property("custom_assessment_test", "hidden", 0);
-				frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 0 : 1);
+				frm.set_value("custom_is_assessment", 'Yes')
+				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 0 : 1);*/
 			}
 			else{
 				frm.set_df_property("custom_assessment_test", "hidden", 1);	
-				frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);
+				frm.set_value("custom_is_assessment", 'No')
+				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);*/
 			}
 		}
 	});
@@ -193,6 +205,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_cxo", "read_only", 0)
 		}
 		else{
+
 			
 			frm.set_df_property("applicant_name", "read_only", 1)
 			frm.set_df_property("email_id", "read_only", 1)
