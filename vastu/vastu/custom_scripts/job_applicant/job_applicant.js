@@ -159,11 +159,14 @@ function set_assessment_test_button(frm){
 			if(r.message){
 				frm.set_df_property("custom_assessment_test", "hidden", 0);
 				frm.set_value("custom_is_assessment", 'Yes')
-				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 0 : 1);*/
+				frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
+				frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
 			}
 			else{
 				frm.set_df_property("custom_assessment_test", "hidden", 1);	
 				frm.set_value("custom_is_assessment", 'No')
+				frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
+				frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
 				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);*/
 			}
 		}
