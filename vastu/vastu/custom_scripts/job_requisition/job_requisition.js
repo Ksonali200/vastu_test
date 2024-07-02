@@ -32,6 +32,7 @@ frappe.ui.form.on("Job Requisition", {
 
 
 });
+
 frappe.ui.form.on("Job Requisition", {
     refresh(frm){
         if(frm.doc.posting_date){
@@ -44,3 +45,16 @@ frappe.ui.form.on("Job Requisition", {
 		}
 	},
 });
+
+frappe.ui.form.on("Job Requisition", {
+    refresh(frm){
+        if (frappe.user.has_role('HR Manager')){
+			frm.set_df_property("status", "hidden", 0)
+		}
+		else{
+			frm.set_df_property("status", "hidden", 1)
+		}
+    },
+   
+});
+
