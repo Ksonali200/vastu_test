@@ -28,5 +28,19 @@ frappe.ui.form.on("Job Requisition", {
                 }
             })
         }
-    }
+    },
+
+
+});
+frappe.ui.form.on("Job Requisition", {
+    refresh(frm){
+        if(frm.doc.posting_date){
+			frm.set_value('expected_by', frappe.datetime.add_days(frm.doc.posting_date, 30));
+		}
+    },
+    posting_date:function(frm){
+		if(frm.doc.posting_date){
+			frm.set_value('expected_by', frappe.datetime.add_days(frm.doc.posting_date, 30));
+		}
+	},
 });

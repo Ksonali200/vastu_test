@@ -208,5 +208,19 @@
   "modified": "2024-06-26 11:06:16.660873",
   "name": "Test Fail",
   "workflow_action_name": "Test Fail"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-07-01 17:21:42.571523",
+  "name": "Approval New L2 Manager",
+  "workflow_action_name": "Approval New L2 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-07-01 17:21:56.177517",
+  "name": "Approval New L1 Manager",
+  "workflow_action_name": "Approval New L1 Manager"
  }
 ]

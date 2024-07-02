@@ -21,6 +21,17 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_average_tenure_in_last_company", "read_only", 1)
 			frm.set_df_property("custom_last_hike", "read_only", 1)
 		}
+
+		if (frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('System Manager')){
+			frm.set_df_property("custom_comments_by_hr", "read_only", 1)
+			frm.set_df_property("custom_comments_by_functional_head", "read_only", 1)
+			frm.set_df_property("custom_comments_by_cxo", "read_only", 1)
+		}
+		else{
+			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
+			frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
+			frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
+		}
 	},
 	custom_date_of_birth:function(frm){
 		frappe.call({

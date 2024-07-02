@@ -36,17 +36,72 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                 # employee.date_of_joining = self.transfer_date
                 employee.entity_date_of_joining = self.transfer_date
             employee.save()
-    # def on_submit(doc,method):
-    #     # pass
-    #     # print("...................Submit")
 
-    #     emp_doc=frappe.get_doc("Employee" , doc.employee)
 
-    #     doj = emp_doc.date_of_joining
-    #     # print("........emp_doc...........",emp_doc)
-    #     emp_doc.db_set('entity_date_of_joining',doc.transfer_date)
-    #     emp_doc.db_set('date_of_joining',doj)
-    #     # frappe.db.commit()
-    #     # # emp_doc.entity_date_of_joining = doc.transfer_date
-    #     # print(".................date.......",emp_doc.entity_date_of_joining)
-    #     # # emp_doc.save()
+
+def validate(doc,method):
+    for i in  doc.transfer_details:
+        if i.property =="L1 Manager":
+            doc.custom_new_l1_manager = i.new
+            doc.custom_change_l1_manager_ = 1
+
+            if doc.custom_new_l1_manager:
+                user = frappe.get_doc("User",doc.custom_new_l1_manager)
+                
+                doc.custom_new_l1_manager_name = user.full_name
+                user.append('roles',{
+                        "doctype": "Has Role",
+                        "role":"L1 Manager"
+                        })
+                user.save(ignore_permissions=True)    
+
+
+        if i.property =="L2 Manager":
+            doc.custom_new_l2_manager = i.new
+            doc.custom_change_l2_manager_ = 1   
+
+            if doc.custom_new_l2_manager:
+                user = frappe.get_doc("User",doc.custom_new_l2_manager)
+                
+                doc.custom_new_l2_manager_name = user.full_name
+                user.append('roles',{
+                        "doctype": "Has Role",
+                        "role":"L2 Manager"
+                        })
+                user.save(ignore_permissions=True) 
+            
+
+def on_update(doc,method=None):
+    ignore_permissions= True
+    if doc.get('custom_new_l1_manager'):
+        employee_user_permission_exists = frappe.db.exists(
+                "User Permission", {"allow": "Employee", "for_value": doc.employee, "user": doc.get('custom_new_l1_manager')})
+        if not employee_user_permission_exists:
+            doc = frappe.get_doc(
+                dict(
+                    doctype="User Permission",
+                    user=doc.get('custom_new_l1_manager'),
+                    allow="Employee",
+                    for_value=doc.employee,
+                    is_default=0,
+                    applicable_for=None,
+                    apply_to_all_doctypes=1,
+                    hide_descendants=0,
+                )).insert(ignore_permissions=ignore_permissions)
+
+
+    if doc.get('custom_new_l2_manager'):
+        employee_user_permission_exists = frappe.db.exists(
+                "User Permission", {"allow": "Employee", "for_value": doc.employee, "user": doc.get('custom_new_l2_manager')})
+        if not employee_user_permission_exists:
+            doc = frappe.get_doc(
+                dict(
+                    doctype="User Permission",
+                    user=doc.get('custom_new_l2_manager'),
+                    allow="Employee",
+                    for_value=doc.employee,
+                    is_default=0,
+                    applicable_for=None,
+                    apply_to_all_doctypes=1,
+                    hide_descendants=0,
+                )).insert(ignore_permissions=ignore_permissions)
