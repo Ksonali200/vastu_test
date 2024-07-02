@@ -466,7 +466,8 @@ def employee_updation(data=None):
                 emp_dict['l1_manager_name'] = get_doc.reports_to_name
                 emp_dict['employment_status'] = get_doc.status
                 emp_dict['date_of_relieving'] = get_doc.relieving_date
-                emp_dict['branch_number'] = get_doc.branch
+                emp_dict['branch_number'] = get_doc.custom_branch_code
+                emp_dict['work_site_name'] = get_doc.branch
                 emp_dict['marital_status'] = get_doc.marital_status
                 emp_dict['last_name'] = get_doc.last_name
                 emp_dict['birth_date'] = get_doc.date_of_birth
@@ -479,6 +480,9 @@ def employee_updation(data=None):
                 emp_dict['title'] = get_doc.salutation
                 emp_dict['middle_name'] = get_doc.middle_name
                 emp_dict['official_mail_id'] = get_doc.company_email
+                emp_dict['org_unit3'] = get_doc.department
+                emp_dict['org_unit4'] = get_doc.sub_department
+                emp_dict['functional_manager_code'] = get_doc.exit_manager
                 if get_doc.marriage_date:
                     emp_dict['marriage_date'] = get_doc.marriage_date
 

@@ -79,6 +79,11 @@ frappe.ui.form.on("Job Applicant", {
 			set_assessment_test_button(frm)
 		}
 
+		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 1)
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
 			callback: function(r) {
