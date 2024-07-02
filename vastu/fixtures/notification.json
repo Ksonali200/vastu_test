@@ -41,7 +41,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -2071,7 +2070,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Submitted\"",
@@ -2113,7 +2111,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by L2\"",
@@ -2155,7 +2152,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by HR\"",
@@ -2197,7 +2193,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\" and doc.custom_change_l1_manager_ == 1",
@@ -2209,9 +2204,9 @@
   "enabled": 1,
   "event": "Value Change",
   "is_standard": 0,
-  "message": "<p>Dear {{doc.custom_hr_manager_name}},<p>\n\n<p>\nThis is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}} \nL1 Manager {{doc.custom_l1_manager_name}} Changed, and New L1 Manager of {{doc.employee_name}} Assined {{doc.custom_new_l1_manager_name}}.\nis Wating For your Approcal</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "message": "<p>Dear {{doc.custom_hr_manager_name}},<p>\n\n<p>\nThis is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}} \nL1 Manager {{doc.custom_l1_manager_name}} Changed, and New L1 Manager of {{doc.employee_name}} Assined {{doc.custom_new_l1_manager_name}}.\nis Wating For your Approval</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-07-01 21:06:34.752764",
+  "modified": "2024-07-02 11:05:04.955145",
   "module": null,
   "name": "Employee Transfer Change L1 Manager For {{doc.employee_name}}",
   "print_format": null,
@@ -2238,7 +2233,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\" and doc.custom_change_l2_manager_ == 1",
@@ -2250,9 +2244,9 @@
   "enabled": 1,
   "event": "Value Change",
   "is_standard": 0,
-  "message": "<p>Dear {{doc.custom_hr_manager_name}},<p>\n\n<p>\nThis is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}} \nL2 Manager{{doc.custom_l2_manager_name}} Changed, and New L2 Manager of {{doc.employee_name}} Assined {{doc.custom_new_l2_manager_name}}.\nis Wating For your Approcal</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "message": "<p>Dear {{doc.custom_hr_manager_name}},<p>\n\n<p>\nThis is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}} \nL2 Manager{{doc.custom_l2_manager_name}} Changed, and New L2 Manager of {{doc.employee_name}} Assined {{doc.custom_new_l2_manager_name}}.\nis Wating For your Approval</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-07-01 21:07:57.128929",
+  "modified": "2024-07-02 11:05:19.464208",
   "module": null,
   "name": "Employee Transfer Change L2 Manager For {{doc.employee_name}}",
   "print_format": null,
@@ -2279,7 +2273,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -2320,7 +2313,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"New L1 Manager\" ",
@@ -2361,7 +2353,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"New L2 Manager\" ",
