@@ -52,7 +52,7 @@ frappe.ui.form.on("Job Requisition", {
 			frm.set_df_property("status", "hidden", 0)
 		}
 		else{
-			frm.set_df_property("status", "hidden", 1)
+			frm.set_df_property("status", "read_only", 1)
 		}
     },
    
