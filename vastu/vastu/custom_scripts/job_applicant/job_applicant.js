@@ -101,13 +101,15 @@ frappe.ui.form.on("Job Applicant", {
 		set_cxo(frm)
 	},
 	before_save:function(frm){
-		if(frm.doc.workflow_state == 'Draft'){
-			if(frm.doc.designation){
-				set_assessment_test_button(frm)
+		if(!frm.doc.__islocal){
+			if(frm.doc.workflow_state == 'Draft'){
+				if(frm.doc.designation){
+					set_assessment_test_button(frm)
+				}
 			}
-		}
-		else{
-			frm.set_df_property("custom_assessment_test", "hidden", 1);	
+			else{
+				frm.set_df_property("custom_assessment_test", "hidden", 1);	
+			}
 		}
 	},
 	designation:function(frm){
@@ -165,8 +167,8 @@ function set_assessment_test_button(frm){
 			else{
 				frm.set_df_property("custom_assessment_test", "hidden", 1);	
 				frm.set_value("custom_is_assessment", 'No')
-				frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
-				frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
+				frm.set_df_property("custom_test_result", "reqd",0);
+				frm.set_df_property("custom_test", "reqd",0);
 				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);*/
 			}
 		}
