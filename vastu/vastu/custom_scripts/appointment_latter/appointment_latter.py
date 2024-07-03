@@ -47,14 +47,44 @@ def esign_process(doc):
         print(new_json)
         text += str(new_json)
         response.raise_for_status()
+        # data =  {
+        #             'id': 'DID24070307394382825DREWYFQ7TR4K', 
+        #             'is_agreement': True, 
+        #             'agreement_type': 'outbound', 
+        #             'agreement_status': 'requested', 
+        #             'file_name': 'test.pdf', 
+        #             'created_at': '2024-07-03 07:39:43', 
+        #             'self_signed': False, 
+        #             'self_sign_type': 'aadhaar', 
+        #             'no_of_pages': 2, 
+        #             'signing_parties': [
+        #                 {'name': 'Pankaj Sharam', 
+        #                  'status': 'requested', 
+        #                  'type': 'self', 
+        #                  'signature_type': 'aadhaar', 
+        #                  'identifier': '9737538995', 
+        #                  'reason': 'Document Verification', 
+        #                  'expire_on': '2024-07-13 23:59:59'
+        #                  }], 
+        #             'sign_request_details': {
+        #                 'name': 'Vastu Finserve India Private Limited', 
+        #                 'requested_on': '2024-07-03 07:39:44', 
+        #                 'expire_on': '2024-07-13 23:59:59', 
+        #                 'identifier': 'it@vastufinserve.com', 
+        #                 'requester_type': 'org'
+        #                 }, 
+        #             'channel': 'api', 
+        #             'other_doc_details': {'web_hook_available': True}, 'attached_estamp_details': {}}
+
         # NEED TO CREATE NEW DOC FOR ESIGN
-        return 1
+        return "sandbox", new_json["id"], identifier, 1
+        # return "sandbox", data["id"], identifier, 1
     except requests.HTTPError as e:
         print(e)
-        return 0
+        return 0, 0, 0, 0
     except Exception as e:
         print(e)
-        return 0
+        return 0, 0, 0, 0
 
 
 
@@ -66,7 +96,7 @@ def prepare_mr_esign(appointment_latter_doc):
     filecontent = get_pdf(html)
     print(filecontent)
     setting_temp_path = digio_setting.file_path
-   
+    print("...........setting_temp_path.............",setting_temp_path)
     merger = PdfFileMerger()
    
     file = open(str(setting_temp_path) + str(appointment_latter_doc.name) + '.pdf', 'wb')
@@ -76,3 +106,26 @@ def prepare_mr_esign(appointment_latter_doc):
     file.close()
 
     return os.path.abspath(str(setting_temp_path) + str(appointment_latter_doc.name) + '.pdf')
+
+@frappe.whitelist()
+def email_esign_url(doc, url):
+    print("......................................")
+    appointment_latter_doc = frappe.get_doc("Appointment Letter", doc)
+    reciever = appointment_latter_doc.custom_email_address
+    print("...........................",reciever)
+    subject = "Complete your E-Sign Process"
+
+    msg = """"""
+    msg += """<html><body>"""
+    msg += """<span><b>Dear {0},</b></span><br><br>""".format(appointment_latter_doc.applicant_name)
+    msg += """<span>Please Complete Yout E-sign Process</span><br>"""
+    msg += """<span>Please Click Below URL</span><br>"""
+    msg += """<span><a href="{0}"> Digio Link</a></span><br>""".format(url)	
+    msg += """<span>Thank You.</span>"""
+    msg += """</body></html>"""
+
+    frappe.sendmail(recipients=reciever,
+                    sender = 'anjukakran999@gmail.com',
+                    subject= subject,
+                    message= msg,
+                    now=True)

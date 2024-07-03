@@ -4,6 +4,7 @@ frappe.ui.form.on("Employee Transfer", {
 			return {
 				filters: {
 					status: "Active",
+					confirmation_status : "On Probation",
 				},
 			};
 		});

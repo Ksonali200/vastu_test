@@ -13,6 +13,7 @@
   "employee_name",
   "column_break_zfipw",
   "resignation_date",
+  "date_of_joining",
   "last_name",
   "section_break_pvjb9",
   "company_email",
@@ -353,12 +354,19 @@
    "fieldtype": "Link",
    "label": "user_id",
    "options": "User"
+  },
+  {
+   "fetch_from": "employee.date_of_joining",
+   "fieldname": "date_of_joining",
+   "fieldtype": "Data",
+   "label": "Date Of Joining",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-04-12 16:16:50.596272",
+ "modified": "2024-07-03 17:53:44.199068",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",
