@@ -1,6 +1,7 @@
 
 from dataclasses import fields
 import frappe
+import base64
 from frappe.model.document import Document
 from frappe.utils import (
     add_days,
@@ -552,4 +553,58 @@ def employee_updation(data=None):
 #             else:
 #                 return {"error":"User is not matching with employee company ID"}
 #     except Exception as e:
-#         raise e
+#         
+
+@frappe.whitelist(allow_guest=True)
+def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
+    print("............data.............",frappe.form_dict['docid'])
+    digio_setting = frappe.get_single("Digio Setting")
+    if digio_setting.select_mode == "Sendbox":
+        URL = "https://ext.digio.in:444/v2/client/document/download?document_id=%s" %(docid)
+        TOKEN = digio_setting.snadbox_token
+    if digio_setting.select_mode == "Production":
+        URL =  "https://api.digio.in/v2/client/document/download?document_id=%s" %(docid)
+        TOKEN = digio_setting.production_token
+
+
+    payload = {}
+    headers = {
+        'authorization': str(TOKEN)
+    }
+    response = requests.request("GET", URL, headers=headers, data=payload)
+
+ 
+    esign_doc = frappe.get_all("E sign Request", filters={"digio_doc_id": docid})
+
+    if esign_doc:
+        eDoc = frappe.get_doc("E sign Request", esign_doc[0].name)
+       
+       
+        eDoc.e_sign_completed = 1
+
+        # file_name =  digio_setting.file_path + docid + '.pdf'
+        # with open(file_name, "wb") as file:
+        #     file.write(response.content)
+        # with open(file_name, "rb") as pdf_file:
+        encoded_string = base64.b64encode(response.content)
+        # encoded_string = base64.b64encode(pdf_file.read())
+        fil = save_file(fname=docid+".pdf", content=encoded_string, dt="E sign Request", dn=eDoc.name,
+                            folder=None, decode=True, is_private=0, df='attechment')
+        # eDoc.save(ignore_permissions=True)
+        eDoc.db_set("e_sign_completed",1)
+        print("............e_sign_completed.................",eDoc.e_sign_completed)
+        appointment_latter_doc = frappe.get_doc("Appointment Letter", eDoc.reference_doc)
+        y=[]
+        temp={}
+        temp["fid"]=fil.name
+        y.append(temp)
+        frappe.sendmail(recipients=appointment_latter_doc.custom_email_address,
+								sender = "anjukakran999@gmail.com", 
+								subject="Esign Succssfully Completed !",
+								message="Get your esigned file here ",
+								attachments=y,
+								now=True)
+        
+        eDoc.db_set("mail_sent",1)
+        frappe.db.commit()
+        print(".........email.......",appointment_latter_doc.custom_email_address)

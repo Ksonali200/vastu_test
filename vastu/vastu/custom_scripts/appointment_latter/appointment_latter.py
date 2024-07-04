@@ -47,7 +47,7 @@ def esign_process(doc):
         print(new_json)
         text += str(new_json)
         response.raise_for_status()
-        # data =  {
+        # new_json =  {
         #             'id': 'DID24070307394382825DREWYFQ7TR4K', 
         #             'is_agreement': True, 
         #             'agreement_type': 'outbound', 
@@ -77,8 +77,15 @@ def esign_process(doc):
         #             'other_doc_details': {'web_hook_available': True}, 'attached_estamp_details': {}}
 
         # NEED TO CREATE NEW DOC FOR ESIGN
+        esignDoc = frappe.new_doc("E sign Request")
+        esignDoc.reference_doctype = "Appointment Letter"
+        esignDoc.reference_doc = appointment_latter_doc.name
+        esignDoc.digio_doc_id = new_json["id"]
+        esignDoc.identifier = identifier
+        esignDoc.reponse_json = str(new_json)
+        esignDoc.insert(ignore_permissions=True)
         return "sandbox", new_json["id"], identifier, 1
-        # return "sandbox", data["id"], identifier, 1
+       
     except requests.HTTPError as e:
         print(e)
         return 0, 0, 0, 0

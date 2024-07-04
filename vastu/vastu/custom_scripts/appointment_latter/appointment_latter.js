@@ -26,9 +26,8 @@ frappe.ui.form.on('Appointment Letter', {
 								console.log("Signing completed successfully");
 							}
 							,
-							// redirect_url: "http://updatekyc.matalia.co.in:8089/msbpl/esign_handle",
-				           redirect_url: "http://127.0.0.1:8000",
-							// logo: "http://matalia.co.in/images/logo.png",
+							redirect_url: "https://vhfc-uat.frappe.cloud/api/method/vastu.api.get_esign_success_data?docid="+r.message[1],
+				            // redirect_url: "http://127.0.0.1:8000/api/method/vastu.api.get_esign_success_data?docid="+r.message[1],
 								theme : {
 									primaryColor: "#AB3498",
 									secondaryColor: "#000000" }
@@ -40,7 +39,10 @@ frappe.ui.form.on('Appointment Letter', {
 						var documentId = r.message[1];
 						var identifier = r.message[2];
 
-						var xxxx = 'https://ext.digio.in/#/gateway/login/'+r.message[1]+'/'+ Math.random().toString(36).slice(2)+'/'+r.message[2];+'?sdkver=9.0&redirect_url=http:%2F%2F127.0.0.1:8000&method=otp&theme={"PRIMARY_COLOR":"%23AB3498","SECONDARY_COLOR":"%23000000"}'
+						var xxxx = 'https://ext.digio.in/#/gateway/login/'+r.message[1]+'/'+ Math.random().toString(36).slice(2)+'/'+r.message[2]+'?sdkver=9.0&redirect_url=https://vhfc-uat.frappe.cloud/api/method/vastu.api.get_esign_success_data?docid='+r.message[1]+'&method=otp&theme={"PRIMARY_COLOR":"%23AB3498","SECONDARY_COLOR":"%23000000"}'
+						// var xxxx = 'https://ext.digio.in/#/gateway/login/'+r.message[1]+'/'+ Math.random().toString(36).slice(2)+'/'+r.message[2]+'?sdkver=9.0&redirect_url=http://127.0.0.1:8000/api/method/vastu.api.get_esign_success_data?docid='+r.message[1]+'&method=otp&theme={"PRIMARY_COLOR":"%23AB3498","SECONDARY_COLOR":"%23000000"}'
+
+						console.log(xxxx)
 						frappe.call({
 							method: "vastu.vastu.custom_scripts.appointment_latter.appointment_latter.email_esign_url",
 							args: {
