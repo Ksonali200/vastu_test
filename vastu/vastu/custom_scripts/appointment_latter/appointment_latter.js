@@ -1,4 +1,4 @@
-// frappe.ui.form.on('Appointment Letter', {
+ // frappe.ui.form.on('Appointment Letter', {
 // 	refresh(frm) {
 // 		frm.add_custom_button(__('Send E-Sign'), function(){
 // 		}).removeClass("btn-default").addClass("btn-success").css({'color':'white','font-weight': 'bold'});
@@ -15,8 +15,54 @@ frappe.ui.form.on('Appointment Letter', {
 					doc:frm.doc.name, 
 				},
 				callback: function (r) {
-					if(r.message == 1){
-							
+					if(r.message[3] == 1){
+						frappe.require('/assets/vastu/js/api.js', () => {
+						var options = {
+							environment: r.message[0],
+							callback: function (response) {
+								if (response.hasOwnProperty("error_code")) {
+									return console.log("error occurred in process");
+								}
+								console.log("Signing completed successfully");
+							}
+							,
+							redirect_url: "https://vhfc-uat.frappe.cloud/api/method/vastu.api.get_esign_success_data?docid="+r.message[1],
+				            // redirect_url: "http://127.0.0.1:8000/api/method/vastu.api.get_esign_success_data?docid="+r.message[1],
+								theme : {
+									primaryColor: "#AB3498",
+									secondaryColor: "#000000" }
+						}
+						// console.log(document_id)
+						// console.log(identifier)
+						// console.log(mode)
+						var digio = new Digio(options);
+						var documentId = r.message[1];
+						var identifier = r.message[2];
+
+						var xxxx = 'https://ext.digio.in/#/gateway/login/'+r.message[1]+'/'+ Math.random().toString(36).slice(2)+'/'+r.message[2]+'?sdkver=9.0&redirect_url=https://vhfc-uat.frappe.cloud/api/method/vastu.api.get_esign_success_data?docid='+r.message[1]+'&method=otp&theme={"PRIMARY_COLOR":"%23AB3498","SECONDARY_COLOR":"%23000000"}'
+						// var xxxx = 'https://ext.digio.in/#/gateway/login/'+r.message[1]+'/'+ Math.random().toString(36).slice(2)+'/'+r.message[2]+'?sdkver=9.0&redirect_url=http://127.0.0.1:8000/api/method/vastu.api.get_esign_success_data?docid='+r.message[1]+'&method=otp&theme={"PRIMARY_COLOR":"%23AB3498","SECONDARY_COLOR":"%23000000"}'
+
+						console.log(xxxx)
+						frappe.call({
+							method: "vastu.vastu.custom_scripts.appointment_latter.appointment_latter.email_esign_url",
+							args: {
+								doc:frm.doc.name,
+								url: xxxx 
+							},
+							callback: function (r) {
+
+							}
+						})
+						// console.log("URL", xxxx)
+						// var x = digio.init();
+						// console.log(x)
+						// var x1 = digio.submit(documentId, identifier)
+						// console.log(x1)
+						// location.reload();
+						// var data = Window.location.href
+						// console.log("data")
+						// console.log(data)
+					})
 						frappe.msgprint("Esign Notification Sent to Applicant")
 					}else{
 						frappe.msgprint("Something Went Wrong !")

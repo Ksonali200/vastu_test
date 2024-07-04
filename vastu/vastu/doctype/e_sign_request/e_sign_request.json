@@ -13,7 +13,10 @@
   "column_break_drwnb",
   "mail_sent",
   "e_sign_completed",
-  "digio_doc_id"
+  "digio_doc_id",
+  "identifier",
+  "section_break_vtwpp",
+  "reponse_json"
  ],
  "fields": [
   {
@@ -48,11 +51,25 @@
   {
    "fieldname": "column_break_drwnb",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "identifier",
+   "fieldtype": "Data",
+   "label": "identifier"
+  },
+  {
+   "fieldname": "section_break_vtwpp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "reponse_json",
+   "fieldtype": "Long Text",
+   "label": "Response json"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-06-26 22:55:12.560497",
+ "modified": "2024-07-04 09:44:41.120225",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "E sign Request",
