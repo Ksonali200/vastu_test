@@ -1861,6 +1861,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Submitted\"",
@@ -1874,7 +1875,7 @@
   "is_standard": 0,
   "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}} \nis Approved By HR Manager - {{doc.custom_hr_manager_name}}.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-07-01 16:35:17.415396",
+  "modified": "2024-07-04 17:33:40.555126",
   "module": null,
   "name": "Employee Transfer  {{doc.employee_name}}",
   "print_format": "Employee Transfer Latter",
@@ -1882,7 +1883,7 @@
   "recipients": [
    {
     "bcc": null,
-    "cc": null,
+    "cc": "{{doc.custom_l1_manager}} ,{{doc.custom_l2_manager}}",
     "condition": null,
     "parent": "Employee Transfer  {{doc.employee_name}}",
     "parentfield": "recipients",
@@ -1901,6 +1902,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by L2\"",
@@ -1914,7 +1916,7 @@
   "is_standard": 0,
   "message": "<p>Dear {{doc.custom_l1_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Rejected By L2 Manager - {{doc.custom_l2_manager_name}}.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-06-27 19:08:16.232366",
+  "modified": "2024-07-04 17:36:06.600488",
   "module": null,
   "name": "Employee Transfer Reject For {{doc.employee_name}}",
   "print_format": null,
@@ -1922,12 +1924,12 @@
   "recipients": [
    {
     "bcc": null,
-    "cc": null,
+    "cc": "{{doc.custom_l1_manager}}",
     "condition": null,
     "parent": "Employee Transfer Reject For {{doc.employee_name}}",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": "custom_l1_manager",
+    "receiver_by_document_field": "custom_email_",
     "receiver_by_role": null
    }
   ],
@@ -1941,6 +1943,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by HR\"",
@@ -1954,7 +1957,7 @@
   "is_standard": 0,
   "message": "<p>Dear {{doc.custom_l1_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Rejected By HR Manager - {{doc.custom_hr_manager_name}}.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-06-27 19:09:02.080125",
+  "modified": "2024-07-04 17:35:18.467297",
   "module": null,
   "name": "Employee Transfer Rejects For {{doc.employee_name}}",
   "print_format": null,
@@ -1962,7 +1965,7 @@
   "recipients": [
    {
     "bcc": null,
-    "cc": null,
+    "cc": "{{doc.custom_l1_manager}} , {{doc.custom_l2_manager}}",
     "condition": null,
     "parent": "Employee Transfer Rejects For {{doc.employee_name}}",
     "parentfield": "recipients",
