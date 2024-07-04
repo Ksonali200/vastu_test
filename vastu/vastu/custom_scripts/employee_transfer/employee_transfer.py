@@ -105,3 +105,47 @@ def on_update(doc,method=None):
                     apply_to_all_doctypes=1,
                     hide_descendants=0,
                 )).insert(ignore_permissions=ignore_permissions)
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def filter_for_employee_transfer(doctype, txt, searchfield, start, page_len, filters):
+    user = frappe.session.user
+    if user == "Administrator":
+        sql_query = """
+                        SELECT name, employee_name FROM tabEmployee te WHERE te.status = "Active" and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+                    """
+    else:
+        if "L1 Manager" in frappe.get_roles(user):
+            sql_query = """
+                        SELECT 
+                            name, employee_name 
+                            FROM tabEmployee te 
+                            WHERE te.status = "Active" 
+                                and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+                                and te.l1_manager = '{0}'
+                    """.format(user)
+        elif "L2 Manager" in frappe.get_roles(user):
+             sql_query = """
+                        SELECT 
+                            name, employee_name 
+                        FROM tabEmployee te 
+                        WHERE te.status = "Active" 
+                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+                            and te.l2_manager = '{0}'
+                    """.format(user)
+        elif "HR Manager" in frappe.get_roles(user):
+             sql_query = """
+                        SELECT 
+                            name, employee_name 
+                        FROM tabEmployee te 
+                        WHERE te.status = "Active" 
+                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+                            and te.hr_manager = '{0}'
+                    """.format(user)
+        else:
+            sql_query = """ 
+                SELECT name, employee_name FROM tabEmployee te WHERE te.status = "Active" and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+            """
+
+    return frappe.db.sql(sql_query)

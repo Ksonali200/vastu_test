@@ -1,14 +1,15 @@
 frappe.ui.form.on("Employee Transfer", {
 	setup: function (frm) {
-		frm.set_query("employee", function () {
-			return {
-				filters: {
-					status: "Active",
+        frm.set_query("employee", function () {
+            return{
+                query: "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.filter_for_employee_transfer",
+                filters: {
+                    status: "Active",
 					confirmation_status : ["in", ["On Probation", "Confirmed","Probation extended"]] 
-				},
-			};
-		});
-	},
+                }
+            }
+        });
+    },
 
 	onload: function (frm) {
 		if (frm.doc.__islocal && !frm.doc.amended_from) frm.trigger("clear_property_table");
