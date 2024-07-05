@@ -92,7 +92,7 @@ class EmployeeResignation(Document):
 				employee_doc.save()
 				frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
-				create_employee_separation(self.employee,boarding_begins_on)
+				# create_employee_separation(self.employee,boarding_begins_on)
 		except Exception as e:
 			raise e
     
