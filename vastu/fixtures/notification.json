@@ -1,6 +1,5 @@
 [
  {
-  "_liked_by": "[]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state ==\"Pending With L1\"",
@@ -1861,7 +1860,6 @@
   "value_changed": null
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Submitted\"",
@@ -1902,7 +1900,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by L2\"",
@@ -1943,7 +1940,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by HR\"",
@@ -2184,7 +2180,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -2225,7 +2220,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -2266,7 +2260,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Submitted\"",
@@ -2307,7 +2300,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.applied_role ==\"L1\" and doc.workflow_state == \"Rejected\"",
@@ -2348,7 +2340,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.applied_role ==\"L2\" and doc.workflow_state == \"Rejected\"",
@@ -2389,7 +2380,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.applied_role ==\"L2\" and doc.workflow_state == \"Rejected\"",
@@ -2430,7 +2420,6 @@
   "value_changed": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "",
@@ -2468,6 +2457,86 @@
   "set_property_after_alert": null,
   "slack_webhook_url": null,
   "subject": "Next steps on Separation - {{doc.employee_name}} - {{doc.employee}}",
+  "value_changed": "workflow_state"
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Reviwe by L2\"",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Transfer",
+  "enabled": 1,
+  "event": "Value Change",
+  "is_standard": 0,
+  "message": "<p>Dear {{doc.custom_l1_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Review By L2 Manager - {{doc.custom_l2_manager_name}} Please Check.\n</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "method": null,
+  "modified": "2024-07-05 11:22:03.605139",
+  "module": null,
+  "name": "Employee Transfer Review by L2  {{doc.employee_name}}",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": "",
+    "condition": null,
+    "parent": "Employee Transfer Review by L2  {{doc.employee_name}}",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "custom_l1_manager",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Employee Transfer Review by L2  {{doc.employee_name}}",
+  "value_changed": "workflow_state"
+ },
+ {
+  "attach_print": 0,
+  "channel": "Email",
+  "condition": "doc.workflow_state == \"Reviwe by HR\"",
+  "date_changed": null,
+  "days_in_advance": 0,
+  "docstatus": 0,
+  "doctype": "Notification",
+  "document_type": "Employee Transfer",
+  "enabled": 1,
+  "event": "Value Change",
+  "is_standard": 0,
+  "message": "<p>Dear {{doc.custom_l2_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Review By HR Manager - {{doc.custom_hr_manager_name}}. Please Check</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
+  "method": null,
+  "modified": "2024-07-05 11:26:12.503961",
+  "module": null,
+  "name": "Employee Transfer Review by HR {{doc.employee_name}}",
+  "print_format": null,
+  "property_value": null,
+  "recipients": [
+   {
+    "bcc": null,
+    "cc": "",
+    "condition": null,
+    "parent": "Employee Transfer Review by HR {{doc.employee_name}}",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": "custom_l2_manager",
+    "receiver_by_role": null
+   }
+  ],
+  "send_system_notification": 1,
+  "send_to_all_assignees": 0,
+  "sender": "Vastu Notification",
+  "sender_email": "anjukakran999@gmail.com",
+  "set_property_after_alert": null,
+  "slack_webhook_url": null,
+  "subject": "Employee Transfer Review by HR {{doc.employee_name}}",
   "value_changed": "workflow_state"
  }
 ]
