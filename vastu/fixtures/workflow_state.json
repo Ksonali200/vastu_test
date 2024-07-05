@@ -430,5 +430,23 @@
   "name": "New L2 Manager",
   "style": "",
   "workflow_state_name": "New L2 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-05 11:12:17.220624",
+  "name": "Reviwe by L2",
+  "style": "",
+  "workflow_state_name": "Reviwe by L2"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-05 11:12:36.558585",
+  "name": "Reviwe by HR",
+  "style": "",
+  "workflow_state_name": "Reviwe by HR"
  }
 ]
