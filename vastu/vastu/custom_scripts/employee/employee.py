@@ -106,10 +106,13 @@ def on_update(doc,method=None):
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
-
+					
+		print("............tttt..............",doc.get('hr_manager'))
 		if doc.get('hr_manager'):
+			print("...............fffffffffffff................")
 			employee_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('hr_manager')})
+			print("........yyy..............",employee_user_permission_exists)
 			if not employee_user_permission_exists:
 				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'),ignore_permissions =True)
 
