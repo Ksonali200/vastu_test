@@ -1,6 +1,6 @@
 frappe.ui.form.on('Exit Interview', {
 	refresh: function(frm) {
-		
+		cur_frm.fields_dict['custom_questionnaire'].grid.wrapper.find('.grid-add-row').hide();
     },
 
     setup: function (frm, cdt, cdn) {
@@ -73,3 +73,21 @@ frappe.ui.form.on('Exit Interview', {
 //     }
 
 // });
+frappe.ui.form.on("Exit Interview", {
+	refresh(frm){
+		if (frappe.user.has_role('HR Manager')){
+			frm.set_df_property("interview_summary_section", "hidden", 0)
+            frm.set_df_property("employee_status_section", "hidden", 0)
+            frm.set_df_property("exit_questionnaire_section", "hidden", 0)
+            frm.set_df_property("status", "read_only", 0)
+		}
+		else{
+			frm.set_df_property("interview_summary_section", "hidden", 1)
+            frm.set_df_property("employee_status_section", "hidden", 1)
+            frm.set_df_property("exit_questionnaire_section", "hidden", 1)
+            frm.set_df_property("status", "read_only", 1)
+            
+			
+		}
+	},
+});

@@ -22,12 +22,14 @@ frappe.ui.form.on('Employee Resignation', {
 
 		
 		if (frm.doc.docstatus == 1){
-			frm.add_custom_button(__('Create Employee Separation'), () => {
-				frappe.model.open_mapped_doc({
-					method: "vastu.vastu.doctype.employee_resignation.employee_resignation.create_employee_separation",
-					frm: cur_frm
-				})
-			});
+			if (frappe.user.has_role('HR Manager')){
+				frm.add_custom_button(__('Create Employee Separation'), () => {
+					frappe.model.open_mapped_doc({
+						method: "vastu.vastu.doctype.employee_resignation.employee_resignation.create_employee_separation",
+						frm: cur_frm
+					})
+				});
+			}	
 		}
 
 
