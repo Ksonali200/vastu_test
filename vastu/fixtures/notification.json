@@ -40,6 +40,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With L2\"",
@@ -82,18 +83,18 @@
  {
   "attach_print": 0,
   "channel": "Email",
-  "condition": "doc.workflow_state == \"Pending With HR\" and doc.custom_change_l1_manager_ == 0",
+  "condition": "doc.workflow_state == \"Pending With HR\" and doc.custom_change_l1_manager_ == 0 and doc.custom_change_l2_manager_ == 0",
   "date_changed": null,
   "days_in_advance": 0,
   "docstatus": 0,
   "doctype": "Notification",
   "document_type": "Employee Transfer",
-  "enabled": 0,
+  "enabled": 1,
   "event": "Value Change",
   "is_standard": 0,
   "message": "<p>Dear {{doc.custom_hr_manager_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}} \nis Approved By L2 Manager - {{doc.custom_l2_manager_name}}, and  is Waiting for your Approval.</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-07-01 21:12:54.787905",
+  "modified": "2024-07-05 13:16:00.330923",
   "module": null,
   "name": "Employee Transfer For {{doc.employee_name}}",
   "print_format": null,
@@ -1860,6 +1861,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Submitted\"",
@@ -1900,6 +1902,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by L2\"",
@@ -1940,6 +1943,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Rejected by HR\"",
@@ -1980,6 +1984,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\" and doc.custom_change_l1_manager_ == 1",
@@ -2020,6 +2025,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\" and doc.custom_change_l2_manager_ == 1",
@@ -2060,6 +2066,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Pending With HR\"",
@@ -2100,6 +2107,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"New L1 Manager\" ",
@@ -2140,6 +2148,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"New L2 Manager\" ",
@@ -2460,9 +2469,10 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
-  "condition": "doc.workflow_state == \"Reviwe by L2\"",
+  "condition": "doc.workflow_state == \"Review by L2\"",
   "date_changed": null,
   "days_in_advance": 0,
   "docstatus": 0,
@@ -2473,7 +2483,7 @@
   "is_standard": 0,
   "message": "<p>Dear {{doc.custom_l1_manager_name}},<p>\n\n\n<p>\n  This is an automated notification to inform you that the employee Transfer for <b>{{doc.name}}, {{doc.employee_name}}\n  is Review By L2 Manager - {{doc.custom_l2_manager_name}} Please Check.\n</p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
   "method": null,
-  "modified": "2024-07-05 11:22:03.605139",
+  "modified": "2024-07-05 12:58:46.684739",
   "module": null,
   "name": "Employee Transfer Review by L2  {{doc.employee_name}}",
   "print_format": null,
@@ -2500,6 +2510,7 @@
   "value_changed": "workflow_state"
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Reviwe by HR\"",

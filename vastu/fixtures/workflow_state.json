@@ -448,5 +448,23 @@
   "name": "Reviwe by HR",
   "style": "",
   "workflow_state_name": "Reviwe by HR"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-05 12:40:01.774583",
+  "name": "Review by L2",
+  "style": "",
+  "workflow_state_name": "Review by L2"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-05 12:45:05.384147",
+  "name": "Review by HR",
+  "style": "",
+  "workflow_state_name": "Review by HR"
  }
 ]
