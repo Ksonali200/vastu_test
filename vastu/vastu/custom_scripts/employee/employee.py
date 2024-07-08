@@ -56,8 +56,8 @@ class CustomEmployee(Employee):
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
 
-		# if self.l2_manager:
-		# 	self.custom_data_1 = self.l2_manager	
+		if self.l2_manager:
+			self.custom_leave_approver_l2_manager = self.l2_manager	
 	
 
 def before_save(doc, method):
