@@ -56,11 +56,10 @@ class CustomEmployee(Employee):
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
 
-		if self.l2_manager:
-			self.custom_leave_approver_l2_manager = self.l2_manager	
+		
 	
 
-def before_save(doc, method):
+def before_save(doc, method):	
 	pass
 
 def before_validate(doc,method):
