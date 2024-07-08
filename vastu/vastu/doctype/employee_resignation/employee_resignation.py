@@ -42,7 +42,11 @@ class EmployeeResignation(Document):
 		else :
 			self.recover_days = 0
 
-
+       
+		emp_doc =frappe.get_doc("Employee", self.employee)  
+		emp_doc.db_set("status", "Resigned")
+		frappe.db.commit()
+        
 
 
 	def after_insert(self):
