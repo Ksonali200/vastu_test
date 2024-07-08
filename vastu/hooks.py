@@ -276,6 +276,9 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.validate"],
         "on_update" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_update"],
     },
+    "Attendance Request": {
+        "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
+    },
     
 }
 
@@ -379,6 +382,9 @@ fixtures = [
                     'Job Requisition',
                     'Job Opening',
                     'Employee Transfer',
+                    'Attendance Request',
+                    'Leave Application',
+                    'Exit Interview',
                     
                     ],
                 ]                      
