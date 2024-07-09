@@ -23,6 +23,11 @@ def validate(doc,method):
 		user_ids = frappe.get_doc("User" , job_requested.user_id)
 		doc.custom_requested_by_email = user_ids.email
 
+	if doc.workflow_state == "Approved":
+		doc.status = "Open & Approved"
+
+	if doc.workflow_state == "Rejected":
+		doc.status = "Rejected"	
 
 
 @frappe.whitelist()
