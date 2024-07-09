@@ -136,26 +136,30 @@
    "fieldname": "l2_manager",
    "fieldtype": "Link",
    "label": "L2 manager",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fetch_from": "l2_manager.full_name",
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
-   "label": "L2 Manager Name"
+   "label": "L2 Manager Name",
+   "read_only": 1
   },
   {
    "fetch_from": "employee.l1_manager",
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "L1 Manager",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fetch_from": "l1_manager.full_name",
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
-   "label": "L1 Manager Name"
+   "label": "L1 Manager Name",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_myikq",
@@ -174,12 +178,12 @@
    "fieldname": "hr_manager",
    "fieldtype": "Link",
    "label": "HR manager",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_fzwxh",
-   "fieldtype": "Section Break",
-   "hidden": 1
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "l1_additional_feedback",
@@ -203,6 +207,7 @@
    "fetch_from": "employee.company",
    "fieldname": "company",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Company",
    "options": "Company"
   },
@@ -210,7 +215,8 @@
    "fetch_from": "hr_manager.full_name",
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
-   "label": "HR Manaager_name"
+   "label": "HR Manaager_name",
+   "read_only": 1
   },
   {
    "fieldname": "externally_focused_customer_centric",
@@ -254,7 +260,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-06-05 15:22:39.904852",
+ "modified": "2024-07-09 13:23:55.136844",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",

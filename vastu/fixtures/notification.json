@@ -8,7 +8,7 @@
   "docstatus": 0,
   "doctype": "Notification",
   "document_type": "Exit Interview",
-  "enabled": 0,
+  "enabled": 1,
   "event": "Days Before",
   "is_standard": 0,
   "message": "<table class=\"panel-header\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n\t<tr height=\"10\"></tr>\n\t<tr>\n\t\t<td width=\"15\"></td>\n\t\t<td>\n\t\t\t<div class=\"text-medium text-muted\">\n\t\t\t\t<h2>{{_(\"Exit Interview Scheduled:\")}} {{ doc.name }}</h2>\n\t\t\t</div>\n\t\t</td>\n\t\t<td width=\"15\"></td>\n\t</tr>\n\t<tr height=\"10\"></tr>\n</table>\n\n<table class=\"panel-body\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n\t<tr height=\"10\"></tr>\n\t<tr>\n\t\t<td width=\"15\"></td>\n\t\t<td>\n\t\t\t<div>\n\t\t\t\t<ul class=\"list-unstyled\" style=\"line-height: 1.7\">\n\t\t\t\t\t<li><b>{{_(\"Employee\")}}: </b>{{ doc.employee }} - {{ doc.employee_name }}</li>\n\t\t\t\t\t<li><b>{{_(\"Date\")}}: </b>{{ frappe.utils.formatdate(doc.date) }}</li>\n\t\t\t\t\t<li><b>{{_(\"Interviewers\")}}:</b> </li>\n\t\t\t\t\t{% for entry in doc.interviewers %}\n\t\t\t\t\t\t<ul>\n\t\t\t\t\t\t\t<li>{{ entry.user }}</li>\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t{% endfor %}\n\t\t\t\t\t<li><b>{{ _(\"Interview Document\") }}:</b> {{ frappe.utils.get_link_to_form(doc.doctype, doc.name) }}</li>\n\t\t\t\t</ul>\n\t\t\t</div>\n\t\t</td>\n\t\t<td width=\"15\"></td>\n\t</tr>\n\t<tr height=\"10\"></tr>\n</table>\n",

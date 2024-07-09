@@ -55,11 +55,10 @@
   "l2_manager",
   "l2_manager_name",
   "column_break_0wzwq",
-  "exit_manager",
-  "exit_manager_name",
-  "column_break_v344d",
   "hr_manager",
-  "hr_manager_name"
+  "hr_manager_name",
+  "exit_manager",
+  "exit_manager_name"
  ],
  "fields": [
   {
@@ -283,13 +282,13 @@
    "fetch_from": "employee.exit_manager",
    "fieldname": "exit_manager",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "exit_manager",
    "options": "User"
   },
   {
    "fieldname": "section_break_givaa",
-   "fieldtype": "Section Break",
-   "hidden": 1
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "column_break_o62xw",
@@ -304,48 +303,51 @@
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "l1_manager",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fetch_from": "l1_manager.full_name",
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
-   "label": "l1_manager_name"
+   "label": "l1_manager_name",
+   "read_only": 1
   },
   {
    "fetch_from": "employee.l2_manager",
    "fieldname": "l2_manager",
    "fieldtype": "Link",
    "label": "l2_manager",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fetch_from": "l2_manager.full_name",
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
-   "label": "l2_manager_name"
+   "label": "l2_manager_name",
+   "read_only": 1
   },
   {
    "fetch_from": "employee.hr_manager",
    "fieldname": "hr_manager",
    "fieldtype": "Link",
    "label": "hr_manager",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fetch_from": "hr_manager.full_name",
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
-   "label": "hr_manager_name"
-  },
-  {
-   "fieldname": "column_break_v344d",
-   "fieldtype": "Column Break"
+   "label": "hr_manager_name",
+   "read_only": 1
   },
   {
    "fetch_from": "exit_manager.full_name",
    "fieldname": "exit_manager_name",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "exit_manager_name"
   },
   {
@@ -353,7 +355,8 @@
    "fieldname": "user_id",
    "fieldtype": "Link",
    "label": "user_id",
-   "options": "User"
+   "options": "User",
+   "read_only": 1
   },
   {
    "fetch_from": "employee.date_of_joining",
@@ -366,7 +369,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-03 17:53:44.199068",
+ "modified": "2024-07-09 12:25:51.928840",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

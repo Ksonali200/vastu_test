@@ -24,8 +24,10 @@
   "amended_from",
   "section_break_dej10",
   "l1_manager",
+  "l1_manager_name",
   "column_break_ca4q4",
-  "hr_manager"
+  "hr_manager",
+  "hr_manager_name"
  ],
  "fields": [
   {
@@ -72,15 +74,15 @@
   },
   {
    "fieldname": "section_break_dej10",
-   "fieldtype": "Section Break",
-   "hidden": 1
+   "fieldtype": "Section Break"
   },
   {
    "fetch_from": "employee.l1_manager",
    "fieldname": "l1_manager",
    "fieldtype": "Link",
-   "label": "l1_manager",
-   "options": "User"
+   "label": "L1_manager",
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_ca4q4",
@@ -90,8 +92,9 @@
    "fetch_from": "employee.hr_manager",
    "fieldname": "hr_manager",
    "fieldtype": "Link",
-   "label": "hr_manager",
-   "options": "User"
+   "label": "HR_manager",
+   "options": "User",
+   "read_only": 1
   },
   {
    "fieldname": "nominees",
@@ -133,12 +136,26 @@
    "fieldtype": "Date",
    "label": "Date",
    "read_only": 1
+  },
+  {
+   "fetch_from": "employee.reports_to_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "L1 Manager Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.hr_manager_name",
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "HR Manager Name",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-06-12 11:20:47.834384",
+ "modified": "2024-07-09 14:13:16.251332",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Record Update",
