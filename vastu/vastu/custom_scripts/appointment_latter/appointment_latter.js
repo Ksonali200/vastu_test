@@ -1,9 +1,20 @@
- // frappe.ui.form.on('Appointment Letter', {
-// 	refresh(frm) {
-// 		frm.add_custom_button(__('Send E-Sign'), function(){
-// 		}).removeClass("btn-default").addClass("btn-success").css({'color':'white','font-weight': 'bold'});
-// 		}
-// 	})
+ frappe.ui.form.on('Appointment Letter', {
+	custom_employee:function(frm){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.appointment_latter.appointment_latter.get_job_applicant",
+				args: {
+					custom_employee:cur_frm.doc.custom_employee,
+				},
+				callback: function (r) {
+					if (r.message){
+						console.log(r.message)
+						frm.doc.job_applicant = r.message
+						frm.refresh_field('job_applicant')
+					}
+				},
+			});
+	},
+	})
 
 
 frappe.ui.form.on('Appointment Letter', {

@@ -10,6 +10,15 @@ from PyPDF2 import PdfFileMerger
 digio_setting = frappe.get_single("Digio Setting")
 
 @frappe.whitelist()
+def get_job_applicant(custom_employee):
+    onbording_list = frappe.get_all("Employee Onboarding", filters={'employee':custom_employee})
+    for i in onbording_list:
+        onbording_doc = frappe.get_doc("Employee Onboarding" , i.name)
+        return onbording_doc.job_applicant
+
+
+
+@frappe.whitelist()
 def esign_process(doc):
     appointment_latter_doc = frappe.get_doc("Appointment Letter", doc)
     job_applicant_doc = frappe.get_doc("Job Applicant", appointment_latter_doc.job_applicant)
