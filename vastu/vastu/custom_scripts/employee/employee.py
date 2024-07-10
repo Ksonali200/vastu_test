@@ -56,7 +56,9 @@ class CustomEmployee(Employee):
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
 
-		
+		# # set Hr manager from Zone 
+		# if self.zone:
+		# 	zone_doc = frappe.get
 	
 
 def before_save(doc, method):	
