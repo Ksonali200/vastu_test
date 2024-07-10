@@ -7,7 +7,7 @@ import base64
 import os
 from PyPDF2 import PdfFileMerger
 
-digio_setting = frappe.get_single("Digio Setting")
+
 
 @frappe.whitelist()
 def get_job_applicant(custom_employee):
@@ -20,6 +20,7 @@ def get_job_applicant(custom_employee):
 
 @frappe.whitelist()
 def esign_process(doc):
+    digio_setting = frappe.get_single("Digio Setting")
     appointment_latter_doc = frappe.get_doc("Appointment Letter", doc)
     job_applicant_doc = frappe.get_doc("Job Applicant", appointment_latter_doc.job_applicant)
     if digio_setting.select_mode == "Sendbox":
@@ -105,6 +106,7 @@ def esign_process(doc):
 
 
 def prepare_mr_esign(appointment_latter_doc):
+    digio_setting = frappe.get_single("Digio Setting")
     html = frappe.get_print("Appointment Letter", appointment_latter_doc.name, 'Appointment Letter', doc=appointment_latter_doc, no_letterhead = True)
     frappe.local.response.filename = "{name}.pdf".format(
         name=appointment_latter_doc.name.replace(" ", "-").replace("/", "-")
