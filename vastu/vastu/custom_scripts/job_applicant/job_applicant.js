@@ -254,3 +254,11 @@ function set_fieldwise_permissions(frm){
 		}
 	}
 }
+
+cur_frm.fields_dict["custom_employee_code_of_ex_employee_"].get_query = function (doc) {
+	return {
+		filters: {
+			status: ["not in", ["Active","Resigned","Suspended","Left"]],
+		},
+	};
+};

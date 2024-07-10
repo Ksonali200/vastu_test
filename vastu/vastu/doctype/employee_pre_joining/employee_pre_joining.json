@@ -47,6 +47,7 @@
   "column_break_2v0bj",
   "bank_account_number",
   "bank_ifsc_code",
+  "uan_number",
   "section_break_vfwuw",
   "graduated",
   "column_break_fja74",
@@ -297,8 +298,7 @@
   {
    "fieldname": "medical_fitness_certificate",
    "fieldtype": "Attach",
-   "label": "Medical Fitness Certificate",
-   "reqd": 1
+   "label": "Medical Fitness Certificate"
   },
   {
    "fieldname": "graduated",
@@ -399,6 +399,7 @@
    "reqd": 1
   },
   {
+   "description": "Please Upload Passport Size Photo White Background",
    "fieldname": "passport_size_photo",
    "fieldtype": "Attach Image",
    "label": "Passport Size Photo",
@@ -514,7 +515,7 @@
   {
    "fieldname": "section_break_nfqv9",
    "fieldtype": "Section Break",
-   "label": "Opt Mediclaim"
+   "label": "Parents Mediclaim"
   },
   {
    "fieldname": "insurance_details_html",
@@ -525,7 +526,7 @@
   {
    "fieldname": "opt_mediclaim",
    "fieldtype": "Select",
-   "label": "Opt Mediclaim",
+   "label": "Parents Mediclaim",
    "options": "\nSingle Parent\nDouble Parents\nI do not want to opt for Parent's Mediclaim",
    "reqd": 1
   },
@@ -760,11 +761,16 @@
   {
    "fieldname": "section_break_inpml",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "uan_number",
+   "fieldtype": "Data",
+   "label": "UAN Number"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-06-03 15:11:15.020882",
+ "modified": "2024-07-10 18:06:08.316882",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

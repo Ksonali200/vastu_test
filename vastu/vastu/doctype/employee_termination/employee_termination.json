@@ -181,7 +181,7 @@
   {
    "fieldname": "termination_terms",
    "fieldtype": "Link",
-   "label": "Termination Terms",
+   "label": "Termination Reason",
    "options": "Termination Terms",
    "reqd": 1
   },
@@ -270,7 +270,8 @@
   {
    "fieldname": "hr_remarks",
    "fieldtype": "Small Text",
-   "label": "HR Remarks"
+   "label": "HR Remarks",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
@@ -282,7 +283,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-06-20 14:55:02.591241",
+ "modified": "2024-07-10 19:23:04.026777",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
