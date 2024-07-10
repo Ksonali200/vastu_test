@@ -63,3 +63,15 @@ frappe.ui.form.on("Job Requisition", {
    
 });
 
+frappe.ui.form.on("Job Requisition", {
+    refresh(frm){
+        if (frappe.user.has_role('Administrator')){
+			frm.set_df_property("company", "hidden", 0)
+		}
+		else{
+            frm.set_df_property("company", "hidden", 1)
+
+		}
+    },
+   
+});

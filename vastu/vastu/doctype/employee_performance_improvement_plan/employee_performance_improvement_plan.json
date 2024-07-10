@@ -240,7 +240,7 @@
    "allow_on_submit": 1,
    "fieldname": "reason_for_cancle",
    "fieldtype": "Small Text",
-   "label": "Reason for Cancle",
+   "label": "Reason for Cancel",
    "read_only": 1
   },
   {
@@ -262,7 +262,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-06-19 10:40:50.141950",
+ "modified": "2024-07-10 19:21:09.788421",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",

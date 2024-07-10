@@ -210,6 +210,7 @@
   {
    "fieldname": "hold_salary",
    "fieldtype": "Select",
+   "hidden": 1,
    "label": "Hold Salary",
    "options": "\nYes\nNo"
   },
@@ -219,7 +220,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Absconding Latter Status",
+   "label": "Absconding Letter Status",
    "options": "\nWarning 1\nWarning 2\nWarning 3",
    "read_only": 1
   },
@@ -238,7 +239,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-06-14 16:32:23.306786",
+ "modified": "2024-07-10 19:30:19.161169",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
