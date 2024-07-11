@@ -10,7 +10,8 @@
   "establishment_name",
   "date_of_joining_from",
   "date_of_exit_to",
-  "verification_status"
+  "verification_status",
+  "employee"
  ],
  "fields": [
   {
@@ -36,12 +37,18 @@
    "fieldtype": "Small Text",
    "in_list_view": 1,
    "label": "Verification status"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-06-21 12:50:00.428757",
+ "modified": "2024-07-11 12:11:24.268372",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV Employment Verification",
