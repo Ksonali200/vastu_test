@@ -11,7 +11,8 @@
   "contact_details",
   "designation",
   "establishment_name",
-  "feedaback"
+  "feedaback",
+  "employee"
  ],
  "fields": [
   {
@@ -42,12 +43,18 @@
    "fieldtype": "Small Text",
    "in_list_view": 1,
    "label": "Feedaback"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-06-21 12:48:26.992999",
+ "modified": "2024-07-11 12:11:44.365647",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV Reference Checks for CTC 7 Lakh and above",
