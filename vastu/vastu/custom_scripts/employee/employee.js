@@ -301,3 +301,22 @@ cur_frm.fields_dict["exit_manager"].get_query = function(doc){
 	}
 }
 
+// fetch HR Manager From Zone
+frappe.ui.form.on('Employee', {
+	zone:function(frm){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.get_hr_manager",
+				args: {
+					zone:cur_frm.doc.zone,
+				},
+				callback: function (r) {
+					if (r.message){
+						frm.doc.hr_manager = r.message[0]
+						frm.doc.custom_hr_manager_code = r.message[1]
+						frm.refresh_field('hr_manager')
+						frm.refresh_field('custom_hr_manager_code')
+					}
+				},
+			});
+	},
+	})

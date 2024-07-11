@@ -13,12 +13,8 @@ frappe.ui.form.on('BGV', {
 		else if(frm.doc.aadhar_verification_status =="Major Discrepancy"){
 			change_field_color("#dd5d5d")
 		}
-		// else{
-		// 	change_field_color("#000080")
-		// }
+
 	},
-	
-	
 });
 
 let change_field_color = function(color){
