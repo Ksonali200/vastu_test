@@ -45,6 +45,15 @@ frappe.ui.form.on("Employee",{
 		if(frm.doc.confirmation_status == 'Resigned'){
 			frm.set_value("notice_number_of_days", 0);
 		}
+		if(frm.doc.confirmation_status == 'On Probation'){
+			frm.set_value("custom_probation_period", 365);
+		}
+		if(frm.doc.confirmation_status == 'Confirmed'){
+			frm.set_value("custom_probation_period", 0);
+		}
+		if(frm.doc.confirmation_status == 'Probation extended'){
+			frm.set_value("custom_probation_period", 0);
+		}
 	},
 	date_of_birth:function(frm){
 		frappe.call({
@@ -313,8 +322,10 @@ frappe.ui.form.on('Employee', {
 					if (r.message){
 						frm.doc.hr_manager = r.message[0]
 						frm.doc.custom_hr_manager_code = r.message[1]
+						frm.doc.hr_manager_name = r.message[2]
 						frm.refresh_field('hr_manager')
 						frm.refresh_field('custom_hr_manager_code')
+						frm.refresh_field('hr_manager_name')
 					}
 				},
 			});
