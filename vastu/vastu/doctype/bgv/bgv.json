@@ -14,11 +14,6 @@
   "employee_name",
   "date_of_joining",
   "section_break_u9zfk",
-  "aadhar_card_auth",
-  "education_verification_auth",
-  "ref_auth",
-  "emp_auth",
-  "relieving_letter_status",
   "column_break_xikod",
   "aadhar_verification_status",
   "education_verification_status",
@@ -29,6 +24,7 @@
   "aadhar_document",
   "education_verification_document",
   "reference_verification_document",
+  "employment_verification_doc",
   "relieving_letter_document",
   "section_break_kc4uf",
   "aadhar_authentication",
@@ -129,33 +125,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "aadhar_card_auth",
-   "fieldtype": "Int",
-   "label": "Aadhar card Authentication",
-   "length": 134,
-   "non_negative": 1
-  },
-  {
-   "fieldname": "education_verification_auth",
-   "fieldtype": "Data",
-   "label": "Education Verification"
-  },
-  {
-   "fieldname": "ref_auth",
-   "fieldtype": "Data",
-   "label": "Reference Verification"
-  },
-  {
-   "fieldname": "emp_auth",
-   "fieldtype": "Data",
-   "label": "Employment Verification"
-  },
-  {
-   "fieldname": "relieving_letter_status",
-   "fieldtype": "Data",
-   "label": "Relieving Letter Status"
-  },
-  {
    "fieldname": "column_break_xikod",
    "fieldtype": "Column Break"
   },
@@ -188,6 +157,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "fetch_from": "employee.aadhar_card_document",
    "fieldname": "aadhar_document",
    "fieldtype": "Attach",
    "label": "Aadhar Document"
@@ -217,12 +187,18 @@
    "label": "Employment Verification Table",
    "options": "BGV Employment Verification",
    "reqd": 1
+  },
+  {
+   "fetch_from": "employee.pan_card_document",
+   "fieldname": "employment_verification_doc",
+   "fieldtype": "Attach",
+   "label": "Employment Verification document"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-06-25 12:13:34.220564",
+ "modified": "2024-07-11 12:34:40.977449",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
