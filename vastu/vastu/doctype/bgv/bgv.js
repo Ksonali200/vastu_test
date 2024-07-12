@@ -92,13 +92,13 @@ frappe.ui.form.on('BGV', {
         	map_employment_verification_table(frm)
         }
     },
-	setup:function(frm){
-		if(frm.doc.employee){
-        	console.log('insideee')
+    before_save:function(frm){
+    	if(frm.doc.employee){
         	map_education(frm)
         	map_employment_verification_table(frm)
         }
-
+    },
+	setup:function(frm){
 		if(frm.doc.aadhar_verification_status =="Cleared" ){
 			change_field_color("#00FF00")
 		} 
