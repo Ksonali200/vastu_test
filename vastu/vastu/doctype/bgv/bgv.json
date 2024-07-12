@@ -44,7 +44,8 @@
    "in_list_view": 1,
    "label": "Employee",
    "options": "Employee",
-   "reqd": 1
+   "reqd": 1,
+   "unique": 1
   },
   {
    "fieldname": "amended_from",
@@ -85,8 +86,7 @@
    "fieldname": "aadhar_authentication",
    "fieldtype": "Table",
    "label": "Aadhar Authentication Table",
-   "options": "BGV Aadhar Authentication",
-   "reqd": 1
+   "options": "BGV Aadhar Authentication"
   },
   {
    "fieldname": "section_break_bawr7",
@@ -96,8 +96,7 @@
    "fieldname": "education_verification",
    "fieldtype": "Table",
    "label": "Education Verification Table",
-   "options": "BGV Education Verification",
-   "reqd": 1
+   "options": "BGV Education Verification"
   },
   {
    "fieldname": "section_break_fh907",
@@ -107,8 +106,7 @@
    "fieldname": "reference_checks",
    "fieldtype": "Table",
    "label": "Reference Checks Table",
-   "options": "BGV Reference Checks for CTC 7 Lakh and above",
-   "reqd": 1
+   "options": "BGV Reference Checks for CTC 7 Lakh and above"
   },
   {
    "fieldname": "section_break_n6p25",
@@ -163,6 +161,7 @@
    "label": "Aadhar Document"
   },
   {
+   "fetch_from": "employee.custom_highest_education_certificate__marksheet",
    "fieldname": "education_verification_document",
    "fieldtype": "Attach",
    "label": "Education Verification document"
@@ -185,8 +184,7 @@
    "fieldname": "employment_verification_table",
    "fieldtype": "Table",
    "label": "Employment Verification Table",
-   "options": "BGV Employment Verification",
-   "reqd": 1
+   "options": "BGV Employment Verification"
   },
   {
    "fetch_from": "employee.pan_card_document",
@@ -198,7 +196,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-11 12:34:40.977449",
+ "modified": "2024-07-12 11:14:39.038405",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
