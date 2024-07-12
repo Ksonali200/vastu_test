@@ -64,7 +64,6 @@
   "previous_company_department",
   "type_of_employment_in_previous_company",
   "last_working_day",
-  "previous_company_address",
   "family_details_section",
   "spouse_name",
   "spouse_gender",
@@ -161,6 +160,7 @@
    "reqd": 1
   },
   {
+   "depends_on": "eval:doc.gender=='Female' && doc.marital_status=='Married';",
    "fieldname": "formers_name",
    "fieldtype": "Data",
    "label": "Former(s) Name (Only for Married Female Candidates)",
@@ -323,13 +323,6 @@
   },
   {
    "depends_on": "eval:doc.fresher ==\"No\";",
-   "fieldname": "previous_company_address",
-   "fieldtype": "Small Text",
-   "label": "Previous Company Address",
-   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
-  },
-  {
-   "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_company_designation",
    "fieldtype": "Data",
    "label": "Previous Company Designation",
@@ -353,8 +346,7 @@
    "depends_on": "eval:doc.fresher ==\"No\";",
    "fieldname": "previous_esic",
    "fieldtype": "Data",
-   "label": "Previous ESIC",
-   "mandatory_depends_on": "eval:doc.fresher ==\"No\";"
+   "label": "Previous ESIC"
   },
   {
    "depends_on": "eval:doc.fresher ==\"No\";",
@@ -770,7 +762,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-10 18:06:08.316882",
+ "modified": "2024-07-12 14:23:08.971964",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
