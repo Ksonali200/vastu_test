@@ -32,6 +32,7 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
 			frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
 		}
+		
 	},
 	custom_date_of_birth:function(frm){
 		frappe.call({
