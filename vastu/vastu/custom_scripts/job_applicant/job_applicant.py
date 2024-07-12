@@ -194,3 +194,13 @@ def calculate_age_of_employee(custom_date_of_birth):
 			return custom_age_in_years
 	except Exception as e:
 		frappe.error_log(e)
+
+@frappe.whitelist()
+def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+	users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
+				FROM tabUser usr
+				INNER JOIN `tabHas Role` role
+				ON usr.name = role.parent
+				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
+				{"role":filters.get('role'), "parenttype": "User"})
+	return users
