@@ -9,15 +9,9 @@ from frappe.utils import getdate, get_datetime, flt, nowdate, cstr, today
 
 
 def on_update_after_submit(doc,method):
-	print("--------------------------------")
 	if doc.status == "Back Out":
-		print(".......status.........",doc.status)
-
 		user_doc = frappe.get_doc("User", doc.get('applicant_email'))
-		print(".......user_doc.........",user_doc)
-
 		user_doc.db_set("enabled", 0)
-		print(".......enabled.........",user_doc.db_set("enabled", 0))
 
 def before_submit(doc,method):
 	try:

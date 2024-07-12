@@ -169,7 +169,11 @@ frappe.ui.form.on("Employee",{
 					frm.doc.fathers_name = r.message.father_full_name;
 					frm.doc.date_of_birth = r.message.date_of_birth;
 					frm.doc.cell_number = r.message.contact_number;
+
+					frm.doc.person_to_be_contacted = r.message.emergency_contact_name;
 					frm.doc.emergency_phone_number = r.message.emergency_contact_number;
+					frm.doc.relation = r.message.emergency_contact_relation;
+
 					frm.doc.aadhar_number = r.message.aadhar_number;
 					frm.doc.pan_number = r.message.pan_card_number;
 					frm.doc.blood_group = r.message.blood_group;
@@ -236,7 +240,11 @@ frappe.ui.form.on("Employee",{
 					frm.refresh_field('fathers_name')
 					frm.refresh_field('date_of_birth')
 					frm.refresh_field('cell_number')
+					
+					frm.refresh_field('person_to_be_contacted')
 					frm.refresh_field('emergency_phone_number')
+					frm.refresh_field('relation')
+
 					frm.refresh_field('aadhar_number')
 					frm.refresh_field('pan_number')
 					frm.refresh_field('blood_group')
@@ -331,3 +339,18 @@ frappe.ui.form.on('Employee', {
 			});
 	},
 	})
+
+frappe.ui.form.on("Employee", {
+	refresh(frm){
+		if (frappe.user.has_role('Employee') && !frappe.user.has_role('System Manager')){
+			frm.set_df_property("abbreviates", "hidden", 1)
+			frm.set_df_property("holiday_list", "hidden", 1)
+			frm.set_df_property("default_shift", "hidden", 1)
+		}
+		else{
+			frm.set_df_property("abbreviates", "hidden", 0)
+			frm.set_df_property("abbreviates", "hidden", 0)
+			frm.set_df_property("abbreviates", "hidden", 0)
+		}
+	},
+})			

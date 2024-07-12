@@ -55,12 +55,15 @@ class CustomEmployee(Employee):
 
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
+		
+	    
+		#employee user desable status== Inactive
+		if self.status == "Inactive":
+			user_doc = frappe.get_doc("User", self.user_id)
+			user_doc.db_set("enabled", 0)
 
-		# # set Hr manager from Zone 
-		# if self.zone:
-		# 	zone_doc = frappe.get
-	
 
+		
 def before_save(doc, method):	
 	pass
 
