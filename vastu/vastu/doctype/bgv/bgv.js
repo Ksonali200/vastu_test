@@ -3,55 +3,60 @@
 
 frappe.ui.form.on('BGV', {
 	refresh: function(frm) {
-		console.log('11')
+		if(frm.doc.employee){
+        	console.log('insideee')
+        	map_education(frm)
+        	map_employment_verification_table(frm)
+        }
+        
 		if(frm.doc.aadhar_verification_status =="Cleared" ){
-			change_field_color("#11e832b5")
+			change_field_color("#00FF00")
 		} 
 		else if(frm.doc.aadhar_verification_status =="Minor Discrepancy"){
-			change_field_color("#fff68f")
+			change_field_color("#FFFF00")
 		}
 		else if(frm.doc.aadhar_verification_status =="Major Discrepancy"){
-			change_field_color("#dd5d5d")
+			change_field_color("#FF0000")
 		}
 
 		if(frm.doc.education_verification_status == 'Cleared' ){
-			education_change_field_color("#11e832b5")
+			education_change_field_color("#00FF00")
 		}
 		else if(frm.doc.education_verification_status == 'Minor Discrepancy'){
-			education_change_field_color("#fff68f")
+			education_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.education_verification_status == 'Major Discrepancy'){
-			education_change_field_color("#fff68f")	
+			education_change_field_color("#FF0000")	
 		}
 
 		if(frm.doc.reference_verification_status == 'Cleared' ){
-			ref_change_field_color("#11e832b5")
+			ref_change_field_color("#00FF00")
 		}
 		else if(frm.doc.reference_verification_status == 'Minor Discrepancy'){
-			ref_change_field_color("#fff68f")
+			ref_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.reference_verification_status == 'Major Discrepancy'){
-			ref_change_field_color("#fff68f")	
+			ref_change_field_color("#FF0000")	
 		}
 
 		if(frm.doc.employment_verification == 'Cleared'){
-			emp_change_field_color("#11e832b5")
+			emp_change_field_color("#00FF00")
 		}
 		else if(frm.doc.employment_verification == 'Minor Discrepancy'){
-			emp_change_field_color("#fff68f")
+			emp_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.employment_verification == 'Major Discrepancy'){
-			emp_change_field_color("#fff68f")	
+			emp_change_field_color("#FF0000")	
 		}
 
 		if(frm.doc.relieving_letter_auth == 'Cleared'){
-			rel_change_field_color("#11e832b5")
+			rel_change_field_color("#00FF00")
 		}
 		else if(frm.doc.relieving_letter_auth == 'Minor Discrepancy'){
-			rel_change_field_color("#fff68f")
+			rel_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.relieving_letter_auth == 'Major Discrepancy'){
-			rel_change_field_color("#fff68f")	
+			rel_change_field_color("#FF0000")	
 		}
 
 		frm.fields_dict['aadhar_authentication'].grid.wrapper.on('grid-row-render', function(e, grid_row) {
@@ -80,57 +85,68 @@ frappe.ui.form.on('BGV', {
             d.employee = frm.doc.employee;
         });
         frm.refresh_field('employment_verification_table');
+
+        if(frm.doc.employee){
+        	console.log('insideee')
+        	map_education(frm)
+        	map_employment_verification_table(frm)
+        }
+    },
+    before_save:function(frm){
+    	if(frm.doc.employee){
+        	map_education(frm)
+        	map_employment_verification_table(frm)
+        }
     },
 	setup:function(frm){
-		console.log('222222222')
 		if(frm.doc.aadhar_verification_status =="Cleared" ){
-			change_field_color("#11e832b5")
+			change_field_color("#00FF00")
 		} 
 		else if(frm.doc.aadhar_verification_status =="Minor Discrepancy"){
-			change_field_color("#fff68f")
+			change_field_color("#FFFF00")
 		}
 		else if(frm.doc.aadhar_verification_status =="Major Discrepancy"){
-			change_field_color("#dd5d5d")
+			change_field_color("#FF0000")
 		}
 
 		if(frm.doc.education_verification_status == 'Cleared' ){
-			education_change_field_color("#11e832b5")
+			education_change_field_color("#00FF00")
 		}
 		else if(frm.doc.education_verification_status == 'Minor Discrepancy'){
-			education_change_field_color("#fff68f")
+			education_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.education_verification_status == 'Major Discrepancy'){
-			education_change_field_color("#fff68f")	
+			education_change_field_color("#FF0000")	
 		}
 
 		if(frm.doc.reference_verification_status == 'Cleared' ){
-			ref_change_field_color("#11e832b5")
+			ref_change_field_color("#00FF00")
 		}
 		else if(frm.doc.reference_verification_status == 'Minor Discrepancy'){
-			ref_change_field_color("#fff68f")
+			ref_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.reference_verification_status == 'Major Discrepancy'){
-			ref_change_field_color("#fff68f")	
+			ref_change_field_color("#FF0000")	
 		}
 
 		if(frm.doc.employment_verification == 'Cleared'){
-			emp_change_field_color("#11e832b5")
+			emp_change_field_color("#00FF00")
 		}
 		else if(frm.doc.employment_verification == 'Minor Discrepancy'){
-			emp_change_field_color("#fff68f")
+			emp_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.employment_verification == 'Major Discrepancy'){
-			emp_change_field_color("#fff68f")	
+			emp_change_field_color("#FF0000")	
 		}
 
 		if(frm.doc.relieving_letter_auth == 'Cleared'){
-			rel_change_field_color("#11e832b5")
+			rel_change_field_color("#00FF00")
 		}
 		else if(frm.doc.relieving_letter_auth == 'Minor Discrepancy'){
-			rel_change_field_color("#fff68f")
+			rel_change_field_color("#FFFF00")
 		}
 		else if(frm.doc.relieving_letter_auth == 'Major Discrepancy'){
-			rel_change_field_color("#fff68f")	
+			rel_change_field_color("#FF0000")	
 		}
 	}
 	
@@ -158,4 +174,29 @@ let emp_change_field_color = function(color){
 
 let rel_change_field_color = function(color) {
 	$('select[data-fieldname="relieving_letter_auth"]').css("background-color", color)
+}
+
+
+function map_education(frm){
+	if(frm.doc.employee){
+		frappe.call({
+			method: "vastu.vastu.doctype.bgv.bgv.map_employee_education_doc",
+			args: {
+				'employee': frm.doc.employee
+			},
+		});
+	}
+}
+
+
+
+function map_employment_verification_table(frm){
+	if(frm.doc.employee){
+		frappe.call({
+			method: "vastu.vastu.doctype.bgv.bgv.map_employment_verification",
+			args: {
+				'employee': frm.doc.employee
+			},
+		});
+	}
 }
