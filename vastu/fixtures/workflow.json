@@ -1,6 +1,5 @@
 [
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Employee Transfer",
@@ -427,7 +426,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Employee Confirmation",
@@ -544,7 +542,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Employee Resignation",
@@ -899,7 +896,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Employee Record Update",
@@ -1005,7 +1001,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Employee Performance Improvement Plan",
@@ -1227,7 +1222,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Job Requisition",
@@ -1333,7 +1327,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Job Applicant",
@@ -1695,7 +1688,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Employee Absconding",
@@ -1826,7 +1818,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Attendance Request",
@@ -1982,7 +1973,6 @@
   "workflow_state_field": "workflow_state"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Leave Application",

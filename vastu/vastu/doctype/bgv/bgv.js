@@ -150,7 +150,6 @@ frappe.ui.form.on('BGV', {
 		}
 	}
 	
-	
 });
 
 let change_field_color = function(color){
