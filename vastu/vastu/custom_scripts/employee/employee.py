@@ -55,12 +55,15 @@ class CustomEmployee(Employee):
 
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
+		
+	    
+		#employee user desable status== Inactive
+		if self.status == "Inactive":
+			user_doc = frappe.get_doc("User", self.user_id)
+			user_doc.db_set("enabled", 0)
 
-		# # set Hr manager from Zone 
-		# if self.zone:
-		# 	zone_doc = frappe.get
-	
 
+		
 def before_save(doc, method):	
 	pass
 
@@ -269,10 +272,11 @@ def get_department(sub_department):
 def get_hr_manager(zone):
 	zone_doc = frappe.get_doc("Zone" ,zone)
 	if not zone_doc.entity_manager:
-		return "",""
+		return "","",""
 	for i in zone_doc.entity_manager:
-		user_code = i.manager
 		user_name = frappe.get_value("Employee",i.manager,"user_id")
-		return user_name , user_code
+		user_code = i.manager
+		user_names = i.manager_name
+		return user_name , user_code , user_names
 
         
