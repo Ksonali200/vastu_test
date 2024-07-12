@@ -87,7 +87,6 @@ frappe.ui.form.on('BGV', {
         frm.refresh_field('employment_verification_table');
 
         if(frm.doc.employee){
-        	console.log('insideee')
         	map_education(frm)
         	map_employment_verification_table(frm)
         }
