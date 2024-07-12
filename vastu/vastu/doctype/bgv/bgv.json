@@ -68,12 +68,13 @@
    "label": "Employee Name"
   },
   {
+   "fetch_from": "employee.branch",
    "fieldname": "location",
    "fieldtype": "Data",
    "label": "Location"
   },
   {
-   "fetch_from": "employee.entity_date_of_joining",
+   "fetch_from": "employee.date_of_joining",
    "fieldname": "date_of_joining",
    "fieldtype": "Data",
    "label": "Date of joining"
@@ -196,7 +197,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-12 11:14:39.038405",
+ "modified": "2024-07-12 13:22:11.632433",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
