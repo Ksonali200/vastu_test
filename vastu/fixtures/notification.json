@@ -1956,7 +1956,7 @@
   "modified": "2024-07-04 17:33:40.555126",
   "module": null,
   "name": "Employee Transfer  {{doc.employee_name}}",
-  "print_format": "Employee Transfer Latter",
+  "print_format": "Employee Transfer Letter",
   "property_value": null,
   "recipients": [
    {
