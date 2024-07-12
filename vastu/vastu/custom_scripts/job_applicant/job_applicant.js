@@ -262,3 +262,12 @@ cur_frm.fields_dict["custom_employee_code_of_ex_employee_"].get_query = function
 		},
 	};
 };
+
+cur_frm.fields_dict["custom_interview_done_by"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+		filters: {
+			'role': "Interviewer",
+		}
+	}
+}
