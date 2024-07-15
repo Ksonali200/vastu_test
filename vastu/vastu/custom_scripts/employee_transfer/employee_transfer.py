@@ -22,7 +22,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             if employee.user_id and not self.validate_user_in_details():
                 new_employee.user_id = employee.user_id
                 employee.db_set("user_id", "")
-            new_employee.insert()
+            new_employee.insert(ignore_permissions=True)
             self.db_set("new_employee_id", new_employee.name)
             # relieve the old employee
             employee.db_set("relieving_date", self.transfer_date)
