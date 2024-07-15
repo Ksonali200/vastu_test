@@ -204,3 +204,28 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
 				{"role":filters.get('role'), "parenttype": "User"})
 	return users
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
