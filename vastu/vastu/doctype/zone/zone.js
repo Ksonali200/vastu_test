@@ -6,3 +6,12 @@ frappe.ui.form.on('Zone', {
 
 	// }
 });
+
+// cur_frm.fields_dict["hr_manager"].get_query = function(doc){
+// 	return {
+// 		query:"vastu.vastu.doctype.zone.zone.role_wise_users",
+// 		filters: {
+// 			'role': "HR Manager",
+// 		}
+// 	}
+// }

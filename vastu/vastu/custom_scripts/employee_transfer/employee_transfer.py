@@ -18,6 +18,8 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                 new_employee.internal_work_history = []
                 new_employee.date_of_joining = self.transfer_date
                 new_employee.company = self.new_company
+                new_employee.entity_date_of_joining = today()
+                print(".............ddd..............",new_employee.entity_date_of_joining)
                 
             # move user_id to new employee before insert
             if employee.user_id and not self.validate_user_in_details():
@@ -153,4 +155,3 @@ def filter_for_employee_transfer(doctype, txt, searchfield, start, page_len, fil
             """
 
     return frappe.db.sql(sql_query)
-    
