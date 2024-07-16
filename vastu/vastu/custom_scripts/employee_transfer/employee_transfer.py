@@ -1,6 +1,7 @@
 import frappe
 from hrms.hr.doctype.employee_transfer.employee_transfer import EmployeeTransfer
 from hrms.hr.utils import update_employee_work_history
+from frappe.utils import cint, flt, today, now
 
 class CustomEmployeeTransfer(EmployeeTransfer):
 
@@ -27,7 +28,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             # relieve the old employee
             employee.db_set("relieving_date", self.transfer_date)
             employee.db_set("status", "Left")
-            # new_employee.entity_date_of_joining = today()
+            new_employee.entity_date_of_joining = today()
 
 
         else:
