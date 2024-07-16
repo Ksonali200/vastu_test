@@ -55,6 +55,9 @@ class CustomEmployee(Employee):
 
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
+
+		if self.l2_manager:
+			self.leave_approver_2 = self.l2_manager	
 		
 	    
 		#employee user desable status== Inactive
