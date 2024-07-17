@@ -3,11 +3,6 @@
 
 frappe.ui.form.on('BGV', {
 	refresh: function(frm) {
-		if(frm.doc.employee){
-        	console.log('insideee')
-        	map_education(frm)
-        	map_employment_verification_table(frm)
-        }
         
 		if(frm.doc.aadhar_verification_status =="Cleared" ){
 			change_field_color("#00FF00")
@@ -86,17 +81,6 @@ frappe.ui.form.on('BGV', {
         });
         frm.refresh_field('employment_verification_table');
 
-        if(frm.doc.employee){
-        	console.log('insideee')
-        	map_education(frm)
-        	map_employment_verification_table(frm)
-        }
-    },
-    before_save:function(frm){
-    	if(frm.doc.employee){
-        	map_education(frm)
-        	map_employment_verification_table(frm)
-        }
     },
 	setup:function(frm){
 		if(frm.doc.aadhar_verification_status =="Cleared" ){
@@ -177,26 +161,3 @@ let rel_change_field_color = function(color) {
 }
 
 
-function map_education(frm){
-	if(frm.doc.employee){
-		frappe.call({
-			method: "vastu.vastu.doctype.bgv.bgv.map_employee_education_doc",
-			args: {
-				'employee': frm.doc.employee
-			},
-		});
-	}
-}
-
-
-
-function map_employment_verification_table(frm){
-	if(frm.doc.employee){
-		frappe.call({
-			method: "vastu.vastu.doctype.bgv.bgv.map_employment_verification",
-			args: {
-				'employee': frm.doc.employee
-			},
-		});
-	}
-}
