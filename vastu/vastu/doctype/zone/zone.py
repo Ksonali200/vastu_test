@@ -1,19 +1,20 @@
 # Copyright (c) 2024, Indictarns and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
 
 class Zone(Document):
 	pass
+	
 
-# 	@frappe.whitelist()
-# 	def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
-# 		users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
-# 					FROM tabUser usr
-# 					INNER JOIN `tabHas Role` role
-# 					ON usr.name = role.parent
-# 					where role.role =%(role)s and role.parenttype=%(parenttype)s""",
-# 					{"role":filters.get('role'), "parenttype": "User"})
-# 		return users
+@frappe.whitelist()
+def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+	users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
+				FROM tabUser usr
+				INNER JOIN `tabHas Role` role
+				ON usr.name = role.parent
+				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
+				{"role":filters.get('role'), "parenttype": "User"})
+	return users
 	
