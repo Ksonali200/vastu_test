@@ -18,8 +18,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                 new_employee.internal_work_history = []
                 new_employee.date_of_joining = self.transfer_date
                 new_employee.company = self.new_company
-                # new_employee.entity_date_of_joining = today()
-                # print(".............ddd..............",new_employee.entity_date_of_joining)
+                
                
                 
             # move user_id to new employee before insert
@@ -32,7 +31,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             # relieve the old employee
             employee.db_set("relieving_date", self.transfer_date)
             employee.db_set("status", "Left")
-            new_employee.entity_date_of_joining = today()
+            new_employee.db_set("entity_date_of_joining" , today())
 
 
         else:
