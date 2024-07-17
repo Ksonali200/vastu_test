@@ -10,6 +10,7 @@
   "aadhar_number",
   "name_as_per_aadhar",
   "dob_as_per_aadhar",
+  "address_as_per_aadhar",
   "verification_status"
  ],
  "fields": [
@@ -46,12 +47,18 @@
    "fieldtype": "Select",
    "label": "Verification Status",
    "options": "\nCleared\nMinor Discrepancy\nMajor Discrepancy"
+  },
+  {
+   "fetch_from": "employee.permanent_address",
+   "fieldname": "address_as_per_aadhar",
+   "fieldtype": "Small Text",
+   "label": "Address as per aadhar"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-07-11 12:31:10.722907",
+ "modified": "2024-07-17 14:50:00.319096",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV Aadhar Authentication",

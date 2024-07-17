@@ -16,9 +16,10 @@
  "fields": [
   {
    "fieldname": "verification_status",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
-   "label": "Verification status"
+   "label": "Verification status",
+   "options": "\nCleared\nMinor discrepancy\nMajor discrepancy"
   },
   {
    "fieldname": "highest_qualification",
@@ -49,7 +50,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-07-11 12:33:23.309997",
+ "modified": "2024-07-17 15:04:37.280618",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV Education Verification",
