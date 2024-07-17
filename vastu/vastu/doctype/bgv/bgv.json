@@ -10,9 +10,11 @@
  "field_order": [
   "employee",
   "location",
+  "l1_manager",
   "column_break_prekl",
   "employee_name",
   "date_of_joining",
+  "l2_manager",
   "section_break_u9zfk",
   "column_break_xikod",
   "aadhar_verification_status",
@@ -168,6 +170,7 @@
    "label": "Education Verification document"
   },
   {
+   "fetch_from": "employee.custom_self_declaration",
    "fieldname": "reference_verification_document",
    "fieldtype": "Attach",
    "label": "Reference Verification document"
@@ -192,12 +195,26 @@
    "fieldname": "employment_verification_doc",
    "fieldtype": "Attach",
    "label": "Employment Verification document"
+  },
+  {
+   "fetch_from": "employee.l1_manager",
+   "fieldname": "l1_manager",
+   "fieldtype": "Data",
+   "label": "L1 Manager",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.l2_manager",
+   "fieldname": "l2_manager",
+   "fieldtype": "Data",
+   "label": "L2 Manager",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-12 13:22:11.632433",
+ "modified": "2024-07-17 15:14:08.511988",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
