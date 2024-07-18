@@ -206,6 +206,7 @@
    "fieldname": "l1_manager",
    "fieldtype": "Data",
    "label": "L1 Manager",
+   "options": "Email",
    "read_only": 1
   },
   {
@@ -213,6 +214,7 @@
    "fieldname": "l2_manager",
    "fieldtype": "Data",
    "label": "L2 Manager",
+   "options": "Email",
    "read_only": 1
   },
   {
@@ -263,7 +265,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-18 09:40:20.008842",
+ "modified": "2024-07-18 10:10:36.764592",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
