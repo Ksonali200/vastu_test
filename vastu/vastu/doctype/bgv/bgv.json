@@ -37,7 +37,12 @@
   "section_break_n6p25",
   "employment_verification_table",
   "section_break_jc9is",
-  "amended_from"
+  "amended_from",
+  "aadhar",
+  "education",
+  "ref",
+  "employment",
+  "relieving"
  ],
  "fields": [
   {
@@ -209,12 +214,56 @@
    "fieldtype": "Data",
    "label": "L2 Manager",
    "read_only": 1
+  },
+  {
+   "fetch_from": "amended_from.aadhar_verification_status",
+   "fieldname": "aadhar",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Aadhar",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "amended_from.education_verification_status",
+   "fieldname": "education",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "education",
+   "print_hide": 1,
+   "report_hide": 1
+  },
+  {
+   "fetch_from": "amended_from.reference_verification_status",
+   "fieldname": "ref",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "ref",
+   "print_hide": 1,
+   "report_hide": 1
+  },
+  {
+   "fetch_from": "amended_from.employment_verification",
+   "fieldname": "employment",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "employment",
+   "print_hide": 1,
+   "report_hide": 1
+  },
+  {
+   "fetch_from": "amended_from.relieving_letter_auth",
+   "fieldname": "relieving",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "relieving",
+   "print_hide": 1,
+   "report_hide": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-17 15:14:08.511988",
+ "modified": "2024-07-18 09:40:20.008842",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
