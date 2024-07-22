@@ -300,6 +300,8 @@ cur_frm.fields_dict["l1_manager"].get_query = function(doc){
 	}
 }
 
+
+
 cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
@@ -309,6 +311,8 @@ cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 	}
 }
 
+
+
 cur_frm.fields_dict["hr_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
@@ -317,6 +321,8 @@ cur_frm.fields_dict["hr_manager"].get_query = function(doc){
 		}
 	}
 }
+
+
 
 cur_frm.fields_dict["exit_manager"].get_query = function(doc){
 	return {
@@ -363,3 +369,6 @@ frappe.ui.form.on("Employee", {
 		}
 	},
 })			
+
+
+
