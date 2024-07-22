@@ -233,9 +233,11 @@ def schedular_of_retired_employees():
 
 		if difference_in_years == 60:
 			if main_hr_user:
-				frappe.sendmail(recipients = main_hr_user ,sender = None,subject = subject,message =message)
+				print('there is an employee of 60')
+				#frappe.sendmail(recipients = main_hr_user ,sender = None,subject = subject,message =message)
 			else:
-				frappe.msgprint('HR Manager is not assigned to employee:{0}'.row.get('name'))
+				pass
+				#frappe.msgprint('HR Manager is not assigned to employee:{0}'.row.get('name'))
 
 
 
