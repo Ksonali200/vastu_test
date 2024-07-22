@@ -4,7 +4,7 @@
 frappe.ui.form.on('Zone',{
 	setup: function(frm){
 
-		frm.fields_dict['entity_manager'].grid.get_field('manager').get_query = function(doc, cdt, cdn) {
+		cur_frm.fields_dict['entity_manager'].grid.get_field('manager').get_query = function(doc, cdt, cdn) {
 			var child = locals[cdt][cdn]; 
 			return{ 
 				query:"vastu.vastu.doctype.zone.zone.role_wise_users",
