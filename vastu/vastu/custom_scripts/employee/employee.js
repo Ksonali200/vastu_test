@@ -290,15 +290,27 @@ cur_frm.fields_dict["designation"].get_query = function(doc){
 	}
 };
 
+cur_frm.fields_dict["branch"].get_query = function(doc){
+	return {
+		filters: {
+			'status': "Active",
+	    }
+	}
+};
+
 
 cur_frm.fields_dict["l1_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
 		filters: {
 			'role': "L1 Manager",
+			'enabled': 1,
+			
 		}
 	}
 }
+
+
 
 cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 	return {
@@ -309,6 +321,8 @@ cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 	}
 }
 
+
+
 cur_frm.fields_dict["hr_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
@@ -317,6 +331,8 @@ cur_frm.fields_dict["hr_manager"].get_query = function(doc){
 		}
 	}
 }
+
+
 
 cur_frm.fields_dict["exit_manager"].get_query = function(doc){
 	return {
@@ -349,6 +365,8 @@ frappe.ui.form.on('Employee', {
 	},
 	})
 
+
+// Fetch Holiday  List from 	
 frappe.ui.form.on("Employee", {
 	refresh(frm){
 		if (frappe.user.has_role('Employee') && !frappe.user.has_role('System Manager')){
@@ -363,3 +381,6 @@ frappe.ui.form.on("Employee", {
 		}
 	},
 })			
+
+
+
