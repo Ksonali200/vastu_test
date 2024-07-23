@@ -227,9 +227,9 @@ def schedular_of_retired_employees():
 
 		main_hr_user = frappe.db.get_value('Employee', {'name':row.get('name')}, 'hr_manager')
 
-		subject = 'Employee Retirement Notification'
+		# subject = 'Employee Retirement Notification'
 
-		message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
+		# message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
 
 		if difference_in_years == 60:
 			if main_hr_user:
