@@ -227,15 +227,17 @@ def schedular_of_retired_employees():
 
 		main_hr_user = frappe.db.get_value('Employee', {'name':row.get('name')}, 'hr_manager')
 
-		subject = 'Employee Retirement Notification'
+		# subject = 'Employee Retirement Notification'
 
-		message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
+		# message = 'Employee:{0} is going to retire in next month on this date:{1}'.format(row.get('employee_name'), (start_date + timedelta(get_days.retirement_notification_in_days - 30)))
 
 		if difference_in_years == 60:
 			if main_hr_user:
-				frappe.sendmail(recipients = main_hr_user ,sender = None,subject = subject,message =message)
+				print('there is an employee of 60')
+				#frappe.sendmail(recipients = main_hr_user ,sender = None,subject = subject,message =message)
 			else:
-				frappe.msgprint('HR Manager is not assigned to employee:{0}'.row.get('name'))
+				pass
+				#frappe.msgprint('HR Manager is not assigned to employee:{0}'.row.get('name'))
 
 
 
