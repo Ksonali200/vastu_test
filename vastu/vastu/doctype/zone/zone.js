@@ -10,6 +10,7 @@ frappe.ui.form.on('Zone',{
 				query:"vastu.vastu.doctype.zone.zone.role_wise_users",
 				filters:{
 						 'role': "HR Manager",
+						 'enabled': 1,
 				        } 
 			}
 	}

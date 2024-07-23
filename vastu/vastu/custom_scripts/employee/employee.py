@@ -242,28 +242,13 @@ def get_reports_to(user):
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
-    #  query = frappe.db.sql("""
-    #         SELECT trait
-    #         FROM `tabTrait Category Child`
-    #         WHERE parent = '{trait_category}'
-    #         LIMIT %(start)s, %(page_len)s
-    #     """.format(**{
-    #         'key': searchfield,
-    #         'mcond': get_match_cond(doctype),
-    #         'trait_category': filters.get('trait_category')
-    #     }), {
-    #                             'txt': "%{}%".format(txt),
-    #                             '_txt': txt.replace("%", ""),
-    #                             'start': start,
-    #                             'page_len': page_len
-    #                         })
-
+    
 	users = frappe.db.sql("""
-				SELECT DISTINCT usr.name ,usr.full_name
+				SELECT DISTINCT usr.name ,usr.full_name 
 				FROM tabUser usr
 				INNER JOIN `tabHas Role` role
 				ON usr.name = role.parent
-				where role.role ='{role}' AND role.parenttype='{parenttype}'
+				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = 1 AND usr.full_name like %(txt)s OR usr.name like %(txt)s
 				LIMIT %(start)s, %(page_len)s
 			""".format(**{
 				'key': searchfield,
@@ -276,13 +261,6 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 						'start': start,
 						'page_len': page_len
                             })
-
-	# users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
-	# 			FROM tabUser usr
-	# 			INNER JOIN `tabHas Role` role
-	# 			ON usr.name = role.parent
-	# 			where role.role =%(role)s and role.parenttype=%(parenttype)s""",
-	# 			{"role":filters.get('role'), "parenttype": "User"})
 
 
 	return users
@@ -320,6 +298,16 @@ def get_department(sub_department):
 		return get_department
 	else:
 		pass
+
+
+@frappe.whitelist()
+def get_holiday(state):
+	get_holiday = frappe.get_all('Holiday List', filters={'custom_state':state})
+	if get_holiday:
+		return get_holiday[0].name
+	else:
+		return ""
+
 
 @frappe.whitelist()
 def get_hr_manager(zone):

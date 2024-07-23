@@ -157,6 +157,19 @@ frappe.ui.form.on("Employee",{
 			});
 		}
 	},
+
+	state:function(frm){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.get_holiday",
+				args: {'state':frm.doc.state},
+				callback: function (r) {
+					if(r.message){
+						frm.set_value('holiday_list', r.message)
+					}
+				},
+			});
+	},
+
 	refresh: function(frm){
 		if (frappe.user.has_role('HR Manager')) {
 			frm.set_df_property("abbreviates","hidden",0)
@@ -317,6 +330,7 @@ cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
 		filters: {
 			'role': "L2 Manager",
+			'enabled': 1,
 		}
 	}
 }
@@ -328,6 +342,7 @@ cur_frm.fields_dict["hr_manager"].get_query = function(doc){
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
 		filters: {
 			'role': "HR Manager",
+			'enabled': 1,
 		}
 	}
 }
@@ -339,6 +354,7 @@ cur_frm.fields_dict["exit_manager"].get_query = function(doc){
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
 		filters: {
 			'role': "Exit Function Manager",
+			'enabled': 1,
 		}
 	}
 }
