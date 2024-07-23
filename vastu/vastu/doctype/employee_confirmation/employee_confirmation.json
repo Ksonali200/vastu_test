@@ -207,9 +207,9 @@
    "fetch_from": "employee.company",
    "fieldname": "company",
    "fieldtype": "Link",
-   "hidden": 1,
    "label": "Company",
-   "options": "Company"
+   "options": "Company",
+   "read_only": 1
   },
   {
    "fetch_from": "hr_manager.full_name",
@@ -260,7 +260,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-07-09 13:23:55.136844",
+ "modified": "2024-07-23 17:21:58.278555",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
