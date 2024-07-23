@@ -21,6 +21,7 @@ import pytz
 from pytz import timezone
 from frappe.utils.file_manager import save_file, save_file_on_filesystem
 from functools import reduce
+from frappe.core.doctype.user.user import *
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -504,56 +505,7 @@ def employee_updation(data=None):
     except Exception as e:
         raise e
 
-# @frappe.whitelist()
-# def send_document_to_digio():
-#     appoint_ltr_list = ("Appointment Letter")
-#     for i in appoint_ltr_list:
-#         appoint_ltr_doc = frappe.get_doc("Appointment Letter", i.name)
 
-
-
-# @frappe.whitelist(methods = ["POST"])
-# def employees_checkout(data=None):
-#     try:
-#         get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
-#         todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
-#         user = frappe.session.user
-#         data = json.loads(frappe.request.data)
-#         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
-
-#         for d in data.values():
-#             if d == emp_id:
-#                 emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
-
-#                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
-
-#                 api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
-
-#                 site_url = frappe.utils.get_url()
-
-#                 url = f"{site_url}/api/method/vastu.api.employees_checkin"
-
-#                 keys = 'token {0}:{1}'.format(api_key,api_secret)
-                
-#                 headers = {
-#                     'contentType':'application/json',
-#                     'charset': 'utf-8',
-#                     'Authorization': keys
-#                 }
-
-#                 employee_checkout = frappe.new_doc("Employee Checkin")
-#                 employee_checkout.employee = emp_id
-#                 employee_checkout.time = todays_datetime
-#                 employee_checkout.log_type = 'OUT'
-#                 employee_checkout.save(ignore_permissions=True)
-#                 if employee_checkout.name != 'None':
-#                     return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
-#                 else:
-#                     pass
-#             else:
-#                 return {"error":"User is not matching with employee company ID"}
-#     except Exception as e:
-#         
 
 @frappe.whitelist(allow_guest=True)
 def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
@@ -608,3 +560,20 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
         eDoc.db_set("mail_sent",1)
         frappe.db.commit()
         print(".........email.......",appointment_latter_doc.custom_email_address)
+
+
+@frappe.whitelist(methods=['POST'])
+def custom_generate_keys(data = None):
+
+    get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL""", as_dict=1)
+
+    get_user_list = [item.name for item in get_users]
+
+    try:
+        if get_users:
+            for i in get_user_list:
+                get_api_secret = generate_keys(i)
+        else:
+            pass
+    except Exception as e:
+        frappe.log_error("Error while create stock inward", e)
