@@ -2,6 +2,7 @@
  {
   "attach_print": 0,
   "channel": "Email",
+
   "condition": "doc.workflow_state == \"Pending With HR\"",
   "date_changed": null,
   "days_in_advance": 0,
@@ -248,6 +249,7 @@
  {
   "attach_print": 0,
   "channel": "Email",
+
   "condition": "doc.date and doc.email and doc.docstatus != 2 and doc.status == 'Scheduled'",
   "date_changed": "date",
   "days_in_advance": 1,
