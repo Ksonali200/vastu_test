@@ -1,4 +1,10 @@
-<p>Following is the information of the job applicant:</p>
+<p><left><p>Dear Sir/Ma'am,</p></left>
+<br></p>
+
+<p>
+Request your approval for releasing an offer for the mentioned resource. Below is a brief summary for the same.</p>
+
+<p><br></p>
 
 <table class="table">
   <tbody>
@@ -89,3 +95,6 @@
 
   </tbody>
 </table>
+
+<p>Regards,
+Team HR</p>

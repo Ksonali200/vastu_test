@@ -11,14 +11,15 @@
  "event": "Save",
  "idx": 0,
  "is_standard": 1,
- "message": "<p><br><p>You are eligible for the assessment test. Please click on the below link of the assessment test.</p>\n<br>\n<p><button><a href=\"https://portal.infrabeat.com//sign-up\">Click here</a></button></p></p>\n",
- "modified": "2024-07-03 16:18:36.471300",
+ "message": "<left><p>Dear {{doc.applicant_name}},</p></left>\n<p>You are eligible for the assessment test. Please click on the link below to complete the\nassessment and take the hiring process to the next stage.</p>\n\n<p><br></p>\n\nLink: <p><button><a href=\"https://portal.infrabeat.com//sign-up\">Click here</a></button></p></p>\n\nRegards,\nTeam HR\n",
+ "modified": "2024-07-23 21:37:02.098971",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Assessment Test Vastu",
  "owner": "Administrator",
  "recipients": [
   {
+   "cc": "",
    "receiver_by_document_field": "email_id"
   }
  ],
@@ -26,5 +27,5 @@
  "send_to_all_assignees": 0,
  "sender": "Vastu Notification",
  "sender_email": "anjukakran999@gmail.com",
- "subject": "{{doc.name}} : Please submit the assessment test."
+ "subject": "Assessment Test"
 }
