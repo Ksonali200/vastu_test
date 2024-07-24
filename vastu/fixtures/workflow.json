@@ -1977,7 +1977,7 @@
   "doctype": "Workflow",
   "document_type": "Leave Application",
   "is_active": 1,
-  "modified": "2024-07-09 12:56:33.938509",
+  "modified": "2024-07-24 21:55:57.118483",
   "name": "Leave Application",
   "override_status": 0,
   "send_email_alert": 0,

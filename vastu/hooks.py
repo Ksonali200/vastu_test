@@ -272,7 +272,12 @@ doc_events = {
     "Attendance Request": {
         "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
     },
-    
+
+    "Leave Application": {
+        "validate" :["vastu.vastu.custom_scripts.leave_application.leave_application.validate"],
+    },
+
+        
 }
 
 
@@ -291,6 +296,7 @@ doctype_js = {
     "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
     "Employee Transfer":"vastu/custom_scripts/employee_transfer/employee_transfer.js",
     "Appointment Letter" : "vastu/custom_scripts/appointment_latter/appointment_latter.js",
+    # "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
 }
 
 
