@@ -11,6 +11,7 @@ import pytz
 from pytz import timezone
 import calendar
 from datetime import datetime
+from frappe.core.doctype.user.user import *
 
 
 @frappe.whitelist()
@@ -556,3 +557,21 @@ def employee_backdated_attendance():
 
 
 
+@frappe.whitelist()
+def custom_generate_keys_scheduler():
+	pass
+    # get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 10""", as_dict=1)
+    
+    # get_user_list = [item.name for item in get_users]
+
+    # print('ooooooooooooooooooooooooo')
+
+
+    # try:
+    #     if get_users:
+    #         for i in get_user_list:
+    #         	get_api_secret = generate_keys(i)
+    #         	print('hhhhhhhhhhhhhh', get_api_secret)
+    # except Exception as e:
+    # 	print('eeeeeeeeeeeeeeeeee',e)
+    # 	frappe.log_error("Error while create stock inward", e)

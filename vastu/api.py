@@ -564,15 +564,16 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
 
 @frappe.whitelist(methods=['POST'])
 def custom_generate_keys(data = None):
-
-    get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL""", as_dict=1)
-
+    get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
+    
     get_user_list = [item.name for item in get_users]
+
 
     try:
         if get_users:
             for i in get_user_list:
                 get_api_secret = generate_keys(i)
+                print('hhhhhhhhhhhhhh', get_api_secret)
         else:
             pass
     except Exception as e:
