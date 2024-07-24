@@ -9,7 +9,6 @@
  "engine": "InnoDB",
  "field_order": [
   "zone",
-  "holiday_list",
   "column_break_8juta",
   "country",
   "section_break_hgh4x",
@@ -44,17 +43,11 @@
    "fieldtype": "Table",
    "label": "Entity Manager",
    "options": "Entity Manager"
-  },
-  {
-   "fieldname": "holiday_list",
-   "fieldtype": "Link",
-   "label": "Holiday List",
-   "options": "Holiday List"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-23 10:40:24.706371",
+ "modified": "2024-07-24 10:40:40.992300",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Zone",
