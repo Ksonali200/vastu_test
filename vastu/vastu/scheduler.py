@@ -557,7 +557,7 @@ def employee_backdated_attendance():
 
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_guest=True)
 def custom_generate_keys_scheduler():
     get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
     
