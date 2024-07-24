@@ -255,6 +255,13 @@ function set_fieldwise_permissions(frm){
 		}
 	}
 }
+cur_frm.fields_dict["custom_branchcost_center"].get_query = function(doc){
+	return {
+		filters: {
+			'status': "Active",
+	    }
+	}
+};
 
 cur_frm.fields_dict["custom_employee_code_of_ex_employee_"].get_query = function (doc) {
 	return {
@@ -269,6 +276,28 @@ cur_frm.fields_dict["custom_interview_done_by"].get_query = function(doc){
 		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
 		filters: {
 			'role': "Interviewer",
+			'enabled': 1,
+		}
+	}
+}
+
+cur_frm.fields_dict["custom_l1_manager"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+		filters: {
+			'role': "L1 Manager",
+			'enabled': 1,
+			
+		}
+	}
+}
+
+cur_frm.fields_dict["custom_l2_manager"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+		filters: {
+			'role': "L2 Manager",
+			'enabled': 1,
 		}
 	}
 }
