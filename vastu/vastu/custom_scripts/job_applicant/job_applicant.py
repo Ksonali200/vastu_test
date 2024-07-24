@@ -2,6 +2,8 @@ import frappe
 import re
 from datetime import *
 from frappe.utils import nowdate,getdate
+from frappe.desk.reportview import get_match_cond
+
 
 PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
 AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
@@ -195,16 +197,33 @@ def calculate_age_of_employee(custom_date_of_birth):
 	except Exception as e:
 		frappe.error_log(e)
 
+
+
 @frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
 def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
-	users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
+    
+	users = frappe.db.sql("""
+				SELECT DISTINCT usr.name ,usr.full_name 
 				FROM tabUser usr
 				INNER JOIN `tabHas Role` role
 				ON usr.name = role.parent
-				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
-				{"role":filters.get('role'), "parenttype": "User"})
-	return users
+				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = 1 AND usr.full_name like %(txt)s OR usr.name like %(txt)s
+				LIMIT %(start)s, %(page_len)s
+			""".format(**{
+				'key': searchfield,
+				'mcond': get_match_cond(doctype),
+				'role': filters.get('role'),
+				'parenttype': "User",	
+			}), {
+						'txt': "%{}%".format(txt),
+						'_txt': txt.replace("%", ""),
+						'start': start,
+						'page_len': page_len
+							})
 
+
+	return users
 
 
 
