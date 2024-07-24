@@ -176,16 +176,35 @@ var show_dialog = function (frm, table, field_labels) {
 
 var render_dynamic_field = function (d, fieldtype, options, fieldname) {
 	d.data.new = null;
-	var dynamic_field = frappe.ui.form.make_control({
-		df: {
-			fieldtype: fieldtype,
-			fieldname: fieldname,
-			options: options || "",
-			label: __("New"),
-		},
-		parent: d.fields_dict.new_value.wrapper,
-		only_input: false,
-	});
+	if(d.data.fieldname == "l1_manager" || d.data.fieldname == "l2_manager" || d.data.fieldname == "hr_manager"){
+		var dynamic_field = frappe.ui.form.make_control({
+		
+			df: {
+				fieldtype: fieldtype,
+				fieldname: fieldname,
+				options: options || "",
+				label: __("New"),
+				get_query: function () {
+					return { filters: { enabled: 1} };
+				}
+			},
+			parent: d.fields_dict.new_value.wrapper,
+			only_input: false,
+		});
+	}else{
+		var dynamic_field = frappe.ui.form.make_control({
+		
+			df: {
+				fieldtype: fieldtype,
+				fieldname: fieldname,
+				options: options || "",
+				label: __("New"),
+			},
+			parent: d.fields_dict.new_value.wrapper,
+			only_input: false,
+		});
+	}
+	
 	dynamic_field.make_input();
 	d.replace_field("new_value", dynamic_field.df);
 };
