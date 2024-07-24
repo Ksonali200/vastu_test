@@ -11,6 +11,7 @@ from frappe.utils import nowdate,getdate
 from datetime import *
 from frappe.utils.background_jobs import enqueue
 from erpnext.setup.doctype.employee.employee import Employee
+from frappe.desk.reportview import get_match_cond
 
 class CustomEmployee(Employee):
 	def validate(self):
@@ -36,7 +37,7 @@ class CustomEmployee(Employee):
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
         
-		if self.user_id:
+		if self.user_id and self.status == "Active":
 			user = frappe.get_doc("User",self.user_id)
 			user.append('roles',{
 					"doctype": "Has Role",
@@ -68,7 +69,14 @@ class CustomEmployee(Employee):
 		if self.personal_email == self.company_email:
 			frappe.throw("Personal Email & Company Email Can Not be Same")
 
-		
+		# Employee User Id can not matche to Reporters
+		if self.user_id == self.l2_manager:
+			frappe.throw("Employee cannot reports to himself")
+		if self.user_id == self.hr_manager:
+			frappe.throw("Employee cannot reports to himself")
+		if self.user_id == self.exit_manager:
+			frappe.throw("Employee cannot reports to himself")		
+
 def before_save(doc, method):	
 	pass
 
@@ -232,14 +240,32 @@ def get_reports_to(user):
 			return employee_doc.get('name')
 
 @frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
 def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
-	users = frappe.db.sql("""SELECT DISTINCT usr.name,usr.full_name
+    
+	users = frappe.db.sql("""
+				SELECT DISTINCT usr.name ,usr.full_name 
 				FROM tabUser usr
 				INNER JOIN `tabHas Role` role
 				ON usr.name = role.parent
-				where role.role =%(role)s and role.parenttype=%(parenttype)s""",
-				{"role":filters.get('role'), "parenttype": "User"})
+				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = 1 AND usr.full_name like %(txt)s OR usr.name like %(txt)s
+				LIMIT %(start)s, %(page_len)s
+			""".format(**{
+				'key': searchfield,
+				'mcond': get_match_cond(doctype),
+				'role': filters.get('role'),
+				'parenttype': "User",	
+        	}), {
+						'txt': "%{}%".format(txt),
+						'_txt': txt.replace("%", ""),
+						'start': start,
+						'page_len': page_len
+                            })
+
+
 	return users
+
+
 
 
 @frappe.whitelist()
@@ -272,6 +298,16 @@ def get_department(sub_department):
 		return get_department
 	else:
 		pass
+
+
+@frappe.whitelist()
+def get_holiday(state):
+	get_holiday = frappe.get_all('Holiday List', filters={'custom_state':state})
+	if get_holiday:
+		return get_holiday[0].name
+	else:
+		return ""
+
 
 @frappe.whitelist()
 def get_hr_manager(zone):
