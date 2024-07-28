@@ -1,14 +1,13 @@
-// frappe.ui.form.on("Leave Application", {
-//     refresh(frm){
-        
-//         if (frappe.user.has_role('L1 Manager') && frappe.user.has_role('L2 Manager')){
-// 			frm.set_df_property("status", "allow_on_submit", 0)
-// 		}
-        
-// 		else{
-// 			frm.set_df_property("status", "allow_on_submit", 1)
-
-// 		}
-//     },
+frappe.ui.form.on("Leave Application", {
+    refresh(frm){
+		if (frappe.user.has_role('Employee')) {
+			frm.set_df_property("from_date","read_only",0)
+			frm.set_df_property("to_date","read_only",0)
+		}
+        else{
+			frm.set_df_property("from_date","read_only",1)
+			frm.set_df_property("to_date","read_only",1)
+		}
+    },
    
-// });
+});

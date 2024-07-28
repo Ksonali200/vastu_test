@@ -170,9 +170,8 @@
   {
    "fieldname": "notice_date",
    "fieldtype": "Date",
-   "in_list_view": 1,
    "label": "Notice Date",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "section_break_xwdjw",
@@ -283,7 +282,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-07-10 19:23:04.026777",
+ "modified": "2024-07-27 15:12:17.836575",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
