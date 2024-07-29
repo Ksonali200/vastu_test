@@ -255,6 +255,14 @@ function set_fieldwise_permissions(frm){
 		}
 	}
 }
+cur_frm.fields_dict["designation"].get_query = function(doc){
+	return {
+		filters: {
+			'custom_hide_all_designation': 0,
+	    }
+	}
+};
+
 cur_frm.fields_dict["custom_branchcost_center"].get_query = function(doc){
 	return {
 		filters: {
