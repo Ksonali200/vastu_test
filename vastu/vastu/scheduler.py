@@ -391,7 +391,6 @@ def employee_leave_policy_assignment():
 						assign_leave_policy.submit()
 						frappe.db.commit()
 			else:
-				print('*****************************', row.get('name'))
 				check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Privilege Leave for Confirmed Employees','docstatus':1}, 'name')
 
 				check_leave_policy = frappe.db.get_value('Leave Policy Assignment', {'employee':row.get('name'), 'leave_policy':vastu_settings.leave_policy_for_confirmed_employees,'docstatus':1}, 'name')
@@ -563,14 +562,9 @@ def custom_generate_keys_scheduler():
     
     get_user_list = [item.name for item in get_users]
 
-    print('ooooooooooooooooooooooooo')
-
-
     try:
         if get_users:
             for i in get_user_list:
             	get_api_secret = generate_keys(i)
-            	print('hhhhhhhhhhhhhh', get_api_secret)
     except Exception as e:
-    	print('eeeeeeeeeeeeeeeeee',e)
     	frappe.log_error("Error while create stock inward", e)
