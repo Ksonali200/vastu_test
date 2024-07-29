@@ -11,6 +11,7 @@ import pytz
 from pytz import timezone
 import calendar
 from datetime import datetime
+import json
 from frappe.core.doctype.user.user import *
 
 
@@ -568,3 +569,17 @@ def custom_generate_keys_scheduler():
             	get_api_secret = generate_keys(i)
     except Exception as e:
     	frappe.log_error("Error while create stock inward", e)
+
+
+#vastu.vastu.scheduler.get_employee_updates
+
+@frappe.whitelist(allow_guest=True)
+def get_employee_updates():
+	get_emp = frappe.db.sql("""SELECT data from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 30 minute)""", as_dict=1)
+
+	#print('gggggggggggggggggg', get_emp)
+	if get_emp:
+		for row in get_emp:
+			print('gggggggggggggggggggg', row.keys(), type(row.keys), row['data'], type(row['data']))
+			data = json.loads(row['data'])
+			print('ddddddd', data)
