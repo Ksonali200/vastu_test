@@ -15,6 +15,7 @@
   "resignation_date",
   "date_of_joining",
   "last_name",
+  "notice_period",
   "section_break_pvjb9",
   "company_email",
   "personal_email",
@@ -364,12 +365,19 @@
    "fieldtype": "Data",
    "label": "Date Of Joining",
    "read_only": 1
+  },
+  {
+   "fetch_from": "employee.notice_number_of_days",
+   "fieldname": "notice_period",
+   "fieldtype": "Data",
+   "label": "Notice Period",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-10 19:32:11.201814",
+ "modified": "2024-07-29 22:14:33.470495",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

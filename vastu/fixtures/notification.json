@@ -2,47 +2,6 @@
  {
   "attach_print": 0,
   "channel": "Email",
-  "condition": "doc.workflow_state == \"Pending With L1\"",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Attendance Request",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 1,
-  "message": "<p>Dear {{doc.custom_l1_mnager_name}},</p>\n\n<p>{{doc.employee_name}} - {{doc.employee}}  has submitted a Attendance request.</p>\n\n<p>Attendance Request has Submit by {{doc.employee_name}}. is waiting for youe Approval please check </p>\n\n<p>Regards,</p>\n<p>Team HR</p>\n",
-  "message_type": null,
-  "method": null,
-  "modified": "2024-07-08 15:17:26.541988",
-  "module": "Vastu",
-  "name": "Attendence Request by Employee -{{doc.employee_name}}-{{doc.employee}}",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "",
-    "condition": null,
-    "parent": "Attendence Request by Employee -{{doc.employee_name}}-{{doc.employee}}",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "custom_l1_manager",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Attendence Request by Employee -{{doc.employee_name}}-{{doc.employee}}",
-  "value_changed": "workflow_state"
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
   "condition": "doc.date and doc.email and doc.docstatus != 2 and doc.status == 'Scheduled'",
   "date_changed": "date",
   "days_in_advance": 1,
@@ -281,6 +240,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "",
@@ -841,6 +801,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "",
@@ -881,6 +842,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "",
@@ -1159,46 +1121,6 @@
   "slack_webhook_url": null,
   "subject": "Notification : Approval For Employee Record Update ",
   "value_changed": null
- },
- {
-  "attach_print": 1,
-  "channel": "Email",
-  "condition": "",
-  "date_changed": "creation",
-  "days_in_advance": 30,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Employee Performance Improvement Plan",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 0,
-  "message": "<p>Dear {{doc.employee_name}},</p>\n\n<p>\nI hope this message finds you well. Following our recent discussions regarding your performance at {{doc.company}}, we have decided to initiate a Performance Improvement Plan (PIP) to support your work and progress in the {{doc.department}}. This plan is not a punitive measure but a constructive step towards helping you achieve the expected performance levels and ensuring your continued success within our team.\n</P>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>",
-  "method": null,
-  "modified": "2024-04-25 14:21:41.942313",
-  "module": null,
-  "name": "For Testing Purpose",
-  "print_format": "Performance Improvement Plan",
-  "property_value": "",
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "{{doc.l1_manager}},{{doc.l2_manager}},{{doc.hr_manager}},",
-    "condition": null,
-    "parent": "For Testing Purpose",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "company_email",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": "",
-  "slack_webhook_url": null,
-  "subject": "Notification: Performance Improvement Plan for {{doc.employee_name}}",
-  "value_changed": "pip_state"
  },
  {
   "attach_print": 0,
@@ -1741,6 +1663,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send PIP 1\"",
@@ -1821,6 +1744,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Send PIP 2\"",
@@ -1861,6 +1785,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.pip_state == \"PIP 1\"",
@@ -1901,6 +1826,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 0,
   "channel": "Email",
   "condition": "doc.pip_state == \"PIP 2\"",
@@ -1941,6 +1867,7 @@
   "value_changed": null
  },
  {
+  "_liked_by": "[\"Administrator\"]",
   "attach_print": 1,
   "channel": "Email",
   "condition": "doc.workflow_state == \"Closed\"",
@@ -2858,206 +2785,6 @@
   "set_property_after_alert": null,
   "slack_webhook_url": null,
   "subject": "Leave Application Reject by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "value_changed": "workflow_state"
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
-  "condition": "doc.workflow_state ==\"Pending With L2\"",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Attendance Request",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 0,
-  "message": "<p>Dear {{doc.custom_l2_mnager_name}},</p>\n\n<p>{{doc.employee_name}} - {{doc.employee}}  has submitted a Attendance request.</p>\n\n<p>Attendance Request has Approved by L1 Manager-{{doc.custom_l1_mnager_name}}. is waiting for youe Approval please check </p>\n\n<p>Regards,</p>\n<p>Team HR</p>\n<p>{{doc.company}}</p>",
-  "method": null,
-  "modified": "2024-07-27 15:57:20.282687",
-  "module": null,
-  "name": "Attendance Request Approve by L1 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "",
-    "condition": null,
-    "parent": "Attendance Request Approve by L1 Manager -{{doc.employee_name}}-{{doc.employee}}",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "custom_l2_manager",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Attendance Request Approve by L1 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "value_changed": "workflow_state"
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
-  "condition": "doc.workflow_state ==\"Rejected by L1\"",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Attendance Request",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 0,
-  "message": "<p>Dear {{doc.employee_name}},</p>\n\n<p>Attendance Request has Rejected by L1 Manager-{{doc.custom_l1_mnager_name}}.</p>\n\n<p>Regards,</p>\n<p>Team HR</p>\n<p>{{doc.company}}</p>",
-  "method": null,
-  "modified": "2024-07-27 14:57:25.850203",
-  "module": null,
-  "name": "Attendance Request Reject by L1 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "",
-    "condition": null,
-    "parent": "Attendance Request Reject by L1 Manager -{{doc.employee_name}}-{{doc.employee}}",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "owner",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Attendance Request Reject by L1 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "value_changed": "workflow_state"
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
-  "condition": "doc.workflow_state ==\"Submitted\"",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Attendance Request",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 0,
-  "message": "<p>Dear {{doc.employee_name}},</p>\n\n<p>{{doc.employee_name}} - {{doc.employee}}  has submitted a Attendance request.</p>\n\n<p>Attendance Request has Approved by L2 Manager-{{doc.custom_l2_mnager_name}}. </p>\n\n<p>Regards,</p>\n<p>Team HR</p>\n<p>{{doc.company}}</p>",
-  "method": null,
-  "modified": "2024-07-27 14:57:09.225077",
-  "module": null,
-  "name": "Attendance Request Approve by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "{{doc.custom_l1_manager}}",
-    "condition": null,
-    "parent": "Attendance Request Approve by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "owner",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Attendance Request Approve by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "value_changed": "workflow_state"
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
-  "condition": "doc.workflow_state ==\"Rejected by L2\"",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Attendance Request",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 0,
-  "message": "<p>Dear {{doc.employee_name}},</p>\n\n<p>Attendance Request has Rejected by L2 Manager-{{doc.custom_l2_mnager_name}}.</p>\n\n<p>Regards,</p>\n<p>Team HR</p>\n<p>{{doc.company}}</p>\n",
-  "method": null,
-  "modified": "2024-07-27 14:56:57.626208",
-  "module": null,
-  "name": "Attendance Request Reject by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "{{doc.custom_l1_manager}}",
-    "condition": null,
-    "parent": "Attendance Request Reject by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "owner",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Attendance Request Reject by L2 Manager -{{doc.employee_name}}-{{doc.employee}}",
-  "value_changed": "workflow_state"
- },
- {
-  "attach_print": 0,
-  "channel": "Email",
-  "condition": "doc.workflow_state == \"Pending With L1\"",
-  "date_changed": null,
-  "days_in_advance": 0,
-  "docstatus": 0,
-  "doctype": "Notification",
-  "document_type": "Attendance Request",
-  "enabled": 1,
-  "event": "Value Change",
-  "is_standard": 1,
-  "message": "<p>Dear {{doc.custom_l1_mnager_name}},</p>\n\n<p>{{doc.employee_name}} - {{doc.employee}}  has submitted a Attendance request.</p>\n\n<p>Attendance Request has Submit by {{doc.employee_name}}. is waiting for youe Approval please check </p>\n\n<p>Regards,</p>\n<p>Team HR</p>\n",
-  "method": null,
-  "modified": "2024-07-29 17:30:13.168613",
-  "module": "Vastu",
-  "name": "Attendence Request by Employee -{{doc.employee_name}}-{{doc.employee}}",
-  "print_format": null,
-  "property_value": null,
-  "recipients": [
-   {
-    "bcc": null,
-    "cc": "",
-    "condition": null,
-    "parent": "Attendence Request by Employee -{{doc.employee_name}}-{{doc.employee}}",
-    "parentfield": "recipients",
-    "parenttype": "Notification",
-    "receiver_by_document_field": "custom_l1_manager",
-    "receiver_by_role": null
-   }
-  ],
-  "send_system_notification": 1,
-  "send_to_all_assignees": 0,
-  "sender": "Vastu Notification",
-  "sender_email": "anjukakran999@gmail.com",
-  "set_property_after_alert": null,
-  "slack_webhook_url": null,
-  "subject": "Attendence Request by Employee -{{doc.employee_name}}-{{doc.employee}}",
   "value_changed": "workflow_state"
  }
 ]
