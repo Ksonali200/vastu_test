@@ -208,7 +208,7 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 				FROM tabUser usr
 				INNER JOIN `tabHas Role` role
 				ON usr.name = role.parent
-				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = 1 AND usr.full_name like %(txt)s OR usr.name like %(txt)s
+				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = 1 AND usr.full_name like %(txt)s
 				LIMIT %(start)s, %(page_len)s
 			""".format(**{
 				'key': searchfield,

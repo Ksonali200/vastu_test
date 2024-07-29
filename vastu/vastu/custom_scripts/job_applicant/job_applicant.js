@@ -281,6 +281,16 @@ cur_frm.fields_dict["custom_interview_done_by"].get_query = function(doc){
 	}
 }
 
+cur_frm.fields_dict["custom_hiring_approved_by_functionalstate_head"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+		filters: {
+			'role': "Functional Head",
+			'enabled': 1,
+		}
+	}
+}
+
 cur_frm.fields_dict["custom_l1_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",

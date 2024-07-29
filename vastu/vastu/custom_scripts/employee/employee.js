@@ -174,6 +174,10 @@ frappe.ui.form.on("Employee",{
 		if (frappe.user.has_role('HR Manager')) {
 			frm.set_df_property("abbreviates","hidden",0)
 		}
+		if (frappe.user.has_role('Employee')) {
+			frm.set_df_property("grade","hidden",1)
+			frm.set_df_property("area","hidden",1)
+		}
 		
 		frm.add_custom_button(__('Fetch Employee Pre Joining Data'), function () {
 			// alert("ok..........");
@@ -318,7 +322,6 @@ cur_frm.fields_dict["l1_manager"].get_query = function(doc){
 		filters: {
 			'role': "L1 Manager",
 			'enabled': 1,
-			
 		}
 	}
 }
@@ -353,7 +356,7 @@ cur_frm.fields_dict["exit_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
 		filters: {
-			'role': "Exit Function Manager",
+			'role': "Functional Head",
 			'enabled': 1,
 		}
 	}

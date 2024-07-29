@@ -89,6 +89,10 @@ def before_validate(doc,method):
 		if hr_manager != doc.get('hr_manager'):
 			doc.previous_hr_manager = hr_manager
 		
+		l1_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"l1_manager")
+		if l1_manager != doc.get('l1_manager'):
+			doc.previous_l1_manager = l1_manager
+
 		l2_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"l2_manager")
 		if l2_manager != doc.get('l2_manager'):
 			doc.previous_l2_manager = l2_manager
@@ -131,20 +135,17 @@ def on_update(doc,method=None):
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 					
-		print("............tttt..............",doc.get('hr_manager'))
 		if doc.get('hr_manager'):
-			print("...............fffffffffffff................")
 			employee_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('hr_manager')})
-			print("........yyy..............",employee_user_permission_exists)
 			if not employee_user_permission_exists:
 				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'),ignore_permissions =True)
 
 			if doc.get('hr_manager') != doc.get('previous_hr_manager'):
 				employee_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_hr_manager')})
-				# if employee_user_permission_exists:
-				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_hr_manager'))
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_hr_manager'))
 
 		if doc.get('l1_manager'):
 			employee_user_permission_exists = frappe.db.exists(
@@ -163,11 +164,11 @@ def on_update(doc,method=None):
 					)).insert(ignore_permissions=ignore_permissions)
 				# add_user_permission("Employee", doc.name, doc.get('l1_manager'),ignore_permissions =True)
 
-			# if doc.get('l2_manager') != doc.get('previous_l2_manager'):
-			# 	employee_user_permission_exists = frappe.db.exists("User Permission", 
-			# 			{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
-				# if employee_user_permission_exists:
-				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
+			if doc.get('l1_manager') != doc.get('previous_l1_manager'):
+				employee_user_permission_exists = frappe.db.exists("User Permission", 
+						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l1_manager')})
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l1_manager'))
 	
 		if doc.get('l2_manager'):
 			employee_user_permission_exists = frappe.db.exists(
@@ -189,8 +190,8 @@ def on_update(doc,method=None):
 			if doc.get('l2_manager') != doc.get('previous_l2_manager'):
 				employee_user_permission_exists = frappe.db.exists("User Permission", 
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_l2_manager')})
-				# if employee_user_permission_exists:
-				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_l2_manager'))
 
 		if doc.get('exit_manager'):
 			employee_user_permission_exists = frappe.db.exists(
@@ -201,11 +202,12 @@ def on_update(doc,method=None):
 			if doc.get('exit_manager') != doc.get('previous_exit_manager'):
 				employee_user_permission_exists = frappe.db.exists("User Permission", 
 						{"allow": "Employee", "for_value": doc.name, "user": doc.get('previous_exit_manager')})
-				# if employee_user_permission_exists:
-				# 	remove_user_permission("Employee", doc.get('name'), doc.get('previous_exit_manager'))
+				if employee_user_permission_exists:
+					remove_user_permission("Employee", doc.get('name'), doc.get('previous_exit_manager'))
 
 	except Exception as e:
 		frappe.error_log(e)
+
 
 @frappe.whitelist()
 def get_employee_code(user):
@@ -251,7 +253,7 @@ def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict
 				FROM tabUser usr
 				INNER JOIN `tabHas Role` role
 				ON usr.name = role.parent
-				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = 1 AND usr.full_name like %(txt)s OR usr.name like %(txt)s
+				where role.role ='{role}' AND role.parenttype='{parenttype}' AND usr.enabled = "1" AND usr.full_name like %(txt)s
 				LIMIT %(start)s, %(page_len)s
 			""".format(**{
 				'key': searchfield,

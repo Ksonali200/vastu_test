@@ -43,9 +43,26 @@ class EmployeeResignation(Document):
 			self.recover_days = 0
 
        
-		emp_doc =frappe.get_doc("Employee", self.employee)  
+		emp_doc =frappe.get_doc("Employee", self.employee) 
 		emp_doc.db_set("status", "Resigned")
 		frappe.db.commit()
+
+		emp_docs =frappe.get_doc("Employee", self.employee)  
+		if self.workflow_state == "Withdrawn":
+			emp_docs.db_set("status", "Active")
+
+		if self.workflow_state == "Retain":
+			emp_docs.db_set("status", "Active")
+
+		if self.workflow_state == "Rejected":
+			emp_docs.db_set("status", "Active")	
+
+		if self.workflow_state == "Cancelled":
+			emp_docs.db_set("status", "Active")		
+		emp_docs.save()
+		
+
+
         
 
 
@@ -93,6 +110,8 @@ class EmployeeResignation(Document):
 				employee_doc.resignation_letter_date = self.get('resignation_date')
 				if employee_doc.resignation_letter_date:
 					employee_doc.db_set("status","Resigned")
+				if self.reason_of_leaving:
+					employee_doc.function = self.reason_of_leaving
 				employee_doc.save()
 				frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
@@ -158,6 +177,7 @@ def create_employee_separation(employee,boarding_begins_on):
 		employee_separation.employee_grade = employee_doc.get('grade')
 		employee_separation.company = employee_doc.get('company')
 		employee_separation.boarding_begins_on = boarding_begins_on
+		employee_separation.custom_relieving_date = boarding_begins_on
 		
 		if employee_separation_template:
 			employee_separation_doc = frappe.get_doc("Employee Separation Template",employee_separation_template)
