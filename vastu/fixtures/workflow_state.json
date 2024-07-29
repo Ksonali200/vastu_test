@@ -466,5 +466,14 @@
   "name": "Review by HR",
   "style": "",
   "workflow_state_name": "Review by HR"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-07-29 11:28:53.282536",
+  "name": "Sent back to state/functional head",
+  "style": "",
+  "workflow_state_name": "Sent back to state/functional head"
  }
 ]
