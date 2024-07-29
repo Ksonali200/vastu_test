@@ -11,6 +11,7 @@ import pytz
 from pytz import timezone
 import calendar
 from datetime import datetime
+import json
 from frappe.core.doctype.user.user import *
 
 
@@ -391,7 +392,6 @@ def employee_leave_policy_assignment():
 						assign_leave_policy.submit()
 						frappe.db.commit()
 			else:
-				print('*****************************', row.get('name'))
 				check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Privilege Leave for Confirmed Employees','docstatus':1}, 'name')
 
 				check_leave_policy = frappe.db.get_value('Leave Policy Assignment', {'employee':row.get('name'), 'leave_policy':vastu_settings.leave_policy_for_confirmed_employees,'docstatus':1}, 'name')
@@ -557,21 +557,30 @@ def employee_backdated_attendance():
 
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_guest=True)
 def custom_generate_keys_scheduler():
-	pass
-    # get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 10""", as_dict=1)
+    get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
     
-    # get_user_list = [item.name for item in get_users]
+    get_user_list = [item.name for item in get_users]
 
-    # print('ooooooooooooooooooooooooo')
+    try:
+        if get_users:
+            for i in get_user_list:
+            	get_api_secret = generate_keys(i)
+    except Exception as e:
+    	frappe.log_error("Error while create stock inward", e)
 
 
-    # try:
-    #     if get_users:
-    #         for i in get_user_list:
-    #         	get_api_secret = generate_keys(i)
-    #         	print('hhhhhhhhhhhhhh', get_api_secret)
-    # except Exception as e:
-    # 	print('eeeeeeeeeeeeeeeeee',e)
-    # 	frappe.log_error("Error while create stock inward", e)
+#vastu.vastu.scheduler.get_employee_updates
+
+@frappe.whitelist(allow_guest=True)
+def get_employee_updates():
+	get_emp = frappe.db.sql("""SELECT data from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 30 minute)""", as_dict=1)
+
+	field_list = ['confirmation_status', 'l1_manager_code', 'gender', 'notice_period', 'workcenter', 'designation_name', 'hr_manager_code', 'esi_applicableOnOT', 'pf_applicable', 'citizenship', 'nps_no', 'disability_type', 'mother_tongue', 'employee_category_type', 'is_disabled', 'offered_date', 'unitname', 'employee_type', 'branch_address', 'is_whatsapp_no', 'esi_number', 'pf_account_number', 'employee_code', 'contract_end_date', 'first_name', 'group_doj', 'religion', 'confirmation_date', 'pan_no', 'org_unit2', 'personal_email', 'probation_period', 'fathers_name', 'aadhar_number', 'employment_type', 'l2_manager_code', 'l1_manager_name', 'employment_status', 'date_of_relieving', 'branch_number', 'work_site_name', 'marital_status', 'last_name', 'birth_date', 'blood_group', 'l2_manager_name', 'disability_percentage', 'work_site4', 'work_site5', 'uan_number', 'title', 'middle_name', 'official_mail_id', 'org_unit3', 'org_unit4', 'functional_manager_code', 'hr_manager_name', 'employee_name', 'area_code', 'spoke_person', 'job_role']
+
+	if get_emp:
+		for row in get_emp:
+			print('gggggggggggggggggggg', row.keys(), type(row.keys), row['data'], type(row['data']))
+			data = json.loads(row['data'])
+			print('ddddddd', data)

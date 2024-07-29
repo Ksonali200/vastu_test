@@ -71,11 +71,14 @@ class CustomEmployee(Employee):
 
 		# Employee User Id can not matche to Reporters
 		if self.user_id == self.l2_manager:
-			frappe.throw("Employee cannot reports to himself")
+			pass
+			# frappe.throw("Employee cannot reports to himself")
 		if self.user_id == self.hr_manager:
-			frappe.throw("Employee cannot reports to himself")
+			pass
+			# frappe.throw("Employee cannot reports to himself")
 		if self.user_id == self.exit_manager:
-			frappe.throw("Employee cannot reports to himself")		
+			pass
+			# frappe.throw("Employee cannot reports to himself")		
 
 def before_save(doc, method):	
 	pass

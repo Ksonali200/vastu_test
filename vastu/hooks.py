@@ -121,13 +121,6 @@ override_doctype_class = {
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
 
 # Scheduled Tasks
 # ---------------
@@ -450,10 +443,10 @@ scheduler_events = {
         "30 0 * * *":[ "vastu.vastu.scheduler.employee_backdated_attendance"],
         "0 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees","vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
-        "*/15 * * * *":["vastu.vastu.scheduler.calculate_age_of_employee", "vastu.vastu.scheduler.employee_leave_policy_assignment", "vastu.vastu.scheduler.employee_backdated_attendance"],
+        "*/15 * * * *":["vastu.vastu.scheduler.custom_generate_keys_scheduler","vastu.vastu.scheduler.calculate_age_of_employee", "vastu.vastu.scheduler.employee_leave_policy_assignment", "vastu.vastu.scheduler.employee_backdated_attendance"],
         "*/10 * * * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.scheduler_for_normal_shift","vastu.vastu.scheduler.allocate_paternity_leave"],
         # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
-        "*/30 * * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder", "vastu.vastu.scheduler.custom_generate_keys_scheduler"],
+        "*/30 * * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
         "1 0 * * *": ["vastu.api.check_absent_employee"]
 	}
 }
