@@ -110,8 +110,8 @@ class EmployeeResignation(Document):
 				employee_doc.resignation_letter_date = self.get('resignation_date')
 				if employee_doc.resignation_letter_date:
 					employee_doc.db_set("status","Resigned")
-				if self.reason_of_leaving:
-					employee_doc.function = self.reason_of_leaving
+				# if self.reason_of_leaving:
+				# 	employee_doc.function = self.reason_of_leaving
 				employee_doc.save()
 				frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
