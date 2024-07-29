@@ -577,7 +577,8 @@ def custom_generate_keys_scheduler():
 def get_employee_updates():
 	get_emp = frappe.db.sql("""SELECT data from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 30 minute)""", as_dict=1)
 
-	#print('gggggggggggggggggg', get_emp)
+	field_list = ['confirmation_status', 'l1_manager_code', 'gender', 'notice_period', 'workcenter', 'designation_name', 'hr_manager_code', 'esi_applicableOnOT', 'pf_applicable', 'citizenship', 'nps_no', 'disability_type', 'mother_tongue', 'employee_category_type', 'is_disabled', 'offered_date', 'unitname', 'employee_type', 'branch_address', 'is_whatsapp_no', 'esi_number', 'pf_account_number', 'employee_code', 'contract_end_date', 'first_name', 'group_doj', 'religion', 'confirmation_date', 'pan_no', 'org_unit2', 'personal_email', 'probation_period', 'fathers_name', 'aadhar_number', 'employment_type', 'l2_manager_code', 'l1_manager_name', 'employment_status', 'date_of_relieving', 'branch_number', 'work_site_name', 'marital_status', 'last_name', 'birth_date', 'blood_group', 'l2_manager_name', 'disability_percentage', 'work_site4', 'work_site5', 'uan_number', 'title', 'middle_name', 'official_mail_id', 'org_unit3', 'org_unit4', 'functional_manager_code', 'hr_manager_name', 'employee_name', 'area_code', 'spoke_person', 'job_role']
+
 	if get_emp:
 		for row in get_emp:
 			print('gggggggggggggggggggg', row.keys(), type(row.keys), row['data'], type(row['data']))
