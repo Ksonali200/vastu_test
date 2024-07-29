@@ -31,7 +31,6 @@
   "standard": "Yes"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -94,7 +93,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -126,7 +124,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -158,7 +155,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -190,7 +186,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -203,13 +198,13 @@
   "font": null,
   "font_size": 14,
   "format_data": null,
-  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Letter of Confirmation</title>\n    <style>\n    \n        /* Add your CSS styles here */\n        body {\n            font-family: Arial;\n            font-size: 14px;\n            line-height: 1.7;\n            margin: 0;\n            padding: 0;\n        }\n\n        .container {\n            max-width:650px;\n            margin: 10px auto;\n/*            padding: 5px;*/\n/*            border: 1px solid #ccc;*/\n/*            border-radius: 5px;*/\n        }\n\n        h1 {\n            text-align: center;\n        }\n\n        p {\n            margin-bottom: 15px;\n        }\n\n        .signature {\n            margin-top: 40px;\n            font-style: italic;\n        }\n        /*.section-bg {*/\n        /*\tbackground-image: url(\"/files/VFIPL_background.png\") !important;*/\n        /*\tbackground-size: cover !important; */\n        /*\tbackground-repeat: repeat !important; */\n        /*\tbackground-position: center center !important;*/\n        /*\tbackground-color: white;*/\n        /*}*/\n        \n        .print-format {\n            padding: 0px;\n        }\n        \n        ..print-format {\n        \tpadding: 0 !important;\n        \tmargin-top: 0mm;\n        \tmargin-bottom: 0mm;\n        \tbackground-image: url(\"https://vhfc-uat.frappe.cloud/files/VFIPL_background.png\") !important;\n        \tbackground-repeat: repeat !important; \n        \tbackground-size: 700px 1000px\n        }\n    </style>\n</head>\n<body>\n        <div  style=\"margin-top: 0px !impotant; padding: 0px; \">\n\t\t\t<div style=\"display: inline-block; width: 100%;  margin-left: 90px; margin-top: 0px !impotant;\">\n\t\t\t    {% if doc.company == \"Vastu Housing Finance Corporation Limited\" %}\n\t\t\t\t<img alt=\"\" src=\"/files/VHFC_heder.png\" style=\"width: 626px;\"><br>\n\t\t\t\t{% else %}\n\t\t\t\t<img alt=\"\" src=\"/files/VFIPL_heder.png\" style=\"width: 626px;\" width=\"225\">\n                {% endif %}\n        </div>\n               \n    \t\t</div>\n    \t\n        <div class=\"\" style=\"padding-left: 20px;  padding-right: 20px;\">\n            <center>\n            \t<h3 style=\"text-align: center;\">\n            \t\tDiscontinuation/Termination from the Services\n            \t</h3>\n            </center>\n\n            <p align=\"left\">{{frappe.utils.getdate(frappe.utils.nowdate()).strftime(\"%d/%b/%Y\")}}</p>\n    \n            <p>\n            \t<b>\t<br>\n            \t\tEmployee Name : \n                    {% if doc.salutation %}\n                      {{ doc.salutation }}\n                    {%endif%} {{ doc.first_name }} <br>\n                    Employee Code : {{doc.employee}} <br>\n                    Designation : {{doc.designation}} <br>\n                    Branch : {{doc.branch}} <br>\n    \n            \t</b>\n            </p>\n    \n            <br> \n\n            <p>Dear {% if doc.salutation %}\n                      {{ doc.salutation }}\n                    {%endif%} {{ doc.first_name}}, </p>\n    \n            <p>Further to our email dated {{frappe.utils.getdate(doc.absconding_date).strftime(\"%d/%b/%Y\")}} regarding your unauthorized absence, we are hereby constrained to inform you that, as per the policy, your services with Vastu Group shall stand discontinued with immediate effect I.e., {{ frappe.utils.getdate(doc.last_working_day).strftime(\"%d/%b/%Y\")}}. </p><br>\n    \n    \n            <p>Consequently, you are requested to forthwith, without demur or delay, handover all Company assets provided to you (including Identity card, Access Card, drawer keys, official documents \u2013 paper/electronic, mails, SIM card, laptop, tablet, any other instruments). Please note that your official email ID & access rights to all other IT enabled systems of the Company are being disabled with immediate effect.</p>\n            <br>\n    \n            <p>It may please be noted further that your full and final settlement will be done as per the Company policy and the amount to be credited to your account/recovered from you, will be informed to you separately in due course. You are hereby advised not to deal with / enter into, any business transaction with any employees, business associates, third parties or any other stake holders of the Company. You are further advised not to henceforth represent yourself as an employee or representative of the Company..</p>\n            <br>\n\n            <p class=\"signature\">\n            \t<b>For {{doc.company}} </b>\n            </p>\n            {% set sign = frappe.get_doc(\"Company\", doc.company) %}  \n            <img src=\"{{ sign.custom_signature or \"\" }}\" style=\"width: 20% !important;\"/>\n            <p>\n        \t\n        \tMs. Shefali Pathak<br>Head \u2013 People, Diversity and Change\n            \n            </p>\n        </div>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <div style=\"width: 100%;\">\n            <div style=\"display: inline-block; width: 100%;\">\n    \t\t\t    {% if doc.company == \"Vastu Housing Finance Corporation Limited\" %}\n    \t\t\t\t<img alt=\"\" src=\"/files/VHFC_footer.png\" style=\"width: 100%;\"><br>\n    \t\t\t\t{% else %}\n    \t\t\t\t<img alt=\"\" src=\"/files/VFIPL_footer.png\" style=\"width: 100%;\">\n                    {% endif %}\n            </div>\n        </div>\n    \n</body>\n</html>",
+  "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Letter of Confirmation</title>\n    <style>\n    \n        /* Add your CSS styles here */\n        body {\n            font-family: Arial;\n            font-size: 14px;\n            line-height: 1.7;\n            margin: 0;\n            padding: 0;\n        }\n\n        .container {\n            max-width:650px;\n            margin: 10px auto;\n/*            padding: 5px;*/\n/*            border: 1px solid #ccc;*/\n/*            border-radius: 5px;*/\n        }\n\n        h1 {\n            text-align: center;\n        }\n\n        p {\n            margin-bottom: 15px;\n        }\n\n        .signature {\n            margin-top: 40px;\n            font-style: italic;\n        }\n        /*.section-bg {*/\n        /*\tbackground-image: url(\"/files/VFIPL_background.png\") !important;*/\n        /*\tbackground-size: cover !important; */\n        /*\tbackground-repeat: repeat !important; */\n        /*\tbackground-position: center center !important;*/\n        /*\tbackground-color: white;*/\n        /*}*/\n        \n        .print-format {\n            padding: 0px;\n        }\n        \n        ..print-format {\n        \tpadding: 0 !important;\n        \tmargin-top: 0mm;\n        \tmargin-bottom: 0mm;\n        \tbackground-image: url(\"https://vhfc-uat.frappe.cloud/files/VFIPL_background.png\") !important;\n        \tbackground-repeat: repeat !important; \n        \tbackground-size: 700px 1000px\n        }\n        .center {\n          display: block;\n          margin-left: auto;\n          margin-right: auto;\n          /*width: 100%;*/\n        }\n    </style>\n</head>\n<body>\n        <div  style=\"margin-top: 0px !impotant; padding: 0px; \">\n\t\t\t<div style=\"display: inline-block; width: 100%;  margin-top: 0px !impotant;\">\n\t\t\t    {% if doc.company == \"Vastu Housing Finance Corporation Limited\" %}\n\t\t\t\t<img class=\"center alt=\"\" src=\"/files/VHFC_heder.png\" style=\"\"><br>\n\t\t\t\t{% else %}\n\t\t\t\t<img class=\"center alt=\"\" src=\"/files/VFIPL_heder.png\" style=\"\">\n                {% endif %}\n        </div>\n               \n    \t\t</div>\n    \t\n        <div class=\"\" style=\"padding-left: 20px;  padding-right: 20px;\">\n            <center>\n            \t<h3 style=\"text-align: center;\">\n            \t\tDiscontinuation/Termination from the Services\n            \t</h3>\n            </center>\n\n            <p align=\"left\">{{frappe.utils.getdate(frappe.utils.nowdate()).strftime(\"%d/%b/%Y\")}}</p>\n    \n            <p>\n            \t<b>\t<br>\n            \t\tEmployee Name : \n                    {% if doc.salutation %}\n                      {{ doc.salutation }}\n                    {%endif%} {{ doc.first_name }} <br>\n                    Employee Code : {{doc.employee}} <br>\n                    Designation : {{doc.designation}} <br>\n                    Branch : {{doc.branch}} <br>\n    \n            \t</b>\n            </p>\n    \n            <br> \n\n            <p>Dear {% if doc.salutation %}\n                      {{ doc.salutation }}\n                    {%endif%} {{ doc.first_name}}, </p>\n    \n            <p>Further to our email dated {{frappe.utils.getdate(doc.absconding_date).strftime(\"%d/%b/%Y\")}} regarding your unauthorized absence, we are hereby constrained to inform you that, as per the policy, your services with Vastu Group shall stand discontinued with immediate effect I.e., {{ frappe.utils.getdate(doc.last_working_day).strftime(\"%d/%b/%Y\")}}. </p><br>\n    \n    \n            <p>Consequently, you are requested to forthwith, without demur or delay, handover all Company assets provided to you (including Identity card, Access Card, drawer keys, official documents \u2013 paper/electronic, mails, SIM card, laptop, tablet, any other instruments). Please note that your official email ID & access rights to all other IT enabled systems of the Company are being disabled with immediate effect.</p>\n            <br>\n    \n            <p>It may please be noted further that your full and final settlement will be done as per the Company policy and the amount to be credited to your account/recovered from you, will be informed to you separately in due course. You are hereby advised not to deal with / enter into, any business transaction with any employees, business associates, third parties or any other stake holders of the Company. You are further advised not to henceforth represent yourself as an employee or representative of the Company..</p>\n            <br>\n\n            <p class=\"signature\">\n            \t<b>For {{doc.company}} </b>\n            </p>\n            {% set sign = frappe.get_doc(\"Company\", doc.company) %}  \n            <img src=\"{{ sign.custom_signature or \"\" }}\" style=\"width: 20% !important;\"/>\n            <p>\n        \t\n        \tMs. Shefali Pathak<br>Head \u2013 People, Diversity and Change\n            \n            </p>\n        </div>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <br>\n        <div style=\"width: 100%;\">\n            <div style=\"display: inline-block; width: 100%;\">\n    \t\t\t    {% if doc.company == \"Vastu Housing Finance Corporation Limited\" %}\n    \t\t\t\t<img alt=\"\" src=\"/files/VHFC_footer.png\" style=\"width: 100%;\"><br>\n    \t\t\t\t{% else %}\n    \t\t\t\t<img alt=\"\" src=\"/files/VFIPL_footer.png\" style=\"width: 100%;\">\n                    {% endif %}\n            </div>\n        </div>\n    \n</body>\n</html>",
   "line_breaks": 0,
   "margin_bottom": 15.0,
   "margin_left": 15.0,
   "margin_right": 15.0,
   "margin_top": 15.0,
-  "modified": "2024-07-24 15:43:55.203861",
+  "modified": "2024-07-27 11:43:09.987932",
   "module": "Vastu",
   "name": "Absconding Termination Letter Format",
   "page_number": "Hide",
@@ -222,7 +217,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -254,7 +248,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -286,7 +279,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -318,7 +310,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -350,7 +341,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
@@ -382,7 +372,6 @@
   "standard": "No"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "absolute_value": 0,
   "align_labels_right": 0,
   "css": null,
