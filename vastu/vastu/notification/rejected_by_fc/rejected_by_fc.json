@@ -1,0 +1,32 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.workflow_state == 'Rejected by state/functional head'",
+ "creation": "2024-07-29 14:48:46.640559",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Job Applicant",
+ "enabled": 1,
+ "event": "Save",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<left><p>Dear {{doc.custom_zonal_branch_manager_name}},</p></left>\n<p>We regret to inform you that the Job Applicant request {{doc.applicant_name}} - Job Requisition No {{doc.job_requisition}} is rejected due to below reasons:</p><br>\n\nComments by State/Functional Head:<br>\n{{doc.custom_comments_by_functional_head}}\n<br>\n<p>Thank you in advance for your cooperation.</p>\n<br>\n\n<p>Regards,</p><br>\n<p>Team HR</p>",
+ "message_type": "Markdown",
+ "modified": "2024-07-29 14:48:46.640559",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Rejected by FC",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "custom_zonal_branch_manager_id",
+   "receiver_by_role": "HR Manager"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Vastu Notification",
+ "sender_email": "hr@vastuhfc.com",
+ "subject": "Rejected: New Job Applicant - {{doc.applicant_name}} - {{doc.job_requisition}}"
+}
