@@ -28,7 +28,7 @@ cur_frm.fields_dict["employee"].get_query = function (doc)
 	{
 		return {
 			filters: {
-				status: ["not in", ["Left","Inactive","Suspended"]],
+				status: ["not in", ["Left","Inactive","Suspended"]],'company_email':["!=", frappe.session.user]
 			},
 		};
 	};
