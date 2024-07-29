@@ -1,0 +1,31 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition": "doc.workflow_state == 'Approved by state/functional head'",
+ "creation": "2024-07-29 14:41:53.842294",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Job Applicant",
+ "enabled": 1,
+ "event": "Save",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<left><p>Dear custom_zonal_branch_manager_name,</p></left>\n<br>\n\n<p>This is to inform you that the Job Applicant request - Job Requisition No has been approved by {{doc.custom_cfo_full_name}}.</p><br>\n\n<p>Regards,</p>\n<p>Team HR</p>",
+ "message_type": "Markdown",
+ "modified": "2024-07-29 14:41:53.842294",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Approved by CFO",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_document_field": "custom_zonal_branch_manager_id"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Vastu Notification",
+ "sender_email": "hr@vastuhfc.com",
+ "subject": "Approved: New Job Applicant - {{doc.applicant_name}} - {{doc.job_requisition}}"
+}
