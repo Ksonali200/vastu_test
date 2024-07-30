@@ -2529,11 +2529,18 @@
   "enabled": 1,
   "event": "Save",
   "is_standard": 0,
+<<<<<<< HEAD
   "message": "<p> Dear {{doc.employee_name}}({{doc.employee}}),</p>\n\n<p>This is to inform you that your resignation has been recommended for approval by your \n  L2 Manager and the same has now gone to your HR for approval.</p>\n\n<p>You may login to Frappe and check the progress on your resignation request.</p>\n\n<p>In case of any clarification contact your L2 Manager or raise a service request on Pulse.</p>\n\n<p>Regards,</p>\n<p>Team HR</p>",
   "message_type": null,
   "method": null,
   "modified": "2024-07-29 16:13:15.520442",
   "module": "Vastu",
+=======
+  "message": "<p> Dear {{doc.employee_name}}({{doc.employee}}),</p>\n\n<p>This is to inform you that your resignation has been recommended for approval by your \n  L2 Manager and the same has now gone to your HR for approval.</p>\n\n<p>You may login to Frappe and check the progress on your resignation request.</p>\n\n<p>In case of any clarification contact your L2 Manager or raise a service request on Pulse.</p>\n\n<p>Kindly fill up the Exit Interview Form for your exit clearance - <a href=\"https://vhfc-uat.frappe.cloud/app/exit-interview\">exit Interview Form Link</a></p>\n\n<p>Regards,</p>\n<p>Team HR</p>",
+  "method": null,
+  "modified": "2024-07-30 18:49:58.508743",
+  "module": null,
+>>>>>>> 1ded1aa (Disable Scheduelar)
   "name": "Resignation Approved by L2 Manager - {{doc.employee_name}} - {{doc.employee}}",
   "print_format": null,
   "property_value": null,
