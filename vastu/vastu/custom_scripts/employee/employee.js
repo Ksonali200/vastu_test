@@ -215,6 +215,7 @@ frappe.ui.form.on("Employee",{
 					frm.doc.bank_name = r.message.bank_name;
 					frm.doc.bank_ac_no = r.message.bank_account_number;
 					frm.doc.ifsc_code = r.message.bank_ifsc_code;
+					frm.doc.uan_number = r.message.previous_company_uan;
 					
 					frm.doc.marital_status = r.message.marital_status;
 					frm.doc.marriage_date = r.message.date_of_marriage;
@@ -285,6 +286,7 @@ frappe.ui.form.on("Employee",{
 					frm.refresh_field('bank_name')
 					frm.refresh_field('bank_ac_no')
 					frm.refresh_field('ifsc_code')
+					frm.refresh_field('uan_number')
 					frm.refresh_field('marital_status')
 					frm.refresh_field('marriage_date')
 					frm.refresh_field('custom_family_details')

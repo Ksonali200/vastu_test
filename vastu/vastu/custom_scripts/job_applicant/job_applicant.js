@@ -85,21 +85,21 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 
-		frappe.call({
-			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
-			callback: function(r) {
-				if(r.message){
-					frm.fields_dict["custom_functional_head"].get_query = function(frm){
-						return {
-							filters: {
-								'name': ["in", r.message],
-							}
-						};
-					};
-				}
-			}
-		});
-		set_cxo(frm)
+		// frappe.call({
+		// 	method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
+		// 	callback: function(r) {
+		// 		if(r.message){
+		// 			frm.fields_dict["custom_functional_head"].get_query = function(frm){
+		// 				return {
+		// 					filters: {
+		// 						'name': ["in", r.message],
+		// 					}
+		// 				};
+		// 			};
+		// 		}
+		// 	}
+		// });
+		// set_cxo(frm)
 	},
 	before_save:function(frm){
 		if(!frm.doc.__islocal){
@@ -135,22 +135,22 @@ frappe.ui.form.on("Job Applicant", {
 });
 
 
-function set_cxo(frm){
-	frappe.call({
-		method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_cxo",
-		callback: function(r) {
-			if(r.message){
-				frm.fields_dict["custom_cxo"].get_query = function(frm){
-					return {
-						filters: {
-							'name': ["in", r.message],
-						}
-					};
-				};
-			}
-		}
-	});
-}
+// function set_cxo(frm){
+// 	frappe.call({
+// 		method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_cxo",
+// 		callback: function(r) {
+// 			if(r.message){
+// 				frm.fields_dict["custom_cxo"].get_query = function(frm){
+// 					return {
+// 						filters: {
+// 							'name': ["in", r.message],
+// 						}
+// 					};
+// 				};
+// 			}
+// 		}
+// 	});
+// }
 
 
 
@@ -278,6 +278,26 @@ cur_frm.fields_dict["custom_employee_code_of_ex_employee_"].get_query = function
 		},
 	};
 };
+
+cur_frm.fields_dict["custom_functional_head"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+		filters: {
+			'role': "Functional Head",
+			'enabled': 1,
+		}
+	}
+}
+
+cur_frm.fields_dict["custom_cxo"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+		filters: {
+			'role': "CXO",
+			'enabled': 1,
+		}
+	}
+}
 
 cur_frm.fields_dict["custom_interview_done_by"].get_query = function(doc){
 	return {
