@@ -76,19 +76,19 @@ def afs_validate_phone_mnumber(phone_number,throw=False):
 	return bool(match)
 
 
-@frappe.whitelist()
-def set_functional_head():
-	get_functional_heads = frappe.db.sql("""SELECT parent from `tabHas Role` where role = 'Functional Head' and parenttype = 'User' and parent != 'Administrator' """, as_dict =1)
-	get_fh_list = [item.parent for item in get_functional_heads]
-	return get_fh_list
+# @frappe.whitelist()
+# def set_functional_head():
+# 	get_functional_heads = frappe.db.sql("""SELECT parent from `tabHas Role` where role = 'Functional Head' and parenttype = 'User' and parent != 'Administrator' """, as_dict =1)
+# 	get_fh_list = [item.parent for item in get_functional_heads]
+# 	return get_fh_list
 
 
 
-@frappe.whitelist()
-def set_cxo():
-	get_cxo = frappe.db.sql("""SELECT parent from `tabHas Role` where role = 'CXO' and parenttype = 'User' and parent != 'Administrator' """, as_dict =1)
-	get_cxo_list = [item.parent for item in get_cxo]
-	return get_cxo_list
+# @frappe.whitelist()
+# def set_cxo():
+# 	get_cxo = frappe.db.sql("""SELECT parent from `tabHas Role` where role = 'CXO' and parenttype = 'User' and parent != 'Administrator' """, as_dict =1)
+# 	get_cxo_list = [item.parent for item in get_cxo]
+# 	return get_cxo_list
 
 
 
