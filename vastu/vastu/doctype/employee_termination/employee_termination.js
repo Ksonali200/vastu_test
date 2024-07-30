@@ -12,19 +12,7 @@ frappe.ui.form.on('Employee Termination', {
 				})
 			});
 		}
-
-	},
-
-	// filter employee dropdown as per employee resignation Submited record
-    // setup: function(frm) {
-        
-    //     frm.set_query("employee", function() {
-    //         return {
-    //             query: "vastu.vastu.doctype.employee_termination.employee_termination.filter_employee",
-    //         };
-    //     });
-
-    // },  
+	}
 });
 
 
@@ -34,3 +22,11 @@ frappe.ui.form.on('Employee Termination', {
 cur_frm.add_fetch("employee", "company_email", "company_email");
 cur_frm.add_fetch("employee", "personal_email", "personal_email");
 cur_frm.add_fetch("termination_terms", "terms", "terms");
+
+cur_frm.fields_dict["employee"].get_query = function (doc){
+	return {
+		filters: {
+			status: ["not in", ["Left","Inactive","Suspended"]],'company_email':["!=", frappe.session.user]
+		},
+	};
+};
