@@ -25,11 +25,10 @@
   "column_break_t7gm7",
   "termination_date",
   "section_break_mcpnh",
-  "termination_reason",
-  "column_break_sj7cq",
   "document",
-  "approved_by",
   "company",
+  "column_break_sj7cq",
+  "approved_by",
   "section_break_xwdjw",
   "termination_terms",
   "terms",
@@ -59,14 +58,6 @@
    "fieldtype": "Link",
    "label": "Approved by",
    "options": "Employee"
-  },
-  {
-   "fieldname": "termination_reason",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Termination Reason",
-   "options": "Termination Reason",
-   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -282,7 +273,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-07-27 15:12:17.836575",
+ "modified": "2024-07-30 21:40:58.494868",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
