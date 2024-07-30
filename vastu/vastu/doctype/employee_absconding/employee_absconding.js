@@ -11,24 +11,14 @@ frappe.ui.form.on('Employee Absconding', {
 					frm: cur_frm
 				})
 			});
-		}
-
-		
+		}	
 	},
-
-	// absconding_date :function(frm){
-	// 	if(frm.doc.absconding_date){
-	// 		frm.set_value('reminder_for_pip_2', frappe.datetime.add_days(frm.doc.absconding_date, 1));
-	// 	}
-
-	// },
 });
 
-cur_frm.fields_dict["employee"].get_query = function (doc) 
-	{
-		return {
-			filters: {
-				status: ["not in", ["Left","Inactive","Suspended"]],'company_email':["!=", frappe.session.user]
-			},
-		};
+cur_frm.fields_dict["employee"].get_query = function (doc) {
+	return {
+		filters: {
+			status: ["not in", ["Left","Inactive","Suspended"]],'company_email':["!=", frappe.session.user]
+		},
 	};
+};
