@@ -14,9 +14,8 @@ def execute(filters=None):
 def get_data(filters):
 	try:
 		conditions = get_conditions(filters)
-		query = """	SELECT employee_name,designation,department,branch,branch_name,state,area,company_email
+		query = """	SELECT name,employee_name,cell_number,designation,department,branch_name,state,company_email as mail_id
 			FROM tabEmployee %s """%conditions
-		print("------query-----------------",query)
 		return frappe.db.sql(query,debug =1)
 
 	except Exception as e:
@@ -29,11 +28,24 @@ def get_conditions(filters):
 def get_columns(filters):
 
 	columns = [
+        {
+            "label": _("Employee ID"),
+            "fieldname": "name",
+            "fieldtype": "Link",
+            "options":"Employee",
+            "width": 150
+        },
 		{
 			"label": _("Employee Name"),
             "fieldname": "employee_name",
             "fieldtype": "data",
 			"width": 150
+        },
+        {
+            "label": _("Contact Number"),
+            "fieldname": "cell_number",
+            "fieldtype": "data",
+            "width": 150
         },
         {
             "label": _("Designation"),
@@ -44,16 +56,9 @@ def get_columns(filters):
         },
         {
             "label": _("Department"),
-            "fieldname": "designation",
+            "fieldname": "department",
             "fieldtype": "Link",
             "options": "Department",
-			"width": 150
-        },
-        {
-            "label": _("Branch"),
-            "fieldname": "branch",
-            "fieldtype": "Link",
-            "options": "Branch",
 			"width": 150
         },
         {
@@ -70,19 +75,10 @@ def get_columns(filters):
 			"width": 150
         },
         {
-            "label": _("Area"),
-            "fieldname": "area",
-            "fieldtype": "Link",
-            "options": "Area",
-			"width": 150
-        },
-        {
-			"label": _("Company Email"),
-            "fieldname": "Company_name",
+            "label": _("Company Email"),
+            "fieldname": "mail_id",
             "fieldtype": "data",
-			"width": 150
+            "width": 150
         },
-		
-		
 	]
 	return columns
