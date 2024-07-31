@@ -87,11 +87,11 @@ class EmployeeResignation(Document):
 		self.expected_relieving_date = add_days(self.resignation_date,self.notice_days)
 
 	def get_applied_role(self):
-		if "HR Manager" in frappe.get_roles(frappe.session.user):
+		if "HR Manager" in frappe.get_roles(frappe.session.user) and self.hr_manager==frappe.session.user: 
 			return "HR"
-		elif "L2 Manager" in frappe.get_roles(frappe.session.user):
+		elif "L2 Manager" in frappe.get_roles(frappe.session.user) and self.l2_manager==frappe.session.user:
 			return "L2"
-		elif "L1 Manager" in frappe.get_roles(frappe.session.user):
+		elif "L1 Manager" in frappe.get_roles(frappe.session.user) and self.l1_manager==frappe.session.user:
 			return "L1"
 		else: 
 			return "employee"
@@ -110,8 +110,8 @@ class EmployeeResignation(Document):
 				employee_doc.resignation_letter_date = self.get('resignation_date')
 				if employee_doc.resignation_letter_date:
 					employee_doc.db_set("status","Resigned")
-				# if self.reason_of_leaving:
-				# 	employee_doc.function = self.reason_of_leaving
+				if self.reason_of_leaving:
+					employee_doc.reason_for_leaving = self.reason_of_leaving
 				employee_doc.save()
 				frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
