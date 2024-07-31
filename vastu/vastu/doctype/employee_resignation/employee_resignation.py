@@ -3,10 +3,11 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import add_days,nowdate
+from frappe.utils import add_days,nowdate, today
 from frappe.model.mapper import get_mapped_doc
 from dateutil import relativedelta
 from datetime import datetime,  date, timedelta
+
 
 
 
@@ -115,7 +116,7 @@ class EmployeeResignation(Document):
 				employee_doc.save()
 				frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
-				# create_employee_separation(self.employee,boarding_begins_on)
+				create_employee_separation(self.employee,boarding_begins_on)
 		except Exception as e:
 			raise e
     
@@ -161,23 +162,31 @@ def expected_relieving_date(resignation_date,employee):
 		return expected_relieving_date
 
 @frappe.whitelist(allow_guest=True)
-def create_employee_separation(employee,boarding_begins_on):
+def create_employee_separation(employee , boarding_begins_on=None):
+	emp_resignation =frappe.get_doc("Employee Resignation", employee)
+	print("1")
+	print("employee",employee)
+	print("....iiii",type(employee))
 	if employee:
-		employee_doc = frappe.get_doc("Employee",employee)
+		employee_doc = frappe.get_doc("Employee",emp_resignation.employee)
+		print("2")
 		employee_separation_template = frappe.db.get_value("Employee Separation Template",{
 			"company":employee_doc.get('company'),"designation":employee_doc.get('designation'),
 			"department":employee_doc.get('department')},"name")
 
 
 		employee_separation = frappe.new_doc("Employee Separation")
+		print("...........l")
 		employee_separation.employee = employee_doc
+		print("....employee_name....",employee_separation.employee_name)
 		employee_separation.employee_name = employee_doc.get('employee_name')
 		employee_separation.department = employee_doc.get('department')
 		employee_separation.designation = employee_doc.get('designation')
 		employee_separation.employee_grade = employee_doc.get('grade')
 		employee_separation.company = employee_doc.get('company')
-		employee_separation.boarding_begins_on = boarding_begins_on
-		employee_separation.custom_relieving_date = boarding_begins_on
+		employee_separation.boarding_begins_on = today()
+		print("3")
+		employee_separation.custom_relieving_date = today()
 		
 		if employee_separation_template:
 			employee_separation_doc = frappe.get_doc("Employee Separation Template",employee_separation_template)
@@ -199,6 +208,7 @@ def create_employee_separation(employee,boarding_begins_on):
 
 		employee_separation.save()
 		frappe.db.commit()
+		return employee_separation.name
 
 
 @frappe.whitelist()
@@ -216,28 +226,32 @@ def record_employee_absconding(source_name, target_doc=None):
 
 
 
-@frappe.whitelist()
-def create_employee_separation(source_name, target_doc=None):
-	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
-		def set_missing_values(source, target):
-			employee_doc = frappe.get_doc("Employee",source.employee)
-			if employee_doc:
-				target.resignation_letter_date = employee_doc.get('resignation_letter_date')
-				target.designation = employee_doc.get('designation')
-				target.company_email = employee_doc.get('company_email')
+# @frappe.whitelist()
+# def create_employee_separation(source_name, target_doc=None):
+# 	print("444444444444444444444444")
+# 	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
+# 		def set_missing_values(source, target):
+# 			print("55555555555555555555555555555555555")
+# 			employee_doc = frappe.get_doc("Employee",source.employee)
+# 			print("6666666666666666666666666666666666")
+# 			if employee_doc:
+# 				target.resignation_letter_date = employee_doc.get('resignation_letter_date')
+# 				print("....rasignation Date")
+# 				target.designation = employee_doc.get('designation')
+# 				target.company_email = employee_doc.get('company_email')
 
 				
-		doclist = get_mapped_doc("Employee Resignation",
-			source_name,{
-				"Employee Resignation": {
-					"doctype": "Employee Separation",
-					"field_map": {
-						"employee": "employee",
-					},
-				}
-			},
-			target_doc,
-			set_missing_values,
-			ignore_permissions=True)
-		return doclist
+# 		doclist = get_mapped_doc("Employee Resignation",
+# 			source_name,{
+# 				"Employee Resignation": {
+# 					"doctype": "Employee Separation",
+# 					"field_map": {
+# 						"employee": "employee",
+# 					},
+# 				}
+# 			},
+# 			target_doc,
+# 			set_missing_values,
+# 			ignore_permissions=True)
+# 		return doclist
 		
