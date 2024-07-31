@@ -325,8 +325,8 @@ def get_hr_manager(zone):
 		user_names = i.manager_name
 		return user_name , user_code , user_names
 
-
         
+
 @frappe.whitelist()
 def set_user_permissions(holiday_list, user_id):
 	if not frappe.db.exists('User Permission', {'user':user_id,'allow':'Holiday List', 'for_value':holiday_list}):
@@ -344,17 +344,3 @@ def set_user_permissions(holiday_list, user_id):
 			new_doc.save(ignore_permissions=True)
 	else:
 		pass
-
-
-
-
-
-
-
-
-
-
-
-
-
-	
