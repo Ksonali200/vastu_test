@@ -11,15 +11,13 @@ def execute(filters=None):
 	data = get_data(filters)
 	return columns, data
 
-def get_data(filters):
-	try:
-		conditions = get_conditions(filters)
-		query = """	SELECT name,employee_name,cell_number,designation,department,branch_name,state,company_email as mail_id
-			FROM tabEmployee %s """%conditions
-		return frappe.db.sql(query,debug =1)
 
-	except Exception as e:
-		raise frappe.log_error(e)
+def get_data(filters):
+    conditions = get_conditions(filters)
+    get_data = frappe.db.sql("""SELECT employee_name, cell_number, designation, department, branch_name, state, company_email as mail_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict=1)
+    print(get_data)
+    return get_data
+	
 
 def get_conditions(filters):
 	conditions ='where 1=1'
@@ -28,13 +26,6 @@ def get_conditions(filters):
 def get_columns(filters):
 
 	columns = [
-        {
-            "label": _("Employee ID"),
-            "fieldname": "name",
-            "fieldtype": "Link",
-            "options":"Employee",
-            "width": 150
-        },
 		{
 			"label": _("Employee Name"),
             "fieldname": "employee_name",
