@@ -325,7 +325,16 @@ def get_hr_manager(zone):
 		user_names = i.manager_name
 		return user_name , user_code , user_names
 
-        
+
+
+
+
+
+
+
+
+
+
 
 
 
