@@ -2,6 +2,7 @@ import frappe
 from hrms.hr.doctype.employee_transfer.employee_transfer import EmployeeTransfer
 from hrms.hr.utils import update_employee_work_history
 from frappe.utils import cint, flt, today, now
+from frappe.desk.reportview import get_match_cond
 
 class CustomEmployeeTransfer(EmployeeTransfer):
 
@@ -156,3 +157,35 @@ def filter_for_employee_transfer(doctype, txt, searchfield, start, page_len, fil
             """
 
     return frappe.db.sql(sql_query)
+
+
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+
+    if filters.get('role')=='l1_manager':
+        data = 'L1 Manager'
+    else:
+        data = 'L2 Manager'                            
+    users = frappe.db.sql("""
+                SELECT DISTINCT usr.name ,usr.full_name 
+                FROM tabUser usr
+                INNER JOIN `tabHas Role` role
+                ON usr.name = role.parent
+                where role.role = '{data}' AND role.parenttype='{parenttype}' AND usr.enabled = "1" AND usr.full_name like %(txt)s
+                LIMIT %(start)s, %(page_len)s
+            """.format(**{
+                'key': searchfield,
+                'mcond': get_match_cond(doctype),
+                'role': filters.get('role'),
+                'data':data,
+                'parenttype': "User",	
+            }), {
+                        'txt': "%{}%".format(txt),
+                        '_txt': txt.replace("%", ""),
+                        'start': start,
+                        'page_len': page_len
+                            })
+
+
+    return users

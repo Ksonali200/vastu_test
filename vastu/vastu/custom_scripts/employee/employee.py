@@ -325,6 +325,7 @@ def get_hr_manager(zone):
 		user_names = i.manager_name
 		return user_name , user_code , user_names
 
+<<<<<<< HEAD
         
 @frappe.whitelist()
 def set_user_permissions(holiday_list, user_id):
@@ -343,3 +344,19 @@ def set_user_permissions(holiday_list, user_id):
 			new_doc.save(ignore_permissions=True)
 	else:
 		pass
+=======
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
+>>>>>>> 488991ec7496c68561f206fe67898d2c3cfe6d26

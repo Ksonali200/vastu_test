@@ -47,7 +47,6 @@
   "column_break_2v0bj",
   "bank_account_number",
   "bank_ifsc_code",
-  "uan_number",
   "section_break_vfwuw",
   "graduated",
   "column_break_fja74",
@@ -753,16 +752,11 @@
   {
    "fieldname": "section_break_inpml",
    "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "uan_number",
-   "fieldtype": "Data",
-   "label": "UAN Number"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-12 14:23:08.971964",
+ "modified": "2024-07-30 12:55:59.808401",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
