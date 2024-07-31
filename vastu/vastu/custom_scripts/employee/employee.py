@@ -326,7 +326,20 @@ def get_hr_manager(zone):
 		return user_name , user_code , user_names
 
         
-
-
-
-		
+@frappe.whitelist()
+def set_user_permissions(holiday_list, user_id):
+	if not frappe.db.exists('User Permission', {'user':user_id,'allow':'Holiday List', 'for_value':holiday_list}):
+		if frappe.db.exists('User Permission', {'user':user_id,'allow':'Holiday List'}):
+			get_doc = frappe.get_doc('User Permission', {'user':user_id, 'allow':'Holiday List'})
+			frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
+			frappe.db.commit()
+		else:
+			new_doc = frappe.new_doc('User Permission')
+			new_doc.user = user_id
+			new_doc.allow = 'Holiday List'
+			new_doc.for_value = holiday_list
+			new_doc.apply_to_all_doctypes = 1
+			frappe.db.commit()
+			new_doc.save(ignore_permissions=True)
+	else:
+		pass
