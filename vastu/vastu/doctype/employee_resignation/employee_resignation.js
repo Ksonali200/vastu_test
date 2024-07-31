@@ -19,14 +19,22 @@ frappe.ui.form.on('Employee Resignation', {
 
 			}
 		}
-
 		
 		if (frm.doc.docstatus == 1){
 			if (frappe.user.has_role('HR Manager')){
 				frm.add_custom_button(__('Create Employee Separation'), () => {
-					frappe.model.open_mapped_doc({
+					frappe.call({
+						// frm: cur_frm,
 						method: "vastu.vastu.doctype.employee_resignation.employee_resignation.create_employee_separation",
-						frm: cur_frm
+						args: {
+							  employee : frm.doc.name,
+						},
+						callback: function (r) {
+							console.log(r)
+							frappe.set_route("Form", "Employee Separation", r.message)
+							
+						}
+						
 					})
 				});
 			}	
@@ -37,53 +45,53 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_value('resignation_date', frappe.datetime.nowdate());
 		}
 
-		if(frappe.session.user == frm.doc.user_id){
-			frm.set_df_property('resignation_type', 'read_only', 1);
-			frm.set_df_property('reason_of_separation', 'read_only', 1);
-			frm.set_df_property('approved_relieving_date', 'read_only', 1);
-			frm.set_df_property('documents', 'read_only', 1);
-			frm.set_df_property("future_hire","reqd",0)
-			frm.set_df_property("future_hire","hidden",1)
-			frm.set_df_property("hold_salary","hidden",1)
-			frm.set_df_property("recover_days","hidden",1)
-			frm.set_df_property("waive_off","hidden",1)
-			frm.set_df_property('resignation_date', 'read_only', 1);
-			frm.set_df_property('expected_relieving_date', 'read_only', 1);
-			frm.set_df_property('reason_of_leaving', 'read_only', 0);
-			frm.set_df_property('reason_of_leaving', 'reqd', 1);
-			frm.set_df_property('resignee_comment', 'reqd', 1);
-			frm.set_df_property('upload_undertaking', 'reqd', 1);
-			frm.set_df_property('declaration', 'reqd', 1);
-			frm.set_df_property('resignation_type', 'reqd', 0);
-			frm.set_df_property('reason_of_separation', 'reqd', 0);	
-			frm.set_df_property('future_hire', 'reqd', 0);
-			frm.set_df_property('approved_relieving_date', 'reqd', 0);
-			frm.set_df_property('declaration', 'read_only', 0);
-			frm.set_df_property('declaration', 'reqd', 1);
-			frm.set_df_property('resignee_comment', 'read_only', 0);
-			frm.set_df_property('upload_undertaking', 'read_only', 0);	
-		}
-		else{
-			frm.set_df_property("future_hire","hidden",0)
-			frm.set_df_property("hold_salary","hidden",0)
-			frm.set_df_property("recover_days","hidden",0)
-			frm.set_df_property("recover_days","read_only",1)
-			frm.set_df_property("waive_off","hidden",0)
-			frm.set_df_property("future_hire","reqd",1)
-			frm.set_df_property('documents', 'read_only', 0);
-			frm.set_df_property('reason_of_separation', 'read_only', 0);
-			frm.set_df_property('reason_of_separation', 'reqd', 1);
-			frm.set_df_property('approved_relieving_date', 'read_only', 0);
-			frm.set_df_property('approved_relieving_date', 'reqd', 1);
-			frm.set_df_property('reason_of_leaving', 'read_only', 1);
-			frm.set_df_property('reason_of_leaving', 'reqd', 0);
-			frm.set_df_property('resignation_type', 'read_only', 0);
-			frm.set_df_property('resignation_type', 'reqd', 1);
-			frm.set_df_property('resignee_comment', 'read_only', 1);
-			frm.set_df_property('upload_undertaking', 'read_only', 1);
-			frm.set_df_property('declaration', 'read_only', 1);
-			frm.set_df_property('declaration', 'reqd', 0);
-		}
+		// if(frappe.session.user == frm.doc.user_id){
+		// 	frm.set_df_property('resignation_type', 'read_only', 1);
+		// 	frm.set_df_property('reason_of_separation', 'read_only', 1);
+		// 	frm.set_df_property('approved_relieving_date', 'read_only', 1);
+		// 	frm.set_df_property('documents', 'read_only', 1);
+		// 	frm.set_df_property("future_hire","reqd",0)
+		// 	frm.set_df_property("future_hire","hidden",1)
+		// 	frm.set_df_property("hold_salary","hidden",1)
+		// 	frm.set_df_property("recover_days","hidden",1)
+		// 	frm.set_df_property("waive_off","hidden",1)
+		// 	frm.set_df_property('resignation_date', 'read_only', 1);
+		// 	frm.set_df_property('expected_relieving_date', 'read_only', 1);
+		// 	frm.set_df_property('reason_of_leaving', 'read_only', 0);
+		// 	frm.set_df_property('reason_of_leaving', 'reqd', 1);
+		// 	frm.set_df_property('resignee_comment', 'reqd', 1);
+		// 	frm.set_df_property('upload_undertaking', 'reqd', 1);
+		// 	frm.set_df_property('declaration', 'reqd', 1);
+		// 	frm.set_df_property('resignation_type', 'reqd', 0);
+		// 	frm.set_df_property('reason_of_separation', 'reqd', 0);	
+		// 	frm.set_df_property('future_hire', 'reqd', 0);
+		// 	frm.set_df_property('approved_relieving_date', 'reqd', 0);
+		// 	frm.set_df_property('declaration', 'read_only', 0);
+		// 	frm.set_df_property('declaration', 'reqd', 1);
+		// 	frm.set_df_property('resignee_comment', 'read_only', 0);
+		// 	frm.set_df_property('upload_undertaking', 'read_only', 0);	
+		// }
+		// else{
+		// 	frm.set_df_property("future_hire","hidden",0)
+		// 	frm.set_df_property("hold_salary","hidden",0)
+		// 	frm.set_df_property("recover_days","hidden",0)
+		// 	frm.set_df_property("recover_days","read_only",1)
+		// 	frm.set_df_property("waive_off","hidden",0)
+		// 	frm.set_df_property("future_hire","reqd",1)
+		// 	frm.set_df_property('documents', 'read_only', 0);
+		// 	frm.set_df_property('reason_of_separation', 'read_only', 0);
+		// 	frm.set_df_property('reason_of_separation', 'reqd', 1);
+		// 	frm.set_df_property('approved_relieving_date', 'read_only', 0);
+		// 	frm.set_df_property('approved_relieving_date', 'reqd', 1);
+		// 	frm.set_df_property('reason_of_leaving', 'read_only', 1);
+		// 	frm.set_df_property('reason_of_leaving', 'reqd', 0);
+		// 	frm.set_df_property('resignation_type', 'read_only', 0);
+		// 	frm.set_df_property('resignation_type', 'reqd', 1);
+		// 	frm.set_df_property('resignee_comment', 'read_only', 1);
+		// 	frm.set_df_property('upload_undertaking', 'read_only', 1);
+		// 	frm.set_df_property('declaration', 'read_only', 1);
+		// 	frm.set_df_property('declaration', 'reqd', 0);
+		// }
 
 		if(!frm.is_new()){
 			if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager')){
