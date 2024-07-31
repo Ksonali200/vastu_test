@@ -11,16 +11,13 @@ def execute(filters=None):
 	data = get_data(filters)
 	return columns, data
 
-def get_data(filters):
-	try:
-		conditions = get_conditions(filters)
-		query = """	SELECT employee_name,designation,department,branch,branch_name,state,area,company_email
-			FROM tabEmployee %s """%conditions
-		print("------query-----------------",query)
-		return frappe.db.sql(query,debug =1)
 
-	except Exception as e:
-		raise frappe.log_error(e)
+def get_data(filters):
+    conditions = get_conditions(filters)
+    get_data = frappe.db.sql("""SELECT employee_name, cell_number, designation, department, branch_name, state, company_email as mail_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict=1)
+    print(get_data)
+    return get_data
+	
 
 def get_conditions(filters):
 	conditions ='where 1=1'
@@ -36,6 +33,12 @@ def get_columns(filters):
 			"width": 150
         },
         {
+            "label": _("Contact Number"),
+            "fieldname": "cell_number",
+            "fieldtype": "data",
+            "width": 150
+        },
+        {
             "label": _("Designation"),
             "fieldname": "designation",
             "fieldtype": "Link",
@@ -44,16 +47,9 @@ def get_columns(filters):
         },
         {
             "label": _("Department"),
-            "fieldname": "designation",
+            "fieldname": "department",
             "fieldtype": "Link",
             "options": "Department",
-			"width": 150
-        },
-        {
-            "label": _("Branch"),
-            "fieldname": "branch",
-            "fieldtype": "Link",
-            "options": "Branch",
 			"width": 150
         },
         {
@@ -70,19 +66,10 @@ def get_columns(filters):
 			"width": 150
         },
         {
-            "label": _("Area"),
-            "fieldname": "area",
-            "fieldtype": "Link",
-            "options": "Area",
-			"width": 150
-        },
-        {
-			"label": _("Company Email"),
-            "fieldname": "Company_name",
+            "label": _("Company Email"),
+            "fieldname": "mail_id",
             "fieldtype": "data",
-			"width": 150
+            "width": 150
         },
-		
-		
 	]
 	return columns
