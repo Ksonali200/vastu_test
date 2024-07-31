@@ -23,9 +23,18 @@ frappe.ui.form.on('Employee Resignation', {
 		if (frm.doc.docstatus == 1){
 			if (frappe.user.has_role('HR Manager')){
 				frm.add_custom_button(__('Create Employee Separation'), () => {
-					frappe.model.open_mapped_doc({
+					frappe.call({
+						// frm: cur_frm,
 						method: "vastu.vastu.doctype.employee_resignation.employee_resignation.create_employee_separation",
-						frm: cur_frm
+						args: {
+							  employee : frm.doc.name,
+						},
+						callback: function (r) {
+							console.log(r)
+							frappe.set_route("Form", "Employee Separation", r.message)
+							
+						}
+						
 					})
 				});
 			}	
