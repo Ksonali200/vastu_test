@@ -185,7 +185,13 @@ var render_dynamic_field = function (d, fieldtype, options, fieldname) {
 				options: options || "",
 				label: __("New"),
 				get_query: function () {
-					return { filters: { enabled: 1} };
+					return {
+						query:"vastu.vastu.custom_scripts.employee_transfer.employee_transfer.role_wise_users",
+						filters: {
+							'role': d.data.fieldname,
+							'enabled': 1,
+						}
+					}
 				}
 			},
 			parent: d.fields_dict.new_value.wrapper,
