@@ -27,8 +27,6 @@ def get_data(filters):
 
     
     data = []
-    
-     # {'data': '{"added":[],"changed":[["workflow_state","Open","Pending With HR"]],"data_import":null,"removed":[],"row_changed":[],"updater_reference":null}', 'docname': 'HR-EMP-00047-036'}
     if get_data:
         for row in get_data:
             changed_data = json.loads(row['data'])
@@ -51,53 +49,77 @@ def get_columns(filters):
 
 	columns = [
         {
-            "label": _("Employee ID"),
+            "label": _("Employee Name"),
             "fieldname": "name",
             "fieldtype": "Link",
             "options":"Employee",
             "width": 150
         },
 		{
-			"label": _("Employee Name"),
+			"label": _("Stage"),
             "fieldname": "employee_name",
             "fieldtype": "data",
 			"width": 150
         },
         {
-            "label": _("Contact Number"),
+            "label": _("Status"),
             "fieldname": "cell_number",
             "fieldtype": "data",
             "width": 150
         },
         {
-            "label": _("Designation"),
+            "label": _("Role"),
             "fieldname": "designation",
             "fieldtype": "Link",
             "options": "Designation",
 			"width": 150
         },
         {
-            "label": _("Department"),
+            "label": _("Resignation Date"),
             "fieldname": "department",
             "fieldtype": "Link",
             "options": "Department",
 			"width": 150
         },
         {
-            "label": _("Branch Name"),
+            "label": _("Approved Relieving Date"),
             "fieldname": "branch_name",
             "fieldtype": "data",
 			"width": 150
         },
         {
-            "label": _("State"),
+            "label": _("Resignation Type"),
             "fieldname": "state",
             "fieldtype": "Link",
             "options": "state",
 			"width": 150
         },
         {
-            "label": _("Company Email"),
+            "label": _("Reason for Separation"),
+            "fieldname": "mail_id",
+            "fieldtype": "data",
+            "width": 150
+        },
+        {
+            "label": _("Absconding"),
+            "fieldname": "mail_id",
+            "fieldtype": "data",
+            "width": 150
+        },
+        {
+            "label": _("Comment"),
+            "fieldname": "mail_id",
+            "fieldtype": "data",
+            "width": 150
+        },
+        {
+            "label": _("Attachment"),
+            "fieldname": "mail_id",
+            "fieldtype": "data",
+            "width": 150
+        },
+        {
+            "label": _("Attachment CRIF"),
             "fieldname": "mail_id",
             "fieldtype": "data",
             "width": 150
