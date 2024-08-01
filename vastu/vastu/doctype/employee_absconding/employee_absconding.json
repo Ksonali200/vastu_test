@@ -133,7 +133,8 @@
    "fetch_from": "employee.company_email",
    "fieldname": "company_email",
    "fieldtype": "Data",
-   "label": "Company Email"
+   "label": "Company Email",
+   "options": "Email"
   },
   {
    "fetch_from": "employee.personal_email",
@@ -198,6 +199,7 @@
    "label": "First Warning"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "second_warning",
    "fieldtype": "Date",
    "label": "Second Warning"
@@ -239,7 +241,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-10 19:30:19.161169",
+ "modified": "2024-08-01 16:27:55.013456",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
