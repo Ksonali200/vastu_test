@@ -222,5 +222,19 @@
   "modified": "2024-07-01 17:21:56.177517",
   "name": "Approval New L1 Manager",
   "workflow_action_name": "Approval New L1 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-08-01 15:46:10.628977",
+  "name": "Send 1st Latter",
+  "workflow_action_name": "Send 1st Latter"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-08-01 15:53:05.769914",
+  "name": "send 2nd Latter",
+  "workflow_action_name": "send 2nd Latter"
  }
 ]
