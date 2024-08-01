@@ -3,6 +3,7 @@
 
 import frappe
 from frappe import _
+import json
 
 
 def execute(filters=None):
@@ -11,12 +12,36 @@ def execute(filters=None):
 	data = get_data(filters)
 	return columns, data
 
+
 def get_data(filters):
-	try:
-		conditions = get_conditions(filters)
-        get_data = frappe.db.sql()
-	except Exception as e:
-		raise frappe.log_error(e)
+    conditions = get_conditions(filters)
+
+    get_data = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee Resignation' """, as_dict=1)
+
+    field_list = ['name','creation', 'modified', 'modified_by', 'owner', 'workflow_state', 'employee', 'first_name', 'last_name',
+        'employee_name', 'company_email', 'personal_email', 'cell_number', 'current_address', 'permanent_address', 
+        'resignation_date', 'expected_relieving_date', 'reason_of_leaving', 'reason_of_separation', 'approved_relieving_date',
+        'future_hire', 'resignation_type', 'documents', 'resignee_comment', 'declaration', 'company', 'hold_salary', 
+        'exit_manager', 'functional_head', 'recover_days', 'waive_off', 'user_id', 'l1_manager', 'l1_manager_name',
+        'l2_manager', 'l2_manager_name', 'exit_manager_name', 'hr_manager', 'hr_manager_name', 'date_of_joining', 'notice_period']                  
+
+    
+    data = []
+    
+     # {'data': '{"added":[],"changed":[["workflow_state","Open","Pending With HR"]],"data_import":null,"removed":[],"row_changed":[],"updater_reference":null}', 'docname': 'HR-EMP-00047-036'}
+    if get_data:
+        for row in get_data:
+            changed_data = json.loads(row['data'])
+            for i in changed_data['changed']:
+                if i[0] in field_list:
+                    data.append({'employee_id':row.get('docname'), i[0]:i[2]})
+
+    print('dddddddddd', data)
+
+    
+    return data
+	
+
 
 def get_conditions(filters):
 	conditions ='where 1=1'
