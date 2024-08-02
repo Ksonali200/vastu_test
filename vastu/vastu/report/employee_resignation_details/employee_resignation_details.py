@@ -109,7 +109,7 @@ def get_columns(filters):
         },
         {
             "label": _("Created by"),
-            "fieldname": "created_by",
+            "fieldname": "owner",
             "fieldtype": "data",
             "width": 150
         },
@@ -121,7 +121,7 @@ def get_columns(filters):
         },
         {
             "label": _("Modified by"),
-            "fieldname": "get_modified_by_id",
+            "fieldname": "modified_by",
             "fieldtype": "data",
             "width": 150
         },
