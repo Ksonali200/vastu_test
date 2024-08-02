@@ -27,6 +27,10 @@ def get_data(filters):
 
     
     data = []
+
+    employee_resignation = frappe.db.sql("""SELECT 'name','creation', 'modified', 'modified_by', 'owner', 'workflow_state', 'employee', 'first_name', 'last_name','employee_name', 'company_email', 'personal_email', 'cell_number', 'current_address', 'permanent_address', 'resignation_date', 'expected_relieving_date', 'reason_of_leaving', 'reason_of_separation', 'approved_relieving_date',
+        'future_hire', 'resignation_type', 'documents', 'resignee_comment', 'declaration', 'company', 'hold_salary','exit_manager', 'functional_head', 'recover_days', 'waive_off', 'user_id', 'l1_manager', 'l1_manager_name','l2_manager', 'l2_manager_name', 'exit_manager_name', 'hr_manager', 'hr_manager_name', 'date_of_joining', 'notice_period' from `tabEmployee Resignation` """, as_dict=1)
+    
     if get_data:
         for row in get_data:
             changed_data = json.loads(row['data'])
@@ -34,10 +38,17 @@ def get_data(filters):
                 if i[0] in field_list:
                     data.append({'employee_id':row.get('docname'), i[0]:i[2]})
 
+    for row in employee_resignation:
+        for row1 in data:
+            if row.get('employee') == row1.get('employee_id'):
+                row.update(row1)
+            else:
+                pass
+
     print('dddddddddd', data)
 
     
-    return data
+    return employee_resignation
 	
 
 
