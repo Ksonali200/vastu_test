@@ -475,5 +475,52 @@
   "name": "Sent back to state/functional head",
   "style": "",
   "workflow_state_name": "Sent back to state/functional head"
+ },
+ {
+  "_liked_by": "[\"Administrator\"]",
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-08-01 13:08:43.980685",
+  "name": "Pending With HR From L1",
+  "style": "",
+  "workflow_state_name": "Pending With HR From L1"
+ },
+ {
+  "_liked_by": "[\"Administrator\"]",
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-08-01 13:13:56.428831",
+  "name": "Pending With HR From L2",
+  "style": "",
+  "workflow_state_name": "Pending With HR From L2"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-08-01 15:47:15.084194",
+  "name": "Save",
+  "style": "",
+  "workflow_state_name": "Save"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-08-01 15:48:22.568774",
+  "name": "Save by HR",
+  "style": "",
+  "workflow_state_name": "Save by HR"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-08-01 15:56:35.246340",
+  "name": "sent 2nd Warning",
+  "style": "",
+  "workflow_state_name": "sent 2nd Warning"
  }
 ]
