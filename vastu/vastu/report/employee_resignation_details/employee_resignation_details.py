@@ -52,8 +52,10 @@ def get_data(filters):
 
     for row in employee_resignation:
         if row.get('modified_by') != None:
+            get_modified_by_id = frappe.get_value("Employee", {'user_id':row.get('modified_by')}, 'name')
             designation = frappe.get_value("Employee", {'user_id':row.get('modified_by')}, 'designation')
         else:
+            created_by = frappe.get_value("Employee", {'user_id':row.get('modified_by')}, 'name')
             designation = frappe.get_value("Employee", {'user_id':row.get('owner')}, 'designation')
     
     return employee_resignation
@@ -106,6 +108,12 @@ def get_columns(filters):
             "width": 150
         },
         {
+            "label": _("Created by"),
+            "fieldname": "created_by",
+            "fieldtype": "data",
+            "width": 150
+        },
+        {
             "label": _("Action Date"),
             "fieldname": "modified",
             "fieldtype": "data",
@@ -113,7 +121,7 @@ def get_columns(filters):
         },
         {
             "label": _("Modified by"),
-            "fieldname": "modified_by",
+            "fieldname": "get_modified_by_id",
             "fieldtype": "data",
             "width": 150
         },
