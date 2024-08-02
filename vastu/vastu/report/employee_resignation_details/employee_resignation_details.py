@@ -30,27 +30,40 @@ def get_data(filters):
 
     employee_resignation = frappe.db.sql("""SELECT * from `tabEmployee Resignation` """, as_dict=1)
 
+    employee_resignation_name_list = [item.name for item in employee_resignation] 
+
+    if len(employee_resignation_name_list) == 0:
+        pass
+    elif len(employee_resignation_name_list) == 1:
+        get_version_data = frappe.db.sql("""SELECT date(creation) as modified, name, owner, data from `tabVersion` where docname = '{0}'""".format(employee_resignation_name_list[0]), as_dict=1)
+    elif len(employee_resignation_name_list) > 1:
+        get_version_data = frappe.db.sql("""SELECT date(creation) as modified, name, owner, data from `tabVersion` where docname in {0}""".format(tuple(employee_resignation_name_list)), as_dict=1)
+
+    #print('ddddddddddddddddd', get_version_data)
+
+    new_list = []
+    if get_version_data:
+        for row in get_version_data:
+            changed_data = json.loads(row['data'])
+            print('ccccccccccccccc', changed_data)
+            for item in changed_data:
+                print('iiitem', item)
+                for i in item:
+                    print('ffffffffffffffffffffff', )
+                    new_list.append({i[0]:i[2], })
+
+
+    print('new_dict', new_dict)
+
     for row in employee_resignation:
         if row.get('modified_by') != None:
             designation = frappe.get_value("Employee", {'user_id':row.get('modified_by')}, 'designation')
+            print('d111', designation)
         else:
             designation = frappe.get_value("Employee", {'user_id':row.get('owner')}, 'designation')
-    
-    # if get_data:
-    #     for row in get_data:
-    #         changed_data = json.loads(row['data'])
-    #         for i in changed_data['changed']:
-    #             if i[0] in field_list:
-    #                 data.append({'employee_id':row.get('docname'), i[0]:i[2]})
+            print('d22', designation)
 
-    # for row in employee_resignation:
-    #     for row1 in data:
-    #         if row.get('employee') == row1.get('employee_id'):
-    #             row.update(row1)
-    #         else:
-    #             pass
-
-    print('dddddddddd', employee_resignation)
+    # print('dddddddddd', employee_resignation)
 
     
     return employee_resignation
@@ -65,8 +78,15 @@ def get_columns(filters):
 
 	columns = [
         {
-            "label": _("Employee Name"),
+            "label": _("ID"),
             "fieldname": "name",
+            "fieldtype": "Link",
+            "options":"Employee",
+            "width": 150
+        },
+        {
+            "label": _("Employee Name"),
+            "fieldname": "employee",
             "fieldtype": "Link",
             "options":"Employee",
             "width": 150
