@@ -10,10 +10,13 @@ def validate(doc, method):
         doc.db_set("status", "Rejected")
 
     # nagative Leave 
-    from_date =doc.from_date
-    to_date = doc.to_date
-    # from_date = datetime.strptime(doc.from_date, '%Y-%m-%d').date()
-    # to_date = datetime.strptime(doc.to_date, '%Y-%m-%d').date()
+    # from_date =doc.from_date
+    # to_date = doc.to_date
+    x_from_date =doc.from_date.strftime('%Y-%m-%d')
+    x_to_date =doc.to_date.strftime('%Y-%m-%d')
+    
+    from_date = datetime.strptime(x_from_date, '%Y-%m-%d').date()
+    to_date = datetime.strptime(x_to_date, '%Y-%m-%d').date()
     total_days = from_date - to_date 
     day = abs(total_days.days)
 

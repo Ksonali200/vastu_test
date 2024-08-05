@@ -254,10 +254,11 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 	
 	for rec in data:
 		holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
-		holiday_doc = frappe.get_doc("Holiday List", holiday_list)
 		no_of_holiday = 0
-		holiday_list = frappe.get_all("Holiday", filters={'parent':holiday_doc.name, 'weekly_off': 1 ,"holiday_date": ["between",[start_date, end_date]]})
-		no_of_holiday = len(holiday_list)
+		if holiday_list:
+			holiday_doc = frappe.get_doc("Holiday List", holiday_list)
+			holiday_list = frappe.get_all("Holiday", filters={'parent':holiday_doc.name, 'weekly_off': 1 ,"holiday_date": ["between",[start_date, end_date]]})
+			no_of_holiday = len(holiday_list)
 		rec['total_weekly_off']=no_of_holiday
 
 
