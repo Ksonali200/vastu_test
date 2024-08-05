@@ -44,7 +44,10 @@ def get_data(filters):
                     employee = frappe.get_value('Employee Resignation', {'name':row.get('docname')}, 'employee')
                     employee_name = frappe.get_value('Employee Resignation', {'name':row.get('docname')}, 'employee_name')
                     workflow_state = frappe.get_value('Employee Resignation', {'name':row.get('docname')}, 'workflow_state')
-                    new_list.append({'name':row.get('docname'), item[0]:item[2], 'modified':row.get('modified'), 'modified_by':row.get('owner'),'employee':employee,'employee_name':employee_name, 'workflow_state':workflow_state,'modification_time':row.get('modification_time')})
+                    print('***********************', item[0])
+                    new_list.append({'name':row.get('docname'),'old_'+item[0]:item[1] ,item[0]:item[2], 'modified':row.get('modified'), 'modified_by':row.get('owner'),'employee':employee,'employee_name':employee_name, 'workflow_state':workflow_state,'modification_time':row.get('modification_time')})
+
+    print('nnnnnnnnnnnnn', new_list)
 
     for i in new_list:
         employee_resignation.append(i)
@@ -74,122 +77,182 @@ def get_columns(filters):
             "fieldname": "name",
             "fieldtype": "Link",
             "options":"Employee",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Employee ID"),
             "fieldname": "employee",
             "fieldtype": "Link",
             "options":"Employee",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Employee Name"),
             "fieldname": "employee_name",
             "fieldtype": "data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Date of Joining"),
+            "fieldname": "old_date_of_joining",
+            "fieldtype": "Date",
+            "width": 100
+        },
+        {
+            "label": _("Changed Date of Joining"),
             "fieldname": "date_of_joining",
             "fieldtype": "Date",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Notice Period"),
+            "fieldname": "old_notice_period",
+            "fieldtype": "data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Notice Period"),
             "fieldname": "notice_period",
             "fieldtype": "data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Status"),
+            "fieldname": "old_workflow_state",
+            "fieldtype": "data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Status"),
             "fieldname": "workflow_state",
             "fieldtype": "data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Created by"),
             "fieldname": "owner",
             "fieldtype": "data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Action Date"),
             "fieldname": "modified",
             "fieldtype": "data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Modified by"),
             "fieldname": "modified_by",
             "fieldtype": "data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Role"),
             "fieldname": "designation",
             "fieldtype": "Data",
-			"width": 150
+			"width": 100
         },
         {
             "label": _("Resignation Date"),
+            "fieldname": "old_resignation_date",
+            "fieldtype": "Data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Resignation Date"),
             "fieldname": "resignation_date",
             "fieldtype": "Data",
-			"width": 150
+			"width": 100
+        },
+         {
+            "label": _("Recover Days"),
+            "fieldname": "old_recover_days",
+            "fieldtype": "Data",
+            "width": 100
         },
         {
-            "label": _("Recover Days"),
+            "label": _("Changed Recover Days"),
             "fieldname": "recover_days",
             "fieldtype": "Data",
-            "width": 150
+            "width": 100
+        },
+         {
+            "label": _("Expected Relieving Date"),
+            "fieldname": "old_expected_relieving_date",
+            "fieldtype": "Date",
+            "width": 100
         },
         {
-            "label": _("Expected Relieving Date"),
+            "label": _("Changed Expected Relieving Date"),
             "fieldname": "expected_relieving_date",
             "fieldtype": "Date",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Approved Relieving Date"),
+            "fieldname": "old_approved_relieving_date",
+            "fieldtype": "data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Approved Relieving Date"),
             "fieldname": "approved_relieving_date",
             "fieldtype": "data",
-			"width": 150
+			"width": 100
         },
         {
             "label": _("Resignation Type"),
+            "fieldname": "old_resignation_type",
+            "fieldtype": "Data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Resignation Type"),
             "fieldname": "resignation_type",
             "fieldtype": "Data",
-			"width": 150
+			"width": 100
         },
         {
             "label": _("Reason for Separation"),
+            "fieldname": "old_reason_of_separation",
+            "fieldtype": "Data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Reason for Separation"),
             "fieldname": "reason_of_separation",
             "fieldtype": "Data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Comment"),
             "fieldname": "resignee_comment",
             "fieldtype": "Data",
-            "width": 150
+            "width": 100
         },
         {
             "label": _("Hold Salary"),
-            "fieldname": "hold_salary",
+            "fieldname": "old_hold_salary",
             "fieldtype": "Data",
-            "width": 150
+            "width": 100
         },
         {
-            "label": _("Attachment"),
+            "label": _("Changed Hold Salary"),
+            "fieldname": "hold_salary",
+            "fieldtype": "Data",
+            "width": 100
+        },
+        {
+            "label": _("Changed Attachment"),
             "fieldname": "documents",
             "fieldtype": "Attach",
-            "width": 150
+            "width": 100
         },
         # {
         #     "label": _("Attachment CRIF"),
         #     "fieldname": "mail_id",
         #     "fieldtype": "data",
-        #     "width": 150
+        #     "width": 100
         # },
 	]
 	return columns
