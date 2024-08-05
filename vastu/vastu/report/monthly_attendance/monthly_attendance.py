@@ -495,6 +495,7 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 		elif not status:
 			total_unmarked_days += 1
 
+	
 	return {
 		"total_present": summary.total_present + summary.total_half_days,
 		"total_leaves": summary.total_leaves + summary.total_half_days,
@@ -502,7 +503,8 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 		"total_holidays": total_holidays,
 		"unmarked_days": total_unmarked_days,
 	}
-
+	
+    
 
 def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[dict, list]:
 	Attendance = frappe.qb.DocType("Attendance")
