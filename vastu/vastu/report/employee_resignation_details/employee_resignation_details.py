@@ -144,6 +144,12 @@ def get_columns(filters):
             "width": 150
         },
         {
+            "label": _("Expected Relieving Date"),
+            "fieldname": "expected_relieving_date",
+            "fieldtype": "Date",
+            "width": 150
+        },
+        {
             "label": _("Approved Relieving Date"),
             "fieldname": "approved_relieving_date",
             "fieldtype": "data",
