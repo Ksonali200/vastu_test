@@ -76,10 +76,6 @@ frappe.ui.form.on("Job Applicant", {
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
 	},
 	setup:function(frm){
-		if(frm.doc.designation){
-			set_assessment_test_button(frm)
-		}
-
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
@@ -122,8 +118,10 @@ frappe.ui.form.on("Job Applicant", {
 	},
 	onload:function(frm){
 		set_fieldwise_permissions(frm)
-		if(frm.doc.designation){
-			set_assessment_test_button(frm)
+		if(!frm.is_new()){
+			if(frm.doc.designation){
+				set_assessment_test_button(frm)
+			}
 		}
 		if(frm.doc.custom_test_result == 'Fail'){
 			frm.set_df_property("custom_allow_to_rejoin_test", "hidden", 0)	
