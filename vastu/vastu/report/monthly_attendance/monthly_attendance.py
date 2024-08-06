@@ -268,14 +268,14 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 		count_of_attendance = frappe.get_all("Attendance Request", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']],"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
 		rec['total_regula_r_p_a']=len(count_of_attendance)
 
-		rec['actual_present_days'] = rec['total_present']+ rec['total_leaves']+rec['total_holidays']
+		# rec['actual_present_days'] = rec['total_present']+ rec['total_leaves']+rec['total_holidays']
 
-		rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
+		# rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
 
-		rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
+		# rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
 
 
-		
+
 
 	return data
 
