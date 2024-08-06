@@ -438,7 +438,7 @@ scheduler_events = {
     # "0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     # "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
-    #"*/30 * * * *":["employee_attendance_based_on_checkin"],
+    "*/30 * * * *":["vastu.vastu.scheduler.employee_attendance_based_on_checkin"],
     # "0 17 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
     #"0 */2 * * *":[ "vastu.vastu.scheduler.employee_backdated_attendance"],
     #"0 19 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],

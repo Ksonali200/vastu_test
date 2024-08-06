@@ -621,19 +621,19 @@ def set_user_permission_for_holiday_list():
 			pass
 
 
-# @frappe.whitelist()
-# def employee_attendance_based_on_checkin():
-# 	todays_date = datetime.now()
+@frappe.whitelist()
+def employee_attendance_based_on_checkin():
+	todays_date = datetime.now()
 
-# 	end_date = todays_date - timedelta(30)
+	end_date = todays_date - timedelta(30)
 
-# 	get_emp_attendance = frappe.db.sql("""SELECT name,status, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' and attendance_date >= '{0}' and attendance_date <= '{1}' """.format(end_date.date(), todays_date.date()),as_dict=1)
+	get_emp_attendance = frappe.db.sql("""SELECT name,status, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' and attendance_date >= '{0}' and attendance_date <= '{1}' """.format(end_date.date(), todays_date.date()),as_dict=1)
 
-# 	for row in get_emp_attendance:
-# 		get_emp_checkin = frappe.db.sql("""SELECT name, employee from `tabEmployee Checkin` where date(time) = '{0}' and employee = '{1}' """.format(row.get('attendance_date'), row.get('employee')), as_list=1)
+	for row in get_emp_attendance:
+		get_emp_checkin = frappe.db.sql("""SELECT name, employee from `tabEmployee Checkin` where date(time) = '{0}' and employee = '{1}' """.format(row.get('attendance_date'), row.get('employee')), as_list=1)
 
-# 		if get_emp_checkin:
-# 			frappe.db.set_value('Attendance', {'name':row.get('name')}, 'status', 'Present')
-# 			frappe.db.commit()
-# 		else:
-# 			pass
+		if get_emp_checkin:
+			frappe.db.set_value('Attendance', {'name':row.get('name')}, 'status', 'Present')
+			frappe.db.commit()
+		else:
+			pass
