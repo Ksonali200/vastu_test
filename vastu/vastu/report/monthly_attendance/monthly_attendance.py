@@ -274,6 +274,9 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 
 		rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
 
+
+		
+
 	return data
 
 
