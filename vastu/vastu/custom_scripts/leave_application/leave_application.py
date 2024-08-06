@@ -21,7 +21,10 @@ def validate(doc, method):
  
     leave_type = frappe.get_doc("Leave Type" , doc.leave_type)
     max_leave_allocate = leave_type.max_leaves_allowed
-    print(max_leave_allocate)
+    # print("..max_leave...",max_leave_allocate)
+    # print("..sum...",Sum)
+    # print(".....total_leave_days...",doc.total_leave_days)
+    # and leave_type.is_carry_forward == 1
     if doc.leave_type == "Privilege Leave for Confirmed Employees" and leave_type.allow_negative == 1:
         if max_leave_allocate < Sum + doc.total_leave_days:
             frappe.throw("........Leave Exceed..........")
