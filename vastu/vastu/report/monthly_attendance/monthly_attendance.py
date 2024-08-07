@@ -253,6 +253,10 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 	end_date  = datetime.datetime(year, month, last)
 	
 	for rec in data:
+		frappe.log_error(
+            title=_("total present"),
+            message=rec,
+        )
 		print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
 		holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
 		no_of_holiday = 0
