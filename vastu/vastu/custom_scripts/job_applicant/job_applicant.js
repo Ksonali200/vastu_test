@@ -98,8 +98,16 @@ frappe.ui.form.on("Job Applicant", {
 		// set_cxo(frm)
 	},
 	before_save:function(frm){
+		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 1)
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
 		if(!frm.doc.__islocal){
 			if(frm.doc.workflow_state == 'Draft'){
+				if(frappe.user.has_role('Hiring Manager')){
+					frm.set_df_property("custom_functional_head", "hidden", 1)
+					frm.set_df_property("custom_cxo", "hidden", 1)
+				}
 				if(frm.doc.designation){
 					set_assessment_test_button(frm)
 				}
@@ -117,6 +125,10 @@ frappe.ui.form.on("Job Applicant", {
 		}
 	},
 	onload:function(frm){
+		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 1)
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
 		set_fieldwise_permissions(frm)
 		if(!frm.is_new()){
 			if(frm.doc.designation){
