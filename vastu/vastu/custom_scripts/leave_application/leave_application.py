@@ -22,7 +22,8 @@ def validate(doc, method):
     Sum = sum(total_days_leave)
  
     leave_type = frappe.get_doc("Leave Type" , doc.leave_type)
-    max_leave_allocate = leave_type.max_lea
+    max_leave_allocate = leave_type.max_leaves_allowed
+    
     if doc.leave_type == "Privilege Leave for Confirmed Employees" and leave_type.allow_negative == 1:
         if leave_type.is_carry_forward == 1:
             today_date = datetime.today()
