@@ -76,34 +76,28 @@ frappe.ui.form.on("Job Applicant", {
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
 	},
 	setup:function(frm){
-		if(frm.doc.designation){
-			set_assessment_test_button(frm)
-		}
-
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
-
-		// frappe.call({
-		// 	method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
-		// 	callback: function(r) {
-		// 		if(r.message){
-		// 			frm.fields_dict["custom_functional_head"].get_query = function(frm){
-		// 				return {
-		// 					filters: {
-		// 						'name': ["in", r.message],
-		// 					}
-		// 				};
-		// 			};
-		// 		}
-		// 	}
-		// });
-		// set_cxo(frm)
+		if(frappe.user.has_role('Functional Head')){
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
 	},
 	before_save:function(frm){
+		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 1)
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
 		if(!frm.doc.__islocal){
 			if(frm.doc.workflow_state == 'Draft'){
+				if(frappe.user.has_role('Hiring Manager')){
+					frm.set_df_property("custom_functional_head", "hidden", 1)
+					frm.set_df_property("custom_cxo", "hidden", 1)
+				}
+				if(frappe.user.has_role('Functional Head')){
+					frm.set_df_property("custom_cxo", "hidden", 1)
+				}
 				if(frm.doc.designation){
 					set_assessment_test_button(frm)
 				}
@@ -121,9 +115,20 @@ frappe.ui.form.on("Job Applicant", {
 		}
 	},
 	onload:function(frm){
+		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 1)
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+
+		if(frappe.user.has_role('Functional Head')){
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+				
 		set_fieldwise_permissions(frm)
-		if(frm.doc.designation){
-			set_assessment_test_button(frm)
+		if(!frm.is_new()){
+			if(frm.doc.designation){
+				set_assessment_test_button(frm)
+			}
 		}
 		if(frm.doc.custom_test_result == 'Fail'){
 			frm.set_df_property("custom_allow_to_rejoin_test", "hidden", 0)	
@@ -293,7 +298,7 @@ cur_frm.fields_dict["custom_cxo"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
 		filters: {
-			'role': "CXO",
+			'role': "CFO",
 			'enabled': 1,
 		}
 	}

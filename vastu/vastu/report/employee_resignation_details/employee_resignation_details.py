@@ -44,10 +44,8 @@ def get_data(filters):
                     employee = frappe.get_value('Employee Resignation', {'name':row.get('docname')}, 'employee')
                     employee_name = frappe.get_value('Employee Resignation', {'name':row.get('docname')}, 'employee_name')
                     workflow_state = frappe.get_value('Employee Resignation', {'name':row.get('docname')}, 'workflow_state')
-                    print('***********************', item[0])
                     new_list.append({'name':row.get('docname'),'old_'+item[0]:item[1] ,item[0]:item[2], 'modified':row.get('modified'), 'modified_by':row.get('owner'),'employee':employee,'employee_name':employee_name, 'workflow_state':workflow_state,'modification_time':row.get('modification_time')})
 
-    print('nnnnnnnnnnnnn', new_list)
 
     for i in new_list:
         employee_resignation.append(i)
