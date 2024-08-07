@@ -1,4 +1,4 @@
-<p><left><p>Dear {{doc.applicant_name}},</p></left></p>
+<p><p>Dear {{doc.applicant_name}},</p></p>
 
 <p>You are eligible for the assessment test. Please click on the link below to complete the
 assessment and take the hiring process to the next stage.</p>
