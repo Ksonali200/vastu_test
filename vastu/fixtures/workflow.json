@@ -1331,7 +1331,7 @@
   "doctype": "Workflow",
   "document_type": "Job Applicant",
   "is_active": 1,
-  "modified": "2024-07-29 11:33:26.357349",
+  "modified": "2024-08-07 13:15:17.102223",
   "name": "Job Applicant Workflow",
   "override_status": 0,
   "send_email_alert": 1,
@@ -1421,7 +1421,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "CXO",
+    "allow_edit": "CFO",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -1430,12 +1430,12 @@
     "parent": "Job Applicant Workflow",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Approved by CXO",
+    "state": "Approved by CFO",
     "update_field": null,
     "update_value": null
    },
    {
-    "allow_edit": "CXO",
+    "allow_edit": "CFO",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -1444,7 +1444,7 @@
     "parent": "Job Applicant Workflow",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Rejected by CXO",
+    "state": "Rejected by CFO",
     "update_field": null,
     "update_value": null
    },
@@ -1458,7 +1458,7 @@
     "parent": "Job Applicant Workflow",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Send to CXO",
+    "state": "Send to CFO",
     "update_field": null,
     "update_value": null
    },
@@ -1472,7 +1472,7 @@
     "parent": "Job Applicant Workflow",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Send to CXO",
+    "state": "Send to CFO",
     "update_field": null,
     "update_value": null
    },
@@ -1505,7 +1505,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "CXO",
+    "allow_edit": "CFO",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -1528,12 +1528,12 @@
     "parent": "Job Applicant Workflow",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Sent to CXO",
+    "state": "Sent to CFO",
     "update_field": null,
     "update_value": null
    },
    {
-    "allow_edit": "CXO",
+    "allow_edit": "CFO",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -1542,7 +1542,7 @@
     "parent": "Job Applicant Workflow",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Send to CXO",
+    "state": "Send to CFO",
     "update_field": null,
     "update_value": null
    },
@@ -1640,11 +1640,11 @@
     "state": "Approved by state/functional head"
    },
    {
-    "action": "Send to CXO",
+    "action": "Send to CFO",
     "allow_self_approval": 0,
     "allowed": "HR Manager",
     "condition": "doc.custom_zonal_branch_manager_id==frappe.session.user",
-    "next_state": "Sent to CXO",
+    "next_state": "Sent to CFO",
     "parent": "Job Applicant Workflow",
     "parentfield": "transitions",
     "parenttype": "Workflow",
@@ -1653,35 +1653,35 @@
    {
     "action": "Final Approve",
     "allow_self_approval": 0,
-    "allowed": "CXO",
+    "allowed": "CFO",
     "condition": "doc.custom_cxo==frappe.session.user",
-    "next_state": "Approved by CXO",
+    "next_state": "Approved by CFO",
     "parent": "Job Applicant Workflow",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Sent to CXO"
+    "state": "Sent to CFO"
    },
    {
     "action": "Reject",
     "allow_self_approval": 0,
-    "allowed": "CXO",
+    "allowed": "CFO",
     "condition": "doc.custom_cxo==frappe.session.user",
-    "next_state": "Rejected by CXO",
+    "next_state": "Rejected by CFO",
     "parent": "Job Applicant Workflow",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Sent to CXO"
+    "state": "Sent to CFO"
    },
    {
     "action": "Send back to HR",
     "allow_self_approval": 0,
-    "allowed": "CXO",
+    "allowed": "CFO",
     "condition": "doc.custom_cxo==frappe.session.user",
     "next_state": "Draft",
     "parent": "Job Applicant Workflow",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Rejected by CXO"
+    "state": "Rejected by CFO"
    }
   ],
   "workflow_name": "Job Applicant Workflow",
@@ -1847,7 +1847,7 @@
   "doctype": "Workflow",
   "document_type": "Leave Application",
   "is_active": 1,
-  "modified": "2024-08-06 23:38:52.143206",
+  "modified": "2024-07-24 21:55:57.118483",
   "name": "Leave Application",
   "override_status": 0,
   "send_email_alert": 0,

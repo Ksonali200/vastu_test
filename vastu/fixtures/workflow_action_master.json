@@ -236,5 +236,12 @@
   "modified": "2024-08-01 15:53:05.769914",
   "name": "send 2nd Latter",
   "workflow_action_name": "send 2nd Latter"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-08-07 13:14:17.729239",
+  "name": "Send to CFO",
+  "workflow_action_name": "Send to CFO"
  }
 ]
