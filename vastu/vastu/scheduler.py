@@ -477,7 +477,7 @@ def employee_backdated_attendance():
 
 	end_date = todays_date - timedelta(60)
 	
-	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and time <= '{1}' """.format(end_date.date(), todays_date.date()),as_dict =1)
+	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
 
 	for row in get_emp_checkin:
 		date1 = (row.get('time')).date()
