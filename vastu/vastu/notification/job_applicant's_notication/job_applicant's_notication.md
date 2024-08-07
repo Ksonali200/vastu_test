@@ -1,5 +1,6 @@
-<p><left><p>Dear Sir/Ma'am,</p></left>
-<br></p>
+<p><p>Dear Sir/Ma'am,</p>
+
+<p><br></p></p>
 
 <p>
 Request your approval for releasing an offer for the mentioned resource. Below is a brief summary for the same.</p>

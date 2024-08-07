@@ -600,12 +600,10 @@ def set_user_permission_for_holiday_list():
 		if row.get('user_id') != None and row.get('user_id') != '':
 			if row.get('holiday_list') != None:
 				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
-					print('11111111111111111111', row.get('user_id'))
 					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
 					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
 					frappe.db.commit()
 				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
-					print('22222222', row.get('user_id'), row.get('name'))
 					new_doc = frappe.new_doc('User Permission')
 					new_doc.user = row.get('user_id')
 					new_doc.allow = 'Holiday List'

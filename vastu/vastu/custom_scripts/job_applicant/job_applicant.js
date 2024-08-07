@@ -291,7 +291,7 @@ cur_frm.fields_dict["custom_cxo"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
 		filters: {
-			'role': "CXO",
+			'role': "CFO",
 			'enabled': 1,
 		}
 	}
