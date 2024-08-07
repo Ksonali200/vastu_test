@@ -477,7 +477,6 @@
   "workflow_state_name": "Sent back to state/functional head"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
@@ -487,7 +486,6 @@
   "workflow_state_name": "Pending With HR From L1"
  },
  {
-  "_liked_by": "[\"Administrator\"]",
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
