@@ -916,7 +916,7 @@
   "message": "<p> Dear {{doc.applicant_name}} </p>\n\n\n<p> We're excited to have you onboard. As part of our onboarding process, we kindly ask you to complete the following form \nto ensure that we have all the necessary information to get you started smoothly.</p>\n\n<p>Forms</p>\n<p> 1. Employee Pre Joining </p>\n\n<p> Please use below credentials to Login </p>\n\n<p> link : https://vhfc-uat.frappe.cloud/#login </p>\n<p> User Name : {{doc.applicant_user}} </p>\n<p> password : {{doc.applicant_pass}} </p>\n\n\n<p>Regards,<br>\n{{doc.company}} Team</p>\n\n\n",
   "message_type": null,
   "method": null,
-  "modified": "2024-05-13 13:33:30.504996",
+  "modified": "2024-08-07 10:47:32.007445",
   "module": null,
   "name": "Notification_fill_prejoining_form",
   "print_format": null,
@@ -929,8 +929,18 @@
     "parent": "Notification_fill_prejoining_form",
     "parentfield": "recipients",
     "parenttype": "Notification",
-    "receiver_by_document_field": "applicant_email",
-    "receiver_by_role": null
+    "receiver_by_document_field": "owner",
+    "receiver_by_role": "HR Manager"
+   },
+   {
+    "bcc": null,
+    "cc": null,
+    "condition": null,
+    "parent": "Notification_fill_prejoining_form",
+    "parentfield": "recipients",
+    "parenttype": "Notification",
+    "receiver_by_document_field": null,
+    "receiver_by_role": "Hiring Manager"
    }
   ],
   "send_system_notification": 1,
@@ -1326,7 +1336,7 @@
   "message": "Please find the attached job offer.",
   "message_type": null,
   "method": null,
-  "modified": "2024-05-13 13:36:09.898802",
+  "modified": "2024-08-07 10:44:22.572466",
   "module": null,
   "name": "Job Offer Notification",
   "print_format": "Job Offer print",

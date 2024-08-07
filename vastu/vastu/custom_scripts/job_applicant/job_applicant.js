@@ -80,22 +80,9 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
-
-		// frappe.call({
-		// 	method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_functional_head",
-		// 	callback: function(r) {
-		// 		if(r.message){
-		// 			frm.fields_dict["custom_functional_head"].get_query = function(frm){
-		// 				return {
-		// 					filters: {
-		// 						'name': ["in", r.message],
-		// 					}
-		// 				};
-		// 			};
-		// 		}
-		// 	}
-		// });
-		// set_cxo(frm)
+		if(frappe.user.has_role('Functional Head')){
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
 	},
 	before_save:function(frm){
 		if(frappe.user.has_role('Hiring Manager')){
@@ -106,6 +93,9 @@ frappe.ui.form.on("Job Applicant", {
 			if(frm.doc.workflow_state == 'Draft'){
 				if(frappe.user.has_role('Hiring Manager')){
 					frm.set_df_property("custom_functional_head", "hidden", 1)
+					frm.set_df_property("custom_cxo", "hidden", 1)
+				}
+				if(frappe.user.has_role('Functional Head')){
 					frm.set_df_property("custom_cxo", "hidden", 1)
 				}
 				if(frm.doc.designation){
@@ -129,6 +119,11 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
+
+		if(frappe.user.has_role('Functional Head')){
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+				
 		set_fieldwise_permissions(frm)
 		if(!frm.is_new()){
 			if(frm.doc.designation){
