@@ -11,7 +11,7 @@
    "collapsible": 0,
    "collapsible_depends_on": null,
    "columns": 0,
-   "creation": "2024-04-10 19:14:04.209184",
+   "creation": "2024-08-07 11:24:15.472866",
    "default": null,
    "depends_on": null,
    "description": null,
@@ -72,7 +72,7 @@
    "collapsible": 0,
    "collapsible_depends_on": null,
    "columns": 0,
-   "creation": "2024-04-19 18:14:01.239159",
+   "creation": "2024-08-07 11:23:52.092173",
    "default": null,
    "depends_on": null,
    "description": null,
@@ -133,7 +133,7 @@
    "collapsible": 0,
    "collapsible_depends_on": null,
    "columns": 0,
-   "creation": "2024-04-29 13:06:13.889574",
+   "creation": "2024-08-07 11:24:19.535435",
    "default": null,
    "depends_on": null,
    "description": null,
@@ -194,7 +194,7 @@
    "collapsible": 0,
    "collapsible_depends_on": null,
    "columns": 0,
-   "creation": "2024-04-29 13:06:13.998524",
+   "creation": "2024-08-07 11:24:23.399193",
    "default": null,
    "depends_on": null,
    "description": null,
@@ -255,7 +255,9 @@
    "collapsible": 0,
    "collapsible_depends_on": null,
    "columns": 0,
+
    "creation": "2024-08-07 15:21:28.492908",
+
    "default": null,
    "depends_on": null,
    "description": null,
@@ -315,11 +317,14 @@
    "_comments": null,
    "_liked_by": null,
    "_user_tags": null,
+
    "creation": "2024-08-07 19:23:35.609481",
+
    "default_value": null,
    "doc_type": "Employee Onboarding",
    "docstatus": 0,
    "doctype_or_field": "DocField",
+
    "field_name": "department",
    "idx": 0,
    "is_system_generated": 0,
@@ -330,6 +335,7 @@
    "owner": "Administrator",
    "property": "fetch_from",
    "property_type": "Small Text",
+
    "row_name": null,
    "value": "job_applicant.custom_department"
   },
@@ -338,7 +344,9 @@
    "_comments": null,
    "_liked_by": null,
    "_user_tags": null,
+
    "creation": "2024-08-07 19:22:34.386208",
+
    "default_value": null,
    "doc_type": "Employee Onboarding",
    "docstatus": 0,
@@ -346,7 +354,9 @@
    "field_name": null,
    "idx": 0,
    "is_system_generated": 0,
+
    "modified": "2024-08-07 19:22:34.386208",
+
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Onboarding-main-field_order",
@@ -369,7 +379,9 @@
    "field_name": "date_of_joining",
    "idx": 0,
    "is_system_generated": 0,
+
    "modified": "2024-08-07 15:50:31.658567",
+
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Onboarding-date_of_joining-label",
@@ -392,7 +404,9 @@
    "field_name": "designation",
    "idx": 0,
    "is_system_generated": 0,
+
    "modified": "2024-08-07 15:50:31.629405",
+
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Onboarding-designation-fetch_from",
@@ -415,7 +429,9 @@
    "field_name": "notify_users_by_email",
    "idx": 0,
    "is_system_generated": 0,
+
    "modified": "2024-08-07 15:50:31.564488",
+
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Onboarding-notify_users_by_email-default",

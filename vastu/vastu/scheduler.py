@@ -490,20 +490,23 @@ def employee_backdated_attendance():
 			elif get_attendance[0][2] == 'Present':
 				pass
 			else:
-				get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				pass
+		else:
+			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
 
-				attendance = frappe.new_doc('Attendance')
-				attendance.employee = row.get('employee')
-				attendance.employee_name = row.get('employee_name')
-				attendance.attendance_date = str(date1)
-				attendance.status = 'Present'
-				attendance.company = get_company
-				if get_shift:
-					attendance.shift = get_shift
-				attendance.save(ignore_permissions=True)
-				attendance.submit()
-				frappe.db.commit()
+			attendance = frappe.new_doc('Attendance')
+			attendance.employee = row.get('employee')
+			attendance.employee_name = row.get('employee_name')
+			attendance.attendance_date = str(date1)
+			attendance.status = 'Present'
+			attendance.company = get_company
+			if get_shift:
+				attendance.shift = get_shift
+			attendance.save(ignore_permissions=True)
+			attendance.submit()
+			frappe.db.commit()
+
 
 
 
@@ -625,7 +628,7 @@ def employee_attendance_based_on_checkin():
 
 	end_date = todays_date - timedelta(30)
 
-	get_emp_attendance = frappe.db.sql("""SELECT name,status, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' and attendance_date >= '{0}' """.format(end_date.date(), todays_date.date()),as_dict=1)
+	get_emp_attendance = frappe.db.sql("""SELECT name,status, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' and attendance_date >= '{0}' order by attendance_date desc""".format(end_date.date(), todays_date.date()),as_dict=1, debug=1)
 
 	for row in get_emp_attendance:
 		get_emp_checkin = frappe.db.sql("""SELECT name, employee from `tabEmployee Checkin` where date(time) = '{0}' and employee = '{1}' """.format(row.get('attendance_date'), row.get('employee')), as_list=1)
