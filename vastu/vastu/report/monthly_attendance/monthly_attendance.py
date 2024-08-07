@@ -253,6 +253,11 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 	end_date  = datetime.datetime(year, month, last)
 	
 	for rec in data:
+		frappe.log_error(
+            title=_("total present"),
+            message=rec,
+        )
+		print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
 		holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
 		no_of_holiday = 0
 		if holiday_list:
@@ -269,6 +274,7 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 		rec['total_regula_r_p_a']=len(count_of_attendance)
 
 		rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
+		print("........dddddddd.......",rec['total_present'])
 
 		# rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
 
@@ -488,10 +494,11 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 	"""Returns dict of attendance status for employee like
 	{'total_present': 1.5, 'total_leaves': 0.5, 'total_absent': 13.5, 'total_holidays': 8, 'unmarked_days': 5}
 	"""
+	
 	summary, attendance_days = get_attendance_summary_and_days(employee, filters)
 	if not any(summary.values()):
 		return {}
-
+	print("......>>>>>>>>>>>>>>>>",summary.total_present)
 	total_days = get_total_days_in_month(filters)
 	total_holidays = total_unmarked_days = 0
 
