@@ -276,9 +276,9 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 		rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
 		print("........dddddddd.......",rec['total_present'])
 
-		# rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
+		rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
 
-		# rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
+		rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
 
 
 
