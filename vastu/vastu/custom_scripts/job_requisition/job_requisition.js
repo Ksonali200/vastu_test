@@ -1,14 +1,3 @@
-// frappe.ui.form.on("Job Requisition", {
-// 	onload:function(frm){
-//         if( frm.doc.__islocal == 1){
-//             frm.set_value("requested_by", frappe.session.user)
-//         }
-//         frm.refresh_field("requested_by");
-//     }
-// });
-
-
-
 frappe.ui.form.on("Job Requisition", {
 	onload:function(frm){
         if( frm.doc.__islocal == 1){
@@ -73,5 +62,13 @@ frappe.ui.form.on("Job Requisition", {
 
 		}
     },
-   
 });
+
+
+cur_frm.fields_dict["department"].get_query = function (doc) {
+    return {
+        filters: {
+            department_name: ["not in", ["All Departments"]],
+        },
+    };
+};

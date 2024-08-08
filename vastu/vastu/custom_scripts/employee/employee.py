@@ -344,3 +344,10 @@ def set_user_permissions(holiday_list, user_id):
 			new_doc.save(ignore_permissions=True)
 	else:
 		pass
+
+
+@frappe.whitelist()
+def set_owner_name(owner):
+	get_name = frappe.get_value('User', {'email':owner}, 'full_name')
+	if get_name:
+		return get_name
