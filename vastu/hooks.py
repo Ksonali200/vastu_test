@@ -360,36 +360,6 @@ fixtures = [
     {"dt":"Workspace","filters":
         {"name": ["in", ["Pre Joining","Employee Lifecycle"]]}
     },
-    {"dt":"Notification",
-        "filters":
-            {"document_type":   
-                ["in",
-                    [
-                    'Employee',
-                    'Employee Confirmation',
-                    'Employee Termination',
-                    'Employee Termination',
-                    'Employee Performance Improvement Plan',
-                    'Job Offer',    
-                    'Employee Pre Joining',
-                    'Job Offer',
-                    'Employee Resignation',
-                    'Employee Absconding',
-                    'Employee Record Update',
-                    'Task',
-                    'Employee Joining Date Confirmation',
-                    'Job Requisition',
-                    'Job Opening',
-                    'Employee Transfer',
-                    'Attendance Request',
-                    'Leave Application',
-                    'Exit Interview',
-                    
-                    ],
-                ]                      
-            }
-    },
-
     # {"dt":"Custom DocPerm","filters":
     #     {"name": ["in",
     #               [
