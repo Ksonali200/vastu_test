@@ -7,6 +7,19 @@
 
 frappe.ui.form.on("Job Applicant", {
 	refresh(frm){
+		if(!frm.is_new()){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.set_owner_name",
+				args: {'owner':frm.doc.owner, 
+				},
+				callback: function (r) {
+					if(r.message){
+						frm.set_value('custom_owner_name', r.message)
+					}
+				},
+			});
+
+		}
 		if (frappe.user.has_role('HR Manager')){
 			frm.set_df_property("custom_age_years", "read_only", 0)
 			frm.set_df_property("custom_no_of_job_changes", "read_only", 0)
@@ -85,6 +98,18 @@ frappe.ui.form.on("Job Applicant", {
 		}
 	},
 	before_save:function(frm){
+		if(!frm.is_new()){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.set_owner_name",
+				args: {'owner':frm.doc.owner, 
+				},
+				callback: function (r) {
+					if(r.message){
+						frm.set_value('custom_owner_name', r.message)
+					}
+				},
+			});
+		}
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
@@ -115,6 +140,16 @@ frappe.ui.form.on("Job Applicant", {
 		}
 	},
 	onload:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.set_owner_name",
+			args: {'owner':frm.doc.owner, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_owner_name', r.message)
+				}
+			},
+		});
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
