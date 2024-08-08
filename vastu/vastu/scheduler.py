@@ -481,9 +481,9 @@ def employee_backdated_attendance():
 
 	for row in get_emp_checkin:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' """.format(date1, row.get('employee')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' where status != 'Present' """.format(date1, row.get('employee')), as_list=1)
 
-		if len(get_attendance) > 1:
+		if get_attendance:
 			if get_attendance[0][2] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
 				frappe.db.commit()
