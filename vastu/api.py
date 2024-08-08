@@ -279,7 +279,7 @@ def employees_checkin(data=None):
         
         if user:
             data['username'] = user
-            token=generate_token(data)
+            #token=generate_token(data)
             shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
 
             api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
