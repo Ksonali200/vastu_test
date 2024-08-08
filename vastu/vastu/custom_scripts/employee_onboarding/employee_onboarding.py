@@ -1,6 +1,7 @@
 from warnings import filters
 import frappe
 from frappe.model.mapper import get_mapped_doc
+from datetime import datetime, timedelta
 
 def validate(doc,method):
 	jonig_date_conf_lis= frappe.get_all("Employee Joining Date Confirmation",filters={'job_applicant' :doc.job_applicant})
@@ -70,7 +71,12 @@ def make_employee(source_name, target_doc=None):
 		ignore_permissions=True
 	)
 	pre_join_doc = frappe.get_doc("Employee Pre Joining", doc.custom_employee_pre_joning)
-
+	today = doc.date_of_joining
+	print("....ggggg",today)
+	next_year_date = today + timedelta(days=365)
+	print("................oooo",next_year_date)
+	
+	doc.final_confirmation_date = next_year_date
 	doc.name_as_per_aadhar = pre_join_doc.employee_name
 	doc.first_name = pre_join_doc.first_name
 	doc.middle_name = pre_join_doc.middle_name
