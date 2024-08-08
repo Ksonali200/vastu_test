@@ -179,7 +179,7 @@ def login(data=None):
         if "System Manager" in frappe.get_roles(data.get("username")) :
             response_text["role_profile_name"] = "Administrator"
         else:
-             response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
+            response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
         response_text["user_id"] = frappe.db.get_value("User Details",{"user_email":data.get("username")},"name")
         
         return {"status_code":200, "success":True, "error":"", "data":response_text}
@@ -392,7 +392,6 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
         
         eDoc.db_set("mail_sent",1)
         frappe.db.commit()
-        print(".........email.......",appointment_latter_doc.custom_email_address)
 
 
 @frappe.whitelist(methods=['POST'], allow_guest=True)
