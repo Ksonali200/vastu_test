@@ -159,69 +159,6 @@ def check_absent_employee(X_date=None):
                         now=True,
                         )
 
-# @frappe.whitelist(methods = ["POST"])
-# def mark_attendance(data = None):
-#     try:
-#         user = frappe.session.user
-        
-#         data = json.loads(frappe.request.data)
-
-#         emp_id = frappe.db.get_value('Employee',{'user_id':str(user)}, 'employee')
-
-#         for d in data.values():
-#             if d == emp_id:
-#                 emp_company = frappe.db.get_value('Employee', {'user_id':str(user)},'company')
-
-#                 api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
-
-#                 api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
-
-#                 site_url = frappe.utils.get_url()
-
-#                 url = f"{site_url}/api/method/vastu.api.mark_attendance"
-
-#                 keys = 'token {0}:{1}'.format(api_key,api_secret)
-                
-#                 headers = {
-#                     'contentType':'application/json',
-#                     'charset': 'utf-8',
-#                     'Authorization': keys
-#                 }
-                
-#                 check_attendance = frappe.db.sql("""SELECT name from `tabAttendance` where employee = '{0}' and docstatus = 1 and attendance_date = CURRENT_DATE() """.format(emp_id), as_dict=1)
-
-
-#                 if check_attendance:
-#                     data = {'Note':'Attendance is already marked.'}
-#                     response = requests.post(url,json=data, headers=headers)
-#                     if response.status_code == 200:
-#                         return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is already marked"}}
-#                     else:
-#                         pass
-#                 else:
-#                     attendance = frappe.new_doc("Attendance")
-#                     attendance.employee = emp_id
-#                     attendance.company = emp_company
-#                     attendance.attendance_date = getdate(nowdate())
-#                     attendance.status = 'Present'
-#                     attendance.shift = 'Normal'
-#                     attendance.save(ignore_permissions=True)
-#                     frappe.db.commit()
-#                     attendance.submit()
-#                     if attendance.name != None:
-#                         response = requests.post(url,json=data, headers=headers)
-#                         return {"status_code":200, "success":True, "error":"", "data":{"Note":"Attendance is marked", "reference Id":attendance.name}}
-#                     else:
-#                         pass
-#             else:
-#                 return {"error":"User is not matching with employee company ID"}
-#     except Exception as e:
-#         raise e
-
-
-    
-    
-
 
 # login API
 @frappe.whitelist(allow_guest=True)
