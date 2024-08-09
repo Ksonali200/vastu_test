@@ -417,7 +417,6 @@ def custom_generate_keys(data = None):
         if get_users:
             for i in get_user_list:
                 get_api_secret = generate_keys(i)
-                print('hhhhhhhhhhhhhh', get_api_secret)
         else:
             pass
     except Exception as e:
