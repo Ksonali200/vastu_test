@@ -418,7 +418,6 @@ scheduler_events = {
 #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
 #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
 #     # "1 0 * * *": ["vastu.api.check_absent_employee"]
-# 	}
 # }
 
 
