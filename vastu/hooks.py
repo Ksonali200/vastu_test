@@ -383,7 +383,7 @@ override_doctype_dashboards = {
 # Scheduled Tasks
 # ---------------
 
-scheduler_events = {
+scheduler_events = {}
   # "all": [
   #     "vastu.tasks.all"
   # ],
@@ -419,7 +419,7 @@ scheduler_events = {
 #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
 #     # "1 0 * * *": ["vastu.api.check_absent_employee"]
 # }
-}
+
 
 
 
