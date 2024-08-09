@@ -72,10 +72,10 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 	else:
 		get_doc.custom_lunch_allow_per_annum = 12 * int(get_doc.custom_lunch_allow)
 
-	if int(1500000) > int(custom_ctc_per_annum) >= int(1000000):
+	if int(1500000) >= int(custom_ctc_per_annum) >= int(1000000):
 		custom_lta_per_annum = int(50000)
 		custom_lta = int(50000/12)
-	elif 1500000 <= int(custom_ctc_per_annum):
+	elif 1500000 < int(custom_ctc_per_annum):
 		custom_lta_per_annum = int(150000)
 		custom_lta = int(custom_lta_per_annum)/12
 	else:
@@ -104,17 +104,20 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 
 
 
-	if int(custom_basic) > int(21000):
+	if int(custom_basic) < int(21000):
+		custom_state_bonus_per_annum = 1400 * 12
+		custom_state_bonus = 1400
+	else:
 		custom_state_bonus_per_annum = 0
 		custom_state_bonus = 0
-	elif int(7000) <= int(custom_basic) <= int(21000):
-		custom_state_bonus_per_annum = round((int(custom_basic))*(8.33/100),0)
-		custom_state_bonus = round(int(custom_basic)/12,0)
-	else:
-		custom_state_bonus_per_annum = round((int(7000))*(8.33/100),0)
-		custom_state_bonus = round(int(custom_basic)/12,0)
 
-	
+	if int(custom_basic_per_annum) <= 252000:
+		custom_esic_employer = round(int(custom_basic_per_annum) * (3.25/100),0)
+		custom_esic_employer_per_annum = round(int(custom_esic_employer) * 12,0)
+	else:
+		custom_esic_employer = 0
+		custom_esic_employer_per_annum = 0
+
 
 	custom_fixed_ctc_per_annum = round(int(custom_ctc_per_annum)-int(custom_basic)- int(custom_hra) - int(get_doc.custom_lunch_allow) - int(custom_gratuity) - int(custom_esic_employer) - int(custom_lta),0)
 
@@ -143,12 +146,6 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 
 	custom_other_allowance_fixed_pm_gross = int(custom_basic) + int(custom_hra) + int(custom_other_allowance)+int(custom_state_bonus) + int(custom_lta)
 
-	if int(custom_other_allowance_fixed_pm_gross) < 21000:
-		custom_esic_employer = round(int(custom_other_allowance_fixed_pm_gross) * (3.25/100),0)
-		custom_esic_employer_per_annum = round(int(custom_esic_employer) * 12,0)
-	else:
-		custom_esic_employer = 0
-		custom_esic_employer_per_annum = 0
 
 	custom_total_ctc = round(int(custom_fixed_ctc) + int(custom_pf_employer) + int(custom_esic_employer) + int(custom_gratuity),0)
 
