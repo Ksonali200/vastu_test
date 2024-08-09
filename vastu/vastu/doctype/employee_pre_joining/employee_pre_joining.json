@@ -125,6 +125,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Employee Name (As per Aadhaar Card)",
+   "options": "Aadhar Name",
    "reqd": 1
   },
   {
@@ -201,6 +202,7 @@
    "fieldname": "emergency_contact_name",
    "fieldtype": "Data",
    "label": "Emergency Contact Name",
+   "options": "Aadhar Name",
    "reqd": 1
   },
   {
@@ -542,6 +544,7 @@
    "fieldname": "single_parent_sum_insured",
    "fieldtype": "Select",
    "label": "Sum Insured",
+   "mandatory_depends_on": "eval:doc.opt_mediclaim ==\"Single Parent\";",
    "options": "\n3,00,000\n6,00,000"
   },
   {
@@ -570,6 +573,7 @@
    "fieldname": "dp_sum_insured",
    "fieldtype": "Select",
    "label": "Sum Insured",
+   "mandatory_depends_on": "eval:doc.opt_mediclaim ==\"Double Parents\";",
    "options": "\n3,00,000\n6,00,000"
   },
   {
@@ -691,18 +695,21 @@
   {
    "fieldname": "job_requisition",
    "fieldtype": "Data",
-   "label": "Job Requisition"
+   "label": "Job Requisition",
+   "read_only": 1
   },
   {
    "fieldname": "requested_by_email",
    "fieldtype": "Data",
    "label": "Requested By Email",
-   "options": "Email"
+   "options": "Email",
+   "read_only": 1
   },
   {
    "fieldname": "requested_by_name",
    "fieldtype": "Data",
-   "label": "Requested by Name"
+   "label": "Requested by Name",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_js8qf",
@@ -722,6 +729,7 @@
    "fieldname": "parents",
    "fieldtype": "Select",
    "label": "Parents",
+   "mandatory_depends_on": "eval:doc.opt_mediclaim ==\"Double Parents\";",
    "options": "\nParents\nParent in-laws"
   },
   {
@@ -756,7 +764,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-30 12:55:59.808401",
+ "modified": "2024-08-09 22:57:37.710264",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
