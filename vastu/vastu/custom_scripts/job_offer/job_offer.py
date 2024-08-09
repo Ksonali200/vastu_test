@@ -112,7 +112,7 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 		custom_state_bonus = 0
 
 	if int(custom_basic_per_annum) <= 252000:
-		custom_esic_employer = round(int(custom_other_allowance_fixed_pm_gross) * (3.25/100),0)
+		custom_esic_employer = round(int(custom_basic_per_annum) * (3.25/100),0)
 		custom_esic_employer_per_annum = round(int(custom_esic_employer) * 12,0)
 	else:
 		custom_esic_employer = 0
