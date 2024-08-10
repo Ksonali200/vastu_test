@@ -125,7 +125,7 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 
 
 
-	if int(int(custom_fixed_ctc) - int(custom_hra)) <15000:
+	if int(custom_basic)< 15000:
 		custom_pf_employer = round(int(int(custom_fixed_ctc) - int(custom_hra))*(12/100),0)
 		custom_pf_employer_per_annum = round(int(custom_pf_employer) * 12,0)
 	else:
