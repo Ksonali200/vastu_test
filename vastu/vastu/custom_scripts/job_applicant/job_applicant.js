@@ -89,6 +89,19 @@ frappe.ui.form.on("Job Applicant", {
 		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
 	},
 	setup:function(frm){
+		if(frm.doc.custom_designation_abbreviates == 'SM' || frm.doc.custom_designation_abbreviates == 'OFCR' || frm.doc.custom_designation_abbreviates == 'FOS'){
+			frm.set_df_property("custom_assessment_test", "hidden", 0);
+			frm.set_value("custom_is_assessment", 'Yes')
+			frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
+			frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
+		}
+		else{
+			frm.set_df_property("custom_assessment_test", "hidden", 1);
+			frm.set_value("custom_is_assessment", 'No')
+			frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
+			frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
+		}
+
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
@@ -99,6 +112,7 @@ frappe.ui.form.on("Job Applicant", {
 	},
 	before_save:function(frm){
 		if(!frm.is_new()){
+			set_assessment_test_button(frm)
 			frappe.call({
 				method: "vastu.vastu.custom_scripts.employee.employee.set_owner_name",
 				args: {'owner':frm.doc.owner, 
@@ -132,9 +146,24 @@ frappe.ui.form.on("Job Applicant", {
 			}
 		}
 	},
+	after_save(frm){
+		set_assessment_test_button(frm)
+	},
 	designation:function(frm){
 		if(!frm.doc.__islocal){
 			if(frm.doc.designation){
+				if(frm.doc.custom_designation_abbreviates == 'SM' || frm.doc.custom_designation_abbreviates == 'OFCR' || frm.doc.custom_designation_abbreviates == 'FOS'){
+					frm.set_df_property("custom_assessment_test", "hidden", 0);
+					frm.set_value("custom_is_assessment", 'Yes')
+					frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
+					frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
+				}
+				else{
+					frm.set_df_property("custom_assessment_test", "hidden", 1);
+					frm.set_value("custom_is_assessment", 'No')
+					frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
+					frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
+				}
 				set_assessment_test_button(frm)
 			}
 		}
