@@ -69,7 +69,9 @@ class EmployeePreJoining(Document):
 			self.job_requisition = job_req_doc.name
 			self.requested_by_name = job_req_doc.requested_by_name
 			self.requested_by_email = frappe.get_value("Employee", job_req_doc.requested_by, "company_email")
-		
+			self.hr_manager = job_req_doc.custom_zonal_branch_manager
+			self.hr_manager_email = job_req_doc.custom_zonal_branch_manager_id
+			self.hr_manager_name =  job_req_doc.custom_zonal_branch_manager_name
     
 	def validate_fields(self):
 		for data_field in self.meta.get_data_fields():

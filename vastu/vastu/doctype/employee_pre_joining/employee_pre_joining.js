@@ -12,6 +12,7 @@ frappe.ui.form.on('Employee Pre Joining', {
 				$(".list-unstyled.sidebar-menu.text-muted").hide();
 			}
 		}
+		
 	},
 	onload: function(frm){
 		if(!cur_frm.doc.personal_email_id || cur_frm.doc.personal_email_id == null || cur_frm.doc.personal_email_id == undefined){
@@ -112,4 +113,21 @@ frappe.ui.form.on('Employee Pre Joining', 'parents',function (frm, cdt, cdn){
 			}
 	}	
 	
+});
+// frappe.ui.form.on('Employee Pre Joining', {
+//     refresh(frm) {
+//         setTimeout(() => {
+// 			cur_frm.page.remove_inner_button(__('Duplicate'),  __('...'));
+//         }, 10);
+//     }
+// });
+frappe.ui.form.on('Employee Pre Joining', {
+    refresh: function(frm) {
+        frm.page.menu.find('[data-label="Menu"],[data-label="Duplicate"]').parent().parent().remove();
+		frm.page.menu.find('[data-label="Menu"],[data-label="Delete"]').parent().parent().remove();
+		frm.page.menu.find('[data-label="Menu"],[data-label="Links"]').parent().parent().remove();
+		frm.page.menu.find('[data-label="Menu"],[data-label="Email"]').parent().parent().remove();
+		frm.page.menu.find('[data-label="Menu"],[data-label="Print"]').parent().parent().remove();
+		frm.page.menu.find('[data-label="Menu"],[data-label="Copy to Clipboard"]').parent().parent().remove();
+    }
 });
