@@ -98,7 +98,7 @@ def salary_calculator(custom_ctc_per_annum, custom_state,name):
 	custom_basic = round(int(custom_basic_per_annum)/12,0)
 	custom_hra_per_annum = round((int(custom_basic_per_annum))*(50/100),0)
 	custom_hra = round(int(custom_hra_per_annum)/12,0)
-	custom_gratuity_per_annum = int(custom_basic_per_annum)*(4.81/100)
+	custom_gratuity_per_annum = round(int(custom_basic_per_annum)*(4.81/100),0)
 	custom_gratuity = round(int(custom_gratuity_per_annum)/12, 0)
 
 
