@@ -103,10 +103,13 @@
   "comments",
   "section_break_inpml",
   "job_requisition",
+  "hr_manager",
   "column_break_6v8nu",
   "requested_by_email",
+  "hr_manager_email",
   "column_break_tkrus",
   "requested_by_name",
+  "hr_manager_name",
   "section_break_js8qf",
   "dp_nominee_1_name",
   "dp_nominee_1_relation_with_the_member",
@@ -760,11 +763,27 @@
   {
    "fieldname": "section_break_inpml",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "hr_manager",
+   "fieldtype": "Data",
+   "label": "HR Manager"
+  },
+  {
+   "fieldname": "hr_manager_email",
+   "fieldtype": "Data",
+   "label": "HR Manager Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "hr_manager_name",
+   "fieldtype": "Data",
+   "label": "HR Manager Name"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-08-09 22:57:37.710264",
+ "modified": "2024-08-10 18:45:04.733567",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
