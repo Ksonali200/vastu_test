@@ -13,6 +13,7 @@ PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
 AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
 PHONE_NUMBER_PATTERN = re.compile(r"([0-9]){10,10}$")
 IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
+AS_PER_AADHAR_NAME = re.compile(r"([a-zA-Z ]){0,50}$")
 
 
 class EmployeePreJoining(Document):
@@ -86,8 +87,10 @@ class EmployeePreJoining(Document):
 				self.afs_validate_ifsc_code(data, throw=True)
 
 			if data_field_options == "Phone":
-				self.afs_validate_phone_mnumber(data, data_field.get("label"), throw=True)		
-				
+				self.afs_validate_phone_mnumber(data, data_field.get("label"), throw=True)	
+
+			if data_field_options == "Aadhar Name":
+				self.as_validate_aadhar_name(data, data_field.get("label") ,throw=True)	
 
 					
 
@@ -119,6 +122,8 @@ class EmployeePreJoining(Document):
 
 		return bool(match)
 
+		
+
 	def afs_validate_ifsc_code(self,bank_ifsc_code, throw=False):
 		if not bank_ifsc_code:
 			return False
@@ -132,6 +137,19 @@ class EmployeePreJoining(Document):
 
 		return bool(match)				
     
+	def as_validate_aadhar_name(self,employee_name, field_name, throw=False):
+		if not employee_name:
+			return False
+
+		employee_name = employee_name.strip()
+		match = AS_PER_AADHAR_NAME.match(employee_name)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid {1}").format(employee_name ,field_name), frappe.InvalidPhoneNumberError
+			)
+
+		return bool(match)
+
 	def afs_validate_phone_mnumber(self,contact_number, field_name,throw=False):
 		if not contact_number:
 			return False
@@ -150,7 +168,6 @@ class EmployeePreJoining(Document):
 @frappe.whitelist(allow_guest=True)
 def download_medical_fitness(company):
 	if company == 'Vastu Finserve India Private Limited':
-		print('1111111111133333333')
 		medical_template = frappe.db.get_single_value("HR Templates Settings", "medical_fitness_form_for_vastu_finserve_india_private_limited")
 		if medical_template:
 			return medical_template
@@ -163,7 +180,6 @@ def download_medical_fitness(company):
 @frappe.whitelist(allow_guest=True)
 def download_self_declaration_form(company):
 	if company == 'Vastu Finserve India Private Limited':
-		print('11111111111222222')
 		self_declaration_template = frappe.db.get_single_value("HR Templates Settings", "self_declaration_form_for_vastu_finserve_india_private_limited")
 		if self_declaration_template:
 			return self_declaration_template
@@ -176,7 +192,6 @@ def download_self_declaration_form(company):
 @frappe.whitelist(allow_guest=True)
 def download_hr_form(company):
 	if company == 'Vastu Finserve India Private Limited':
-		print('11111111111')
 		hr_compliance_template = frappe.db.get_single_value("HR Templates Settings", "hr_compliance_form_for_vastu_finserve_india_private_limited")
 		if hr_compliance_template:
 			return hr_compliance_template
