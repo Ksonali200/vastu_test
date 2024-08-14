@@ -473,6 +473,7 @@ def employee_leave_policy_assignment():
 
 @frappe.whitelist()
 def employee_backdated_attendance():
+	print('**')
 	todays_date = datetime.now()
 
 	end_date = todays_date - timedelta(20)
