@@ -101,16 +101,40 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
 			frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
 		}
-
-		if(frappe.user.has_role('Hiring Manager')){
+		
+		if(frappe.session.user == 'Administrator'){
+			frm.set_df_property("custom_functional_head", "hidden", 0)
+			frm.set_df_property("custom_cxo", "hidden", 0)
+		}
+		else if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && frappe.session.user != 'Administrator'){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
-		if(frappe.user.has_role('Functional Head')){
+		else if(frappe.user.has_role('Functional Head')){
 			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+		else if(frappe.user.has_role('HR Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 0)
+			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 	},
 	before_save:function(frm){
+		if(frappe.session.user == 'Administrator'){
+			frm.set_df_property("custom_functional_head", "hidden", 0)
+			frm.set_df_property("custom_cxo", "hidden", 0)
+		}
+		else if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && frappe.session.user != 'Administrator'){
+			frm.set_df_property("custom_functional_head", "hidden", 1)
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+		else if(frappe.user.has_role('Functional Head')){
+			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+		else if(frappe.user.has_role('HR Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 0)
+			frm.set_df_property("custom_cxo", "hidden", 0)
+		}
+
 		if(!frm.is_new()){
 			set_assessment_test_button(frm)
 			frappe.call({
@@ -179,16 +203,25 @@ frappe.ui.form.on("Job Applicant", {
 				}
 			},
 		});
-		if(frappe.user.has_role('Hiring Manager')){
+
+		if(frappe.session.user == 'Administrator'){
+			frm.set_df_property("custom_functional_head", "hidden", 0)
+			frm.set_df_property("custom_cxo", "hidden", 0)
+		}
+		else if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && frappe.session.user != 'Administrator'){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
-
-		if(frappe.user.has_role('Functional Head')){
+		else if(frappe.user.has_role('Functional Head')){
 			frm.set_df_property("custom_cxo", "hidden", 1)
+		}
+		else if(frappe.user.has_role('HR Manager')){
+			frm.set_df_property("custom_functional_head", "hidden", 0)
+			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 				
 		set_fieldwise_permissions(frm)
+		
 		if(!frm.is_new()){
 			if(frm.doc.designation){
 				set_assessment_test_button(frm)
