@@ -129,35 +129,46 @@ def get_user_id(employee):
 @frappe.whitelist()
 def get_employee_fields_label(employee):
 	if employee:
+		
 		employee_doc = frappe.get_doc("Employee",employee)
 		user_id = employee_doc.get('user_id')
 
 		l1_manager = employee_doc.get('l1_manager')
 		l2_manager = employee_doc.get('l2_manager')
 		hr_manager = employee_doc.get('hr_manager')
-	
+
 		fieldtype = [
 			"Data","Select","Link","Small Text","Date","Check","Int","Float"
 		]
 		not_allowed_field =["lft","rgt","old_parent","create_user_permission","user_id","sent_confirmation"]
 
-		# if frappe.session.user == user_id:
+		if frappe.session.user == user_id:
+        # if user_id == frappe.session.user:
 
-		allowed_fields_for_employee = [
-			'first_name','middle_name','last_name','date_of_birth','gender',
-			'marital_status','marriage_date','personal_email','cell_number','pan_number','aadhar_number',
-			'name_as_per_aadhar','is_disabled','blood_group','current_address','permanent_address',
-			'person_to_be_contacted','custom_mother_tongue']
+			allowed_fields_for_employee = [
+				'first_name','middle_name','last_name','date_of_birth','gender',
+				'marital_status','marriage_date','personal_email','cell_number','pan_number','aadhar_number',
+				'name_as_per_aadhar','is_disabled','blood_group','current_address','permanent_address',
+				'person_to_be_contacted','custom_mother_tongue']
 
-		atachment_mandatory_fields ={ 
-			'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
-			'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
-			'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
-			'person_to_be_contacted': 0,'custom_mother_tongue': 0
-		}			
-		
+			atachment_mandatory_fields ={ 
+				'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
+				'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
+				'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
+				'person_to_be_contacted': 0,'custom_mother_tongue': 0
+			}			
+		else:
+			allowed_fields_for_employee = [
+				'l1_manager','l2_manager']
+
+			atachment_mandatory_fields ={ 
+				'l1_manager':0, 'l2_manager':0
+			}		
+
+
+
 		fields = []
-
+		print("ooooooooooooo",fields)
 		for df in frappe.get_meta("Employee").get("fields"):
 			if df.fieldname in allowed_fields_for_employee:
 				if df.fieldtype in fieldtype:
@@ -167,9 +178,12 @@ def get_employee_fields_label(employee):
 		return fields
 	
 		# elif frappe.session.user == l1_manager:
+		# 	print("......")
 			
 		# 	fields = []
+		# 	print(">>>>>",fields)
 		# 	allowed_fields_for_l1_manager =['l1_manager','l2_manager']
+		# 	print(".........",allowed_fields_for_l1_manager)
 
 		# 	for df in frappe.get_meta("Employee").get("fields"):
 		# 		if df.fieldname in allowed_fields_for_l1_manager:			
@@ -181,7 +195,9 @@ def get_employee_fields_label(employee):
 		# elif frappe.session.user == l2_manager:
 			
 		# 	fields = []
+		# 	print("......ooo")
 		# 	allowed_fields_for_l1_manager =['l1_manager','l2_manager']
+		# 	print("lllllll",allowed_fields_for_l1_manager)
 
 		# 	for df in frappe.get_meta("Employee").get("fields"):
 		# 		if df.fieldname in allowed_fields_for_l1_manager:			
@@ -210,3 +226,33 @@ def get_employee_fields_label(employee):
 	else:
 		frappe.throw("Please select Employee")
 
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def role_wise_users(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+
+    if filters.get('role')=='l1_manager':
+        data = 'L1 Manager'
+    else:
+        data = 'L2 Manager'                            
+    users = frappe.db.sql("""
+                SELECT DISTINCT usr.name ,usr.full_name 
+                FROM tabUser usr
+                INNER JOIN `tabHas Role` role
+                ON usr.name = role.parent
+                where role.role = '{data}' AND role.parenttype='{parenttype}' AND usr.enabled = "1" AND usr.full_name like %(txt)s
+                LIMIT %(start)s, %(page_len)s
+            """.format(**{
+                'key': searchfield,
+                'mcond': get_match_cond(doctype),
+                'role': filters.get('role'),
+                'data':data,
+                'parenttype': "User",	
+            }), {
+                        'txt': "%{}%".format(txt),
+                        '_txt': txt.replace("%", ""),
+                        'start': start,
+                        'page_len': page_len
+                            })
+
+
+    return users
