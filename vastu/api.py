@@ -29,7 +29,6 @@ def create_vastu_career_page():
     res = {}
     try:
         x = json.loads(frappe.request.data)
-        print(x)
         vastu_doc = frappe.new_doc("Vastu Career Page")
 
         vastu_doc.applicant_name = x["applicant_name"]
@@ -209,76 +208,84 @@ def employees_checkin(data=None):
             get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
             
             todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+            todays_date = date.today()
             
             data = json.loads(frappe.request.data)
 
-            emp_company = frappe.db.get_value('Employee',{'name':data['emp_id']},'company')
+            datetime_object = datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')
 
-            user = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'user_id')
 
-            
-            if user:
-                data['username'] = user
-                token=generate_token(data)
-                shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
-
-                api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
-
-                api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
-
-                site_url = frappe.utils.get_url()
-
-                url = f"{site_url}/api/method/vastu.api.employees_checkin"
-
-                keys = 'token {0}:{1}'.format(api_key,api_secret)
-                
-                headers = {
-                    'contentType':'application/json',
-                    'charset': 'utf-8',
-                    'Authorization': keys
-                }
-
-                if data['Punch Type'] == 'IN':
-                    get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and time = '{1}' """.format(data['emp_id'], data['Punch Time']))
-
-                    if get_employee_checkin:
-                        return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
-                    else:
-                        employee_checkin = frappe.new_doc("Employee Checkin")
-                        employee_checkin.employee = data['emp_id']
-                        employee_checkin.time = data['Punch Time']
-                        employee_checkin.log_type = data['Punch Type']
-                        employee_checkin.shift = str(shift)
-                        employee_checkin.save(ignore_permissions=True)
-                        frappe.db.commit()
-                        if employee_checkin.name != 'None':
-                            get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
-                            get_doc.fetch_shift()
-                            get_doc.reload()
-                            return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
-                        else:
-                            pass    
-                elif data['Punch Type'] == 'OUT':
-                    employee_checkout = frappe.new_doc("Employee Checkin")
-                    employee_checkout.employee = data['emp_id']
-                    employee_checkout.time = data['Punch Time']
-                    employee_checkout.log_type = 'OUT'
-                    employee_checkout.shift = str(shift)
-                    employee_checkout.save(ignore_permissions=True)
-                    frappe.db.commit()
-                    if employee_checkout.name != 'None':
-                        get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
-                        get_doc.fetch_shift()
-                        get_doc.reload()
-                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
-                    else:
-                        pass
-                else:
-                    return {"error":"Punch Type is not correct"}
+            if datetime_object.date() > todays_date:
+                return {'Error':"You can not submit employe checkin of future dates for employee:{0}".format(data['emp_id'])}
             else:
-                return {'Error':"Please create user id of employee:{0}".format(data['emp_id'])}
-        else:
-            return {'Error':"Please create user id of employee:{0}".format(data['emp_id'])}
+                emp_company = frappe.db.get_value('Employee',{'name':data['emp_id']},'company')
+
+                user = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'user_id')
+
+                
+                if user:
+                    data['username'] = user
+                    shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
+
+                    api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
+
+                    api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
+
+                    site_url = frappe.utils.get_url()
+
+                    url = f"{site_url}/api/method/vastu.api.employees_checkin"
+
+                    keys = 'token {0}:{1}'.format(api_key,api_secret)
+
+                    if keys:
+                        headers = {
+                            'contentType':'application/json',
+                            'charset': 'utf-8',
+                            'Authorization': keys
+                        }
+
+                        if data['Punch Type'] == 'IN':
+                            get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and time = '{1}' """.format(data['emp_id'], data['Punch Time']))
+
+
+                            if get_employee_checkin:
+                                return {"status_code":200, "success":True,"data":{"Note":"Checkin is already marked"}}
+                            else:
+                                employee_checkin = frappe.new_doc("Employee Checkin")
+                                employee_checkin.employee = data['emp_id']
+                                employee_checkin.time = data['Punch Time']
+                                employee_checkin.log_type = data['Punch Type']
+                                employee_checkin.shift = str(shift)
+                                employee_checkin.save(ignore_permissions=True)
+                                frappe.db.commit()
+                                if employee_checkin.name != 'None':
+                                    get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
+                                    get_doc.fetch_shift()
+                                    get_doc.reload()
+                                    return {"status_code":200, "success":True,"data":{"Refeence ID":employee_checkin.name}}
+                                else:
+                                    pass    
+                        elif data['Punch Type'] == 'OUT':
+                            employee_checkout = frappe.new_doc("Employee Checkin")
+                            employee_checkout.employee = data['emp_id']
+                            employee_checkout.time = data['Punch Time']
+                            employee_checkout.log_type = 'OUT'
+                            employee_checkout.shift = str(shift)
+                            employee_checkout.save(ignore_permissions=True)
+                            frappe.db.commit()
+                            if employee_checkout.name != 'None':
+                                get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
+                                get_doc.fetch_shift()
+                                get_doc.reload()
+                                return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
+                            else:
+                                pass
+                        else:
+                            return {"error":"Punch Type is not correct"}
+                    else:
+                        return {'Error':"Please generate keys for employee:{0}".format(data['emp_id'])}
+                else:
+                    return {'Error':"Please create user id of employee:{0}".format(data['emp_id'])}
     except Exception as e:
         raise e
 
@@ -328,25 +335,36 @@ def employee_creation(data=None):
 def employee_updation(data=None):
     try:
         if frappe.request.method == "POST":
-            get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 120 minute)""", as_dict=1)
+            data = json.loads(frappe.request.data)
+    
+            site_url = frappe.utils.get_url()
 
-            if get_emp:
-                for row in get_emp:
-                    data = json.loads(row['data'])
-                    for i in data['changed']:
-                        if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
-                            data1 = json.loads(row['data'])
-                            get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
-                            data1.update({'changed':get_data})
-                            row['data'] = data1
-                            row.update({'Action':'Create'})
-                        else:
-                            row.update({'Action':'Update'})
-                return {"status_code":200, "success":True, 'Emp_data':get_emp}
+            url = f"{site_url}/api/method/login"
+            
+            response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+
+            if response.status_code == 200:
+                get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 120 minute)""", as_dict=1)
+
+                if get_emp:
+                    for row in get_emp:
+                        data = json.loads(row['data'])
+                        for i in data['changed']:
+                            if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                data1 = json.loads(row['data'])
+                                get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                data1.update({'changed':get_data})
+                                row['data'] = data1
+                                row.update({'Action':'Create'})
+                            else:
+                                row.update({'Action':'Update'})
+                    return {"status_code":200, "success":True, 'Emp_data':get_emp}
+                else:
+                    return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
             else:
-                return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
+                return {'status_code':500, 'message':'Invalid login credentials'}
         else:
-            frappe.log_error("Error while getting employee updates")
+            return {'status_code':400, "success":False, 'message':'This is POST API'}
     except Exception as e:
         frappe.log_error("Error while getting employee updates", e)
 
@@ -355,7 +373,6 @@ def employee_updation(data=None):
 
 @frappe.whitelist(allow_guest=True)
 def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
-    print("............data.............",frappe.form_dict['docid'])
     digio_setting = frappe.get_single("Digio Setting")
     if digio_setting.select_mode == "Sendbox":
         URL = "https://ext.digio.in:444/v2/client/document/download?document_id=%s" %(docid)
@@ -390,7 +407,6 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
                             folder=None, decode=True, is_private=0, df='attechment')
         # eDoc.save(ignore_permissions=True)
         eDoc.db_set("e_sign_completed",1)
-        print("............e_sign_completed.................",eDoc.e_sign_completed)
         appointment_latter_doc = frappe.get_doc("Appointment Letter", eDoc.reference_doc)
         y=[]
         temp={}
