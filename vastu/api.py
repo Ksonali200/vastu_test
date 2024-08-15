@@ -245,11 +245,28 @@ def employees_checkin(data=None):
                         }
 
                         if data['Punch Type'] == 'IN':
-                            get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and time = '{1}' """.format(data['emp_id'], data['Punch Time']))
+                            get_employee_checkin = frappe.db.sql("""SELECT name, time from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and date(time) = '{1}' """.format(data['emp_id'], datetime_object.date()))
 
 
                             if get_employee_checkin:
-                                return {"status_code":200, "success":True,"data":{"Note":"Checkin is already marked"}}
+                                date1 = (get_employee_checkin[0][1]).date()
+                                if datetime_object.date() == date1:
+                                    return {"status_code":200, "success":True,"data":{"Note":"Checkin is already marked"}}
+                                else:
+                                    employee_checkin = frappe.new_doc("Employee Checkin")
+                                    employee_checkin.employee = data['emp_id']
+                                    employee_checkin.time = data['Punch Time']
+                                    employee_checkin.log_type = data['Punch Type']
+                                    employee_checkin.shift = str(shift)
+                                    employee_checkin.save(ignore_permissions=True)
+                                    frappe.db.commit()
+                                    if employee_checkin.name != 'None':
+                                        get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
+                                        get_doc.fetch_shift()
+                                        get_doc.reload()
+                                        return {"status_code":200, "success":True,"data":{"Refeence ID":employee_checkin.name}}
+                                    else:
+                                        pass    
                             else:
                                 employee_checkin = frappe.new_doc("Employee Checkin")
                                 employee_checkin.employee = data['emp_id']
