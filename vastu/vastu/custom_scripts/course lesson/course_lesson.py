@@ -12,6 +12,7 @@ def validate_lesson_courese(doc, method):
                 allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                 allowfullscreen>
                 </iframe>""".format(doc.custom_course_video_link)
+        print("....................."data)        
         doc.body = data
 
 
