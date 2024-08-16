@@ -516,15 +516,6 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
-  "modified": "2024-08-01 15:56:35.246340",
-  "name": "sent 2nd Warning",
-  "style": "",
-  "workflow_state_name": "sent 2nd Warning"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
   "modified": "2024-08-07 13:13:00.595462",
   "name": "Sent to CFO",
   "style": "",
@@ -556,5 +547,14 @@
   "name": "Send to CFO",
   "style": "",
   "workflow_state_name": "Send to CFO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-08-16 19:36:07.693276",
+  "name": "Sent 2nd Warning",
+  "style": "",
+  "workflow_state_name": "Sent 2nd Warning"
  }
 ]
