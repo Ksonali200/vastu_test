@@ -170,27 +170,51 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 		() => {
 			console.log("fieldname", fieldname);
 			d.data.new = null;
-			var dynamic_field = frappe.ui.form.make_control({
-				df: {
-					"fieldtype": fieldtype,
-					"fieldname": fieldname,
-					"options": options || '',
-				},
-				parent: d.fields_dict.field_html.wrapper,
-				only_input: false
-			});
+			console.log("..........",d)
+			console.log("cccccccccc",d.data)
+			if(d.data.fieldname == "l1_manager" || d.data.fieldname == "l2_manager" || d.data.fieldname == "hr_manager"){
+				var dynamic_field = frappe.ui.form.make_control({
+					df: {
+						"fieldtype": fieldtype,
+						"fieldname": fieldname,
+						"options": options || '',
+					},
+					get_query: function () {
+						return {
+							query:"vastu.vastu.custom_scripts.employee_transfer.employee_transfer.role_wise_users",
+							filters: {
+								'role': d.data.fieldname,
+								'enabled': 1,
+							}
+						}
+					},
+					parent: d.fields_dict.field_html.wrapper,
+					only_input: false
+				});
+			}
+			else{
+				var dynamic_field = frappe.ui.form.make_control({
+					df: {
+						"fieldtype": fieldtype,
+						"fieldname": fieldname,
+						"options": options || '',
+					},
+					parent: d.fields_dict.field_html.wrapper,
+					only_input: false
+				});
+	
+	
+			}
+			
 			dynamic_field.make_input();
 			$(dynamic_field.label_area).text(__("New"));
+			
 		},
 		() => {
-			console.log("AAAAAAAAAAAAAAAAAAAAa")
 			$("[data-fieldname='marital_status']").on('change', function() {
-				console.log("111111")
 				if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
-					console.log("222222")
 					$("[data-fieldname='marriage_date']").show()
 				}else{
-					console.log("3333")
 					$("[data-fieldname='marriage_date']").hide()	
 				}
 			  });

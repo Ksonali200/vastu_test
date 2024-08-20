@@ -10,3 +10,4 @@ from frappe import _
 def set_user_permissions():
 	x = frappe.get_single("Vastu Settings")
 	x.exeute_upload_process()
+

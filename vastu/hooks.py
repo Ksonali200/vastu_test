@@ -260,7 +260,7 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.job_applicant.job_applicant.validate"],
     },
     "Course Lesson": {
-        "validate" :["vastu.vastu.custom_scripts.course lesson.course_lesson.validate_lesson_courese"],
+        "validate" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.validate_lesson_courese"],
     },
     # "Appointment Letter": {
     #     "after_insert" :["vastu.vastu.custom_scripts.appointment_latter.appointment_latter.after_insert"],

@@ -27,7 +27,7 @@ def get_vastu_settings():
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
-	emp_get_all = frappe.get_all("Employee" , filters={'confirmation_status' :["!=" ,'Confirmed']})
+	emp_get_all = frappe.get_all("Employee" , filters={'confirmation_status' :["!=" ,'Confirmed'], 'status':["=",'Active']})
 	for i in emp_get_all:
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
