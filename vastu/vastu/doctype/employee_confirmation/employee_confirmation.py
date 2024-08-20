@@ -17,9 +17,10 @@ class EmployeeConfirmation(Document):
 	def update_employee_confirmation(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
 		if self.confirmation_status == "Confirmed":
-			if self.workflow_state == "Pending With HR":
+			if self.workflow_state == "Submitted":
 				content = "Employee confirmation status updated to <b> confirmed </b>"
 				emp_doc.confirmation_status = 'Confirmed'
+				emp_doc.custom_probation_period  = 0
 				emp_doc.save()
 				add_comment("Employee",emp_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 				frappe.db.commit()
