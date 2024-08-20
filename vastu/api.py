@@ -367,11 +367,12 @@ def employee_updation(data=None):
 
                 get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 120 minute) """, as_dict =1)
 
+
                 if get_new_emp:
                     for row in get_new_emp:
                         row.update({'Action':'Create'})
 
-                if get_emp:
+                if len(get_emp) != 0:
                     for row in get_emp:
                         data = json.loads(row['data'])
                         for i in data['changed']:
@@ -385,6 +386,9 @@ def employee_updation(data=None):
                                 row.update({'Action':'Update'})
                     get_emp.append(get_new_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_emp}
+                elif len(get_new_emp) != 0 and len(get_emp) == 0:
+                    print('***************')
+                    return {"status_code":200, "success":True, 'Emp_data':get_new_emp}
                 else:
                     return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
             else:
