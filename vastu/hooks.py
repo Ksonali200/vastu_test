@@ -212,7 +212,7 @@ override_doctype_class = {
 # 	"vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.install.after_install"
+after_migrate = "vastu.install.update_holidaylist"
 
 
 
