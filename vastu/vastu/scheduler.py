@@ -37,7 +37,8 @@ def employee_confirmation_daily_reminder():
 		y = (confimed_date -xx).days
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
-			print("MSG SENT")
+
+
  		
 	    
 		
