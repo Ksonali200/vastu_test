@@ -540,6 +540,7 @@ def get_employee_updates():
 
 @frappe.whitelist()
 def set_user_permission_for_holiday_list():
+	print('**')
 	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
 
 	for row in get_emp:
