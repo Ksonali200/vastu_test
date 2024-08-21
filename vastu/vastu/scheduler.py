@@ -37,6 +37,8 @@ def employee_confirmation_daily_reminder():
 		y = (confimed_date -xx).days
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
+
+
  		
 	    
 		
@@ -82,10 +84,7 @@ def allocate_wellness_leaves():
 	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Active' and gender = 'Female' """,as_dict=1)
 	get_female_emp_list = [item.name for item in get_female_emp]
 	todays_date = date.today() 
-	print(todays_date, todays_date.day, todays_date.month, todays_date.year)
 	res = calendar.monthrange(todays_date.year, todays_date.month)[1]
-	print(res)
-
 	for row in get_female_emp:
 		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1}, 'name')
 		if check_leave_allocation:
@@ -245,9 +244,7 @@ def schedular_of_retired_employees():
 def sending_notification_of_employee_survey():
 	#this method sends notification to submit the form of employee survey to the new joinee.
 	todays_datetime = datetime.now()
-	print(todays_datetime.month)
 	prev_month = int(todays_datetime.month) - 1
-	print(prev_month)
 	get_emp = frappe.db.sql("""SELECT name,company_email, employee_name from `tabEmployee` where month(date_of_joining) = {0}""".format(prev_month), as_dict=1)
 
 	for row in get_emp:
@@ -269,8 +266,6 @@ def calculate_age_of_employee():
 	year = todays_datetime.year
 	
 	day = todays_datetime.day
-
-	print(type(day), type(month))
 
 	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` """, as_dict=1)
 	
@@ -295,9 +290,8 @@ def calculate_age_of_employee():
 def employee_attachments():
 	employee_attachments = frappe.db.sql("""SELECT eq.name,r.recipient, eq.attachments from `tabEmail Queue` eq join `tabEmail Queue Recipient` r on eq.name = r.parent LIMIT 100""", as_dict=1)
 	for row in employee_attachments:
-		print('type', type(row.get('attachments')), row.get('attachments'), row.get('name'))
 		for i in row.get('attachments'):
-			print('iiiiiiiiiiii',type(i))
+			pass
 
 
 
