@@ -394,8 +394,10 @@ override_doctype_dashboards = {
 scheduler_events = {                               
     "cron": {"0 23 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
         "0 4 * * *":["vastu.vastu.scheduler.employee_attendance_based_on_checkin"],
+        "0 15 * * *":["vastu.vastu.scheduler.calculate_age_of_employee"],
+        "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #  	# "1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
-    #     # "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.calculate_age_of_employee"],
+    #     # "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
     #     #"0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
