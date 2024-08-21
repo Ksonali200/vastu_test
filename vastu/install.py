@@ -1,6 +1,12 @@
 import frappe
 from frappe import _
-
+from frappe.permissions import (
+	add_user_permission,
+	get_doc_permissions,
+	has_permission,
+	remove_user_permission,
+	set_user_permission_if_allowed,
+)
 
 
 # def after_install():
@@ -23,3 +29,23 @@ def update_holidaylist():
 			get_holiday = frappe.get_all('Holiday List', filters={'custom_state':emp_doc.state})
 			if get_holiday:
 				frappe.db.set_value("Employee", emp_doc.name, "holiday_list", get_holiday[0].name)
+
+		ignore_permissions= True
+		if emp_doc.holiday_list and emp_doc.user_id:
+			holiday_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Holiday List", "for_value": emp_doc.holiday_list, "user": emp_doc.user_id})
+			if not holiday_user_permission_exists:
+				print("....user....",emp_doc.user_id)
+				print("......holiday.......",emp_doc.holiday_list)
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user = emp_doc.user_id,
+						allow="Holiday List",
+						for_value= emp_doc.holiday_list,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+				
