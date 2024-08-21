@@ -12,7 +12,8 @@ app_license = "MIT"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/vastu/css/vastu.css"
-app_include_js = "/assets/vastu/js/api.js"
+
+# app_include_js = "/assets/vastu/js/api.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/vastu/css/vastu.css"
@@ -30,7 +31,14 @@ app_include_js = "/assets/vastu/js/api.js"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+
+
+
+doctype_list_js = {"Attendance" : "vastu/custom_scripts/attendance/attendance_list.js"}
+
+
+
+
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -212,7 +220,7 @@ override_doctype_class = {
 # 	"vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.install.update_holidaylist"
+# after_migrate = "vastu.install.update_holidaylist"
 
 
 
@@ -400,7 +408,7 @@ scheduler_events = {
     #     #"*/15 * * * *":["vastu.vastu.scheduler.custom_generate_keys_scheduler","vastu.vastu.scheduler.calculate_age_of_employee", "vastu.vastu.scheduler.employee_leave_policy_assignment"],
     #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
     #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
-    #     # "1 0 * * *": ["vastu.api.check_absent_employee"]
+    #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
     }
 }
 

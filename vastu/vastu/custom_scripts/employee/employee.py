@@ -80,6 +80,9 @@ class CustomEmployee(Employee):
 			pass
 			# frappe.throw("Employee cannot reports to himself")		
 
+
+
+		
 def before_save(doc, method):	
 	pass
 
