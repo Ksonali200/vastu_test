@@ -86,20 +86,41 @@ def allocate_wellness_leaves():
 	todays_date = date.today() 
 	res = calendar.monthrange(todays_date.year, todays_date.month)[1]
 	for row in get_female_emp:
-		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1}, 'name')
+		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1, 'to_date':['!=',datetime(todays_date.year, todays_date.month, res).date()]}, 'name')
 		if check_leave_allocation:
-			frappe.msgprint('Leaves are allocated to this employee:{0}'.format(row.get('name')))
+			get_doc = frappe.get_doc('Leave Allocation', check_leave_allocation)
+			frappe.db.set_value('Leave Allocation', {'name':check_leave_allocation}, 'docstatus', 2)
+			frappe.db.commit()
+			#frappe.msgprint('Leaves are allocated to this employee:{0}'.format(row.get('name')))
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1, 'to_date':datetime(todays_date.year, todays_date.month, res).date()}, 'name')
+			if check_leave_allocation1:
+				pass
+			else:
+				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
+				leave_allocation = frappe.new_doc('Leave Allocation')
+				leave_allocation.employee = row.get('name')
+				leave_allocation.from_date = todays_date
+				leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
+				leave_allocation.leave_type = 'Wellness Leave'
+				leave_allocation.new_leaves_allocated = get_leaves
+				leave_allocation.save()
+				leave_allocation.submit()
+				frappe.msgprint('Leaves are allocated to this employee.')
 		else:
-			get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
-			leave_allocation = frappe.new_doc('Leave Allocation')
-			leave_allocation.employee = row.get('name')
-			leave_allocation.from_date = todays_date
-			leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
-			leave_allocation.leave_type = 'Wellness Leave'
-			leave_allocation.new_leaves_allocated = get_leaves
-			leave_allocation.save()
-			leave_allocation.submit()
-			frappe.msgprint('Leaves are allocated to this employee.')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1, 'to_date':datetime(todays_date.year, todays_date.month, res).date()}, 'name')
+			if check_leave_allocation1:
+				pass
+			else:
+				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
+				leave_allocation = frappe.new_doc('Leave Allocation')
+				leave_allocation.employee = row.get('name')
+				leave_allocation.from_date = todays_date
+				leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
+				leave_allocation.leave_type = 'Wellness Leave'
+				leave_allocation.new_leaves_allocated = get_leaves
+				leave_allocation.save()
+				leave_allocation.submit()
+				frappe.msgprint('Leaves are allocated to this employee.')
 
 
 
