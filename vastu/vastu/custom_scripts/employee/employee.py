@@ -122,6 +122,25 @@ def on_update(doc,method=None):
 	# return
 	try:
 		ignore_permissions= True
+		# if emp_doc.holiday_list and emp_doc.user_id:
+		# 	holiday_user_permission_exists = frappe.db.exists(
+		# 		"User Permission", {"allow": "Holiday List", "for_value": emp_doc.holiday_list, "user": emp_doc.user_id})
+		# 	if not holiday_user_permission_exists:
+		# 		print("....user....",emp_doc.user_id)
+		# 		print("......holiday.......",emp_doc.holiday_list)
+		# 		doc = frappe.get_doc(
+		# 			dict(
+		# 				doctype="User Permission",
+		# 				user = emp_doc.user_id,
+		# 				allow="Holiday List",
+		# 				for_value= emp_doc.holiday_list,
+		# 				is_default=0,
+		# 				applicable_for=None,
+		# 				apply_to_all_doctypes=1,
+		# 				hide_descendants=0,
+		# 			)).insert(ignore_permissions=ignore_permissions)
+
+
 		if doc.get('branch') and doc.get('user_id'):
 			brach_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Branch", "for_value": doc.branch, "user": doc.get('user_id')})
