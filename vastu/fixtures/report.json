@@ -7,6 +7,85 @@
   "docstatus": 0,
   "doctype": "Report",
   "filters": [],
+  "is_standard": "Yes",
+  "javascript": null,
+  "json": null,
+  "letter_head": null,
+  "modified": "2024-08-21 18:37:27.345714",
+  "module": "Vastu",
+  "name": "LMS Report",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "LMS Enrollment",
+  "reference_report": null,
+  "report_name": "LMS Report",
+  "report_script": null,
+  "report_type": "Script Report",
+  "roles": [
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Employee"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "HR Manager"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Employee Self Service"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "L1 Manager"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Pre joining approver"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "L2 Manager"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Data"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Hiring Manager"
+   },
+   {
+    "parent": "LMS Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Guest"
+   }
+  ]
+ },
+ {
+  "add_total_row": 0,
+  "columns": [],
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
   "is_standard": "No",
   "javascript": null,
   "json": "{\"filters\":[],\"fields\":[[\"workflow_state\",\"Employee Record Update\"],[\"name\",\"Employee Record Update\"],[\"docstatus\",\"Employee Record Update\"],[\"employee\",\"Employee Record Update\"],[\"employee_name\",\"Employee Record Update\"],[\"hr_manager_name\",\"Employee Record Update\"],[\"l1_manager_name\",\"Employee Record Update\"],[\"current\",\"Employee Property\"],[\"new\",\"Employee Property\"]],\"order_by\":\"`tabEmployee Record Update`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"workflow_state\":120,\"name\":120,\"docstatus\":120,\"employee\":120,\"employee_name\":120,\"hr_manager_name\":120,\"l1_manager_name\":120,\"Employee Property:current\":120,\"Employee Property:new\":120},\"group_by\":null}",
