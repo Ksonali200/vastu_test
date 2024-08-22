@@ -376,7 +376,7 @@ def employee_updation(data=None):
             response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
 
             if response.status_code == 200:
-                get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 120 minute)""", as_dict=1)
+                get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 1440 minute)""", as_dict=1)
 
                 get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 120 minute) """, as_dict =1)
 
@@ -400,7 +400,6 @@ def employee_updation(data=None):
                     get_emp.append(get_new_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_emp}
                 elif len(get_new_emp) != 0 and len(get_emp) == 0:
-                    print('***************')
                     return {"status_code":200, "success":True, 'Emp_data':get_new_emp}
                 else:
                     return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
