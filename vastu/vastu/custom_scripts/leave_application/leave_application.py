@@ -2,6 +2,35 @@ import frappe
 # from datetime import date
 from datetime import datetime
 from datetime import datetime
+from hrms.hr.doctype.leave_application.leave_application import LeaveApplication
+
+
+class CustomLeaveApplication(LeaveApplication):
+
+    def notify(self, args): 
+        pass
+        # args = frappe._dict(args)
+        # # args -> message, message_to, subject
+        # if cint(self.follow_via_email):
+        #     contact = args.message_to
+        #     if not isinstance(contact, list):
+        #         if not args.notify == "employee":
+        #             contact = frappe.get_doc("User", contact).email or contact
+
+        #     sender = dict()
+        #     sender["email"] = frappe.get_doc("User", frappe.session.user).email
+        #     sender["full_name"] = get_fullname(sender["email"])
+
+        #     try:
+        #         frappe.sendmail(
+        #             recipients=contact,
+        #             sender=sender["email"],
+        #             subject=args.subject,
+        #             message=args.message,
+        #         )
+        #         frappe.msgprint(_("Email sent to {0}").format(contact))
+        #     except frappe.OutgoingEmailError:
+        #         pass
 
 
 def validate(doc, method):
@@ -11,7 +40,7 @@ def validate(doc, method):
     if doc.workflow_state == "Rejected by L2":
         doc.db_set("status", "Rejected")
 
-   
+
     #Nagative Leave Balance
     total_days_leave =[]
     
@@ -20,7 +49,7 @@ def validate(doc, method):
         leave_app_doc = frappe.get_doc("Leave Application" , i.name)
         total_days_leave.append(leave_app_doc.total_leave_days)
     Sum = sum(total_days_leave)
- 
+
     leave_type = frappe.get_doc("Leave Type" , doc.leave_type)
     max_leave_allocate = leave_type.max_leaves_allowed
     
@@ -42,7 +71,7 @@ def validate(doc, method):
         else:    
             if max_leave_allocate < Sum + doc.total_leave_days:
                 frappe.throw("Not Sufficient Leave Balance")
-       
+    
             
            
            
