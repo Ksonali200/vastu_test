@@ -163,7 +163,7 @@ def allocate_maternity_leave():
 
 @frappe.whitelist()
 def allocate_paternity_leave():
-	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' """,as_dict=1)
+	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' limit 200 """,as_dict=1)
 	todays_date = date.today()
 
 	for row in get_male_emp:
