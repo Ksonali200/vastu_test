@@ -250,7 +250,15 @@ def allocate_maternity_leave():
 					leave_allocation.save()
 					leave_allocation.submit()
 				else:
-					pass
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
 
 
 
