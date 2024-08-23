@@ -14,8 +14,19 @@ def execute(filters=None):
 
 def get_data(filters):
     conditions = get_conditions(filters)
-    get_data = frappe.db.sql("""SELECT employee_name, cell_number, designation, department, branch_name, state, company_email as mail_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict=1)
-    print(get_data)
+    sql_query_1 = """SELECT name as employee_code, employee_name, cell_number, designation, department, branch_name, state, l1_manager, l2_manager, company_email  as mail_id from `tabEmployee` where status in ('Active', 'Resigned') """
+    sql_query_2 =  """SELECT name as employee_code, employee_name, cell_number, designation, department, branch_name, state, l1_manager, l2_manager, company_email  as mail_id from `tabEmployee` where status in ('Active', 'Resigned') AND name not in ('00001','00002','02400','02554','09842') """
+    
+    user = frappe.session.user
+    print("..................",frappe.get_roles(user))
+    if "System Manager" in frappe.get_roles(user):
+        print(111111111111111111)
+        get_data = frappe.db.sql(sql_query_1, as_dict=1)
+
+    else:
+        get_data = frappe.db.sql(sql_query_2, as_dict=1)
+        print(222222222222222222222)
+    print("llllllllllllllllllll",get_data)
     return get_data
 	
 
@@ -27,16 +38,22 @@ def get_columns(filters):
 
 	columns = [
 		{
+			"label": _("Employee Code"),
+            "fieldname": "employee_code",
+            "fieldtype": "Data",
+			"width": 130
+        },
+        {
 			"label": _("Employee Name"),
             "fieldname": "employee_name",
-            "fieldtype": "data",
+            "fieldtype": "Data",
 			"width": 150
         },
         {
             "label": _("Contact Number"),
             "fieldname": "cell_number",
-            "fieldtype": "data",
-            "width": 150
+            "fieldtype": "Data",
+            "width": 130
         },
         {
             "label": _("Designation"),
@@ -55,7 +72,7 @@ def get_columns(filters):
         {
             "label": _("Branch Name"),
             "fieldname": "branch_name",
-            "fieldtype": "data",
+            "fieldtype": "Data",
 			"width": 150
         },
         {
@@ -63,12 +80,26 @@ def get_columns(filters):
             "fieldname": "state",
             "fieldtype": "Link",
             "options": "state",
+			"width": 100
+        },
+        {
+			"label": _("L1 Manager"),
+            "fieldname": "l1_manager",
+            "fieldtype": "Link",
+            "options": "User",
+			"width": 150
+        },
+       {
+			"label": _("L2 Manager"),
+            "fieldname": "l2_manager",
+            "fieldtype": "Link",
+            "options": "User",
 			"width": 150
         },
         {
             "label": _("Company Email"),
             "fieldname": "mail_id",
-            "fieldtype": "data",
+            "fieldtype": "Data",
             "width": 150
         },
 	]
