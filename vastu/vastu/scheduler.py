@@ -126,38 +126,131 @@ def allocate_wellness_leaves():
 
 @frappe.whitelist()
 def allocate_maternity_leave():
-	get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status = 'Active' and gender = 'Female' and marital_status = 'Married' """,as_dict=1)
-	get_female_emp_list = [item.name for item in get_female_emp]
-	todays_date = date.today() 
+	get_leave_allocation = frappe.db.sql("""SELECT employee from `tabLeave Allocation` where leave_type in ('Maternity Leave', 'Maternity Leave for 3rd Child') """, as_dict=1)
 
-	for row in get_female_emp:
-		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
-		check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
-		if check_leave_allocation != None or check_leave_allocation1 != None:
-			pass
-		else:
-			if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
-				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
-				leave_allocation = frappe.new_doc('Leave Allocation')
-				leave_allocation.employee = row.get('name')
-				leave_allocation.from_date = todays_date
-				leave_allocation.to_date = datetime(2099, 12, 31).date()
-				leave_allocation.leave_type = 'Maternity Leave'
-				leave_allocation.new_leaves_allocated = get_leaves
-				leave_allocation.save()
-				leave_allocation.submit()
-				frappe.msgprint('Leaves are allocated to this employee.')
-			elif row.get('custom_number_of_children') == '2':
-				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
-				leave_allocation = frappe.new_doc('Leave Allocation')
-				leave_allocation.employee = row.get('name')
-				leave_allocation.from_date = todays_date
-				leave_allocation.to_date = datetime(2099, 12, 31).date()
-				leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
-				leave_allocation.new_leaves_allocated = get_leaves
-				leave_allocation.save()
-				leave_allocation.submit()
-				frappe.msgprint('Leaves are allocated to this employee.')
+	get_leave_allocation_list = [item.employee for item in get_leave_allocation]
+
+	if len(get_leave_allocation_list) > 1:
+		get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status in ('Active','Resigned') and gender = 'Female' and marital_status = 'Married' and name not in {0} """.format(tuple(get_leave_allocation_list)),as_dict=1)
+		get_female_emp_list = [item.name for item in get_female_emp]
+		todays_date = date.today() 
+
+		for row in get_female_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+			if check_leave_allocation != None or check_leave_allocation1 != None:
+				pass
+			else:
+				if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == '2':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				else:
+					pass
+	elif len(get_leave_allocation_list) == 1:
+		get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status in ('Active','Resigned') and gender = 'Female' and marital_status = 'Married' and name != {0} """.format(get_leave_allocation_list[0]),as_dict=1)
+		get_female_emp_list = [item.name for item in get_female_emp]
+		
+
+
+		todays_date = date.today() 
+
+		for row in get_female_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+			if check_leave_allocation != None or check_leave_allocation1 != None:
+				pass
+			else:
+				if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == '2':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				else:
+					pass
+	else:
+		get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status in ('Active','Resigned') and gender = 'Female' and marital_status = 'Married' """,as_dict=1)
+		
+		get_female_emp_list = [item.name for item in get_female_emp]
+		
+		todays_date = date.today() 
+
+
+		for row in get_female_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+			if check_leave_allocation != None or check_leave_allocation1 != None:
+				pass
+			else:
+				if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == '2':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == None:
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+				else:
+					pass
 
 
 
