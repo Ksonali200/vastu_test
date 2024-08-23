@@ -81,7 +81,7 @@ def send_pre_incubation_offer_email(emp_get_doc , y):
 @frappe.whitelist()
 def allocate_wellness_leaves():
 	#allocate leaves only to female employees
-	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Active' and gender = 'Female' """,as_dict=1)
+	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status in ('Active', 'Resigned') and gender = 'Female' """,as_dict=1)
 	get_female_emp_list = [item.name for item in get_female_emp]
 	todays_date = date.today() 
 	res = calendar.monthrange(todays_date.year, todays_date.month)[1]
@@ -99,7 +99,7 @@ def allocate_wellness_leaves():
 				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
 				leave_allocation = frappe.new_doc('Leave Allocation')
 				leave_allocation.employee = row.get('name')
-				leave_allocation.from_date = todays_date
+				leave_allocation.from_date = datetime(todays_date.year, todays_date.month,1).date()
 				leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
 				leave_allocation.leave_type = 'Wellness Leave'
 				leave_allocation.new_leaves_allocated = get_leaves
@@ -114,7 +114,7 @@ def allocate_wellness_leaves():
 				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
 				leave_allocation = frappe.new_doc('Leave Allocation')
 				leave_allocation.employee = row.get('name')
-				leave_allocation.from_date = todays_date
+				leave_allocation.from_date = datetime(todays_date.year, todays_date.month, 1).date()
 				leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
 				leave_allocation.leave_type = 'Wellness Leave'
 				leave_allocation.new_leaves_allocated = get_leaves
@@ -163,7 +163,7 @@ def allocate_maternity_leave():
 
 @frappe.whitelist()
 def allocate_paternity_leave():
-	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' limit 200 """,as_dict=1)
+	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' and status in ('Active', 'Resigned') limit 200 """,as_dict=1)
 	todays_date = date.today()
 
 	for row in get_male_emp:
