@@ -406,11 +406,13 @@ frappe.ui.form.on("Employee", {
 			frm.set_df_property("abbreviates", "hidden", 1)
 			frm.set_df_property("holiday_list", "hidden", 1)
 			frm.set_df_property("default_shift", "hidden", 1)
+			frm.set_df_property("state_bifurcation", "hidden", 1)
 		}
 		else{
 			frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("abbreviates", "hidden", 0)
+			frm.set_df_property("state_bifurcation", "hidden", 0)
 		}
 	},
 })			
