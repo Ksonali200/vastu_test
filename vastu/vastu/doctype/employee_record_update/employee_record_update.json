@@ -12,6 +12,7 @@
   "date",
   "column_break_sumpq",
   "employee_name",
+  "company_email",
   "section_break_ofmkl",
   "update_details",
   "section_break_fgkfg",
@@ -21,6 +22,8 @@
   "nominees",
   "section_break_emlri",
   "education",
+  "section_break_quwdz",
+  "external_work_history",
   "amended_from",
   "section_break_dej10",
   "l1_manager",
@@ -120,7 +123,6 @@
   {
    "fieldname": "education",
    "fieldtype": "Table",
-   "hidden": 1,
    "label": "Education",
    "options": "Employee Education"
   },
@@ -150,12 +152,30 @@
    "fieldtype": "Data",
    "label": "HR Manager Name",
    "read_only": 1
+  },
+  {
+   "fieldname": "section_break_quwdz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "external_work_history",
+   "fieldtype": "Table",
+   "label": "External Work History",
+   "options": "Employee External Work History"
+  },
+  {
+   "fetch_from": "employee.company_email",
+   "fieldname": "company_email",
+   "fieldtype": "Data",
+   "label": "Company Email",
+   "options": "Email",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-09 14:13:16.251332",
+ "modified": "2024-08-23 19:08:44.521735",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Record Update",
