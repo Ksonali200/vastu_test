@@ -57,6 +57,8 @@ class EmployeeRecordUpdate(Document):
 								
 					employee_doc.save()
 					self.upate_family_details()	
+					self.upate_education_details()
+					self.upate_external_work_history()
 					frappe.msgprint("Employee record properties updated successfully")
 
        
@@ -118,7 +120,43 @@ class EmployeeRecordUpdate(Document):
 				"relation":i.relation,
 				
 		})
-		doc.save()	
+		doc.save()
+
+	@frappe.whitelist()
+	def upate_education_details(self):
+		doc = frappe.get_doc('Employee', self.employee)
+		print(doc)
+
+		doc.education = []
+		for i in self.education:
+			doc.append("education",{
+				"school_univ":i.school_univ,
+				"qualification":i.qualification,
+				"level":i.level,
+				"year_of_passing":i.year_of_passing,
+				"class_per":i.class_per,
+				"maj_opt_subj":i.maj_opt_subj,
+				
+		})
+		doc.save()
+
+	@frappe.whitelist()
+	def upate_external_work_history(self):
+		doc = frappe.get_doc('Employee', self.employee)
+		print(doc)
+
+		doc.external_work_history = []
+		for i in self.external_work_history:
+			doc.append("external_work_history",{
+				"company_name":i.company_name,
+				"designation":i.designation,
+				"salary":i.salary,
+				"address":i.address,
+				"contact":i.contact,
+				"total_experience":i.total_experience,
+				
+		})
+		doc.save()			
 
 @frappe.whitelist()
 def get_user_id(employee):
@@ -149,13 +187,15 @@ def get_employee_fields_label(employee):
 				'first_name','middle_name','last_name','date_of_birth','gender',
 				'marital_status','marriage_date','personal_email','cell_number','pan_number','aadhar_number',
 				'name_as_per_aadhar','is_disabled','blood_group','current_address','permanent_address',
-				'person_to_be_contacted','custom_mother_tongue']
+				'person_to_be_contacted','custom_mother_tongue','emergency_phone_number','relation','custom_is_whatsapp_no',
+				'bank_name','bank_ac_no','ifsc_code']
 
 			atachment_mandatory_fields ={ 
 				'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
 				'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
 				'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
-				'person_to_be_contacted': 0,'custom_mother_tongue': 0
+				'person_to_be_contacted': 0,'custom_mother_tongue': 0 ,'emergency_phone_number':1 ,'relation':1 ,
+				'custom_is_whatsapp_no':1, 'bank_name':0,'bank_ac_no':1,'ifsc_code':0
 			}			
 		else:
 			allowed_fields_for_employee = [
@@ -177,52 +217,6 @@ def get_employee_fields_label(employee):
 						fields.append({"value": df.fieldname, "label": df.label,"attachment":attach})
 		return fields
 	
-		# elif frappe.session.user == l1_manager:
-		# 	print("......")
-			
-		# 	fields = []
-		# 	print(">>>>>",fields)
-		# 	allowed_fields_for_l1_manager =['l1_manager','l2_manager']
-		# 	print(".........",allowed_fields_for_l1_manager)
-
-		# 	for df in frappe.get_meta("Employee").get("fields"):
-		# 		if df.fieldname in allowed_fields_for_l1_manager:			
-		# 			if df.fieldtype in fieldtype:
-		# 				if df.fieldname not in not_allowed_field:
-		# 					fields.append({"value": df.fieldname, "label": df.label})
-		# 	return fields
-
-		# elif frappe.session.user == l2_manager:
-			
-		# 	fields = []
-		# 	print("......ooo")
-		# 	allowed_fields_for_l1_manager =['l1_manager','l2_manager']
-		# 	print("lllllll",allowed_fields_for_l1_manager)
-
-		# 	for df in frappe.get_meta("Employee").get("fields"):
-		# 		if df.fieldname in allowed_fields_for_l1_manager:			
-		# 			if df.fieldtype in fieldtype:
-		# 				if df.fieldname not in not_allowed_field:
-		# 					fields.append({"value": df.fieldname, "label": df.label})
-		# 	return fields
-
-		# elif frappe.session.user == hr_manager:
-		
-		# 	fields = []
-		# 	for df in frappe.get_meta("Employee").get("fields"):			
-		# 		if df.fieldtype in fieldtype:
-		# 			if df.fieldname not in not_allowed_field:
-		# 				fields.append({"value": df.fieldname, "label": df.label})
-		# 	return fields
-
-		# elif frappe.session.user == "Administrator":
-		# 	fields = []
-		# 	for df in frappe.get_meta("Employee").get("fields"):			
-		# 		if df.fieldtype in fieldtype:
-		# 			if df.fieldname not in not_allowed_field:
-		# 				fields.append({"value": df.fieldname, "label": df.label})
-		# 	return fields
-
 	else:
 		frappe.throw("Please select Employee")
 
