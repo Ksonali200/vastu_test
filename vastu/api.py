@@ -479,3 +479,4 @@ def custom_generate_keys(data = None):
             pass
     except Exception as e:
         frappe.log_error("Error while create stock inward", e)
+
