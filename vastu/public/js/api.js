@@ -28,9 +28,10 @@
   
 //     });
 
-$(document).bind("contextmenu",function(e){
-  return false;
-    });
+
+// $(document).bind("contextmenu",function(e){
+//   return false;
+//     });
 
   
 (function () {

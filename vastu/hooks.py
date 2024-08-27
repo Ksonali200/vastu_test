@@ -17,7 +17,8 @@ app_license = "MIT"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/vastu/css/vastu.css"
-# web_include_js = "/assets/vastu/js/vastu.js"
+
+# web_include_js = "/assets/vastu/js/web.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "vastu/public/scss/website"
