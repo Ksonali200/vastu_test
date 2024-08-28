@@ -376,10 +376,8 @@ def employee_updation(data=None):
             response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
 
             if response.status_code == 200:
-                get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation >= (now() - interval 360 minute)""", as_dict=1)
-
-                get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 360 minute) """, as_dict =1)
-
+                get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation >= (now() - interval 2 day)""", as_dict=1)
+                get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 2 day) """, as_dict =1)
 
                 if get_new_emp:
                     for row in get_new_emp:
