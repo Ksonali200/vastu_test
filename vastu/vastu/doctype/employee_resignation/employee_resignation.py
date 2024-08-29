@@ -49,19 +49,19 @@ class EmployeeResignation(Document):
 		emp_doc.db_set("resignation_letter_date", self.resignation_date)
 		frappe.db.commit()
 
-		emp_docs =frappe.get_doc("Employee", self.employee)  
+		# emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Withdrawn":
-			emp_docs.db_set("status", "Active")
+			emp_doc.db_set("status", "Active")
 
 		if self.workflow_state == "Retain":
-			emp_docs.db_set("status", "Active")
+			emp_doc.db_set("status", "Active")
 
 		if self.workflow_state == "Rejected":
-			emp_docs.db_set("status", "Active")	
+			emp_doc.db_set("status", "Active")	
 
 		if self.workflow_state == "Cancelled":
-			emp_docs.db_set("status", "Active")		
-		emp_docs.save()
+			emp_doc.db_set("status", "Active")		
+		frappe.db.commit()
 		
 
 
@@ -115,9 +115,9 @@ class EmployeeResignation(Document):
 				if self.reason_of_leaving:
 					employee_doc.reason_for_leaving = self.reason_of_leaving
 				employee_doc.save()
-				frappe.db.commit()
+				# frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
-				create_employee_separation(self.employee,boarding_begins_on)
+				create_employee_separation(self.name,boarding_begins_on)
 		except Exception as e:
 			raise e
     
