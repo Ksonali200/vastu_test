@@ -46,6 +46,7 @@ class EmployeeResignation(Document):
        
 		emp_doc =frappe.get_doc("Employee", self.employee) 
 		emp_doc.db_set("status", "Resigned")
+		emp_doc.db_set("resignation_letter_date", self.resignation_date)
 		frappe.db.commit()
 
 		emp_docs =frappe.get_doc("Employee", self.employee)  
@@ -108,9 +109,9 @@ class EmployeeResignation(Document):
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
 				employee_doc.relieving_date = self.get('approved_relieving_date')
-				employee_doc.resignation_letter_date = self.get('resignation_date')
-				if employee_doc.resignation_letter_date:
-					employee_doc.db_set("status","Resigned")
+				# employee_doc.resignation_letter_date = self.get('resignation_date')
+				# if employee_doc.resignation_letter_date:
+				# 	employee_doc.db_set("status","Resigned")
 				if self.reason_of_leaving:
 					employee_doc.reason_for_leaving = self.reason_of_leaving
 				employee_doc.save()
