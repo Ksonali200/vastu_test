@@ -731,3 +731,42 @@ def employee_attendance_based_on_checkin():
 			frappe.db.commit()
 		else:
 			pass
+
+
+@frappe.whitelist()
+def update_holidaylist():
+	frappe.log_error(
+			title=_("Holiday List"),
+			message=traceback,
+		)
+
+	emp_list = frappe.get_all("Employee")
+	no=1
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		
+		print("........",no)
+		no += 1
+		if emp_doc.state:
+			get_holiday = frappe.get_all('Holiday List', filters={'custom_state':emp_doc.state})
+			if get_holiday:
+				frappe.db.set_value("Employee", emp_doc.name, "holiday_list", get_holiday[0].name)
+
+		ignore_permissions= True
+		if emp_doc.holiday_list and emp_doc.user_id:
+			holiday_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Holiday List", "for_value": emp_doc.holiday_list, "user": emp_doc.user_id})
+			if not holiday_user_permission_exists:
+				print("....user....",emp_doc.user_id)
+				print("......holiday.......",emp_doc.holiday_list)
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user = emp_doc.user_id,
+						allow="Holiday List",
+						for_value= emp_doc.holiday_list,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
