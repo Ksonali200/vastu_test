@@ -126,6 +126,12 @@ def get_columns():
 			"width": 160,
 		},
 		{
+			"fieldname": "custom_assigned_by",
+			"label": "Assigned By",
+			"fieldtype": "Data",
+			"width": 120,
+		},
+		{
 			"fieldname": "custom_end_date",
 			"label": "Completion date",
 			"fieldtype": "Datetime",
@@ -149,12 +155,7 @@ def get_columns():
 			"fieldtype": "Data",
 			"width": 100,
 		},
-		# {
-		# 	"fieldname": "",
-		# 	"label": "",
-		# 	"fieldtype": "Data",
-		# 	"width": 150,
-		# },
+		
 		# {
 		# 	"fieldname": "",
 		# 	"label": "",
@@ -203,6 +204,7 @@ def get_data(filter):
 					te.hr_manager,
 					tle.course,
 					tle.custom_start_date,
+					tle.custom_assigned_by,
 					tle.custom_end_date,
 					tle.progress
 				FROM `tabLMS Enrollment` tle
