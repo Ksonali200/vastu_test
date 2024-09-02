@@ -1,7 +1,7 @@
 {
  "add_total_row": 0,
  "columns": [],
- "creation": "2024-08-28 10:08:11.933979",
+ "creation": "2024-08-29 10:07:43.811768",
  "disable_prepared_report": 0,
  "disabled": 0,
  "docstatus": 0,
@@ -9,7 +9,7 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2024-08-28 10:36:36.367408",
+ "modified": "2024-08-30 22:45:47.129963",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "LMS Report",
@@ -18,5 +18,33 @@
  "ref_doctype": "LMS Enrollment",
  "report_name": "LMS Report",
  "report_type": "Script Report",
- "roles": []
+ "roles": [
+  {
+   "role": "Employee"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "Employee Self Service"
+  },
+  {
+   "role": "L1 Manager"
+  },
+  {
+   "role": "Pre joining approver"
+  },
+  {
+   "role": "L2 Manager"
+  },
+  {
+   "role": "Data"
+  },
+  {
+   "role": "Hiring Manager"
+  },
+  {
+   "role": "Guest"
+  }
+ ]
 }

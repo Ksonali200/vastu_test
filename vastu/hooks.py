@@ -275,6 +275,9 @@ doc_events = {
     "LMS Enrollment": {
         "validate" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.validate"],
     },
+     "LMS Quiz Submission": {
+        "validate" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.validate"],
+    },
     # "Appointment Letter": {
     #     "after_insert" :["vastu.vastu.custom_scripts.appointment_latter.appointment_latter.after_insert"],
     # },

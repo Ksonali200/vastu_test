@@ -3,6 +3,8 @@
 
 import frappe
 
+from bs4 import BeautifulSoup
+
 
 def execute(filters=None):
 	columns = get_columns()
@@ -150,41 +152,34 @@ def get_columns():
 			"width": 100,
 		},
 		{
-			"fieldname": "result",
+			"fieldname": "custom_result",
 			"label": "Result",
 			"fieldtype": "Data",
 			"width": 100,
 		},
 		
-		# {
-		# 	"fieldname": "",
-		# 	"label": "",
-		# 	"fieldtype": "Data",
-		# 	"width": 150,
-		# },
-		# {
-		# 	"fieldname": "",
-		# 	"label": "",
-		# 	"fieldtype": "Data",
-		# 	"width": 150,
-		# },
-		# {
-		# 	"fieldname": "",
-		# 	"label": "",
-		# 	"fieldtype": "Data",
-		# 	"width": 150,
-		# },
-		# {
-		# 	"fieldname": "",
-		# 	"label": "",
-		# 	"fieldtype": "Data",
-		# 	"width": 150,
-		# },
+		
 	]
+	quetion = frappe.get_all("LMS Question",fields=["*"])
+	for i in quetion:
+		if "div" in i.question:
+			soup = BeautifulSoup(i.question, 'html.parser')
+			x = soup.p.text
+		else:
+			x = i.question
+		columns.append(
+			{
+			"fieldname": x,
+			"label": x,
+			"fieldtype": "Data",
+			"width": 300,
+		}
+		)
 	print("...........",columns)
 	return columns
 
 def get_data(filter):
+	
 	query = """
 				SELECT 
 					te.name  as emp_code,
@@ -206,12 +201,89 @@ def get_data(filter):
 					tle.custom_start_date,
 					tle.custom_assigned_by,
 					tle.custom_end_date,
-					tle.progress
+					tle.progress,
+					tlqs.score,
+					tlqs.custom_result,
+					tlqr.question,
+					tlqr.answer
 				FROM `tabLMS Enrollment` tle
-				left join tabEmployee te on te.user_id = tle.`member`"""
+				left join tabEmployee te on te.user_id = tle.`member`
+				left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.quiz = tle.course
+				left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
 
 	print(".....dddd...",query)
 	data = frappe.db.sql(query, as_dict=True)
 	print("....0000000000000",data)
-	return data	
+	x_data = []
+	
+	y_data=[]
+	for ii in data:
+		x_temp = {}
+		x_temp["emp_code"] = ii.emp_code
+		x_temp["course"] = ii.course
+		y_data.append(x_temp)
+	print(".................................1111",y_data)
+	yy_data = []
+	seen = set()
 
+	for item in y_data:
+		# Create a tuple of 'emp_code' and 'course' to use as a unique identifier
+		identifier = (item['emp_code'], item['course'])
+		
+		# Add to result if not seen before
+		if identifier not in seen:
+			seen.add(identifier)
+			yy_data.append(item)
+	# yy_data = list(set(y_data))
+	print("................22222222",yy_data)
+	
+	for ii in yy_data:
+		print("......................iiiiiiiiiiiiiiiii",ii)
+		temp = {}
+		for i in data:
+			print(333333333333333,i)
+			print("....ii_emp_code",ii.get("emp_code"))
+			# print("............i_course",i.course)
+			# print("........i_code",i.emp_code)
+			# print("........ii_course",ii.course)
+			if i.emp_code == ii.get("emp_code") and i.course == ii.get("course"):
+				print(44444444444444444444444)
+				temp["emp_code"] = i.emp_code
+				temp["emp_name"] = i.emp_name
+				temp["status"] = i.status 
+				temp["business_vertical"] = i.business_vertical
+				temp["department"] = i.department
+				temp["date_of_joining"] = i.date_of_joining
+				temp["zone"] = i.zone
+				temp["state"] = i.state
+				temp["state_bifurcation"] = i.state_bifurcation
+				temp["branch"] = i.branch
+				temp["company_email"] = i.company_email
+				temp["designation"] = i.designation
+				temp["l1_manager"] = i.l1_manager
+				temp["l2_manager"] = i.l2_manager
+				temp["hr_manager"] = i.hr_manager
+				temp["course"] = i.course
+				temp["custom_start_date"] = i.custom_start_date
+				temp["custom_assigned_by"] = i.custom_assigned_by
+				temp["progress"] = i.progress
+				temp["score"] = i.score
+				for j in data:
+					if i.emp_code == j.emp_code and i.course == j.course:
+						temp[j.question] = j.answer 
+					
+		x_data.append(temp)
+			
+	# df = pd.DataFrame(data)
+
+	# # Create a pivot table with 'emp_code' and 'course' as index, 'question' as columns, and 'answer' as values
+	# pivot_table = df.pivot_table(
+	# 	index=['emp_code', 'emp_name', 'course'],
+	# 	columns='question',
+	# 	values='answer',
+	# 	aggfunc='first'
+	# ).reset_index()
+
+	# # Print the resulting pivot table
+	# print(pivot_table)
+	return x_data
