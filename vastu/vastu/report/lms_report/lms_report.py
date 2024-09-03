@@ -13,7 +13,6 @@ def execute(filters=None):
 
 
 def get_columns():
-	print("........1111")
 	columns =  [
 		{
 			"fieldname": "emp_code",
@@ -274,16 +273,5 @@ def get_data(filter):
 					
 		x_data.append(temp)
 			
-	# df = pd.DataFrame(data)
-
-	# # Create a pivot table with 'emp_code' and 'course' as index, 'question' as columns, and 'answer' as values
-	# pivot_table = df.pivot_table(
-	# 	index=['emp_code', 'emp_name', 'course'],
-	# 	columns='question',
-	# 	values='answer',
-	# 	aggfunc='first'
-	# ).reset_index()
-
-	# # Print the resulting pivot table
-	# print(pivot_table)
+	
 	return x_data
