@@ -151,7 +151,7 @@ def get_columns():
 			"width": 100,
 		},
 		{
-			"fieldname": "custom_result",
+			"fieldname": "result",
 			"label": "Result",
 			"fieldtype": "Data",
 			"width": 100,
@@ -202,12 +202,12 @@ def get_data(filter):
 					tle.custom_end_date,
 					tle.progress,
 					tlqs.score,
-					tlqs.custom_result,
+					tlqs.custom_result as result,
 					tlqr.question,
 					tlqr.answer
 				FROM `tabLMS Enrollment` tle
 				left join tabEmployee te on te.user_id = tle.`member`
-				left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.quiz = tle.course
+				left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
 				left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
 
 	print(".....dddd...",query)
@@ -267,6 +267,7 @@ def get_data(filter):
 				temp["custom_assigned_by"] = i.custom_assigned_by
 				temp["progress"] = i.progress
 				temp["score"] = i.score
+				temp["result"] = i.result
 				for j in data:
 					if i.emp_code == j.emp_code and i.course == j.course:
 						temp[j.question] = j.answer 

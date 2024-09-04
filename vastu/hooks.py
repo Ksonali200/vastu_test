@@ -271,6 +271,7 @@ doc_events = {
     },
     "Course Lesson": {
         "validate" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.validate_lesson_courese"],
+        "on_update" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.on_update_lc"],
     },
     "LMS Enrollment": {
         "validate" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.validate"],
