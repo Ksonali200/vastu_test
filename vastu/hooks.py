@@ -135,23 +135,23 @@ override_doctype_class = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"vastu.tasks.all"
 # 	],
 # 	"daily": [
 # 		"vastu.tasks.daily"
 # 	],
-# 	"hourly": [
-# 		"vastu.tasks.hourly"
-# 	],
+	"hourly": [
+		"vastu.vastu.custom_scripts.email_queue.email_queue.delete_email_queues"
+	],
 # 	"weekly": [
 # 		"vastu.tasks.weekly"
 # 	],
 # 	"monthly": [
 # 		"vastu.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
@@ -421,7 +421,7 @@ scheduler_events = {
     #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
     #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
-        "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"]
+        "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
     }
 }
 
