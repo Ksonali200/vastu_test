@@ -9,7 +9,7 @@ def delete_email_queues():
     current_hour = int(str(now_datetime())[11:13])
     
     # Specify the trigger hour for deletion
-    trigger_hour = 11
+    trigger_hour = 1
 
     # Check if today is Monday, Wednesday, or Friday and the current time is the trigger hour
     if frappe.utils.get_datetime().weekday() in [0, 1, 2, 3, 4, 5, 6] and current_hour == trigger_hour:
