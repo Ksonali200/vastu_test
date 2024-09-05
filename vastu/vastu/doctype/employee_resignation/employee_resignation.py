@@ -52,7 +52,6 @@ class EmployeeResignation(Document):
 
 	# def on_update(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
-		print("......................................................................",emp_docs)
 		if self.workflow_state == "Withdrawn":
 			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
 			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
