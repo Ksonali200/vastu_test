@@ -49,18 +49,30 @@ class EmployeeResignation(Document):
 		emp_doc.db_set("resignation_letter_date", self.resignation_date)
 		frappe.db.commit()
 
-		# emp_docs =frappe.get_doc("Employee", self.employee)  
+
+	# def on_update(self):
+		emp_docs =frappe.get_doc("Employee", self.employee)  
+		print("......................................................................",emp_docs)
 		if self.workflow_state == "Withdrawn":
-			emp_doc.db_set("status", "Active")
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
 
 		if self.workflow_state == "Retain":
-			emp_doc.db_set("status", "Active")
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
 
 		if self.workflow_state == "Rejected":
-			emp_doc.db_set("status", "Active")	
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
+
 
 		if self.workflow_state == "Cancelled":
-			emp_doc.db_set("status", "Active")		
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
 		frappe.db.commit()
 		
 
