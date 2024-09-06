@@ -12,6 +12,7 @@ from datetime import *
 from frappe.utils.background_jobs import enqueue
 from erpnext.setup.doctype.employee.employee import Employee
 from frappe.desk.reportview import get_match_cond
+from frappe.model.rename_doc import rename_doc
 
 class CustomEmployee(Employee):
 	def validate(self):
@@ -88,8 +89,16 @@ class CustomEmployee(Employee):
 			self.update_user_permissions()
 		self.reset_employee_emails_cache()
 
+def on_after_insert(doc, method):
+	job_offer_list = frappe.get_all("Job Offer", filters={"job_applicant": self.job_applicant})
+	if job_offer_list:
+		for i in job_offer_list:
+			new_name = "OAV_"+self.employee_code
+			job_offer_doc = frappe.get_doc("Job Offer", i.name)
+			rename_doc(doc=job_offer_doc,  new=new_name, force=True)
 
-		
+
+
 def before_save(doc, method):	
 	pass
 

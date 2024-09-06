@@ -7,6 +7,110 @@
   "docstatus": 0,
   "doctype": "Report",
   "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[],\"fields\":[[\"name\",\"Employee Resignation\"],[\"employee_name\",\"Employee Resignation\"],[\"workflow_state\",\"Employee Resignation\"],[\"docstatus\",\"Employee Resignation\"],[\"employee\",\"Employee Resignation\"],[\"modified_by\",\"Employee Resignation\"],[\"modified\",\"Employee Resignation\"],[\"hr_manager_name\",\"Employee Resignation\"],[\"hr_manager\",\"Employee Resignation\"],[\"l1_manager\",\"Employee Resignation\"],[\"l1_manager_name\",\"Employee Resignation\"],[\"l2_manager\",\"Employee Resignation\"],[\"l2_manager_name\",\"Employee Resignation\"],[\"reason_of_separation\",\"Employee Resignation\"],[\"reason_of_leaving\",\"Employee Resignation\"],[\"personal_email\",\"Employee Resignation\"],[\"waive_off\",\"Employee Resignation\"],[\"notice_period\",\"Employee Resignation\"],[\"cell_number\",\"Employee Resignation\"],[\"amended_from\",\"Employee Resignation\"],[\"applied_role\",\"Employee Resignation\"],[\"approved_relieving_date\",\"Employee Resignation\"],[\"_assign\",\"Employee Resignation\"],[\"company\",\"Employee Resignation\"],[\"company_email\",\"Employee Resignation\"],[\"owner\",\"Employee Resignation\"],[\"creation\",\"Employee Resignation\"],[\"date_of_joining\",\"Employee Resignation\"],[\"documents\",\"Employee Resignation\"],[\"expected_relieving_date\",\"Employee Resignation\"],[\"for_self\",\"Employee Resignation\"],[\"future_hire\",\"Employee Resignation\"],[\"hold_salary\",\"Employee Resignation\"],[\"declaration\",\"Employee Resignation\"],[\"idx\",\"Employee Resignation\"],[\"_user_tags\",\"Employee Resignation\"],[\"upload_undertaking\",\"Employee Resignation\"],[\"user_id\",\"Employee Resignation\"],[\"resignee_comment\",\"Employee Resignation\"],[\"resignation_type\",\"Employee Resignation\"],[\"resignation_date\",\"Employee Resignation\"],[\"current_address\",\"Employee Resignation\"],[\"recover_days\",\"Employee Resignation\"],[\"permanent_address\",\"Employee Resignation\"],[\"_liked_by\",\"Employee Resignation\"]],\"order_by\":\"`tabEmployee Resignation`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"employee_name\":120,\"workflow_state\":120,\"docstatus\":120,\"employee\":120,\"modified_by\":120,\"modified\":120,\"hr_manager_name\":120,\"hr_manager\":120,\"l1_manager\":120,\"l1_manager_name\":120,\"l2_manager\":120,\"l2_manager_name\":120,\"reason_of_separation\":120,\"reason_of_leaving\":120,\"personal_email\":120,\"waive_off\":120,\"notice_period\":120,\"cell_number\":120,\"amended_from\":120,\"applied_role\":120,\"approved_relieving_date\":120,\"_assign\":120,\"company\":120,\"company_email\":120,\"owner\":120,\"creation\":120,\"date_of_joining\":120,\"documents\":120,\"expected_relieving_date\":120,\"for_self\":120,\"future_hire\":120,\"hold_salary\":120,\"declaration\":120,\"idx\":120,\"_user_tags\":120,\"upload_undertaking\":120,\"user_id\":120,\"resignee_comment\":120,\"resignation_type\":120,\"resignation_date\":120,\"current_address\":120,\"recover_days\":120,\"permanent_address\":120,\"_liked_by\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2024-09-03 15:11:42.918471",
+  "module": "Vastu",
+  "name": "Resignation Report",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Employee Resignation",
+  "reference_report": null,
+  "report_name": "Resignation Report",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "parent": "Resignation Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "HR Manager"
+   },
+   {
+    "parent": "Resignation Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "L1 Manager"
+   },
+   {
+    "parent": "Resignation Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "HR User"
+   },
+   {
+    "parent": "Resignation Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "System Manager"
+   },
+   {
+    "parent": "Resignation Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "L2 Manager"
+   },
+   {
+    "parent": "Resignation Report",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Employee"
+   }
+  ]
+ },
+ {
+  "add_total_row": 0,
+  "columns": [],
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
+  "is_standard": "Yes",
+  "javascript": null,
+  "json": null,
+  "letter_head": null,
+  "modified": "2024-09-05 14:29:15.952644",
+  "module": "Vastu",
+  "name": "LMS Report Copy",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "LMS Enrollment",
+  "reference_report": null,
+  "report_name": "LMS Report Copy",
+  "report_script": null,
+  "report_type": "Script Report",
+  "roles": [
+   {
+    "parent": "LMS Report Copy",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "System Manager"
+   },
+   {
+    "parent": "LMS Report Copy",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Moderator"
+   },
+   {
+    "parent": "LMS Report Copy",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "LMS Student"
+   }
+  ]
+ },
+ {
+  "add_total_row": 0,
+  "columns": [],
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
   "is_standard": "Yes",
   "javascript": null,
   "json": null,
@@ -191,7 +295,7 @@
   "modified": "2024-07-31 11:55:02.381830",
   "module": "Vastu",
   "name": "Employee Resignation Details",
-  "prepared_report": 0,
+  "prepared_report": 1,
   "query": null,
   "ref_doctype": "Employee Resignation",
   "reference_report": null,

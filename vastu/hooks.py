@@ -233,11 +233,13 @@ doc_events = {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
     	"before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
+        "after_insert" :["vastu.vastu.custom_scripts.employee.employee.on_after_insert"],
     },
 
     "Job Offer": {
         "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
         "on_update_after_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.on_update_after_submit"],
+        "after_insert": ["vastu.vastu.custom_scripts.job_offer.job_offer.after_insert"],
     },
 
     "Employee Separation": {
@@ -276,16 +278,16 @@ doc_events = {
     "LMS Enrollment": {
         "validate" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.validate"],
     },
-     "LMS Quiz Submission": {
+
+    "LMS Quiz Submission": {
         "validate" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.validate"],
     },
-    # "Appointment Letter": {
-    #     "after_insert" :["vastu.vastu.custom_scripts.appointment_latter.appointment_latter.after_insert"],
-    # },
+
     "Employee Transfer": {
         "validate" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.validate"],
         "on_update" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_update"],
     },
+    
     "Attendance Request": {
         "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
     },
