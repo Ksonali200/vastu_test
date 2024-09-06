@@ -13,6 +13,16 @@ def on_update_after_submit(doc,method):
 		user_doc = frappe.get_doc("User", doc.get('applicant_email'))
 		user_doc.db_set("enabled", 0)
 
+
+def after_insert(doc, method):
+	# print("........eeeeeeee.........."doc.name)
+	doc.db_set("custom_old_job_offer_name", doc.name)
+	print("111111111111111111111111")
+
+
+
+	
+
 def before_submit(doc,method):
 	try:
 		if doc and doc.status=="Accepted":
