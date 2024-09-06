@@ -225,7 +225,7 @@ def employees_checkin(data=None):
                     if datetime_object.date() > todays_date:
                         return {'Error':"You can not submit employe checkin of future dates for employee:{0}".format(data['emp_id'])}
                     elif datetime_object.date() in get_holiday_list:
-                        return {'Error':'You can not checkin on holiday!'}
+                        return {'Error':'You can not checkin/checkout on holiday!'}
                     else:
                         emp_company = frappe.db.get_value('Employee',{'name':data['emp_id'], 'status':['in',['Active','Resigned']]},'company')
 
