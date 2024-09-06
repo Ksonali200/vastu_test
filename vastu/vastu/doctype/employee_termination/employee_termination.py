@@ -4,11 +4,17 @@
 import frappe
 from frappe.model.document import Document
 from frappe.model.mapper import get_mapped_doc
+from frappe.model.naming import make_autoname
 
 class EmployeeTermination(Document):
 	def before_submit(self):
 		if not self.approved_by:
 			frappe.throw("Please ensure that you have obtained approval before submitting. ")
+
+	def autoname(self):
+		prefix = "TMV_."+self.employee+".#"
+		x = make_autoname(prefix)[0:-1]
+		self.name = x
 
 
 @frappe.whitelist()

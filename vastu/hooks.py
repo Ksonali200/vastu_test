@@ -286,10 +286,15 @@ doc_events = {
     "Employee Transfer": {
         "validate" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.validate"],
         "on_update" :["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.on_update"],
+        "autoname": ["vastu.vastu.custom_scripts.employee_transfer.employee_transfer.autoname"]
     },
     
     "Attendance Request": {
         "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
+    },
+
+    "Appointment Letter": {
+        "autoname" :["vastu.vastu.custom_scripts.appointment_latter.appointment_latter.autoname"],
     },
 
     "Leave Application": {

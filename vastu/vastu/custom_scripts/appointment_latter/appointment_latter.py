@@ -6,6 +6,14 @@ import json
 import base64
 import os
 from PyPDF2 import PdfFileMerger
+from frappe.model.naming import make_autoname
+
+
+
+def autoname(doc,method):
+    prefix = "ALV_"+doc.custom_employee+".#"
+    x = make_autoname(prefix)[0:-1]
+    doc.name = x
 
 
 

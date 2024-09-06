@@ -4,9 +4,17 @@
 import frappe
 from frappe.model.document import Document
 import sys
+from frappe.model.naming import make_autoname
 
 
 class BGV(Document):
+
+	def autoname(self):
+		prefix = "BGV_"+self.employee+".#"
+		x = make_autoname(prefix)[0:-1]
+		self.name = x
+
+
 	# sys.setrecursionlimit(10**6)
 	def after_insert(self):
 		if self.employee:
