@@ -11,7 +11,17 @@ from frappe.permissions import (
 
 # def after_install():
 # 	set_user_permissions()
-	
+
+# def emp_resignation_update():
+# 	emp_resignation_list = frappe.get_all("Employee Resignation",
+# 						filters={"workflow_state" :["in",["Withdrawn","Retain","Cancelled","Rejected"]]}, fields=["*"])
+# 	print("......................................",emp_resignation_list)					
+# 	for i in emp_resignation_list:
+# 		frappe.db.set_value("Employee", i.employee, "resignation_letter_date", None)
+# 		print(".................employeee")
+# 		frappe.db.set_value("Employee", i.employee, "relieving_date", None)										
+# 	frappe.db.commit()
+
     
 def set_user_permissions():
 	x = frappe.get_single("Vastu Settings")
