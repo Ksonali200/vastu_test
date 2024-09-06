@@ -6,10 +6,16 @@ from frappe.model.document import Document
 from frappe.utils import nowdate,getdate
 from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
+from frappe.model.naming import make_autoname
 
 
 class EmployeeConfirmation(Document):
 	
+	def autoname(self):
+		prefix = "TMV_."+self.employee+".#"
+		x = make_autoname(prefix)[0:-1]
+		self.name = x
+
 	def validate(self):
 		self.validate_workflow()
 		self.update_employee_confirmation()
