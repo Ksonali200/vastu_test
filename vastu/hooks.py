@@ -410,7 +410,7 @@ scheduler_events = {
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
      	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
-        "*/30 * * * *":["vastu.vastu.scheduler.custom_generate_keys_scheduler", "vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_paternity_leave"],
+        "*/30 * * * *":["vastu.vastu.scheduler.custom_generate_keys_scheduler"],
     #     #"0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
