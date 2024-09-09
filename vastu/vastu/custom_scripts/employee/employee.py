@@ -135,10 +135,9 @@ def before_validate(doc,method):
 
 
 def on_update(doc,method=None):
-	# return
 	try:
 		ignore_permissions= True
-		
+		# branch user Permission for User Id 
 		if doc.get('branch') and doc.get('user_id'):
 			brach_user_permission_exists = frappe.db.exists(
 				"User Permission", {"allow": "Branch", "for_value": doc.branch, "user": doc.get('user_id')})

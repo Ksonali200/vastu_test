@@ -22,7 +22,96 @@ from frappe.permissions import (
 # 		frappe.db.set_value("Employee", i.employee, "relieving_date", None)										
 # 	frappe.db.commit()
 
-    
+def update_branch_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		if emp_doc.l1_manager:
+			ignore_permissions= True
+			brach_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l1_manager})
+			if not brach_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.l1_manager,
+						allow="Branch",
+						for_value=emp_doc.branch,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+		if emp_doc.l2_manager:
+			ignore_permissions= True
+			brach_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l2_manager})
+			if not brach_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.l2_manager,
+						allow="Branch",
+						for_value=emp_doc.branch,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+		if emp_doc.hr_manager:
+			ignore_permissions= True
+			brach_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.hr_manager})
+			if not brach_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.hr_manager,
+						allow="Branch",
+						for_value=emp_doc.branch,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+		if emp_doc.exit_manager:
+			ignore_permissions= True
+			brach_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.exit_manager})
+			if not brach_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.exit_manager,
+						allow="Branch",
+						for_value=emp_doc.branch,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+		if emp_doc.hr_manager:
+			ignore_permissions= True
+			brach_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Zone", "for_value": emp_doc.zone, "user": emp_doc.hr_manager})
+			if not brach_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.hr_manager,
+						allow="Zone",
+						for_value=emp_doc.zone,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+		
+
 def set_user_permissions():
 	x = frappe.get_single("Vastu Settings")
 	x.exeute_upload_process()
