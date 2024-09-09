@@ -222,7 +222,7 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.install.emp_resignation_update"
+after_migrate = "vastu.install.update_branch_user_permission"
 
 
 
