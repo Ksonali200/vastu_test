@@ -25,8 +25,6 @@ class BGV(Document):
 	def map_docs(self):
 		get_emp = frappe.get_doc('Employee', self.employee)
 
-		#get_bgv = frappe.get_doc('BGV',{'employee':employee})
-
 		self.location = get_emp.branch
 
 	

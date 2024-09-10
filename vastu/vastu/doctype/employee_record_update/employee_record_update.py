@@ -73,7 +73,6 @@ class EmployeeRecordUpdate(Document):
 			file_doc = frappe.get_doc("File",file_name)
 			if file_doc:
 				attach_doc = frappe.new_doc("File")
-				print("file_doc.file_url",file_doc.file_url)
 				attach_doc.file_name = file_doc.file_name
 				attach_doc.file_type = file_doc.file_type
 				attach_doc.file_size = file_doc.file_size
@@ -108,7 +107,6 @@ class EmployeeRecordUpdate(Document):
 	@frappe.whitelist()
 	def upate_family_details(self):
 		doc = frappe.get_doc('Employee', self.employee)
-		print(doc)
 
 		doc.custom_family_details = []
 		for i in self.family_details:
@@ -125,7 +123,6 @@ class EmployeeRecordUpdate(Document):
 	@frappe.whitelist()
 	def upate_education_details(self):
 		doc = frappe.get_doc('Employee', self.employee)
-		print(doc)
 
 		doc.education = []
 		for i in self.education:
@@ -143,7 +140,6 @@ class EmployeeRecordUpdate(Document):
 	@frappe.whitelist()
 	def upate_external_work_history(self):
 		doc = frappe.get_doc('Employee', self.employee)
-		print(doc)
 
 		doc.external_work_history = []
 		for i in self.external_work_history:
@@ -208,7 +204,6 @@ def get_employee_fields_label(employee):
 
 
 		fields = []
-		print("ooooooooooooo",fields)
 		for df in frappe.get_meta("Employee").get("fields"):
 			if df.fieldname in allowed_fields_for_employee:
 				if df.fieldtype in fieldtype:

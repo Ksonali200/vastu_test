@@ -232,7 +232,7 @@ doc_events = {
     "Employee": {
     	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
-    	"before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
+    	# "before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
         "after_insert" :["vastu.vastu.custom_scripts.employee.employee.on_after_insert"],
     },
 

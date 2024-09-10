@@ -68,7 +68,6 @@ class EmployeePerformanceImprovementPlan(Document):
 
 @frappe.whitelist()
 def add_reason(name,employee,action,reason):
-	print("-----------doc,action,reason-",employee,action,reason)
 	if action == "Close":
 		pip_close_date = frappe.utils.getdate(frappe.utils.nowdate()).strftime("%B %d, %Y")
 		content = "The employee's participation in the Performance Improvement Plan (PIP) concluded on at {0} due to '{1}'".format(pip_close_date,reason)

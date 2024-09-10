@@ -28,8 +28,6 @@ class EmployeePreJoining(Document):
 								filters={'user': self.user, 'for_value': self.name, 'applicable_for':self.doctype}, 
 								fields=['name']
 								)
-		print(user_permissions)
-		print(user_role)
 		
 		if not user_permissions:
 			if "Employee Pre Joining" in user_role or "Applicant" in user_role:
@@ -75,7 +73,6 @@ class EmployeePreJoining(Document):
     
 	def validate_fields(self):
 		for data_field in self.meta.get_data_fields():
-			print(data_field.get("fieldname"))
 			data = self.get(data_field.fieldname)
 			data_field_options = data_field.get("options")
 
