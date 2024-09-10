@@ -111,7 +111,6 @@ class EmployeeResignation(Document):
 
 	def check_resignation_already_exists(self):
 		employee_resignation = frappe.db.get_value("Employee Resignation",{'employee':self.get('employee')},"name")
-		print("----employee_resignation---------",employee_resignation)
 		if employee_resignation:
 			frappe.throw("Resignation already applied for {0}".format(self.get('employee')))
 
@@ -228,35 +227,3 @@ def record_employee_absconding(source_name, target_doc=None):
 		})
 		return target_doc
 
-
-
-
-# @frappe.whitelist()
-# def create_employee_separation(source_name, target_doc=None):
-# 	print("444444444444444444444444")
-# 	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
-# 		def set_missing_values(source, target):
-# 			print("55555555555555555555555555555555555")
-# 			employee_doc = frappe.get_doc("Employee",source.employee)
-# 			print("6666666666666666666666666666666666")
-# 			if employee_doc:
-# 				target.resignation_letter_date = employee_doc.get('resignation_letter_date')
-# 				print("....rasignation Date")
-# 				target.designation = employee_doc.get('designation')
-# 				target.company_email = employee_doc.get('company_email')
-
-				
-# 		doclist = get_mapped_doc("Employee Resignation",
-# 			source_name,{
-# 				"Employee Resignation": {
-# 					"doctype": "Employee Separation",
-# 					"field_map": {
-# 						"employee": "employee",
-# 					},
-# 				}
-# 			},
-# 			target_doc,
-# 			set_missing_values,
-# 			ignore_permissions=True)
-# 		return doclist
-		

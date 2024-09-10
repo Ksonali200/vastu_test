@@ -68,7 +68,46 @@ frappe.ui.form.on("Employee",{
 		if(frm.doc.confirmation_status == 'Probation extended'){
 			frm.set_value("custom_probation_period", 0);
 		}
+		
 	},
+
+	designation:function(frm){
+		var abriv = ['FOS', 'SM']
+		if(frm.doc.confirmation_status == 'On Probation' && abriv.includes(frm.doc.abbreviates)){
+			frm.set_value("notice_number_of_days", 7);
+		}
+
+		else{
+
+			if(frm.doc.confirmation_status == 'On Probation'){
+				frm.set_value("notice_number_of_days", 60);
+			}
+	
+			if(frm.doc.confirmation_status == 'Probation extended'){
+				frm.set_value("notice_number_of_days", 60);
+			}
+	
+			if(frm.doc.confirmation_status == 'Confirmed'){
+				frm.set_value("notice_number_of_days", 90);
+			}
+			if(frm.doc.confirmation_status == 'Resigned'){
+				frm.set_value("notice_number_of_days", 0);
+			}
+			if(frm.doc.confirmation_status == 'On Probation'){
+				frm.set_value("custom_probation_period", 365);
+			}
+			if(frm.doc.confirmation_status == 'Confirmed'){
+				frm.set_value("custom_probation_period", 0);
+			}
+			if(frm.doc.confirmation_status == 'Probation extended'){
+				frm.set_value("custom_probation_period", 0);
+			}
+			if(frm.doc.confirmation_status == 'On Probation' && frm.doc.abbreviates == 'FOS'){
+				frm.set_value("notice_number_of_days", 7);
+			}
+		}
+	},
+
 	date_of_birth:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.calculate_age_of_employee",

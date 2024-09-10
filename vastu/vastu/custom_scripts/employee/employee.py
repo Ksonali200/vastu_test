@@ -34,7 +34,6 @@ class CustomEmployee(Employee):
 			existing_user_id = frappe.db.get_value("Employee", self.name, "user_id")
 			if existing_user_id:
 				user = frappe.get_doc("User", existing_user_id)
-				# validate_employee_role(user, ignore_emp_check=True)
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
         
@@ -89,6 +88,7 @@ class CustomEmployee(Employee):
 			self.update_user_permissions()
 		self.reset_employee_emails_cache()
 
+# Rename Document Name
 def on_after_insert(doc, method):
 	job_offer_list = frappe.get_all("Job Offer", filters={"job_applicant": self.job_applicant})
 	if job_offer_list:
@@ -97,10 +97,6 @@ def on_after_insert(doc, method):
 			job_offer_doc = frappe.get_doc("Job Offer", i.name)
 			rename_doc(doc=job_offer_doc,  new=new_name, force=True)
 
-
-
-def before_save(doc, method):	
-	pass
 
 def before_validate(doc,method):
 	if doc:
@@ -420,7 +416,6 @@ def get_pre_joining_data(data=None):
 
 @frappe.whitelist()
 def get_department(sub_department):
-	print('sub_department')
 	get_department = frappe.db.get_value('Department', {'name':sub_department}, 'parent_department')
 	if get_department:
 		return get_department
