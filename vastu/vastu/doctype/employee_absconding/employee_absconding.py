@@ -23,7 +23,14 @@ class EmployeeAbsconding(Document):
 	# 	x = make_autoname(prefix)[0:-1]
 	# 	self.name = x	
  
-	# def on_update(self):
-	# 	if self.workflow_state == "Sent 2nd Warning":
-	# 		new_name = "WLV_"+self.name+"_2"
-	# 		rename_doc(doc=self,  new=new_name, force=True)
+	# def on_update_after_submit(self):
+	# 	print("1111111111111111")
+	# 	print("...........",self.workflow_state, self.name)
+	# 	if self.name != self.warning_1_absconding_name+"_2":
+	# 		print("...........",self.workflow_state)
+	# 		new_name = self.name+"_2"
+	# 		print("---------------",new_name)
+	# 		doc = frappe.get_doc("Employee Absconding", self.name)
+	# 		rename_doc(doc=doc, old=doc.warning_1_absconding_name, new=new_name, force=True)
+	# 		print("===============================================")
+ 

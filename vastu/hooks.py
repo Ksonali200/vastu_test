@@ -337,9 +337,9 @@ doctype_js = {
 
 
 fixtures = [
-	{"dt":"Workflow State"},
-	{"dt":"Workflow Action Master"},
-	{"dt":"Workflow"},
+	# {"dt":"Workflow State"},
+	# {"dt":"Workflow Action Master"},
+	# {"dt":"Workflow"},
     
 	{"dt":"Role", 
 		"filters":
@@ -352,38 +352,39 @@ fixtures = [
                         'Exit Function Manager',
                     	'Employee Pre Joining',
                         'Applicant',
-                        'Pre joining approver'
+                        'Pre joining approver',
+                        'Data Import'
                     
                     ],
                 ]
             }
     },
 
-   {"dt":"Module Profile", 
-		"filters":
-			{"name":
-                ["in",
-                    [
-                    	'Pre Joining'
-                    ],
-                ]
-            }
-    },
+#    {"dt":"Module Profile", 
+# 		"filters":
+# 			{"name":
+#                 ["in",
+#                     [
+#                     	'Pre Joining'
+#                     ],
+#                 ]
+#             }
+#     },
 
 
-    {"dt":"Report","filters":
-        {"module": "Vastu"}
-    },
-    {"dt":"Print Format","filters":
-        {"module": "Vastu"}
-    },
+#     {"dt":"Report","filters":
+#         {"module": "Vastu"}
+#     },
+#     {"dt":"Print Format","filters":
+#         {"module": "Vastu"}
+#     },
 
-    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+#     {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
-    {"dt":"Workspace","filters":
-        {"name": ["in", ["Pre Joining","Employee Lifecycle"]]}
-    },
+#     {"dt":"Workspace","filters":
+#         {"name": ["in", ["Pre Joining","Employee Lifecycle"]]}
+#     },
     # {"dt":"Custom DocPerm","filters":
     #     {"name": ["in",
     #               [
