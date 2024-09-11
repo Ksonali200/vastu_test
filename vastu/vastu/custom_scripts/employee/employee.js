@@ -190,7 +190,6 @@ frappe.ui.form.on("Employee",{
 				args: {'sub_department':frm.doc.sub_department},
 				callback: function (r) {
 					if(r.message){
-						console.log('*********')
 						frm.set_value('department', r.message)
 					}
 				},

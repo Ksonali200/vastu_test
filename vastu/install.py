@@ -22,6 +22,17 @@ from frappe.permissions import (
 # 		frappe.db.set_value("Employee", i.employee, "relieving_date", None)										
 # 	frappe.db.commit()
 
+# def update_notice_period_employee():
+# 	emp_list = frappe.get_all("Employee", filters={"status": "Active", "confirmation_status":"On Probation","abbreviates":["in",['FOS', 'SM']]})
+# 	print("................",len(emp_list))
+# 	no=1
+# 	for i in emp_list:
+# 		print(".....1.....",no)
+# 		no += 1
+# 		frappe.db.set_value("Employee", i.name, "notice_number_of_days", 7)
+# 		frappe.db.commit()
+
+
 def update_branch_user_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
