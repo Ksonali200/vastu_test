@@ -15,6 +15,7 @@ import json
 from frappe.core.doctype.user.user import *
 
 
+
 @frappe.whitelist()
 def get_vastu_settings():
 	vastu_settings = frappe.get_doc("Vastu Settings","Vastu Settings")
@@ -75,7 +76,7 @@ def send_pre_incubation_offer_email(emp_get_doc , y):
 		enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
 	except Exception as e:
 		frappe.log_error(e)
-    
+
 
 
 @frappe.whitelist()
@@ -613,14 +614,28 @@ def employee_leave_policy_assignment():
 
 
 @frappe.whitelist()
-def employee_backdated_attendance():
+def generate_backdated_attendance_in_batches():
+	batch_size = 200
 	todays_date = datetime.now()
-
-	end_date = todays_date - timedelta(3)
-	
+	end_date = todays_date - timedelta(5)
 	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
+	total_employees = len(get_emp_checkin)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_checkin[batch_start:batch_end]
+		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
 
-	for row in get_emp_checkin:
+
+@frappe.whitelist()
+def test(employees=None):
+	print('***********************')
+	
+
+@frappe.whitelist()
+def employee_backdated_attendance(employees=None):
+	for row in employees:
 		date1 = (row.get('time')).date()
 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
 		if get_attendance:
