@@ -222,7 +222,7 @@ override_doctype_class = {
 # 	"vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.install.update_branch_user_permission"
+# after_migrate = "vastu.install.update_notice_period_employee"
 
 
 

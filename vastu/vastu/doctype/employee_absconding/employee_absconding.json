@@ -9,6 +9,7 @@
  "engine": "InnoDB",
  "field_order": [
   "employee",
+  "warning_1_absconding_name",
   "salutation",
   "column_break_fsblj",
   "employee_name",
@@ -236,12 +237,18 @@
    "fieldtype": "Date",
    "label": "Reminder For PIP 2",
    "read_only": 1
+  },
+  {
+   "fieldname": "warning_1_absconding_name",
+   "fieldtype": "Data",
+   "label": "Warning 1 Absconding Name",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-08-01 16:27:55.013456",
+ "modified": "2024-09-10 15:27:51.860531",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
