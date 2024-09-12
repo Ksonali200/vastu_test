@@ -142,9 +142,8 @@ scheduler_events = {
 # 	"daily": [
 # 		"vastu.tasks.daily"
 # 	],
-	"hourly": [
-		"vastu.vastu.custom_scripts.email_queue.email_queue.delete_email_queues"
-	],
+	# "hourly": [
+	# ],
 # 	"weekly": [
 # 		"vastu.tasks.weekly"
 # 	],
@@ -431,11 +430,11 @@ scheduler_events = {
     #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
-    }
+    },
+    "daily": [
+		"vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
+	],
 }
-
-
-
 
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
