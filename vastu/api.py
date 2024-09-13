@@ -203,124 +203,57 @@ def generate_token(data=None):
 
 @frappe.whitelist(allow_guest = True)
 def employees_checkin(data=None):
-    pass
-    # try:
-    #     if frappe.request.method == "POST":
-    #         get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
-            
-    #         todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
-    #         todays_date = date.today()
-            
-    #         data = json.loads(frappe.request.data)
+    try:
+        if frappe.request.method == "POST":
+            get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
+            todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+            todays_date = date.today()
+            data = json.loads(frappe.request.data)
+            datetime_object = datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')
+            emp_holiday_list = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'holiday_list')
+            shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
+            if emp_holiday_list:
+                get_holidays = frappe.db.sql("""SELECT holiday_date from `tabHoliday` where parent = '{0}' """.format(emp_holiday_list), as_dict=1)
+                get_holiday_list = [(item.holiday_date) for item in get_holidays]
+                if datetime_object.date() in get_holiday_list:
+                    return {'Error':'You can not checkin/checkout on holiday!'}
+                else:
+                    if data['Punch Type'] == 'IN':
+                        employee_checkin = frappe.new_doc("Employee Checkin")
+                        employee_checkin.employee = data['emp_id']
+                        employee_checkin.time = data['Punch Time']
+                        employee_checkin.log_type = data['Punch Type']
+                        employee_checkin.shift = str(shift)
+                        employee_checkin.save(ignore_permissions=True)
+                        frappe.db.commit()
+                        if employee_checkin.name != 'None':
+                            get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
+                            get_doc.fetch_shift()
+                            get_doc.reload()
+                            return {"status_code":200, "success":True,"data":{"Refeence ID":employee_checkin.name}}
+                        else:
+                            pass
+                    elif data['Punch Type'] == 'OUT':
+                        employee_checkout = frappe.new_doc("Employee Checkin")
+                        employee_checkout.employee = data['emp_id']
+                        employee_checkout.time = data['Punch Time']
+                        employee_checkout.log_type = 'OUT'
+                        employee_checkout.shift = str(shift)
+                        employee_checkout.save(ignore_permissions=True)
+                        frappe.db.commit()
+                        if employee_checkout.name != 'None':
+                            get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
+                            get_doc.fetch_shift()
+                            get_doc.reload()
+                            return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
+                        else:
+                            pass
+        else:
+            return {'status_code':400, "Error":"Method is POST"}
+    except Exception as e:
+        return {"status_code":200, "success":True,"data":{e}}
 
-    #         if frappe.db.exists('Employee', {'name':data['emp_id'], 'status':['in', ['Active','Resigned']]}):
-    #             datetime_object = datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')
-
-    #             emp_holiday_list = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'holiday_list')
-
-    #             if emp_holiday_list:
-    #                 get_holidays = frappe.db.sql("""SELECT holiday_date from `tabHoliday` where parent = '{0}' """.format(emp_holiday_list), as_dict=1)
-                    
-    #                 get_holiday_list = [(item.holiday_date) for item in get_holidays]
-
-    #                 if datetime_object.date() > todays_date:
-    #                     return {'Error':"You can not submit employe checkin of future dates for employee:{0}".format(data['emp_id'])}
-    #                 elif datetime_object.date() in get_holiday_list:
-    #                     return {'Error':'You can not checkin/checkout on holiday!'}
-    #                 else:
-    #                     emp_company = frappe.db.get_value('Employee',{'name':data['emp_id'], 'status':['in',['Active','Resigned']]},'company')
-
-    #                     if emp_company:
-    #                         user = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'user_id')
-
-    #                         if user:
-    #                             data['username'] = user
-    #                             shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
-
-    #                             api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
-
-    #                             api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
-
-    #                             site_url = frappe.utils.get_url()
-
-    #                             url = f"{site_url}/api/method/vastu.api.employees_checkin"
-
-    #                             keys = 'token {0}:{1}'.format(api_key,api_secret)
-
-    #                             if keys:
-    #                                 headers = {
-    #                                     'contentType':'application/json',
-    #                                     'charset': 'utf-8',
-    #                                     'Authorization': keys
-    #                                 }
-
-    #                                 if data['Punch Type'] == 'IN':
-    #                                     get_employee_checkin = frappe.db.sql("""SELECT name, time from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and date(time) = '{1}' """.format(data['emp_id'], datetime_object.date()))
-
-
-    #                                     if get_employee_checkin:
-    #                                         date1 = (get_employee_checkin[0][1]).date()
-    #                                         if datetime_object.date() == date1:
-    #                                             return {"status_code":200, "success":True,"data":{"Note":"Checkin is already marked"}}
-    #                                         else:
-    #                                             employee_checkin = frappe.new_doc("Employee Checkin")
-    #                                             employee_checkin.employee = data['emp_id']
-    #                                             employee_checkin.time = data['Punch Time']
-    #                                             employee_checkin.log_type = data['Punch Type']
-    #                                             employee_checkin.shift = str(shift)
-    #                                             employee_checkin.save(ignore_permissions=True)
-    #                                             frappe.db.commit()
-    #                                             if employee_checkin.name != 'None':
-    #                                                 get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
-    #                                                 get_doc.fetch_shift()
-    #                                                 get_doc.reload()
-    #                                                 return {"status_code":200, "success":True,"data":{"Refeence ID":employee_checkin.name}}
-    #                                             else:
-    #                                                 pass    
-    #                                     else:
-    #                                         employee_checkin = frappe.new_doc("Employee Checkin")
-    #                                         employee_checkin.employee = data['emp_id']
-    #                                         employee_checkin.time = data['Punch Time']
-    #                                         employee_checkin.log_type = data['Punch Type']
-    #                                         employee_checkin.shift = str(shift)
-    #                                         employee_checkin.save(ignore_permissions=True)
-    #                                         frappe.db.commit()
-    #                                         if employee_checkin.name != 'None':
-    #                                             get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
-    #                                             get_doc.fetch_shift()
-    #                                             get_doc.reload()
-    #                                             return {"status_code":200, "success":True,"data":{"Refeence ID":employee_checkin.name}}
-    #                                         else:
-    #                                             pass    
-    #                                 elif data['Punch Type'] == 'OUT':
-    #                                     employee_checkout = frappe.new_doc("Employee Checkin")
-    #                                     employee_checkout.employee = data['emp_id']
-    #                                     employee_checkout.time = data['Punch Time']
-    #                                     employee_checkout.log_type = 'OUT'
-    #                                     employee_checkout.shift = str(shift)
-    #                                     employee_checkout.save(ignore_permissions=True)
-    #                                     frappe.db.commit()
-    #                                     if employee_checkout.name != 'None':
-    #                                         get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
-    #                                         get_doc.fetch_shift()
-    #                                         get_doc.reload()
-    #                                         return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
-    #                                     else:
-    #                                         pass
-    #                                 else:
-    #                                     return {"error":"Punch Type is not correct"}
-    #                             else:
-    #                                 return {'Error':"Please generate keys for employee:{0}".format(data['emp_id'])}
-    #                         else:
-    #                             return {'Error':"Please create user id of employee:{0}".format(data['emp_id'])}
-    #                     else:
-    #                         return {'success':True ,'data':'This is inactive employee'}
-    #             else:
-    #                 return {'Success':True, 'Message':'Please set holiday list for employee {0}'.format(data['emp_id'])}
-    #         else:
-    #             return {'Error':'Employee ID is incorrect or the employee ID is inactive!'}
-    # except Exception as e:
-    #     raise e
+#/home/user/vastu_finance/frappe-bench/apps/vastu/vastu/api.py
 
 
 @frappe.whitelist(methods = ["POST"], allow_guest=True)
