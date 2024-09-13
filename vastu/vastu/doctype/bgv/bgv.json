@@ -1,7 +1,6 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "BGV-.#####",
  "creation": "2024-06-21 12:34:04.776539",
  "default_view": "List",
  "doctype": "DocType",
@@ -264,12 +263,10 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-29 11:13:16.417906",
+ "modified": "2024-09-13 15:50:45.507581",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "BGV",
- "name_case": "UPPER CASE",
- "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {

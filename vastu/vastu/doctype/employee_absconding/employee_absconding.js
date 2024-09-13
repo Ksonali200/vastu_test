@@ -11,8 +11,25 @@ frappe.ui.form.on('Employee Absconding', {
 					frm: cur_frm
 				})
 			});
-		}	
+		}
 	},
+	before_workflow_action: function(frm){
+		alert("11111111111111")
+		alert("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",frm.doc.workflow_state)
+		console.log("-----------------------------------------",frm.doc.workflow_state)
+		if (frm.doc.workflow_state === 'Submitted') {
+			alert("2222222222222")
+			frappe.call({
+				method:'vastu.vastu.doctype.employee_absconding.employee_absconding.update_on_workflow_action',
+				args: {
+					docname: frm.doc.name,
+				},
+				callback: function(response) {
+					console.log("...........................",response)
+				}
+			});
+		}
+	}
 });
 
 cur_frm.fields_dict["employee"].get_query = function (doc) {

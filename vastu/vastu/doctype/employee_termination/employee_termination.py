@@ -7,6 +7,11 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.model.naming import make_autoname
 
 class EmployeeTermination(Document):
+	def validate(self):
+		emp_doc = frappe.get_doc("Employee", self.employee)
+		emp_doc.db_set("status","Inactive")
+		frappe.db.commit()
+
 	def before_submit(self):
 		if not self.approved_by:
 			frappe.throw("Please ensure that you have obtained approval before submitting. ")
