@@ -135,23 +135,22 @@ override_doctype_class = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"vastu.tasks.all"
 # 	],
 # 	"daily": [
 # 		"vastu.tasks.daily"
 # 	],
-# 	"hourly": [
-# 		"vastu.tasks.hourly"
-# 	],
+	# "hourly": [
+	# ],
 # 	"weekly": [
 # 		"vastu.tasks.weekly"
 # 	],
 # 	"monthly": [
 # 		"vastu.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
@@ -409,10 +408,12 @@ override_doctype_dashboards = {
 # ---------------
 
 scheduler_events = {                               
-    "cron": {"0 23 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
-        "0 4 * * *":["vastu.vastu.scheduler.employee_attendance_based_on_checkin"],
-    #  	# "1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave","vastu.vastu.scheduler.allocate_privilege_leave"],
-    #     # "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.calculate_age_of_employee"],
+    "cron": {
+        "0 15 * * *":["vastu.vastu.scheduler.calculate_age_of_employee"],
+        "0 16 * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
+        "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
+     	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
+        "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
     #     #"0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
@@ -422,17 +423,19 @@ scheduler_events = {
     #     #"0 19 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
     #     # "0 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees","vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
     #     # "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
-    #     #"*/15 * * * *":["vastu.vastu.scheduler.custom_generate_keys_scheduler","vastu.vastu.scheduler.calculate_age_of_employee", "vastu.vastu.scheduler.employee_leave_policy_assignment"],
     #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
     #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
+
         "0 22 * * *":["vastu.vastu.scheduler.update_employee_status"]
-    }
+
+    },
+    "daily": [
+		"vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
+	],
+
 }
-
-
-
 
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",

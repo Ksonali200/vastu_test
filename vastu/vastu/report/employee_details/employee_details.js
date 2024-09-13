@@ -11,8 +11,8 @@ frappe.query_reports["Employee Details"] = {
 		if(!frappe.user.has_role('System Manager')){
 			$(".menu-btn-group").hide();
 			$(".action-btn-group").hide();
+			$('.page-actions .btn-primary').hide();
 		}
-		
 	}
 };
 
