@@ -145,7 +145,7 @@ def get_columns():
 			"width": 100,
 		},
 		{
-			"fieldname": "score",
+			"fieldname": "percentage",
 			"label": "Score in %",
 			"fieldtype": "Data",
 			"width": 100,
@@ -213,7 +213,7 @@ def get_data(filter):
 					tle.custom_assigned_by,
 					tle.custom_end_date,
 					tle.progress,
-					tlqs.score,
+					tlqs.percentage,
 					tlqs.custom_result as result,
 					tlqr.question,
 					tlqr.answer
@@ -226,22 +226,14 @@ def get_data(filter):
 	data = frappe.db.sql(query, as_dict=True)
 	print("....0000000000000",data)
 	x_data = []
-	print(1111111)
 	emp = None
 	course = None
 	for i in data:
-		print(222222)
-		print(emp)
-		print(course)
-		print(111111111111111111111111,i.emp_code)
-		print(99999999,i.course)
 		if i.emp_code != emp or i.course != course:
-			print(3333333)
 			emp=i.emp_code
 			course= i.course
 			x_data.append(i)
 		else:
-			print(4444444)
 			temp={}
 			temp["question"]=i.question
 			temp["answer"]= i.answer

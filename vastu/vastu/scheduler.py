@@ -620,3 +620,17 @@ def update_holidaylist():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
+
+
+@frappe.whitelist()
+def update_employee_status():
+	today_date = today()
+	xx = datetime.strptime(today_date,"%Y-%m-%d").date()
+	emp_list = frappe.get_all("Employee", filters={'status':'Active' , 'relieving_date':["<",xx],'relieving_date':('is', 'set')})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		if not frappe.db.exists("Employee Separation", emp_doc.name):
+			frappe.db.set("status","Inactive")
+		frappe.db.commit()
+			
+

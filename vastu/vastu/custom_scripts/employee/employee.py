@@ -56,9 +56,15 @@ class CustomEmployee(Employee):
 
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
+			employee_doc = frappe.get_doc("Employee",{'user_id':self.l1_manager},"name")
+			if employee_doc:
+				self.reports_to = employee_doc.get('name')
 
 		if self.l2_manager:
-			self.branch_cost_center = self.l2_manager	
+			self.branch_cost_center = self.l2_manager
+			employee_doc = frappe.get_doc("Employee",{'user_id':self.l2_manager},"name")
+			if employee_doc:
+				self.custom_l2_manager_code = employee_doc.get('name')
 		
 	    
 		#employee user desable status== Inactive

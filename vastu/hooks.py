@@ -337,9 +337,9 @@ doctype_js = {
 
 
 fixtures = [
-	# {"dt":"Workflow State"},
-	# {"dt":"Workflow Action Master"},
-	# {"dt":"Workflow"},
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
     
 	{"dt":"Role", 
 		"filters":
@@ -360,31 +360,31 @@ fixtures = [
             }
     },
 
-#    {"dt":"Module Profile", 
-# 		"filters":
-# 			{"name":
-#                 ["in",
-#                     [
-#                     	'Pre Joining'
-#                     ],
-#                 ]
-#             }
-#     },
+   {"dt":"Module Profile", 
+		"filters":
+			{"name":
+                ["in",
+                    [
+                    	'Pre Joining'
+                    ],
+                ]
+            }
+    },
 
 
-#     {"dt":"Report","filters":
-#         {"module": "Vastu"}
-#     },
-#     {"dt":"Print Format","filters":
-#         {"module": "Vastu"}
-#     },
+    {"dt":"Report","filters":
+        {"module": "Vastu"}
+    },
+    {"dt":"Print Format","filters":
+        {"module": "Vastu"}
+    },
 
-#     {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
-#     {"dt":"Workspace","filters":
-#         {"name": ["in", ["Pre Joining","Employee Lifecycle"]]}
-#     },
+    {"dt":"Workspace","filters":
+        {"name": ["in", ["Pre Joining","Employee Lifecycle"]]}
+    },
     # {"dt":"Custom DocPerm","filters":
     #     {"name": ["in",
     #               [
@@ -426,7 +426,8 @@ scheduler_events = {
     #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
     #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
-        "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"]
+        "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
+        "0 22 * * *":["vastu.vastu.scheduler.update_employee_status"]
     }
 }
 
