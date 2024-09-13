@@ -159,31 +159,34 @@ def check_absent_employee(X_date=None):
                         )
 
 
-# login API
+#login API
 @frappe.whitelist(allow_guest=True)
 def login(data=None):
     data = json.loads(frappe.request.data)
+    return {"status_code":200, "success":True, "error":"", "data":'This API is not in use'}
     
-    site_url = frappe.utils.get_url()
+#     site_url = frappe.utils.get_url()
 
-    url = f"{site_url}/api/method/login"
+#     url = f"{site_url}/api/method/login"
+
+#     print('uuuuuuuuuuu', url)
     
-    response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
-    if response.status_code == 200:
-        response_text = json.loads(response.text)
-        token=generate_token(data)      
-        response_text["Authorization"] = token.get("Authorization")
-        response_text["email_id"] = frappe.db.get_value("User", data.get("username"), "email")
-        # response_text["sid"] = frappe.session.sid
-        if "System Manager" in frappe.get_roles(data.get("username")) :
-            response_text["role_profile_name"] = "Administrator"
-        else:
-            response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
-        response_text["user_id"] = frappe.db.get_value("User Details",{"user_email":data.get("username")},"name")
+#     response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+    # if response.status_code == 200:
+    #     response_text = json.loads(response.text)
+    #     token=generate_token(data)      
+    #     response_text["Authorization"] = token.get("Authorization")
+    #     response_text["email_id"] = frappe.db.get_value("User", data.get("username"), "email")
+    #     # response_text["sid"] = frappe.session.sid
+    #     if "System Manager" in frappe.get_roles(data.get("username")) :
+    #         response_text["role_profile_name"] = "Administrator"
+    #     else:
+    #         response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
+    #     response_text["user_id"] = frappe.db.get_value("User Details",{"user_email":data.get("username")},"name")
         
-        return {"status_code":200, "success":True, "error":"", "data":response_text}
-    else:
-        return {"status_code":401, "success":False, "error":"Invalid Username or Password"}
+    #     return {"status_code":200, "success":True, "error":"", "data":response_text}
+    # else:
+    #     return {"status_code":401, "success":False, "error":"Invalid Username or Password"}
 
 
 def generate_token(data=None):
