@@ -17,10 +17,11 @@ frappe.ui.form.on('Employee Absconding', {
 		alert("11111111111111")
 		alert("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",frm.doc.workflow_state)
 		console.log("-----------------------------------------",frm.doc.workflow_state)
-		if (frm.doc.workflow_state === 'Submitted') {
+		if (frm.doc.workflow_state === 'Sent 2nd Warning') {
 			alert("2222222222222")
 			frappe.call({
-				method:'vastu.vastu.doctype.employee_absconding.employee_absconding.update_on_workflow_action',
+				doc: frm.doc,
+				method:'update_on_workflow_action',
 				args: {
 					docname: frm.doc.name,
 				},
