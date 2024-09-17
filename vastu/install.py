@@ -123,85 +123,85 @@ from frappe.permissions import (
 # 					)).insert(ignore_permissions=ignore_permissions)
 		
 
-def update_company_user_permission():
-	emp_list = frappe.get_all("Employee", filters={"status": "Active"})
-	for i in emp_list:
-		emp_doc = frappe.get_doc("Employee", i.name)
-		if emp_doc.l1_manager:
-			ignore_permissions= True
-			company_user_permission_exists = frappe.db.exists(
-				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.l1_manager})
-			print("......yes.......",company_user_permission_exists)	
-			if not company_user_permission_exists:
-				print("......No.......",company_user_permission_exists)
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=emp_doc.l1_manager,
-						allow="Company",
-						for_value=emp_doc.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+# def update_company_user_permission():
+# 	emp_list = frappe.get_all("Employee", filters={"status": "Active"})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee", i.name)
+# 		if emp_doc.l1_manager:
+# 			ignore_permissions= True
+# 			company_user_permission_exists = frappe.db.exists(
+# 				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.l1_manager})
+# 			print("......yes.......",company_user_permission_exists)	
+# 			if not company_user_permission_exists:
+# 				print("......No.......",company_user_permission_exists)
+# 				doc = frappe.get_doc(
+# 					dict(
+# 						doctype="User Permission",
+# 						user=emp_doc.l1_manager,
+# 						allow="Company",
+# 						for_value=emp_doc.company,
+# 						is_default=0,
+# 						applicable_for=None,
+# 						apply_to_all_doctypes=1,
+# 						hide_descendants=0,
+# 					)).insert(ignore_permissions=ignore_permissions)
 
-		if emp_doc.l2_manager:
-			ignore_permissions= True
-			company_user_permission_exists = frappe.db.exists(
-				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.l2_manager})
-			print("...................No1.......",company_user_permission_exists)	
-			if not company_user_permission_exists:
-				print("...............Yes1.......",company_user_permission_exists)
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=emp_doc.l2_manager,
-						allow="Company",
-						for_value=emp_doc.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+# 		if emp_doc.l2_manager:
+# 			ignore_permissions= True
+# 			company_user_permission_exists = frappe.db.exists(
+# 				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.l2_manager})
+# 			print("...................No1.......",company_user_permission_exists)	
+# 			if not company_user_permission_exists:
+# 				print("...............Yes1.......",company_user_permission_exists)
+# 				doc = frappe.get_doc(
+# 					dict(
+# 						doctype="User Permission",
+# 						user=emp_doc.l2_manager,
+# 						allow="Company",
+# 						for_value=emp_doc.company,
+# 						is_default=0,
+# 						applicable_for=None,
+# 						apply_to_all_doctypes=1,
+# 						hide_descendants=0,
+# 					)).insert(ignore_permissions=ignore_permissions)
 
-		if emp_doc.hr_manager:
-			ignore_permissions= True
-			company_user_permission_exists = frappe.db.exists(
-				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.hr_manager})
-			print("...................................No2.......",company_user_permission_exists)	
-			if not company_user_permission_exists:
-				print("..................................Yes2.......",company_user_permission_exists)
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=emp_doc.hr_manager,
-						allow="Company",
-						for_value=emp_doc.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+# 		if emp_doc.hr_manager:
+# 			ignore_permissions= True
+# 			company_user_permission_exists = frappe.db.exists(
+# 				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.hr_manager})
+# 			print("...................................No2.......",company_user_permission_exists)	
+# 			if not company_user_permission_exists:
+# 				print("..................................Yes2.......",company_user_permission_exists)
+# 				doc = frappe.get_doc(
+# 					dict(
+# 						doctype="User Permission",
+# 						user=emp_doc.hr_manager,
+# 						allow="Company",
+# 						for_value=emp_doc.company,
+# 						is_default=0,
+# 						applicable_for=None,
+# 						apply_to_all_doctypes=1,
+# 						hide_descendants=0,
+# 					)).insert(ignore_permissions=ignore_permissions)
 
-		if emp_doc.exit_manager:
-			ignore_permissions= True
-			company_user_permission_exists = frappe.db.exists(
-				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.exit_manager})
-			print(".........................................................No3.......",company_user_permission_exists)	
-			if not company_user_permission_exists:
-				print("....................................................Yes3.......",company_user_permission_exists)
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=emp_doc.exit_manager,
-						allow="Company",
-						for_value=emp_doc.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+# 		if emp_doc.exit_manager:
+# 			ignore_permissions= True
+# 			company_user_permission_exists = frappe.db.exists(
+# 				"User Permission", {"allow": "Company", "for_value": emp_doc.company, "user": emp_doc.exit_manager})
+# 			print(".........................................................No3.......",company_user_permission_exists)	
+# 			if not company_user_permission_exists:
+# 				print("....................................................Yes3.......",company_user_permission_exists)
+# 				doc = frappe.get_doc(
+# 					dict(
+# 						doctype="User Permission",
+# 						user=emp_doc.exit_manager,
+# 						allow="Company",
+# 						for_value=emp_doc.company,
+# 						is_default=0,
+# 						applicable_for=None,
+# 						apply_to_all_doctypes=1,
+# 						hide_descendants=0,
+# 					)).insert(ignore_permissions=ignore_permissions)
 
 
 
