@@ -96,10 +96,10 @@ class CustomEmployee(Employee):
 
 # Rename Document Name
 def on_after_insert(doc, method):
-	job_offer_list = frappe.get_all("Job Offer", filters={"job_applicant": self.job_applicant})
+	job_offer_list = frappe.get_all("Job Offer", filters={"job_applicant": doc.job_applicant})
 	if job_offer_list:
 		for i in job_offer_list:
-			new_name = "OAV_"+self.name
+			new_name = "OAV_"+doc.name
 			job_offer_doc = frappe.get_doc("Job Offer", i.name)
 			rename_doc(doc=job_offer_doc,  new=new_name, force=True)
 
