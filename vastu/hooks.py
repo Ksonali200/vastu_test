@@ -274,9 +274,9 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.validate_lesson_courese"],
         "on_update" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.on_update_lc"],
     },
-    "LMS Enrollment": {
-        "validate" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.validate"],
-    },
+    # "LMS Enrollment": {
+    #     "validate" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.validate"],
+    # },
 
     "LMS Quiz Submission": {
         "validate" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.validate"],
@@ -319,6 +319,7 @@ doctype_js = {
     "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant.js",
     "Employee Transfer":"vastu/custom_scripts/employee_transfer/employee_transfer.js",
     "Appointment Letter" : "vastu/custom_scripts/appointment_latter/appointment_latter.js",
+    "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
     # "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
 }
 
@@ -424,7 +425,7 @@ scheduler_events = {
     #     # "0 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees","vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
     #     # "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
     #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
-    #     # "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"]
+        "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
 
