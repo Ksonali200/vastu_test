@@ -28,14 +28,19 @@ def get_vastu_settings():
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
-	emp_get_all = frappe.get_all("Employee" , filters={'status':["=",'Active'],'confirmation_status' :["!=" ,'Confirmed']})
+	emp_get_all = frappe.get_all("Employee" , filters={'status':'Active','confirmation_status':['in',['On Probation', 'Probation extended']]})
+	print(".........emp_get_all.........",len(emp_get_all))
+	no = 1
 	for i in emp_get_all:
+		# print("-----",no)
+		no += 1
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
 		today_date = today()
 		xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 		y = (confimed_date -xx).days
+		# print("=======",y)
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
 
