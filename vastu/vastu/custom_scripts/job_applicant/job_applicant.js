@@ -1,9 +1,20 @@
-// Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
-// License: GNU General Public License v3. See license.txt
+// frappe.ui.form.on('Job Applicant', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
 
-// For license information, please see license.txt
 
-// for communication
 
 frappe.ui.form.on("Job Applicant", {
 	refresh(frm){

@@ -1,3 +1,19 @@
+// frappe.ui.form.on('Exit Interview', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
+
 frappe.ui.form.on('Exit Interview', {
 	refresh: function(frm) {
 		cur_frm.fields_dict['custom_questionnaire'].grid.wrapper.find('.grid-add-row').hide();

@@ -546,7 +546,7 @@
   "doctype": "Workflow",
   "document_type": "Employee Resignation",
   "is_active": 1,
-  "modified": "2024-07-29 12:33:45.268466",
+  "modified": "2024-09-25 10:56:57.624726",
   "name": "Employee Resignation",
   "override_status": 0,
   "send_email_alert": 0,
@@ -561,7 +561,7 @@
     "parent": "Employee Resignation",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Open",
+    "state": "Apply",
     "update_field": null,
     "update_value": null
    },
@@ -690,6 +690,20 @@
     "state": "Retain",
     "update_field": null,
     "update_value": null
+   },
+   {
+    "allow_edit": "All",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Resignation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "update_field": null,
+    "update_value": null
    }
   ],
   "transitions": [
@@ -702,7 +716,7 @@
     "parent": "Employee Resignation",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Open"
+    "state": "Draft"
    },
    {
     "action": "Apply",
@@ -713,7 +727,7 @@
     "parent": "Employee Resignation",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Open"
+    "state": "Draft"
    },
    {
     "action": "Apply",
@@ -724,7 +738,7 @@
     "parent": "Employee Resignation",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Open"
+    "state": "Draft"
    },
    {
     "action": "Apply",
@@ -735,7 +749,7 @@
     "parent": "Employee Resignation",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Open"
+    "state": "Draft"
    },
    {
     "action": "Approve",
