@@ -781,5 +781,4 @@ def update_employee_status():
 		if not frappe.db.exists("Employee Separation", emp_doc.name):
 			frappe.db.set("status","Inactive")
 		frappe.db.commit()
-			
 
