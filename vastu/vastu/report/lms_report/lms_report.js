@@ -4,14 +4,12 @@
 
 frappe.query_reports["LMS Report"] = {
 	"filters": [
-        
-        {
-            "fieldname": "employee",
-			"label": "Employee",
-			"fieldtype": "Link",
-			"options": "Employee",
-			"width": 50,
-        },
-        
-    ]
+		// {
+		// 	"fieldname": "emp_name",
+		// 	"label": __("Employee Name"),
+		// 	"fieldtype": "Link",
+		// 	"options": "Employee"
+		// },
+
+	]
 };

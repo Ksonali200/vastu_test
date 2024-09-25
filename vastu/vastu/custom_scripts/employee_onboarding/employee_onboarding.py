@@ -17,7 +17,6 @@ def get_actual_joinig_date(job_applicant):
 		pre_joining = None
 		if not frappe.db.exists("Employee Joining Date Confirmation",{'job_applicant':job_applicant}):
 			frappe.throw("Please enter the date of joining on the <b>Employee Joining Date Confirmation form </b>from  the Hiring Manager.")
-		print(get_actual_joinig_date)
 		joing_date_confirmation = frappe.get_doc("Employee Joining Date Confirmation",
 				{'job_applicant':job_applicant},"name")
 		job_applicant_doc = frappe.get_doc("Job Applicant", job_applicant)
@@ -72,9 +71,7 @@ def make_employee(source_name, target_doc=None):
 	)
 	pre_join_doc = frappe.get_doc("Employee Pre Joining", doc.custom_employee_pre_joning)
 	today = doc.date_of_joining
-	print("....ggggg",today)
 	next_year_date = today + timedelta(days=365)
-	print("................oooo",next_year_date)
 	
 	doc.final_confirmation_date = next_year_date
 	doc.name_as_per_aadhar = pre_join_doc.employee_name

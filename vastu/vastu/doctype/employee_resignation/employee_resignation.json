@@ -160,7 +160,8 @@
   {
    "fieldname": "expected_relieving_date",
    "fieldtype": "Date",
-   "label": "Expected Relieving Date"
+   "label": "Expected Relieving Date",
+   "read_only": 1
   },
   {
    "fieldname": "undertaking",
@@ -377,7 +378,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-30 21:33:05.287518",
+ "modified": "2024-08-29 11:40:23.076264",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

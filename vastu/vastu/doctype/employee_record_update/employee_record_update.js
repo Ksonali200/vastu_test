@@ -1,6 +1,18 @@
-// Copyright (c) 2022, Indictrans and contributors
-// For license information, please see license.txt
-
+// frappe.ui.form.on('Employee Record Update', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
 	
 
 function onchange_load(property) {

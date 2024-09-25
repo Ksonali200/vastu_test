@@ -1,5 +1,18 @@
-// Copyright (c) 2024, Indictarns and contributors
-// For license information, please see license.txt
+// frappe.ui.form.on('Employee Absconding', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
 
 frappe.ui.form.on('Employee Absconding', {
 	refresh: function(frm) {
@@ -11,8 +24,26 @@ frappe.ui.form.on('Employee Absconding', {
 					frm: cur_frm
 				})
 			});
-		}	
+		}
 	},
+	before_workflow_action: function(frm){
+		alert("11111111111111")
+		alert("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",frm.doc.workflow_state)
+		console.log("-----------------------------------------",frm.doc.workflow_state)
+		if (frm.doc.workflow_state === 'Sent 2nd Warning') {
+			alert("2222222222222")
+			frappe.call({
+				doc: frm.doc,
+				method:'update_on_workflow_action',
+				args: {
+					docname: frm.doc.name,
+				},
+				callback: function(response) {
+					console.log("...........................",response)
+				}
+			});
+		}
+	}
 });
 
 cur_frm.fields_dict["employee"].get_query = function (doc) {

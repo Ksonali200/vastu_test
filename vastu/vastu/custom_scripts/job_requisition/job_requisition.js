@@ -1,4 +1,20 @@
-    frappe.ui.form.on("Job Requisition", {
+// frappe.ui.form.on('Job Requisition', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
+
+frappe.ui.form.on("Job Requisition", {
 	onload:function(frm){
         if( frm.doc.__islocal == 1){
             frappe.call({

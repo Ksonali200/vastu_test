@@ -1,4 +1,20 @@
- frappe.ui.form.on('Appointment Letter', {
+// frappe.ui.form.on('Appointment Letter', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
+
+frappe.ui.form.on('Appointment Letter', {
 	custom_employee:function(frm){
 			frappe.call({
 				method: "vastu.vastu.custom_scripts.appointment_latter.appointment_latter.get_job_applicant",
@@ -43,9 +59,6 @@ frappe.ui.form.on('Appointment Letter', {
 									primaryColor: "#AB3498",
 									secondaryColor: "#000000" }
 						}
-						// console.log(document_id)
-						// console.log(identifier)
-						// console.log(mode)
 						var digio = new Digio(options);
 						var documentId = r.message[1];
 						var identifier = r.message[2];
@@ -64,15 +77,7 @@ frappe.ui.form.on('Appointment Letter', {
 
 							}
 						})
-						// console.log("URL", xxxx)
-						// var x = digio.init();
-						// console.log(x)
-						// var x1 = digio.submit(documentId, identifier)
-						// console.log(x1)
-						// location.reload();
-						// var data = Window.location.href
-						// console.log("data")
-						// console.log(data)
+						
 					})
 						frappe.msgprint("Esign Notification Sent to Applicant")
 					}else{

@@ -35,7 +35,7 @@ class EmployeeResignation(Document):
 
 
 		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
-		if self.waive_off == "Yes":
+		if self.waive_off == "No":
 			if total_days.days < 0:
 				self.recover_days = abs(total_days.days)
 			else:
@@ -46,21 +46,33 @@ class EmployeeResignation(Document):
        
 		emp_doc =frappe.get_doc("Employee", self.employee) 
 		emp_doc.db_set("status", "Resigned")
+		emp_doc.db_set("resignation_letter_date", self.resignation_date)
 		frappe.db.commit()
 
+
+	# def on_update(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Withdrawn":
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
 			emp_docs.db_set("status", "Active")
 
 		if self.workflow_state == "Retain":
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
 			emp_docs.db_set("status", "Active")
 
 		if self.workflow_state == "Rejected":
-			emp_docs.db_set("status", "Active")	
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
+
 
 		if self.workflow_state == "Cancelled":
-			emp_docs.db_set("status", "Active")		
-		emp_docs.save()
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
+		frappe.db.commit()
 		
 
 
@@ -99,7 +111,6 @@ class EmployeeResignation(Document):
 
 	def check_resignation_already_exists(self):
 		employee_resignation = frappe.db.get_value("Employee Resignation",{'employee':self.get('employee')},"name")
-		print("----employee_resignation---------",employee_resignation)
 		if employee_resignation:
 			frappe.throw("Resignation already applied for {0}".format(self.get('employee')))
 
@@ -108,15 +119,15 @@ class EmployeeResignation(Document):
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
 				employee_doc.relieving_date = self.get('approved_relieving_date')
-				employee_doc.resignation_letter_date = self.get('resignation_date')
-				if employee_doc.resignation_letter_date:
-					employee_doc.db_set("status","Resigned")
+				# employee_doc.resignation_letter_date = self.get('resignation_date')
+				# if employee_doc.resignation_letter_date:
+				# 	employee_doc.db_set("status","Resigned")
 				if self.reason_of_leaving:
 					employee_doc.reason_for_leaving = self.reason_of_leaving
 				employee_doc.save()
-				frappe.db.commit()
+				# frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
-				create_employee_separation(self.employee,boarding_begins_on)
+				create_employee_separation(self.name,boarding_begins_on)
 		except Exception as e:
 			raise e
     
@@ -216,35 +227,3 @@ def record_employee_absconding(source_name, target_doc=None):
 		})
 		return target_doc
 
-
-
-
-# @frappe.whitelist()
-# def create_employee_separation(source_name, target_doc=None):
-# 	print("444444444444444444444444")
-# 	if not frappe.db.get_value("Employee Separation", {"name":"source_name"}, "name"):
-# 		def set_missing_values(source, target):
-# 			print("55555555555555555555555555555555555")
-# 			employee_doc = frappe.get_doc("Employee",source.employee)
-# 			print("6666666666666666666666666666666666")
-# 			if employee_doc:
-# 				target.resignation_letter_date = employee_doc.get('resignation_letter_date')
-# 				print("....rasignation Date")
-# 				target.designation = employee_doc.get('designation')
-# 				target.company_email = employee_doc.get('company_email')
-
-				
-# 		doclist = get_mapped_doc("Employee Resignation",
-# 			source_name,{
-# 				"Employee Resignation": {
-# 					"doctype": "Employee Separation",
-# 					"field_map": {
-# 						"employee": "employee",
-# 					},
-# 				}
-# 			},
-# 			target_doc,
-# 			set_missing_values,
-# 			ignore_permissions=True)
-# 		return doclist
-		

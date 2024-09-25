@@ -28,36 +28,21 @@ def get_vastu_settings():
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
-	emp_get_all = frappe.get_all("Employee" , filters={'confirmation_status' :["!=" ,'Confirmed'], 'status':["=",'Active']})
+	emp_get_all = frappe.get_all("Employee" , filters={'status':'Active','confirmation_status':['in',['On Probation', 'Probation extended']]})
+	print(".........emp_get_all.........",len(emp_get_all))
+	no = 1
 	for i in emp_get_all:
+		# print("-----",no)
+		no += 1
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
 		today_date = today()
 		xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 		y = (confimed_date -xx).days
+		# print("=======",y)
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
-
-
- 		
-	    
-		
-
-	# try:
-	# 	vastu_settings = get_vastu_settings()
-	# 	query = """	SELECT name,employee_name,designation,department,final_confirmation_date,l1_manager,
-	# 		reports_to_name,l2_manager,l2_manager_name,hr_manager,hr_manager_name,
-	# 		DATEDIFF(final_confirmation_date,CURDATE()) as datediff 
-	# 		FROM tabEmployee where confirmation_status != 'Confirmed'"""
-	# 	pending_confirmation = frappe.db.sql(query,debug =1,as_dict=1)
-	# 	if pending_confirmation:
-	# 		pending_confirmation = [ employee for employee in pending_confirmation if employee.get('datediff') < 15 ]
-	# 		for employee in pending_confirmation:
-	# 			send_pre_incubation_offer_email(employee)
-	# except Exception as e:
-	# 	frappe.log_error(e)
-
 
 
 @frappe.whitelist()
@@ -727,30 +712,26 @@ def set_user_permission_for_holiday_list():
 
 
 @frappe.whitelist()
-def generate_employee_checkin_in_batches():
+def generate_backdated_attendance_in_batches():
 	batch_size = 200
 	todays_date = datetime.now()
+	end_date = todays_date - timedelta(5)
+	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
+	total_employees = len(get_emp_checkin)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_checkin[batch_start:batch_end]
+		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
 
-	end_date = todays_date - timedelta(15)
-
-	get_emp_attendance = frappe.db.sql("""SELECT name, date(time) as date1,employee, employee_name  from `tabEmployee Checkin` where date(time) >= '{0}' order by time desc""".format(end_date.date(), todays_date.date()),as_dict=1)
-	if len(get_emp_attendance)>0:
-		total_employees = len(get_emp_attendance)
-		batches = (total_employees + batch_size - 1) // batch_size
-		for batch in range(batches):
-			batch_start = batch * batch_size
-			batch_end = batch_start + batch_size
-			emp = get_emp_attendance[batch_start:batch_end]
-			print('emp', emp)
-			enqueue(method="vastu.vastu.scheduler.employee_attendance_based_on_checkin",employees=emp,queue='long',timeout=6000)
-	else:
-		pass
 
 
 @frappe.whitelist()
-def employee_attendance_based_on_checkin(employees=None):
+def employee_backdated_attendance(employees=None):
 	for row in employees:
-		get_attendance = frappe.db.sql("""SELECT name, employee,attendance_date, status from `tabAttendance` where attendance_date = '{0}' and employee = '{1}' """.format(row.get('date1'), row.get('employee')), as_list=1)
+		date1 = (row.get('time')).date()
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
 		if get_attendance:
 			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
@@ -773,3 +754,56 @@ def employee_attendance_based_on_checkin(employees=None):
 			attendance.save(ignore_permissions=True)
 			attendance.submit()
 			frappe.db.commit()
+
+
+
+@frappe.whitelist()
+def update_holidaylist():
+	frappe.log_error(
+			title=_("Holiday List"),
+			message=traceback,
+		)
+
+	emp_list = frappe.get_all("Employee")
+	no=1
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		
+		print("........",no)
+		no += 1
+		if emp_doc.state:
+			get_holiday = frappe.get_all('Holiday List', filters={'custom_state':emp_doc.state})
+			if get_holiday:
+				frappe.db.set_value("Employee", emp_doc.name, "holiday_list", get_holiday[0].name)
+
+		ignore_permissions= True
+		if emp_doc.holiday_list and emp_doc.user_id:
+			holiday_user_permission_exists = frappe.db.exists(
+				"User Permission", {"allow": "Holiday List", "for_value": emp_doc.holiday_list, "user": emp_doc.user_id})
+			if not holiday_user_permission_exists:
+				print("....user....",emp_doc.user_id)
+				print("......holiday.......",emp_doc.holiday_list)
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user = emp_doc.user_id,
+						allow="Holiday List",
+						for_value= emp_doc.holiday_list,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+
+@frappe.whitelist()
+def update_employee_status():
+	today_date = today()
+	xx = datetime.strptime(today_date,"%Y-%m-%d").date()
+	emp_list = frappe.get_all("Employee", filters={'status':'Active' , 'relieving_date':["<",xx],'relieving_date':('is', 'set')})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		if not frappe.db.exists("Employee Separation", emp_doc.name):
+			frappe.db.set("status","Inactive")
+		frappe.db.commit()
+			
