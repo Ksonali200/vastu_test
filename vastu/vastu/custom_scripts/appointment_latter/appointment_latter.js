@@ -1,4 +1,20 @@
- frappe.ui.form.on('Appointment Letter', {
+// frappe.ui.form.on('Appointment Letter', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
+
+frappe.ui.form.on('Appointment Letter', {
 	custom_employee:function(frm){
 			frappe.call({
 				method: "vastu.vastu.custom_scripts.appointment_latter.appointment_latter.get_job_applicant",
