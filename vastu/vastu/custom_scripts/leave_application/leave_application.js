@@ -12,18 +12,18 @@ frappe.ui.form.on("Leave Application", {
    
 });
 
-// frappe.ui.form.on('Leave Application', {
-// 	refresh: function(frm) {
-// 		{
-// 			if (frappe.user.has_role('Employee')){	
-// 				$(".form-assignments").hide();
-// 				$(".form-attachments").hide();
-// 				$(".form-shared").hide();
-// 				$(".form-tags").hide();
-// 				$(".form-sidebar-stats").hide();
-// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
-// 			}
-// 		}
+frappe.ui.form.on('Leave Application', {
+	refresh: function(frm) {
+		{
+			if (frappe.user.has_role('Employee') && !frappe.user.has_role('HR Manager')){	
+				$(".form-assignments").hide();
+				$(".form-attachments").hide();
+				$(".form-shared").hide();
+				$(".form-tags").hide();
+				$(".form-sidebar-stats").hide();
+				$(".list-unstyled.sidebar-menu.text-muted").hide();
+			}
+		}
 		
-// 	},
-// });	
+	},
+});	
