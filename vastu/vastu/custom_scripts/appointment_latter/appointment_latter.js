@@ -1,7 +1,7 @@
 frappe.ui.form.on('Appointment Letter', {
 	refresh: function(frm) {
 		{
-			if (frappe.user.has_role('Employee')){	
+			if (frappe.user.has_role('Employee') && !frappe.user.has_role('HR Manager')){	
 				$(".form-assignments").hide();
 				$(".form-attachments").hide();
 				$(".form-shared").hide();

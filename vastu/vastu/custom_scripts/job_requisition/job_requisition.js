@@ -1,18 +1,18 @@
-// frappe.ui.form.on('Job Requisition', {
-// 	refresh: function(frm) {
-// 		{
-// 			if (frappe.user.has_role('Employee')){	
-// 				$(".form-assignments").hide();
-// 				$(".form-attachments").hide();
-// 				$(".form-shared").hide();
-// 				$(".form-tags").hide();
-// 				$(".form-sidebar-stats").hide();
-// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
-// 			}
-// 		}
+frappe.ui.form.on('Job Requisition', {
+	refresh: function(frm) {
+		{
+			if (frappe.user.has_role('Employee') && !frappe.user.has_role('HR Manager')){	
+				$(".form-assignments").hide();
+				$(".form-attachments").hide();
+				$(".form-shared").hide();
+				$(".form-tags").hide();
+				$(".form-sidebar-stats").hide();
+				$(".list-unstyled.sidebar-menu.text-muted").hide();
+			}
+		}
 		
-// 	},
-// });	
+	},
+});	
 
 frappe.ui.form.on("Job Requisition", {
 	onload:function(frm){
@@ -81,7 +81,7 @@ frappe.ui.form.on("Job Requisition", {
 			frm.set_df_property("company", "hidden", 0)
 		}
 		else{
-            frm.set_df_property("company", "hidden", 1)
+            frm.set_df_property("company", "hidden",0)
 
 		}
     },
