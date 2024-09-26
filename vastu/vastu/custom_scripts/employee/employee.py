@@ -176,6 +176,20 @@ class CustomEmployee(Employee):
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
+			zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
+			if not zone_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=self.hr_manager,
+						allow="Zone",
+						for_value=self.zone,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)		
+
 		if self.exit_manager:
 			brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.exit_manager})
 			if not brach_user_permission_exists:
@@ -312,13 +326,35 @@ def on_update(doc,method=None):
 		if doc.get('hr_manager'):
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('hr_manager')})
 			if not employee_user_permission_exists:
-				add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'),ignore_permissions =True)
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=doc.get('hr_manager'),
+						allow="Employee",
+						for_value=doc.name,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+				# add_user_permission("Employee", doc.get('name'), doc.get('hr_manager'),ignore_permissions =True)
 		
 
 		if doc.get('exit_manager'):
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": doc.name, "user": doc.get('exit_manager')})
 			if not employee_user_permission_exists:
-				add_user_permission("Employee", doc.name, doc.get('exit_manager'))
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=doc.get('exit_manager'),
+						allow="Employee",
+						for_value=doc.name,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+				# add_user_permission("Employee", doc.name, doc.get('exit_manager'))
 
 	except Exception as e:
 		frappe.error_log(e)
