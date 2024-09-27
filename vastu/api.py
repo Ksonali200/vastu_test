@@ -415,3 +415,14 @@ def custom_generate_keys(data = None):
     except Exception as e:
         frappe.log_error("Error while create stock inward", e)
 
+@frappe.whitelist()
+def validate_lesson(course,lesson):
+    quiz_ids = frappe.get_value("Course Lesson", lesson , "quiz_id")
+    lessons = frappe.get_list("Course Lesson" ,filters={'course':course})
+    progress_lesson = frappe.get_all("LMS Course Progress",filters={'course':course , 'member':frappe.session.user})
+    if quiz_ids:
+        if len(progress_lesson)>=len(lesson)-1:
+            return 0
+        else:
+            return 1
+            
