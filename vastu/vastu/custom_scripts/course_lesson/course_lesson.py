@@ -22,11 +22,3 @@ def on_update_lc(doc,method):
         quizID.db_set("course", doc.course)
         quizID.db_set("lesson",doc.name)
         frappe.db.commit()
-        
-        
-
-
-        
-       
-        
-		    
