@@ -274,12 +274,16 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.validate_lesson_courese"],
         "on_update" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.on_update_lc"],
     },
-    "LMS Enrollment": {
-        "on_update" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.on_update"],
-    },
+    # "LMS Enrollment": {
+    #     "on_update" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.on_update"],
+    # },
 
     "LMS Quiz Submission": {
         "validate" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.validate"],
+    },
+
+     "LMS Course Progress": {
+        "after_insert" :["vastu.vastu.custom_scripts.lms_course_progress.lms_course_progress.after_insert"],
     },
 
     "Employee Transfer": {
@@ -441,5 +445,5 @@ scheduler_events = {
 
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
-}    
+}  
 
