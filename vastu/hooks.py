@@ -274,9 +274,9 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.validate_lesson_courese"],
         "on_update" :["vastu.vastu.custom_scripts.course_lesson.course_lesson.on_update_lc"],
     },
-    # "LMS Enrollment": {
-    #     "on_update" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.on_update"],
-    # },
+    "LMS Enrollment": {
+        "validate" :["vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.validate"],
+    },
 
     "LMS Quiz Submission": {
         "validate" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.validate"],

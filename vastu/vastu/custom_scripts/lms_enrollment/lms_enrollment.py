@@ -1,10 +1,18 @@
-# import frappe
-# from frappe.utils import now, today
+import frappe
+from frappe.utils import now, today
 
-# def on_update(doc, methods):
-#     print("1111111111111111")
-#     print(".................",type(doc.progress))
-#     if doc.progress and doc.progress == 100:
-#         print("22222222222222222")
-#         doc.db_set("custom_end_date", now())
-#         frappe.db.commit()
+ignore_permissions= True
+def validate(doc, methods):
+    brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": doc.course, "user": doc.member})
+    if not brach_user_permission_exists:
+        doc = frappe.get_doc(
+            dict(
+                doctype="User Permission",
+                user=doc.member,
+                allow="LMS Course",
+                for_value=doc.course,
+                is_default=0,
+                applicable_for=None,
+                apply_to_all_doctypes=1,
+                hide_descendants=0,
+            )).insert(ignore_permissions=ignore_permissions)
