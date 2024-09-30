@@ -801,10 +801,13 @@ def update_employee_status():
 	today_date = today()
 	xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 	emp_list = frappe.get_all("Employee", filters={'status':'Active' , 'relieving_date':["<",xx],'relieving_date':('is', 'set')})
+	print("........................................................",emp_list)
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
-		if not frappe.db.exists("Employee Separation", emp_doc.name):
-			frappe.db.set("status","Inactive")
+		if not frappe.db.exists("Employee Separation", {'employee': emp_doc.name}):
+			emp_doc.db_set("status","Inactive")
+		elif frappe.db.exists("Employee Separation", {'employee': emp_doc.name, 'boarding_status' : 'Pending'}):
+			emp_doc.db_set("status","Inactive")
 		frappe.db.commit()
 
 			

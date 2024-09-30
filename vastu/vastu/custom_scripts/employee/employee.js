@@ -224,6 +224,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	holiday_list:function(frm){
 		if(frm.doc.holiday_list){
 			if(frm.doc.user_id){
@@ -237,6 +238,7 @@ frappe.ui.form.on("Employee",{
 			}
 		}
 	},
+
 	refresh: function(frm){
 		if (frappe.user.has_role('HR Manager')) {
 			frm.set_df_property("abbreviates","hidden",0)
