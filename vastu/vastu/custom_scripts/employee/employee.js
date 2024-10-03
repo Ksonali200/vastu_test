@@ -225,22 +225,26 @@ frappe.ui.form.on("Employee",{
 		});
 	},
 	after_save:function(frm){
-		if(frm.doc.holiday_list){
-			if(frm.doc.user_id){
-				frappe.call({
-					method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
-					args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
-				});
+		if(!frm.is_new()){
+			if(frm.doc.holiday_list){
+				if(frm.doc.user_id){
+					frappe.call({
+						method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
+						args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
+					});
+				}
 			}
 		}
 	},
 	holiday_list:function(frm){
-		if(frm.doc.holiday_list){
-			if(frm.doc.user_id){
-				frappe.call({
-					method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
-					args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
-				});
+		if(!frm.is_new()){
+			if(frm.doc.holiday_list){
+				if(frm.doc.user_id){
+					frappe.call({
+						method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
+						args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
+					});
+				}
 			}
 		}
 	},
