@@ -86,138 +86,138 @@ class CustomEmployee(Employee):
 			pass
 			# frappe.throw("Employee cannot reports to himself")
 
-		#...........................................................................User Permission.....................
 		ignore_permissions= True
-		if self.l1_manager:
-			brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.l1_manager})
-			if not brach_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.l1_manager,
-						allow="Branch",
-						for_value=self.branch,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+		if self.branch:
+			if self.l1_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.l1_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.l1_manager,
+							allow="Branch",
+							for_value=self.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
-			company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.l1_manager})
-			if not company_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.l1_manager,
-						allow="Company",
-						for_value=self.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+				company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.l1_manager})
+				if not company_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.l1_manager,
+							allow="Company",
+							for_value=self.company,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
 
-		if self.l2_manager:
-			brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.l2_manager})
-			if not brach_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.l2_manager,
-						allow="Branch",
-						for_value=self.branch,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+			if self.l2_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.l2_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.l2_manager,
+							allow="Branch",
+							for_value=self.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
-			company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.l2_manager})
-			if not company_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.l2_manager,
-						allow="Company",
-						for_value=self.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+				company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.l2_manager})
+				if not company_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.l2_manager,
+							allow="Company",
+							for_value=self.company,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
-		if self.hr_manager:
-			brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.hr_manager})
-			if not brach_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.hr_manager,
-						allow="Branch",
-						for_value=self.branch,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+			if self.hr_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.hr_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.hr_manager,
+							allow="Branch",
+							for_value=self.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
-			company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.hr_manager})
-			if not company_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.hr_manager,
-						allow="Company",
-						for_value=self.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+				company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.hr_manager})
+				if not company_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.hr_manager,
+							allow="Company",
+							for_value=self.company,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
-			zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
-			if not zone_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.hr_manager,
-						allow="Zone",
-						for_value=self.zone,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)		
+				zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
+				if not zone_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.hr_manager,
+							allow="Zone",
+							for_value=self.zone,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)		
 
-		if self.exit_manager:
-			brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.exit_manager})
-			if not brach_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.exit_manager,
-						allow="Branch",
-						for_value=self.branch,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+			if self.exit_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.exit_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.exit_manager,
+							allow="Branch",
+							for_value=self.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
-			company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.exit_manager})
-			if not company_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.exit_manager,
-						allow="Company",
-						for_value=self.company,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)									
+				company_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Company", "for_value": self.company, "user": self.exit_manager})
+				if not company_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.exit_manager,
+							allow="Company",
+							for_value=self.company,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)									
 					
 	def on_update(self):
 		# self.update_nsm_model()
