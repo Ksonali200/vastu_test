@@ -127,6 +127,8 @@ override_doctype_class = {
     "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
 }
+
+
      
 
 # Document Events
@@ -421,6 +423,7 @@ scheduler_events = {
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
      	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
+        "0 0 2 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
         "10 18 * * *":["vastu.vastu.scheduler.generate_backdated_attendance_in_batches"],
     #     #"0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
