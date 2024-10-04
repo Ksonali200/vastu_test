@@ -31,7 +31,7 @@ def after_insert(doc, methods):
                 applicable_for=None,
                 apply_to_all_doctypes=1,
                 hide_descendants=0,
-            )).insert(ignore_permissions=ignore_permissions)        
+            )).insert(ignore_permissions=ignore_permissions)       
 
 
 

@@ -2,7 +2,8 @@ import frappe
 from frappe.utils import now, today
 
 ignore_permissions= True
-def validate(doc, methods):
+
+def after_insert(doc, methods):
 	lms_certificate_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": doc.name, "user": doc.member})
 	if not lms_certificate_user_permission_exists:
 		doc = frappe.get_doc(

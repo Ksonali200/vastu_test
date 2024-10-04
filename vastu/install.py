@@ -8,7 +8,45 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 
+def update_lms_user_permission():
+	emp_list = frappe.get_all("LMS Enrollment")
+	for i in emp_list:
+		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
+		ignore_permissions= True
+		lms_user_permission_exists = frappe.db.exists(
+			"User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
+		if not lms_user_permission_exists:
+			doc = frappe.get_doc(
+				dict(
+					doctype="User Permission",
+					user=emp_doc.member,
+					allow="LMS Enrollment",
+					for_value=emp_doc.name,
+					is_default=0,
+					applicable_for=None,
+					apply_to_all_doctypes=1,
+					hide_descendants=0,
+				)).insert(ignore_permissions=ignore_permissions)
 
+	emp_lists = frappe.get_all("LMS Enrollment")
+	for i in emp_lists:
+		emp_docs = frappe.get_doc("LMS Enrollment", i.name)
+		ignore_permissions= True
+		lmss_user_permission_exists = frappe.db.exists(
+			"User Permission", {"allow": "LMS Course", "for_value": emp_docs.course, "user": emp_docs.member})
+		if not lmss_user_permission_exists:
+			doc = frappe.get_doc(
+				dict(
+					doctype="User Permission",
+					user=emp_docs.member,
+					allow="LMS Course",
+					for_value=emp_docs.course,
+					is_default=0,
+					applicable_for=None,
+					apply_to_all_doctypes=1,
+					hide_descendants=0,
+				)).insert(ignore_permissions=ignore_permissions)
+				
 # def after_install():
 # 	set_user_permissions()
 
