@@ -17,6 +17,8 @@ def validate(doc, methods):
                 hide_descendants=0,
             )).insert(ignore_permissions=ignore_permissions)
 
+
+def after_insert(doc, methods):
     lms_enroll_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": doc.name, "user": doc.member})
     if not lms_enroll_user_permission_exists:
         doc = frappe.get_doc(
