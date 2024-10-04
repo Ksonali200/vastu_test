@@ -109,8 +109,8 @@ doctype_list_js = {"Attendance" : "vastu/custom_scripts/attendance/attendance_li
 
 permission_query_conditions = {
     "Job Applicant": "vastu.vastu.custom_scripts.job_applicant.job_applicant.get_permission_query_conditions",
-    "LMS Enrollment":"vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.get_permission_query_conditions",
-    "LMS Certificate":"vastu.vastu.custom_scripts.lms_certificate.lms_certificate.get_permission_query_conditions"
+    # "LMS Enrollment":"vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.get_permission_query_conditions",
+    # "LMS Certificate":"vastu.vastu.custom_scripts.lms_certificate.lms_certificate.get_permission_query_conditions"
 }
 #
 # has_permission = {
@@ -449,5 +449,6 @@ scheduler_events = {
 
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
+    "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson"
 }  
 
