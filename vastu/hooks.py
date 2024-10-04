@@ -225,7 +225,7 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.install.update_lms_user_permission"
+# after_migrate = "vastu.install.update_lms_user_permission"
 
 
 
