@@ -427,6 +427,20 @@ def validate_lesson(course,lesson):
             return 1
 
 
-
+@frappe.whitelist()
+def save_current_lesson(course_name, lesson_name):
+    """Saves the current lesson for a student/mentor."""
+    print("............11111111111111111111111111111111.............",course_name)
+    name = frappe.get_value(
+        doctype="LMS Enrollment",
+        filters={"course": course_name, "member": frappe.session.user},
+        fieldname="name",
+    )
+    if not name:
+        return
+    doc = frappe.get_doc("LMS Enrollment", name)
+    doc.current_lesson = lesson_name
+    doc.save(ignore_permissions=True)
+    return {"current_lesson": doc.current_lesson}
             
             
