@@ -3,8 +3,8 @@ from frappe.utils import now, today
 
 ignore_permissions= True
 def validate(doc, methods):
-    brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": doc.course, "user": doc.member})
-    if not brach_user_permission_exists:
+    lms_course_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": doc.course, "user": doc.member})
+    if not lms_course_user_permission_exists:
         doc = frappe.get_doc(
             dict(
                 doctype="User Permission",
@@ -16,6 +16,20 @@ def validate(doc, methods):
                 apply_to_all_doctypes=1,
                 hide_descendants=0,
             )).insert(ignore_permissions=ignore_permissions)
+
+    lms_enroll_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": doc.name, "user": doc.member})
+    if not lms_enroll_user_permission_exists:
+        doc = frappe.get_doc(
+            dict(
+                doctype="User Permission",
+                user=doc.member,
+                allow="LMS Enrollment",
+                for_value=doc.name,
+                is_default=0,
+                applicable_for=None,
+                apply_to_all_doctypes=1,
+                hide_descendants=0,
+            )).insert(ignore_permissions=ignore_permissions)        
 
 
 

@@ -308,6 +308,10 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.leave_application.leave_application.validate"],
     },
 
+    "LMS Certificate": {
+        "validate" :["vastu.vastu.custom_scripts.lms_certificate.lms_certificate.validate"],
+    },
+
         
 }
 
