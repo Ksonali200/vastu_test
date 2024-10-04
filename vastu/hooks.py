@@ -225,7 +225,7 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.install.update_company_user_permission"
+after_migrate = "vastu.install.update_lms_user_permission"
 
 
 
@@ -310,7 +310,7 @@ doc_events = {
     },
 
     "LMS Certificate": {
-        "validate" :["vastu.vastu.custom_scripts.lms_certificate.lms_certificate.validate"],
+        "after_insert" :["vastu.vastu.custom_scripts.lms_certificate.lms_certificate.after_insert"],
     },
 
         
