@@ -109,6 +109,8 @@ doctype_list_js = {"Attendance" : "vastu/custom_scripts/attendance/attendance_li
 
 permission_query_conditions = {
     "Job Applicant": "vastu.vastu.custom_scripts.job_applicant.job_applicant.get_permission_query_conditions",
+    "LMS Enrollment":"vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.get_permission_query_conditions",
+    "LMS Certificate":"vastu.vastu.custom_scripts.lms_certificate.lms_certificate.get_permission_query_conditions"
 }
 #
 # has_permission = {
@@ -419,7 +421,7 @@ scheduler_events = {
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
      	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
-        "30 17 * * *":["vastu.vastu.scheduler.generate_employee_checkin_in_batches"],
+        "10 18 * * *":["vastu.vastu.scheduler.generate_backdated_attendance_in_batches"],
     #     #"0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
     #     # "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
@@ -433,7 +435,6 @@ scheduler_events = {
         "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
-
         "0 22 * * *":["vastu.vastu.scheduler.update_employee_status"]
 
     },
