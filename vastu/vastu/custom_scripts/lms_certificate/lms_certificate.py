@@ -1,6 +1,24 @@
 import frappe
 from frappe.utils import now, today
 
+ignore_permissions= True
+def validate(doc, methods):
+	lms_certificate_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": doc.name, "user": doc.member})
+	if not lms_certificate_user_permission_exists:
+		doc = frappe.get_doc(
+			dict(
+				doctype="User Permission",
+				user=doc.member,
+				allow="LMS Certificate",
+				for_value=doc.name,
+				is_default=0,
+				applicable_for=None,
+				apply_to_all_doctypes=1,
+				hide_descendants=0,
+			)).insert(ignore_permissions=ignore_permissions)
+
+
+
 
 
 @frappe.whitelist()
