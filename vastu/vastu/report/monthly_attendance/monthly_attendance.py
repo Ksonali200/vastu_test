@@ -251,34 +251,35 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 	print(first, last)
 	start_date = datetime.datetime(year, month, 1)
 	end_date  = datetime.datetime(year, month, last)
-	
-	for rec in data:
-		frappe.log_error(
-            title=_("total present"),
-            message=rec,
-        )
-		print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
-		holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
-		no_of_holiday = 0
-		if holiday_list:
-			holiday_doc = frappe.get_doc("Holiday List", holiday_list)
-			holiday_list = frappe.get_all("Holiday", filters={'parent':holiday_doc.name, 'weekly_off': 1 ,"holiday_date": ["between",[start_date, end_date]]})
-			no_of_holiday = len(holiday_list)
-		rec['total_weekly_off']=no_of_holiday
+
+	if filters.summarized_view:
+		for rec in data:
+			frappe.log_error(
+				title=_("total present"),
+				message=rec,
+			)
+			print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
+			holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
+			no_of_holiday = 0
+			if holiday_list:
+				holiday_doc = frappe.get_doc("Holiday List", holiday_list)
+				holiday_list = frappe.get_all("Holiday", filters={'parent':holiday_doc.name, 'weekly_off': 1 ,"holiday_date": ["between",[start_date, end_date]]})
+				no_of_holiday = len(holiday_list)
+			rec['total_weekly_off']=no_of_holiday
 
 
-		count_of_leave = frappe.get_all("Leave Application", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']] ,"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
-		rec['total_leave_r_p_a']=len(count_of_leave)
-		
-		count_of_attendance = frappe.get_all("Attendance Request", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']],"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
-		rec['total_regula_r_p_a']=len(count_of_attendance)
+			count_of_leave = frappe.get_all("Leave Application", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']] ,"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
+			rec['total_leave_r_p_a']=len(count_of_leave)
+			
+			count_of_attendance = frappe.get_all("Attendance Request", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']],"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
+			rec['total_regula_r_p_a']=len(count_of_attendance)
 
-		rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
-		print("........dddddddd.......",rec['total_present'])
+			rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
+			print("........dddddddd.......",rec['total_present'])
 
-		rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
+			rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
 
-		rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
+			rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
 
 
 
