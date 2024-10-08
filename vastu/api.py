@@ -443,4 +443,111 @@ def save_current_lesson(course_name, lesson_name):
     doc.save(ignore_permissions=True)
     return {"current_lesson": doc.current_lesson}
             
-            
+
+@frappe.whitelist()
+def get_details_report(employee=None):
+    html = """
+                <style>
+                    h1,h2,h3,h4,h5,p{
+                        margin: 0 !important;
+                    }
+                   
+                    table tr td,
+                    table tr th{
+                        padding: 3px; 
+                        border: 1px solid black; 
+                        border-collapse: collapse;
+                    }
+                    .purchase_padding{
+                        padding: 3px 3px 5px 8px; 
+                    }
+                    .bg_cell{
+                        background-color: #D5D8DC;
+                    }
+                    .terms_padding{
+                        padding: 3px 3px 3px 27px;
+                    }
+                    .padding5{
+                        padding: 5px;
+                    }
+                    .border0{
+                        border:none;
+                    }
+                    </style> """
+
+    html_inner ="""
+                    
+                    <table width="30%" bgcolor="#fff" align="left" cellpadding="0" cellspacing="0" style="@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500;1,400&display=swap');">
+                       <tbody>
+                            <table width="30%" style="border-collapse: collapse; font-family: 'Roboto', sans-serif;">
+
+                                <tr style="background-color: lightblue">
+                                     
+                                      <th colspan="1" style="width:15%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black;">
+                                          State
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Date Of Joining
+                                      </th>
+                                      
+                                  </tr> 
+                                
+                            </table>
+                        </tbody>    
+                    </table>"""
+    html += html_inner          
+
+    html_heading = """ <br><br>
+                <center class="t1" style="border:none">
+                    <table width="100%" bgcolor="#fff" align="center" cellpadding="0" cellspacing="0" style="@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500;1,400&display=swap');">
+                       <tbody>
+                            <table width="100%" style="border-collapse: collapse; font-family: 'Roboto', sans-serif;">
+
+                                <tr style="background-color: lightblue">
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left:1px solid black; border-bottom: 1px solid black;">
+                                          Employee Code
+                                      </th>
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Employee Name
+                                      </th>
+                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Employee Status
+                                      </th>
+                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Entity
+                                      </th>
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Designation
+                                      </th>
+                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Function
+                                      </th>
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Branch
+                                      </th>
+                                      <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          State
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Date Of Joining
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Tenture at Vastu
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Mobile No.
+                                      </th>
+                                      <th colspan="1" style="width:12%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Business Vertical
+                                      </th>
+                                  </tr> 
+                                
+                            </table>
+                        </tbody>    
+                    </table>
+                </center>"""
+
+    html += html_heading
+
+    return html
+

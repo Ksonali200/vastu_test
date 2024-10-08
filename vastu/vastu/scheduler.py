@@ -824,7 +824,7 @@ def update_employee_status():
 			
 @frappe.whitelist()
 def update_user_permission():
-	emp_list = frappe.get_all("Employee", filters={"status": "Active"})
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
@@ -894,7 +894,7 @@ def update_user_permission():
 
 @frappe.whitelist()
 def delete_previous_user_permission():
-	emp_list = frappe.get_all("Employee", filters={"status": "Active"})
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
