@@ -11,6 +11,18 @@
 frappe.query_reports["Monthly Attendance"] = {
 	filters: [
 		{
+            "label": __("From Date"),
+            "fieldname": "from_date",
+            "fieldtype": "Date",
+            "width": 100,
+        },
+        {
+            "label": __("To Date"),
+            "fieldname": "to_date",
+            "fieldtype": "Date",
+            "width": 100,
+        },
+		{
 			fieldname: "month",
 			label: __("Month"),
 			fieldtype: "Select",
@@ -56,8 +68,8 @@ frappe.query_reports["Monthly Attendance"] = {
 			label: __("Company"),
 			fieldtype: "Link",
 			options: "Company",
-			default: frappe.defaults.get_user_default("Company"),
-			reqd: 1,
+			// default: frappe.defaults.get_user_default("Company"),
+			// reqd: 1,
 		},
 		{
 			fieldname: "group_by",
