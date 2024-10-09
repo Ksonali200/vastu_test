@@ -105,12 +105,14 @@ def get_columns(filters: Filters) -> list[dict]:
 				"width": 135,
 			},
 			{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 120},
+
+			{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Company", "width": 120},
 		]
 	)
 
 	if filters.summarized_view:
 		columns.extend(
-			[
+			[	
 				{
 					"label": _("Total Present"),
 					"fieldname": "total_present",
@@ -275,7 +277,6 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 			rec['total_regula_r_p_a']=len(count_of_attendance)
 
 			rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
-			print("........dddddddd.......",rec['total_present'])
 
 			rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
 
@@ -283,7 +284,7 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 
 
 
-
+	print("............11..................",data)				
 	return data
 
 
@@ -343,7 +344,7 @@ def get_attendance_records(filters: Filters) -> list[dict]:
 		)
 		.where(
 			(Attendance.docstatus == 1)
-			& (Attendance.company == filters.company)
+			# & (Attendance.company == filters.company)
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
@@ -374,7 +375,7 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 			Employee.company,
 			Employee.holiday_list,
 		)
-		.where(Employee.company == filters.company)
+		# .where(Employee.company == filters.company)
 	)
 
 	if filters.employee:
@@ -421,7 +422,8 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 	"""
 	# add default holiday list too
 	holiday_lists = frappe.db.get_all("Holiday List", pluck="name")
-	default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
+	# default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
+	default_holiday_list = None
 	holiday_lists.append(default_holiday_list)
 
 	holiday_map = frappe._dict()
@@ -447,11 +449,13 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 
 
 def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attendance_map: dict) -> list[dict]:
+	# print("============================================================================================",employee_details)
 	records = []
-	default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
+	# default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
 
 	for employee, details in employee_details.items():
-		emp_holiday_list = details.holiday_list or default_holiday_list
+		# emp_holiday_list = details.holiday_list or default_holiday_list
+		emp_holiday_list = details.holiday_list
 		holidays = holiday_map.get(emp_holiday_list)
 
 		if filters.summarized_view:
@@ -554,7 +558,7 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 		.where(
 			(Attendance.docstatus == 1)
 			& (Attendance.employee == employee)
-			& (Attendance.company == filters.company)
+			# & (Attendance.company == filters.company)
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
@@ -567,7 +571,7 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 		.where(
 			(Attendance.docstatus == 1)
 			& (Attendance.employee == employee)
-			& (Attendance.company == filters.company)
+			# & (Attendance.company == filters.company)
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
@@ -631,7 +635,7 @@ def get_leave_summary(employee: str, filters: Filters) -> dict[str, float]:
 		.where(
 			(Attendance.employee == employee)
 			& (Attendance.docstatus == 1)
-			& (Attendance.company == filters.company)
+			# & (Attendance.company == filters.company)
 			& ((Attendance.leave_type.isnotnull()) | (Attendance.leave_type != ""))
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
@@ -665,7 +669,7 @@ def get_entry_exits_summary(employee: str, filters: Filters) -> dict[str, float]
 		.where(
 			(Attendance.docstatus == 1)
 			& (Attendance.employee == employee)
-			& (Attendance.company == filters.company)
+			# & (Attendance.company == filters.company)
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)

@@ -802,21 +802,23 @@ def update_employee_status():
 	xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 	todays_date = date.today()
-	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status in ('Active', 'Resigned') and relieving_date < '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1, debug=1)
-	emp_list = [item.name for item in emp]
-
-	if emp_list:
-		for i in emp_list:
-			emp_doc = frappe.get_doc("Employee", i)
+	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date < '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
+	print("...........2222222222222222222222222.......",emp)
+	if emp:
+		for i in emp:
+			emp_doc = frappe.get_doc("Employee", i.get('name'))
+			print("-----",emp_doc.name)
 			if not frappe.db.exists("Employee Separation", {'employee': emp_doc.name}):
+				print("33333333333")
 				emp_doc.db_set("status","Inactive")
-				frappe.db.commit()
+				print("1")
 			elif frappe.db.exists("Employee Separation", {'employee': emp_doc.name, 'boarding_status' : 'Pending'}):
+				print("5555555555")
 				emp_doc.db_set("status","Inactive")
-				frappe.db.commit()
+				print("3")	
 			else:
 				emp_doc.db_set("status","Inactive")
-				frappe.db.commit()
+			frappe.db.commit()
 	else:
 		pass
 
