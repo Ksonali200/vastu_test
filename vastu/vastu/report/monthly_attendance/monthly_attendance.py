@@ -106,7 +106,7 @@ def get_columns(filters: Filters) -> list[dict]:
 			},
 			{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 120},
 
-			{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Company", "width": 120},
+			{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Company", "width": 300},
 		]
 	)
 
@@ -260,7 +260,7 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 				title=_("total present"),
 				message=rec,
 			)
-			print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
+			# print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
 			holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
 			no_of_holiday = 0
 			if holiday_list:
@@ -284,7 +284,7 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 
 
 
-	print("............11..................",data)				
+	# print("............11..................",data)				
 	return data
 
 
@@ -381,6 +381,9 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 	if filters.employee:
 		query = query.where(Employee.name == filters.employee)
 
+	if filters.company:
+		query = query.where(Employee.company == filters.company)
+
 	group_by = filters.group_by
 	if group_by:
 		group_by = group_by.lower()
@@ -466,7 +469,7 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 			leave_summary = get_leave_summary(employee, filters)
 			entry_exits_summary = get_entry_exits_summary(employee, filters)
 
-			row = {"employee": employee, "employee_name": details.employee_name}
+			row = {"employee": employee, "employee_name": details.employee_name, "company": details.company}
 			set_defaults_for_summarized_view(filters, row)
 			row.update(attendance)
 			row.update(leave_summary)
@@ -482,7 +485,7 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 				employee, filters, employee_attendance, holidays
 			)
 			# set employee details in the first row
-			attendance_for_employee[0].update({"employee": employee, "employee_name": details.employee_name})
+			attendance_for_employee[0].update({"employee": employee, "employee_name": details.employee_name, "company": details.company})
 
 			records.extend(attendance_for_employee)
 
@@ -503,7 +506,7 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 	summary, attendance_days = get_attendance_summary_and_days(employee, filters)
 	if not any(summary.values()):
 		return {}
-	print("......>>>>>>>>>>>>>>>>",summary.total_present)
+	# print("......>>>>>>>>>>>>>>>>",summary.total_present)
 	total_days = get_total_days_in_month(filters)
 	total_holidays = total_unmarked_days = 0
 
@@ -562,7 +565,23 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
-	).run(as_dict=True)
+	)
+
+	# if filters.from_date and filters.to_date:
+	# 	summary = summary.where(
+	# 			(Attendance.attendance_date >= filters.from_date)
+	# 			& (Attendance.attendance_date >= filters.to_date)
+	# 		)
+	# else:
+	# 	summary = summary.where(
+	# 			(Extract("month", Attendance.attendance_date) == filters.month)
+	# 		& (Extract("year", Attendance.attendance_date) == filters.year)
+	# 		)
+
+	if filters.company:
+		summary = summary.where(Attendance.company == filters.company)
+	
+	summary = summary.run(as_dict=True)
 
 	days = (
 		frappe.qb.from_(Attendance)
@@ -575,7 +594,22 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
-	).run(pluck=True)
+	)
+
+	# if filters.from_date and filters.to_date:
+	# 	days = days.where(
+	# 			(Attendance.attendance_date >= filters.from_date)
+	# 			& (Attendance.attendance_date >= filters.to_date)
+	# 		)
+	# else:
+	# 	days = days.where(
+	# 			(Extract("month", Attendance.attendance_date) == filters.month)
+	# 		& (Extract("year", Attendance.attendance_date) == filters.year)
+	# 		)
+
+	if filters.company:
+		days = days.where(Attendance.company == filters.company)
+	days = days.run(pluck=True)
 
 	return summary[0], days
 
@@ -641,7 +675,22 @@ def get_leave_summary(employee: str, filters: Filters) -> dict[str, float]:
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
 		.groupby(Attendance.leave_type)
-	).run(as_dict=True)
+	)
+	# if filters.from_date and filters.to_date:
+	# 	leave_details = leave_details.where(
+	# 			(Attendance.attendance_date >= filters.from_date)
+	# 			& (Attendance.attendance_date >= filters.to_date)
+	# 		)
+	# else:
+	# 	leave_details = summary.where(
+	# 			(Extract("month", Attendance.attendance_date) == filters.month)
+	# 		& (Extract("year", Attendance.attendance_date) == filters.year)
+	# 		)
+
+	if filters.company:
+		leave_details = leave_details.where(Attendance.company == filters.company)
+
+	leave_details = leave_details.run(as_dict=True)
 
 	leaves = {}
 	for d in leave_details:
@@ -673,8 +722,11 @@ def get_entry_exits_summary(employee: str, filters: Filters) -> dict[str, float]
 			& (Extract("month", Attendance.attendance_date) == filters.month)
 			& (Extract("year", Attendance.attendance_date) == filters.year)
 		)
-	).run(as_dict=True)
+	)
+	if filters.company:
+		entry_exits = entry_exits.where(Attendance.company == filters.company)
 
+	entry_exits = entry_exits.run(as_dict=True)
 	return entry_exits[0]
 
 

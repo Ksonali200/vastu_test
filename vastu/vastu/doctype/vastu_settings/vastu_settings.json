@@ -11,6 +11,7 @@
   "column_break_olvfz",
   "date",
   "column_break_mxhrr",
+  "last_update_for_update_emolyee_status",
   "send_mail",
   "section_break_4mdjx",
   "employee_confirmation_abbreviates",
@@ -144,12 +145,17 @@
    "fieldtype": "Link",
    "label": "Current Leave Period",
    "options": "Leave Period"
+  },
+  {
+   "fieldname": "last_update_for_update_emolyee_status",
+   "fieldtype": "Data",
+   "label": "Last update for Update Emolyee Status"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-06-11 17:05:03.341922",
+ "modified": "2024-10-10 11:07:37.386062",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",

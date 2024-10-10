@@ -475,6 +475,15 @@ def get_details_report(employee=None):
                     }
                     </style> """
 
+    query = """
+                SELECT te.state,
+                    COUNT(ter.name) 
+                FROM `tabEmployee Resignation` ter 
+                LEFT JOIN tabEmployee te on te.name =ter.employee 
+                GROUP BY te.state 
+            """
+    data = frappe.db.sql(query, as_list=1)
+
     html_inner ="""
                     
                     <table width="30%" bgcolor="#fff" align="left" cellpadding="0" cellspacing="0" style="@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500;1,400&display=swap');">
@@ -487,15 +496,38 @@ def get_details_report(employee=None):
                                           State
                                       </th>
                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
-                                          Date Of Joining
+                                          Count Of Resignations
                                       </th>
                                       
-                                  </tr> 
+                                </tr>
+                                <tr>
+                                    <th>kkk</th>
+                                    <th>kkk</th>
+
+                                </tr>
                                 
                             </table>
                         </tbody>    
                     </table>"""
-    html += html_inner          
+    html += html_inner      
+
+    query1 = """
+                SELECT te.name as emp_code,
+                    te.employee_name,
+                    te.status,
+                    te.company,
+                    te.designation,
+                    te.`function`,
+                    te.branch,
+                    te.state,
+                    te.date_of_joining,
+                    te.cell_number,
+                    te.business_vertical
+                FROM `tabEmployee` te
+                LEFT JOIN `tabEmployee Resignation` ter on te.name =ter.employee
+                WHERE te.status = 'Resigned' 
+            """
+    data1 = frappe.db.sql(query1, as_list=1)
 
     html_heading = """ <br><br>
                 <center class="t1" style="border:none">
@@ -540,6 +572,21 @@ def get_details_report(employee=None):
                                       <th colspan="1" style="width:12%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Business Vertical
                                       </th>
+                                  </tr>
+
+                                  <tr>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
+                                      <th>1</th>
                                   </tr> 
                                 
                             </table>
