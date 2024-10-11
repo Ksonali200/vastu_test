@@ -21,6 +21,10 @@ class EmployeeTermination(Document):
 		x = make_autoname(prefix)[0:-1]
 		self.name = x
 
+	def on_cancel(self):
+		emp_doc = frappe.get_doc("Employee", self.employee)
+		emp_doc.db_set("status","Active")
+		frappe.db.commit()
 
 @frappe.whitelist()
 def create_employee_separation(source_name, target_doc=None):
