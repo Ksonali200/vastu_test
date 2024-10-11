@@ -27,11 +27,7 @@ frappe.ui.form.on('Employee Absconding', {
 		}
 	},
 	before_workflow_action: function(frm){
-		alert("11111111111111")
-		alert("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",frm.doc.workflow_state)
-		console.log("-----------------------------------------",frm.doc.workflow_state)
 		if (frm.doc.workflow_state === 'Sent 2nd Warning') {
-			alert("2222222222222")
 			frappe.call({
 				doc: frm.doc,
 				method:'update_on_workflow_action',
@@ -39,7 +35,6 @@ frappe.ui.form.on('Employee Absconding', {
 					docname: frm.doc.name,
 				},
 				callback: function(response) {
-					console.log("...........................",response)
 				}
 			});
 		}

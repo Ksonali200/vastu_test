@@ -22,6 +22,8 @@ from pytz import timezone
 from frappe.utils.file_manager import save_file, save_file_on_filesystem
 from functools import reduce
 from frappe.core.doctype.user.user import *
+from dateutil import relativedelta
+import datetime
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -477,12 +479,24 @@ def get_details_report(employee=None):
 
     query = """
                 SELECT te.state,
-                    COUNT(ter.name) 
+                    COUNT(ter.name) as no_of_rec 
                 FROM `tabEmployee Resignation` ter 
                 LEFT JOIN tabEmployee te on te.name =ter.employee 
                 GROUP BY te.state 
             """
-    data = frappe.db.sql(query, as_list=1)
+    data = frappe.db.sql(query, as_dict=1)
+
+    html_inner_row = """"""
+    for i in data:
+        print("-------------------",i)
+        html_inner_row +="""
+                            <tr>
+                                <th>%s</th>
+                                <th>%s</th>
+                            </tr>"""%(i["state"],
+                                      i["no_of_rec"])
+
+        print("[[[[[[[[[[[]]]]]]]]]]]",html_inner_row)
 
     html_inner ="""
                     
@@ -499,17 +513,12 @@ def get_details_report(employee=None):
                                           Count Of Resignations
                                       </th>
                                       
-                                </tr>
-                                <tr>
-                                    <th>kkk</th>
-                                    <th>kkk</th>
-
-                                </tr>
-                                
+                                </tr>{0}
                             </table>
                         </tbody>    
-                    </table>"""
-    html += html_inner      
+                    </table>""".format(html_inner_row)
+
+    html += html_inner   
 
     query1 = """
                 SELECT te.name as emp_code,
@@ -526,8 +535,52 @@ def get_details_report(employee=None):
                 FROM `tabEmployee` te
                 LEFT JOIN `tabEmployee Resignation` ter on te.name =ter.employee
                 WHERE te.status = 'Resigned' 
+                ORDER BY te.state ASC
             """
-    data1 = frappe.db.sql(query1, as_list=1)
+    data1 = frappe.db.sql(query1, as_dict=1)
+    # print("===============================================",data1)
+    html_heading_row =""""""
+    for j in data1:
+        doj = frappe.get_value("Employee", j['emp_code'] , 'date_of_joining')
+        print("======================111=========================",doj)
+        print("===============================================",type(doj))
+
+
+        rlt = frappe.get_value("Employee", j['emp_code'] , 'resignation_letter_date')
+        print("=====================222==========================",rlt)
+        print("===============================================",type(rlt))
+        
+        my_date = datetime.date(doj)
+        print(str(my_date))
+
+
+        html_heading_row += """
+                                <tr>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th></th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                  </tr>"""%(
+                                            j['emp_code'],
+                                            j['employee_name'],
+                                            j['status'],
+                                            j['company'],
+                                            j['designation'],
+                                            j['function'],
+                                            j['branch'],
+                                            j['state'],
+                                            j['date_of_joining'],
+                                            j['cell_number'],
+                                            j['business_vertical'],)
+        # print("-------------------------------------",html_heading_row)
 
     html_heading = """ <br><br>
                 <center class="t1" style="border:none">
@@ -571,30 +624,13 @@ def get_details_report(employee=None):
                                       </th>
                                       <th colspan="1" style="width:12%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Business Vertical
-                                      </th>
+                                      </th>{0}
                                   </tr>
-
-                                  <tr>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                      <th>1</th>
-                                  </tr> 
-                                
                             </table>
                         </tbody>    
                     </table>
-                </center>"""
+                </center>""".format(html_heading_row)
 
     html += html_heading
-
     return html
 
