@@ -22,8 +22,9 @@ from pytz import timezone
 from frappe.utils.file_manager import save_file, save_file_on_filesystem
 from functools import reduce
 from frappe.core.doctype.user.user import *
-from dateutil import relativedelta
+# from dateutil import relativedelta
 import datetime
+from dateutil.relativedelta import relativedelta
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -540,6 +541,9 @@ def get_details_report(employee=None):
     data1 = frappe.db.sql(query1, as_dict=1)
     # print("===============================================",data1)
     html_heading_row =""""""
+    years = None
+    months = None
+    tenture = ''
     for j in data1:
         doj = frappe.get_value("Employee", j['emp_code'] , 'date_of_joining')
         print("======================111=========================",doj)
@@ -550,8 +554,20 @@ def get_details_report(employee=None):
         print("=====================222==========================",rlt)
         print("===============================================",type(rlt))
         
-        my_date = datetime.date(doj)
-        print(str(my_date))
+        
+
+        if doj and rlt:
+            difference = relativedelta(rlt, doj)
+            years = difference.years
+            print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>",years)
+            months = difference.months
+            print("<<<<<<<<<<<<<<<<<<<<",months)
+            tenture = str(years) +' Years ' + str(months) + ' Months '
+        else:
+            tenture = ''
+            years = None
+            months = None
+        
 
 
         html_heading_row += """
@@ -565,7 +581,7 @@ def get_details_report(employee=None):
                                     <th>%s</th>
                                     <th>%s</th>
                                     <th>%s</th>
-                                    <th></th>
+                                    <th>%s</th>
                                     <th>%s</th>
                                     <th>%s</th>
                                   </tr>"""%(
@@ -574,10 +590,11 @@ def get_details_report(employee=None):
                                             j['status'],
                                             j['company'],
                                             j['designation'],
-                                            j['function'],
+                                            j['function'] or "",
                                             j['branch'],
                                             j['state'],
                                             j['date_of_joining'],
+                                            tenture,
                                             j['cell_number'],
                                             j['business_vertical'],)
         # print("-------------------------------------",html_heading_row)
@@ -589,13 +606,13 @@ def get_details_report(employee=None):
                             <table width="100%" style="border-collapse: collapse; font-family: 'Roboto', sans-serif;">
 
                                 <tr style="background-color: lightblue">
-                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left:1px solid black; border-bottom: 1px solid black;">
+                                      <th colspan="1" style="width:9%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left:1px solid black; border-bottom: 1px solid black;">
                                           Employee Code
                                       </th>
                                        <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Employee Name
                                       </th>
-                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Employee Status
                                       </th>
                                        <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
@@ -607,7 +624,7 @@ def get_details_report(employee=None):
                                        <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Function
                                       </th>
-                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                       <th colspan="1" style="width:5%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Branch
                                       </th>
                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
@@ -616,7 +633,7 @@ def get_details_report(employee=None):
                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Date Of Joining
                                       </th>
-                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                      <th colspan="1" style="width:16%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
                                           Tenture at Vastu
                                       </th>
                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">

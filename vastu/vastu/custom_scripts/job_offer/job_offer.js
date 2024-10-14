@@ -65,12 +65,14 @@ frappe.ui.form.on("Job Offer",{
 
 
 function salary_calculator(frm){
-	if(!frm.is_new()){
+	// if(!frm.is_new()){
 		frappe.call({
 	        method: "vastu.vastu.custom_scripts.job_offer.job_offer.salary_calculator",
 	        args: 
 	        {
-	        	custom_ctc_per_annum:frm.doc.custom_ctc_per_annum, 'custom_state':frm.doc.custom_state,'name':frm.doc.name
+				custom_ctc_per_annum:frm.doc.custom_ctc_per_annum, 
+				'custom_state':frm.doc.custom_state,
+				'name':frm.doc.name
 	        },
 	        callback: function(r) 
 	        {
@@ -117,5 +119,5 @@ function salary_calculator(frm){
 				}
 			}
 		});
-	}
+	// }
 }
