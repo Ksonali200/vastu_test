@@ -65,7 +65,7 @@ frappe.ui.form.on("Job Offer",{
 
 
 function salary_calculator(frm){
-	// if(!frm.is_new()){
+	if(!frm.is_new()){
 		frappe.call({
 	        method: "vastu.vastu.custom_scripts.job_offer.job_offer.salary_calculator",
 	        args: 
@@ -119,5 +119,5 @@ function salary_calculator(frm){
 				}
 			}
 		});
-	// }
+	}
 }
