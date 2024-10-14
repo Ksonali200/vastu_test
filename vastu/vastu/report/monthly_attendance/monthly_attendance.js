@@ -10,18 +10,18 @@
 
 frappe.query_reports["Monthly Attendance"] = {
 	filters: [
-		// {
-        //     "label": __("From Date"),
-        //     "fieldname": "from_date",
-        //     "fieldtype": "Date",
-        //     "width": 100,
-        // },
-        // {
-        //     "label": __("To Date"),
-        //     "fieldname": "to_date",
-        //     "fieldtype": "Date",
-        //     "width": 100,
-        // },
+		{
+            "label": __("From Date"),
+            "fieldname": "from_date",
+            "fieldtype": "Date",
+            "width": 100,
+        },
+        {
+            "label": __("To Date"),
+            "fieldname": "to_date",
+            "fieldtype": "Date",
+            "width": 100,
+        },
 		{
 			fieldname: "month",
 			label: __("Month"),

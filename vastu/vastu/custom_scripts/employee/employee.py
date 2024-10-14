@@ -27,6 +27,7 @@ class CustomEmployee(Employee):
 		self.validate_status()
 		self.validate_reports_to()
 		self.validate_preferred_email()
+		
 
 		if self.user_id:
 			self.validate_user_details()

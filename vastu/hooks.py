@@ -458,4 +458,3 @@ override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
     "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson"
 }  
-
