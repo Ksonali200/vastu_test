@@ -58,9 +58,9 @@ frappe.ui.form.on("Job Offer",{
 			}
 		}
 	},
-	validate:function(frm){
-		salary_calculator(frm)
-	}
+	// after_save:function(frm){
+	// 	salary_calculator(frm)
+	// }
 });
 
 

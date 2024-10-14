@@ -243,6 +243,8 @@ doc_events = {
         "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
         "on_update_after_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.on_update_after_submit"],
         "after_insert": ["vastu.vastu.custom_scripts.job_offer.job_offer.after_insert"],
+        # "autoname": ["vastu.vastu.custom_scripts.job_offer.job_offer.autoname"],
+        "validate": ["vastu.vastu.custom_scripts.job_offer.job_offer.validate"],
     },
 
     "Employee Separation": {
