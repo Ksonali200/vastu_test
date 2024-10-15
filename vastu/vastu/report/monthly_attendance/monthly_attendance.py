@@ -558,10 +558,10 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 	{'total_present': 1.5, 'total_leaves': 0.5, 'total_absent': 13.5, 'total_holidays': 8, 'unmarked_days': 5}
 	"""
 	
+	print("......>>>>>>>>>>>>>>>>",employee)
 	summary, attendance_days = get_attendance_summary_and_days(employee, filters)
 	if not any(summary.values()):
 		return {}
-	# print("......>>>>>>>>>>>>>>>>",summary.total_present)
 	total_days = get_total_days_in_month(filters)
 	total_holidays = total_unmarked_days = 0
 	
@@ -578,21 +578,26 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 			current_date += datetime.timedelta(days=1)
 		# print("...............date_list.....................",date_list)
 		for day in date_list:
+			day1 = cstr(day.day)
+			month = cstr(day.month)
 			day = int(day.day)
-			if day in attendance_days:
+			x_day = f"{day1}-{month}"
+			if x_day in attendance_days:
 				continue
 
-			status = get_holiday_status(day, holidays)
+			status = get_holiday_status(x_day, holidays)
 			if status in ["Weekly Off", "Holiday"]:
 				total_holidays += 1
 			elif not status:
 				total_unmarked_days += 1
 	else:		
 		for day in range(1, total_days + 1):
-			if day in attendance_days:
+			x_day = f"{day}-{cstr(filters.month)}"
+			if x_day in attendance_days:
 				continue
 
-			status = get_holiday_status(day, holidays)
+			status = get_holiday_status(x_day, holidays)
+			print(".................status..................................",status)
 			if status in ["Weekly Off", "Holiday"]:
 				total_holidays += 1
 			elif not status:
