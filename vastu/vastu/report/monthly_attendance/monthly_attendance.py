@@ -267,20 +267,23 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 		data = get_rows(employee_details, filters, holiday_map, attendance_map)
 
 
-    
-	year= int(filters.get("year"))
-	month = int(filters.get("month"))
-	first, last = calendar.monthrange(year, month)
-	# print(first, last)
-	start_date = datetime.datetime(year, month, 1)
-	end_date  = datetime.datetime(year, month, last)
+	if filters.from_date and filters.to_date:
+		start_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d')
+		end_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d')
+	else:	
+		year= int(filters.get("year"))
+		month = int(filters.get("month"))
+		first, last = calendar.monthrange(year, month)
+		# print(first, last)
+		start_date = datetime.datetime(year, month, 1)
+		end_date  = datetime.datetime(year, month, last)
 
 	if filters.summarized_view:
 		for rec in data:
-			frappe.log_error(
-				title=_("total present"),
-				message=rec,
-			)
+			# frappe.log_error(
+			# 	title=_("total present"),
+			# 	message=rec,
+			# )
 			# print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
 			holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
 			no_of_holiday = 0
@@ -558,7 +561,7 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 	{'total_present': 1.5, 'total_leaves': 0.5, 'total_absent': 13.5, 'total_holidays': 8, 'unmarked_days': 5}
 	"""
 	
-	print("......>>>>>>>>>>>>>>>>",employee)
+	# print("......>>>>>>>>>>>>>>>>",employee)
 	summary, attendance_days = get_attendance_summary_and_days(employee, filters)
 	if not any(summary.values()):
 		return {}
@@ -597,7 +600,7 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 				continue
 
 			status = get_holiday_status(x_day, holidays)
-			print(".................status..................................",status)
+			# print(".................status..................................",status)
 			if status in ["Weekly Off", "Holiday"]:
 				total_holidays += 1
 			elif not status:
