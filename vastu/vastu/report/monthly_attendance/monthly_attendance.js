@@ -1,13 +1,3 @@
-// Copyright (c) 2024, Indictarns and contributors
-// For license information, please see license.txt
-/* eslint-disable */
-
-// frappe.query_reports["Monthly Attendance"] = {
-// 	"filters": [
-
-// 	]
-// };
-
 frappe.query_reports["Monthly Attendance"] = {
 	filters: [
 		{
@@ -15,6 +5,14 @@ frappe.query_reports["Monthly Attendance"] = {
             "fieldname": "from_date",
             "fieldtype": "Date",
             "width": 100,
+			on_change: function () {
+				let filter_based_on = frappe.query_report.get_filter_value("from_date");
+				frappe.query_report.toggle_filter_display(
+					"month",
+					filter_based_on
+				);
+				frappe.query_report.refresh();
+			},
         },
         {
             "label": __("To Date"),
@@ -26,22 +24,36 @@ frappe.query_reports["Monthly Attendance"] = {
 			fieldname: "month",
 			label: __("Month"),
 			fieldtype: "Select",
-			reqd: 1,
+			// reqd: 1,
 			options: [
-				{ value: 1, label: __("Jan") },
-				{ value: 2, label: __("Feb") },
-				{ value: 3, label: __("Mar") },
-				{ value: 4, label: __("Apr") },
-				{ value: 5, label: __("May") },
-				{ value: 6, label: __("June") },
-				{ value: 7, label: __("July") },
-				{ value: 8, label: __("Aug") },
-				{ value: 9, label: __("Sep") },
-				{ value: 10, label: __("Oct") },
-				{ value: 11, label: __("Nov") },
-				{ value: 12, label: __("Dec") },
+				{ value: "", label: "Select Month" }, // Blank option
+				{ value: 1, label: "Jan" },
+				{ value: 2, label: "Feb" },
+				{ value: 3, label: "Mar" },
+				{ value: 4, label: "Apr" },
+				{ value: 5, label: "May" },
+				{ value: 6, label: "June" },
+				{ value: 7, label: "July" },
+				{ value: 8, label: "Aug" },
+				{ value: 9, label: "Sep" },
+				{ value: 10, label: "Oct" },
+				{ value: 11, label: "Nov" },
+				{ value: 12, label: "Dec" },
 			],
-			default: frappe.datetime.str_to_obj(frappe.datetime.get_today()).getMonth() + 1,
+			on_change: function () {
+				frappe.query_report.toggle_filter_display(
+					"from_date",
+				);
+				frappe.query_report.toggle_filter_display(
+					"to_date",
+				);
+
+				frappe.query_report.refresh();
+			},
+
+
+			
+			// default: frappe.datetime.str_to_obj(frappe.datetime.get_today()).getMonth() + 1,
 		},
 		{
 			fieldname: "year",

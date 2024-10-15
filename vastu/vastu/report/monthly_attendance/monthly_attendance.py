@@ -28,7 +28,10 @@ def execute(filters: Filters | None = None) -> tuple:
 	filters = frappe._dict(filters or {})
 
 	if not (filters.month and filters.year):
-		frappe.throw(_("Please select month and year."))
+		frappe.throw(_("Please select month and year OR From Date and To Date."))
+
+	# if not (filters.month and filters.year) and not (filters.from_date and filters.to_date):
+	# 	frappe.throw(_("Please select month and year OR From Date and To Date."))	
 
 	attendance_map = get_attendance_map(filters)
 	if not attendance_map:

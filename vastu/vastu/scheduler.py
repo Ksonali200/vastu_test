@@ -803,26 +803,26 @@ def update_employee_status():
 
 	todays_date = date.today()
 	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date < '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
-	print("...........2222222222222222222222222.......",emp)
 	if emp:
 		for i in emp:
 			emp_doc = frappe.get_doc("Employee", i.get('name'))
-			print("-----",emp_doc.name)
 			if not frappe.db.exists("Employee Separation", {'employee': emp_doc.name}):
-				print("33333333333")
 				emp_doc.db_set("status","Inactive")
-				print("1")
 			elif frappe.db.exists("Employee Separation", {'employee': emp_doc.name, 'boarding_status' : 'Pending'}):
-				print("5555555555")
 				emp_doc.db_set("status","Inactive")
-				print("3")	
 			else:
 				emp_doc.db_set("status","Inactive")
 			frappe.db.commit()
 	else:
 		pass
 
-
+@frappe.whitelist()
+def update_resignation_docstatus():
+	emp_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Submitted" """, as_dict=1)
+	for i in emp_list:
+		frappe.db.set_value("Employee Resignation", i.name, "docstatus", 1)
+		frappe.db.commit()
+		
 			
 @frappe.whitelist()
 def update_user_permission():
