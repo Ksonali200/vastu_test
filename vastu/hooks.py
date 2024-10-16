@@ -225,7 +225,7 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.update_user_permission"
+after_migrate = "vastu.install.update_attendance_shift"
 
 
 
@@ -301,6 +301,9 @@ doc_events = {
     
     "Attendance Request": {
         "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
+    },
+    "Attendance": {
+        "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
     },
 
     "Appointment Letter": {
