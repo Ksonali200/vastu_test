@@ -212,7 +212,7 @@ def employees_checkin(data=None):
     try:
         if frappe.request.method == "POST":
             get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
-            todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+            #todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
             todays_date = date.today()
             data = json.loads(frappe.request.data)
             datetime_object = datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')

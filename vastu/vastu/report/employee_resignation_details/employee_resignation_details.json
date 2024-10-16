@@ -15,7 +15,7 @@
  "module": "Vastu",
  "name": "Employee Resignation Details",
  "owner": "Administrator",
- "prepared_report": 0,
+ "prepared_report": 1,
  "ref_doctype": "Employee Resignation",
  "report_name": "Employee Resignation Details",
  "report_type": "Script Report",

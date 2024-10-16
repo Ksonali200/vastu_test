@@ -14,7 +14,7 @@
  "module": "Vastu",
  "name": "Employee Confirmation",
  "owner": "Administrator",
- "prepared_report": 0,
+ "prepared_report": 1,
  "ref_doctype": "Employee",
  "report_name": "Employee Confirmation",
  "report_type": "Script Report",
