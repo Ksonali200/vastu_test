@@ -823,6 +823,8 @@ def update_resignation_docstatus():
 		frappe.db.set_value("Employee Resignation", i.name, "docstatus", 1)
 		frappe.db.commit()
 		
+
+		
 			
 @frappe.whitelist()
 def update_user_permission():
