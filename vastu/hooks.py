@@ -225,7 +225,7 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.update_resignation_docstatus"
+after_migrate = "vastu.vastu.scheduler.update_user_permission"
 
 
 
