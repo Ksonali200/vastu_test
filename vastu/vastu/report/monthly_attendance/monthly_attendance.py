@@ -93,8 +93,8 @@ def get_columns(filters: Filters) -> list[dict]:
 			{
 				"label": _("Employee"),
 				"fieldname": "employee",
-				"fieldtype": "Link",
-				"options": "Employee",
+				"fieldtype": "Data",
+				# "options": "Employee",
 				"width": 135,
 			},
 			{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 120},
