@@ -241,6 +241,15 @@ from frappe.permissions import (
 # 						hide_descendants=0,
 # 					)).insert(ignore_permissions=ignore_permissions)
 
+def update_attendance_shift():
+	atendace_list = frappe.get_all("Attendance" ,filters={"shift": ["is", "not set"],},fields=["*"])
+	for i in atendace_list:
+		empl_shift = frappe.get_value("Employee",i.employee,"default_shift")
+		frappe.db.set_value("Attendance", i.name, "shift", empl_shift)
+		print("........name........",i.name)
+	frappe.db.commit()
+
+		
 
 
 def set_user_permissions():
