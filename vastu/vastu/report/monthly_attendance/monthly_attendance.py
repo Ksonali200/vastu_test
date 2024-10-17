@@ -569,7 +569,7 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 	summary, attendance_days = get_attendance_summary_and_days(employee, filters)
 	if not any(summary.values()):
 		return {}
-	total_days = get_total_days_in_month(filters)
+	
 	total_holidays = total_unmarked_days = 0
 	
 	if filters.from_date and filters.to_date:
@@ -597,7 +597,8 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 				total_holidays += 1
 			elif not status:
 				total_unmarked_days += 1
-	else:		
+	else:
+		total_days = get_total_days_in_month(filters)		
 		for day in range(1, total_days + 1):
 			x_day = f"{day}-{cstr(filters.month)}"
 			if x_day in attendance_days:
@@ -718,7 +719,6 @@ def get_attendance_status_for_detailed_view(
 	]
 	"""
 	# print("***********************************************************************",holidays)
-	total_days = get_total_days_in_month(filters)
 	attendance_values = []
 
 	for shift, status_dict in employee_attendance.items():
@@ -753,6 +753,7 @@ def get_attendance_status_for_detailed_view(
 
 			attendance_values.append(row)
 		else:
+			total_days = get_total_days_in_month(filters)
 			for day in range(1, total_days + 1):
 				x_day = f"{day}-{cstr(filters.month)}"
 				status = status_dict.get(x_day)
