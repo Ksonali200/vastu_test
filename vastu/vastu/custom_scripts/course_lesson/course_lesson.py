@@ -11,7 +11,7 @@ def validate_lesson_courese(doc, method):
                 style='border-radius: var(--border-radius-lg)'
                 allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture'
                 allowfullscreen>
-                </iframe>""".format("https://video-player.vastucorp.com/?videoUrl=https://vastu.frappe.cloud"+doc.custom_course_video_link)
+                </iframe>""".format("https://video-player.vastucorp.com/video-player.html?videoUrl=https://vastu.frappe.cloud"+doc.custom_course_video_link)
 
           
         doc.body = data

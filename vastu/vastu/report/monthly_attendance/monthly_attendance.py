@@ -399,7 +399,6 @@ def get_attendance_records(filters: Filters) -> list[dict]:
 	return data
 		
 
-	# return query.run(as_dict=1)
 	
 
 def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
@@ -433,7 +432,7 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 	if group_by:
 		group_by = group_by.lower()
 		query = query.orderby(group_by)
-
+	# print(".....................11111.........................",query)
 	employee_details = query.run(as_dict=True)
 
 	group_by_param_values = []
@@ -506,6 +505,7 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 				& (Extract("year", Holiday.holiday_date) == filters.year)
 				)
 		# print("-----------------------Qqqqqqqqqq",holidays)
+
 		holidays = holidays.run(as_dict=True)
 
 		holiday_map.setdefault(d, holidays)
@@ -671,7 +671,7 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 
 	if filters.company:
 		summary = summary.where(Attendance.company == filters.company)
-	
+	# print("..............;;;;;;;;;;;;;;;;;;;;;;;;.........",summary)
 	summary = summary.run(as_dict=True)
 
 	days = (
@@ -704,6 +704,7 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 
 	if filters.company:
 		days = days.where(Attendance.company == filters.company)
+	# print("............................................................",days)	
 	days = days.run(pluck=True)
 
 	return summary[0], days
@@ -818,7 +819,7 @@ def get_leave_summary(employee: str, filters: Filters) -> dict[str, float]:
 
 	if filters.company:
 		leave_details = leave_details.where(Attendance.company == filters.company)
-
+	# print("..........................................................................",leave_details)
 	leave_details = leave_details.run(as_dict=True)
 
 	leaves = {}
@@ -865,7 +866,7 @@ def get_entry_exits_summary(employee: str, filters: Filters) -> dict[str, float]
 
 	if filters.company:
 		entry_exits = entry_exits.where(Attendance.company == filters.company)
-
+	# print("...............................................................",entry_exits)
 	entry_exits = entry_exits.run(as_dict=True)
 	return entry_exits[0]
 
