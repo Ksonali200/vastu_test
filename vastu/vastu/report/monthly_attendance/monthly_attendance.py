@@ -419,6 +419,7 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 			Employee.department,
 			Employee.branch,
 			Employee.company,
+			Employee.status,
 			Employee.holiday_list,
 		)
 		# .where(Employee.company == filters.company)
@@ -533,7 +534,7 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 			leave_summary = get_leave_summary(employee, filters)
 			entry_exits_summary = get_entry_exits_summary(employee, filters)
 
-			row = {"employee": employee, "employee_name": details.employee_name, "company": details.company}
+			row = {"employee": employee, "employee_name": details.employee_name, "company": details.company, "status":details.status}
 			set_defaults_for_summarized_view(filters, row)
 			row.update(attendance)
 			row.update(leave_summary)
@@ -549,7 +550,7 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 				employee, filters, employee_attendance, holidays
 			)
 			# set employee details in the first row
-			attendance_for_employee[0].update({"employee": employee, "employee_name": details.employee_name, "company": details.company})
+			attendance_for_employee[0].update({"employee": employee, "employee_name": details.employee_name, "company": details.company,"status":details.status})
 
 			records.extend(attendance_for_employee)
 
