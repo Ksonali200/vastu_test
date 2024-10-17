@@ -33,6 +33,7 @@ def execute(filters: Filters | None = None) -> tuple:
 	if not (filters.month and filters.year) and not (filters.from_date and filters.to_date):
 		frappe.throw(_("Please select month and year OR From Date and To Date."))	
 
+	
 	attendance_map = get_attendance_map(filters)
 	if not attendance_map:
 		frappe.msgprint(_("No attendance records found."), alert=True, indicator="orange")

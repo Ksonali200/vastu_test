@@ -225,7 +225,7 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.install.update_attendance_shift"
+after_migrate = "vastu.vastu.scheduler.delete_previous_user_permission"
 
 
 
