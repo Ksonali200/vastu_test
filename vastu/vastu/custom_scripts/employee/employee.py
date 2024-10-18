@@ -69,9 +69,9 @@ class CustomEmployee(Employee):
 		
 	    
 		#employee user desable status== Inactive
-		if self.status == "Inactive" and self.user_id:
-			user_doc = frappe.get_doc("User", self.user_id)
-			user_doc.db_set("enabled", 0)
+		# if self.status == "Inactive" and self.user_id:
+		# 	user_doc = frappe.get_doc("User", self.user_id)
+		# 	user_doc.db_set("enabled", 0)
         
 		if self.personal_email == self.company_email:
 			frappe.throw("Personal Email & Company Email Can Not be Same")
