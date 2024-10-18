@@ -39,6 +39,6 @@ def get_answers_filters(doctype, txt, searchfield, start, page_len, filters):
                                     'page_len': page_len
                                 })
         return query   
-    else:   
+    else:
         query = frappe.db.sql("""SELECT name from `tabExit Interview Answers` teia WHERE teia.name in ("Yes", "No")""")
         return query  

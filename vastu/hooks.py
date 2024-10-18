@@ -253,6 +253,7 @@ doc_events = {
 
     "Employee Separation": {
         "on_submit" :["vastu.vastu.custom_scripts.employee_separation.employee_separation.on_submit"],
+        # "on_update_after_submit" :["vastu.vastu.custom_scripts.employee_separation.employee_separation.on_update_after_submit"],
     },
 
     "Employee Onboarding": {
@@ -322,6 +323,9 @@ doc_events = {
         "after_insert" :["vastu.vastu.custom_scripts.lms_certificate.lms_certificate.after_insert"],
     },
 
+    # "Project": {
+    #     "after_save" :["vastu.vastu.custom_scripts.project.project.after_save"],
+    # },
         
 }
 
