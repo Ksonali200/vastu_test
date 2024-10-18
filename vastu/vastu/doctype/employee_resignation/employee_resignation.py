@@ -13,6 +13,10 @@ from datetime import datetime,  date, timedelta
 
 
 class EmployeeResignation(Document):
+	def before_save(self):
+		if frappe.db.exists("Employee Resignation",{"employee":self.employee}):
+			frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
+
 	def validate(self):
 
 		if self.for_self == 1 and self.declaration !=1:
