@@ -323,9 +323,10 @@ doc_events = {
         "after_insert" :["vastu.vastu.custom_scripts.lms_certificate.lms_certificate.after_insert"],
     },
 
-    # "Project": {
-    #     "after_save" :["vastu.vastu.custom_scripts.project.project.after_save"],
-    # },
+    "Task": {
+        "on_update" :"vastu.vastu.custom_scripts.task.task.validate_status"
+    },
+
         
 }
 
