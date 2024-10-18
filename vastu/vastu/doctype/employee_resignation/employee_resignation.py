@@ -178,7 +178,9 @@ def expected_relieving_date(resignation_date,employee):
 
 @frappe.whitelist(allow_guest=True)
 def create_employee_separation(employee , boarding_begins_on=None):
+	print("11111111111111111")
 	emp_resignation =frappe.get_doc("Employee Resignation", employee)
+	print(".................",emp_resignation)
 	if employee:
 		employee_doc = frappe.get_doc("Employee",emp_resignation.employee)
 		employee_separation_template = frappe.db.get_value("Employee Separation Template",{
@@ -216,6 +218,7 @@ def create_employee_separation(employee , boarding_begins_on=None):
 
 		employee_separation.save()
 		frappe.db.commit()
+		print("........................",employee_separation.name)
 		return employee_separation.name
 
 
