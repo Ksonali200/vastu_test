@@ -241,6 +241,15 @@ from frappe.permissions import (
 # 						hide_descendants=0,
 # 					)).insert(ignore_permissions=ignore_permissions)
 
+
+
+# emp_list = frappe.get_all("Employee", filters={"status": "Inactive"})
+# for i in emp_list:
+# 	emp_doc = frappe.get_doc("Employee", i.name)
+# 	if emp_doc.user_id:
+# 		user_doc = frappe.get_doc("User", emp_doc.user_id)
+# 		user_doc.db_set("enabled", 0)	
+
 def update_attendance_shift():
 	atendace_list = frappe.get_all("Attendance" ,filters={"shift": ["is", "not set"],'attendance_date' :['between', ['2024-09-01', '2024-09-30']]},fields=["*"])
 	for i in atendace_list:

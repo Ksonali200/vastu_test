@@ -646,16 +646,16 @@ def employee_backdated_attendance(employees=None):
 
 @frappe.whitelist(allow_guest=True)
 def custom_generate_keys_scheduler():
-    get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
-    
-    get_user_list = [item.name for item in get_users]
+	get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
+	
+	get_user_list = [item.name for item in get_users]
 
-    try:
-        if get_users:
-            for i in get_user_list:
-            	get_api_secret = generate_keys(i)
-    except Exception as e:
-    	frappe.log_error("Error while create stock inward", e)
+	try:
+		if get_users:
+			for i in get_user_list:
+				get_api_secret = generate_keys(i)
+	except Exception as e:
+		frappe.log_error("Error while create stock inward", e)
 
 
 #vastu.vastu.scheduler.get_employee_updates
@@ -759,7 +759,7 @@ def set_user_permission_for_holiday_list():
 
 @frappe.whitelist()
 def update_holidaylist():
-	emp_list = frappe.get_all("Employee", filters={"holiday_list" :["is", "not set"]})
+	emp_list = frappe.get_all("Employee", filters={"holiday_list" :["is", "not set"] ,"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		if emp_doc.state:
@@ -817,6 +817,9 @@ def update_resignation_docstatus():
 		
 
 		
+@frappe.whitelist()
+def x_update_user_permission(): 
+	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
 			
 @frappe.whitelist()
 def update_user_permission():

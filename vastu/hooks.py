@@ -458,7 +458,7 @@ scheduler_events = {
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
         "0 3 * * *":["vastu.vastu.scheduler.update_employee_status"],
-        "0 2 * * *":["vastu.vastu.scheduler.update_user_permission"],
+        "0 2 * * *":["vastu.vastu.scheduler.x_update_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
 
