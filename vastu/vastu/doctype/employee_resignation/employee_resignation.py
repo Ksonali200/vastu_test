@@ -15,7 +15,10 @@ from datetime import datetime,  date, timedelta
 class EmployeeResignation(Document):
 	def before_insert(self):
 		if frappe.db.exists("Employee Resignation",{"employee":self.employee}):
-			frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
+			emp_resignation = frappe.db.exists("Employee Resignation",{"employee":self.employee})
+			emp_doc = frappe.get_doc("Employee Resignation",emp_resignation)
+			if emp_doc.workflow_state not in ["Withdrawn","Retain","Rejected","Cancelled","Closed"]:
+				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
 
@@ -76,6 +79,11 @@ class EmployeeResignation(Document):
 			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
 			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
 			emp_docs.db_set("status", "Active")
+
+		if self.workflow_state == "Closed":
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")	
 		frappe.db.commit()
 		
 
