@@ -38,7 +38,8 @@ class CustomEmployee(Employee):
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
         
-		if self.user_id and self.status == "Active":
+
+		if self.user_id and self.status == "Active" and self.is_new():
 			user = frappe.get_doc("User",self.user_id)
 			user.append('roles',{
 					"doctype": "Has Role",
