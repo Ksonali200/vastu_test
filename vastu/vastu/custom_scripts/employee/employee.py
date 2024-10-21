@@ -38,14 +38,17 @@ class CustomEmployee(Employee):
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
         
-
-		if self.user_id and self.status == "Active" and self.is_new():
+		if self.user_id:
+			print("111111")
 			user = frappe.get_doc("User",self.user_id)
 			user.append('roles',{
 					"doctype": "Has Role",
 					"role":"LMS Student"
 					})
+			print("......................................2")		
 			user.save(ignore_permissions=True)
+		if self.user_id and self.status == "Active" and self.is_new():
+			print("...................................3")
 			lms_course_list = frappe.get_all("LMS Course" , filters={'custom_enrollment' : 1})
 			for i in lms_course_list:
 				lms_course_doc = frappe.get_doc("LMS Course",i.name)
