@@ -18,6 +18,7 @@ def validate(doc,method):
 		doc.custom_zonal_branch_manager_name = i.manager_name
 		doc.custom_zonal_branch_manager_id = i.company_email
 
+	
 	job_requested = frappe.get_doc("Employee" , doc.requested_by)
 	if job_requested.user_id:
 		user_ids = frappe.get_doc("User" , job_requested.user_id)
