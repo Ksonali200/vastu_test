@@ -429,11 +429,11 @@ def calculate_age_of_employee_in_batches(get_emp_data):
 				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
 				get_doc = frappe.get_doc('Employee', row.get('name'))
 				get_doc.age = "{0}".format(difference_in_years)
-				frappe.db.commit()
 				try:
-					get_doc.save(ignore_permissions= True)
+					frappe.client.set_value('Employee',get_doc.name, get_doc.age,difference_in_years)
+					return {"status": "success","message": f"{field_name} updated successfully."}
 				except Exception as e:
-					frappe.error_log(e)
+					return {"status": "error","message": str(e)}
 			else:
 				pass
 		else:
