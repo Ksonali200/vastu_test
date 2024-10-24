@@ -424,15 +424,14 @@ def calculate_age_of_employee_in_batches(get_emp_data):
 	for row in get_emp_data:
 		if row.get('month') == int(month):
 			if row.get('day') == int(day):
+				start_date = todays_datetime.date()
+				difference  = start_date - row.get('date_of_birth')
+				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+				get_doc = frappe.get_doc('Employee', row.get('name'))
+				get_doc.age = "{0}".format(difference_in_years)
+				frappe.db.commit()
 				try:
-					start_date = todays_datetime.date()
-					difference  = start_date - row.get('date_of_birth')
-					difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
-					get_doc = frappe.get_doc('Employee', row.get('name'))
-					get_doc.age = "{0}".format(difference_in_years)
 					get_doc.save(ignore_permissions= True)
-					frappe.db.commit()
-					get_doc.reload()
 				except Exception as e:
 					frappe.error_log(e)
 			else:
