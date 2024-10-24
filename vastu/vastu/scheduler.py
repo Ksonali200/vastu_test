@@ -404,7 +404,7 @@ def calculate_age_of_employee():
 	
 	day = todays_datetime.day
 
-	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` where status = 'Active' or status = 'Resigned' """, as_dict=1)
+	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` where status = 'Active' or status = 'Resigned' order by modified desc """, as_dict=1)
 	total_employees = len(get_emp_data)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
@@ -431,7 +431,7 @@ def calculate_age_of_employee_in_batches(get_emp_data):
 				get_doc.age = "{0}".format(difference_in_years)
 				try:
 					frappe.client.set_value('Employee',get_doc.name, get_doc.age,difference_in_years)
-					return {"status": "success","message": f"{field_name} updated successfully."}
+					return {"status": "success","message": f"Age is updated successfully."}
 				except Exception as e:
 					return {"status": "error","message": str(e)}
 			else:
