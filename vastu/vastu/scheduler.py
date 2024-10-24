@@ -12,6 +12,7 @@ from pytz import timezone
 import calendar
 from datetime import datetime
 import json
+import logging
 from frappe.core.doctype.user.user import *
 
 
@@ -404,7 +405,7 @@ def calculate_age_of_employee():
 	
 	day = todays_datetime.day
 
-	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` where status = 'Active' or status = 'Resigned' order by modified desc """, as_dict=1, debug=1)
+	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` where status = 'Active' or status = 'Resigned' order by modified desc """, as_dict=1)
 	total_employees = len(get_emp_data)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
@@ -428,14 +429,20 @@ def calculate_age_of_employee_in_batches(get_emp_data):
 				difference  = start_date - row.get('date_of_birth')
 				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
 				try:
-					frappe.db.set_value("Employee",row.get('name'), "age", difference_in_years)
-					frappe.db.commit()
+					frappe.db.set_value("Employee",row['name'], "age", difference_in_years)
 				except Exception as e:
 					frappe.error_log(e)
 			else:
 				pass
 		else:
-			pass
+			start_date = todays_datetime.date()
+			difference  = start_date - row.get('date_of_birth')
+			difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+			try:
+				frappe.db.set_value("Employee",row['name'], "age", difference_in_years)
+			except Exception as e:
+				frappe.error_log(e)
+
 
 
 @frappe.whitelist()
