@@ -64,6 +64,8 @@ def create_user(doc):
 
 
 def validate(doc,method):
+	
+	
 	custom_esic_employer_per_annum = 0
 	custom_esic_employer = 0
 	custom_other_allowance_per_annum = 0
@@ -190,6 +192,10 @@ def validate(doc,method):
 
 	doc.custom_lta= custom_lta 
 	doc.custom_lta_per_annum= custom_lta*12
+
+	state_doc = frappe.get_value("State",doc.custom_state,"custom_wage_value")
+	if doc.custom_fixed_ctc > state_doc:
+		frappe.throw("Amount is Less Than the Minimum Wage Amount in State")
 
 	
 
