@@ -250,6 +250,7 @@ from frappe.permissions import (
 # 		user_doc = frappe.get_doc("User", emp_doc.user_id)
 # 		user_doc.db_set("enabled", 0)	
 
+
 def update_attendance_shift():
 	atendace_list = frappe.get_all("Attendance" ,filters={"shift": ["is", "not set"],'attendance_date' :['between', ['2024-09-01', '2024-09-30']]},fields=["*"])
 	for i in atendace_list:

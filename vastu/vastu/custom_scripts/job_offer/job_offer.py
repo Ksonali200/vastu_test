@@ -195,7 +195,7 @@ def validate(doc,method):
 
 	state_doc = frappe.get_value("State",doc.custom_state,"custom_wage_value")
 	if doc.custom_fixed_ctc <= state_doc:
-		frappe.throw("Amount is Less Than the Minimum Wage Amount in State")
+		frappe.throw("Amount is Less Than the Minimum Wage Amount in State <b>({0})</b>".format(state_doc))
 
 	
 
