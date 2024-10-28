@@ -928,7 +928,7 @@ def delete_previous_user_permission():
 
 @frappe.whitelist()
 def delete_lms_enrollmenr():
-	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND te.date_of_joining < '2024-08-01' AND tle.course = 'INDUCTION TRAINING'; """ , as_dict=1)
+	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND te.date_of_joining < '2024-08-01' AND tle.course = 'Business Writing Skills'; """ , as_dict=1)
 	for i in emp_doc:
 		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
 		# print("...........",emp_doc)
