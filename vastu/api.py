@@ -25,6 +25,8 @@ from frappe.core.doctype.user.user import *
 # from dateutil import relativedelta
 import datetime
 from dateutil.relativedelta import relativedelta
+from lms.lms.md import find_macros
+from lms.lms.utils import get_course_progress
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -428,6 +430,78 @@ def validate_lesson(course,lesson):
             return 0
         else:
             return 1
+
+
+@frappe.whitelist()
+def save_progress(lesson, course, status):
+    print("11111111111")
+    membership = frappe.db.exists(
+        "LMS Enrollment", {"member": frappe.session.user, "course": course}
+    )
+    print("2222222")
+    if not membership:
+        return 0
+
+    body = frappe.db.get_value("Course Lesson", lesson, "body")
+    print("333333")
+    macros = find_macros(body)
+    print("44444444")
+    quizzes = [value for name, value in macros if name == "Quiz"]
+    print("55555555")
+
+    for quiz in quizzes:
+        print("6666666")
+        passing_percentage = frappe.db.get_value("LMS Quiz", quiz, "passing_percentage")
+        print("77777777777")
+        if not frappe.db.exists(
+
+            "LMS Quiz Submission",
+            {
+                "quiz": quiz,
+                "owner": frappe.session.user,
+                "percentage": [">=", passing_percentage],
+            },
+        ):
+            return 0
+
+    filters = {"lesson": lesson, "owner": frappe.session.user, "course": course}
+    print("999999999")
+    if frappe.db.exists("LMS Course Progress", filters):
+        print("..........................100000000000")
+        doc = frappe.get_doc("LMS Course Progress", filters)
+        doc.status = status
+        doc.save(ignore_permissions=True)
+    else:
+        print("..........12")
+        frappe.get_doc(
+            {
+                "doctype": "LMS Course Progress",
+                "lesson": lesson,
+                "status": status,
+                "member": frappe.session.user,
+            }
+        ).save(ignore_permissions=True)
+        print("..........eeee..........6666666")
+
+
+    progress = get_course_progress(course)
+    print("........................14",progress)
+
+    print(".............13")
+
+    lesson_quiz = frappe.get_value("Course Lesson" , lesson , "quiz_id")
+    print(".....****....",lesson_quiz)
+    if not lesson_quiz:
+        print(".........%")
+        frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
+
+    return progress
+
+
+
+
+
+
 
 
 @frappe.whitelist()

@@ -292,6 +292,7 @@ doc_events = {
 
     "LMS Quiz Submission": {
         "validate" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.validate"],
+        "after_insert" :["vastu.vastu.custom_scripts.lms_quiz_submission.lms_quiz_submission.after_insert"],
     },
 
      "LMS Course Progress": {
@@ -471,5 +472,6 @@ scheduler_events = {
 
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
-    "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson"
+    "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson",
+    "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress"
 }  
