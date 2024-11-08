@@ -19,6 +19,10 @@ status_map = {
 	"On Leave": "L",
 	"Holiday": "H",
 	"Weekly Off": "WO",
+	"Leave Without Pay": "LWP",
+	"Maternity Leave": "ML",
+	"Paternity Leave": "PL",
+	"Sick Leave": "SL"
 }
 
 day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -339,6 +343,7 @@ def get_attendance_map(filters: Filters) -> dict:
 	leave_map = {}
 
 	for d in attendance_list:
+		print(d)
 		if d.status == "On Leave":
 			leave_map.setdefault(d.employee, []).append(d.day_of_month)
 			continue
@@ -346,8 +351,23 @@ def get_attendance_map(filters: Filters) -> dict:
 		if d.shift is None:
 			d.shift = ""
 
+
 		attendance_map.setdefault(d.employee, {}).setdefault(d.shift, {})
-		attendance_map[d.employee][d.shift][d.day_of_month] = d.status
+		if d.status == "On Leave":
+			if d.leave_type == "Leave Without Pay":
+				d_status = "Leave Without Pay"
+			elif d.leave_type == "Maternity Leave":
+				d_status = "Maternity Leave"
+			elif d.leave_type == "Paternity Leave":
+				d_status = "Paternity Leave"
+			elif d.leave_type == "Sick Leave":
+				d_status = "Sick Leave"
+			else:
+				d_status = "On Leave"
+		else:
+			d_status = d.status
+
+		attendance_map[d.employee][d.shift][d.day_of_month] = d_status
 
 	# leave is applicable for the entire day so all shifts should show the leave entry
 	for employee, leave_days in leave_map.items():
@@ -364,8 +384,13 @@ def get_attendance_map(filters: Filters) -> dict:
 
 def get_attendance_records(filters: Filters) -> list[dict]:
 	Attendance = frappe.qb.DocType("Attendance")
+	LeaveApplication = frappe.qb.DocType("Leave Application")
 	query = (
 		frappe.qb.from_(Attendance)
+		.left_join(LeaveApplication)
+		.on(
+			(Attendance.leave_application  == LeaveApplication.name)
+		)
 		.select(
 			Attendance.employee,
 			(Concat_ws("-", Extract("day", Attendance.attendance_date), Extract("month", Attendance.attendance_date))).as_("day_of_month"),
@@ -373,6 +398,8 @@ def get_attendance_records(filters: Filters) -> list[dict]:
 			# Extract("day", Attendance.attendance_date).as_("day_of_month"),
 			Attendance.status,
 			Attendance.shift,
+			LeaveApplication.leave_type
+
 		)
 		.where(
 			(Attendance.docstatus == 1)
