@@ -28,6 +28,11 @@
   
 //     });
 
+
+// $(document).bind("contextmenu",function(e){
+//   return false;
+//     });
+
   
 (function () {
   'use strict';

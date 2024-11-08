@@ -5,8 +5,80 @@ import frappe
 from frappe.model.document import Document
 from datetime import date, timedelta, datetime
 # import pandas as pd
+# from frappe.utils.data import today
 
 class VastuSettings(Document):
+
+	@frappe.whitelist()
+	def l1_manager(self):
+		emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+		for i in emp_list:
+			emp_doc = frappe.get_doc("Employee", i.name)
+			ignore_permissions= True
+			if emp_doc.l1_manager:
+				employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
+				if not employee_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l1_manager,
+							allow="Employee",
+							for_value=emp_doc.name,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+		self.db_set("date1", frappe.utils.now())	
+		frappe.msgprint("Succsessfully")
+
+
+	@frappe.whitelist()
+	def l2_manager(self):
+		emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+		for i in emp_list:
+			emp_doc = frappe.get_doc("Employee", i.name)
+			ignore_permissions= True
+			if emp_doc.l2_manager:
+				employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
+				if not employee_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l2_manager,
+							allow="Employee",
+							for_value=emp_doc.name,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)				
+		self.db_set("date2", frappe.utils.now())
+		frappe.msgprint("Succsessfully")
+
+
+	@frappe.whitelist()
+	def hr_manager(self):
+		emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+		for i in emp_list:
+			emp_doc = frappe.get_doc("Employee", i.name)
+			ignore_permissions= True
+			if emp_doc.hr_manager:
+				employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.hr_manager})
+				if not employee_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.hr_manager,
+							allow="Employee",
+							for_value=emp_doc.name,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)				
+		self.db_set("date3", frappe.utils.now())
+		frappe.msgprint("Succsessfully")	
 
 # Role permission 	
 	# @frappe.whitelist()
@@ -105,6 +177,10 @@ def make_workorder_connection_link():
 			frappe.db.commit()
 	except Exception as e:
 		frappe.log_erroe(e)
+
+
+
+
 
 
 

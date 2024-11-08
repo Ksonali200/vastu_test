@@ -1,7 +1,6 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:employee",
  "creation": "2024-03-15 19:10:51.750639",
  "default_view": "List",
  "doctype": "DocType",
@@ -9,6 +8,7 @@
  "engine": "InnoDB",
  "field_order": [
   "employee",
+  "warning_1_absconding_name",
   "salutation",
   "column_break_fsblj",
   "employee_name",
@@ -236,16 +236,21 @@
    "fieldtype": "Date",
    "label": "Reminder For PIP 2",
    "read_only": 1
+  },
+  {
+   "fieldname": "warning_1_absconding_name",
+   "fieldtype": "Data",
+   "label": "Warning 1 Absconding Name",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-08-01 16:27:55.013456",
+ "modified": "2024-09-11 16:18:08.498908",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
- "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {

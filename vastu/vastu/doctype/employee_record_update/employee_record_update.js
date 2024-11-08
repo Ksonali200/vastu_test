@@ -1,13 +1,27 @@
-// Copyright (c) 2022, Indictrans and contributors
-// For license information, please see license.txt
-
+// frappe.ui.form.on('Employee Record Update', {
+// 	refresh: function(frm) {
+// 		{
+// 			if (frappe.user.has_role('Employee')){	
+// 				$(".form-assignments").hide();
+// 				$(".form-attachments").hide();
+// 				$(".form-shared").hide();
+// 				$(".form-tags").hide();
+// 				$(".form-sidebar-stats").hide();
+// 				$(".list-unstyled.sidebar-menu.text-muted").hide();
+// 			}
+// 		}
+		
+// 	},
+// });	
 	
 
 function onchange_load(property) {
 	console.log("||||||||||||||||||||||||||||||", property)
 	if(property == "marital_status"){
+		console.log("11111")
 		$("[data-fieldname='marriage_date']").show()
 	}else{
+		console.log("22222")
 		$("[data-fieldname='marriage_date']").hide()
 	}																																																																		
 	
@@ -30,14 +44,14 @@ function onchange_load(property) {
 	  
 }
 
-	$("[data-fieldname='property']").on('change', function() {
-		alert("ok")
-		if ($("[data-fieldname='property']").length != 0 && $("[data-fieldname='property']")[1].value == 'Marital Status'){
-			$("[data-fieldname='marriage_date']").show()
-		}else{
-			$("[data-fieldname='marriage_date']").hide()	
-		}
-	  })
+	// $("[data-fieldname='property']").on('change', function() {
+	// 	alert("ok")
+	// 	if ($("[data-fieldname='property']").length != 0 && $("[data-fieldname='property']")[1].value == 'Marital Status'){
+	// 		$("[data-fieldname='marriage_date']").show()
+	// 	}else{
+	// 		$("[data-fieldname='marriage_date']").hide()	
+	// 	}
+	//   })
 frappe.ui.form.on('Employee Record Update', {
 	setup: function(frm) {
 		// frm.set_query("employee", function() {
@@ -75,13 +89,24 @@ frappe.ui.form.on('Employee Record Update', {
 });
 
 var show_dialog = function(frm, table, field_labels) {
+	
 	var d = new frappe.ui.Dialog({
 		title: "Update Property",
 		fields: [
-			{fieldname: "property", label: __('Select Property'), fieldtype:"Select", options: field_labels},
+			{fieldname: "property", 
+			 label: __('Select Property'), 
+			 fieldtype:"Select", 
+			 options: field_labels},
+
+
+
+
+
+
+
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
 			{fieldname: "field_html", fieldtype: "HTML"},
-			{fieldname: "marriage_date", fieldtype: "Date", label:__('Marrige Date')},
+			{fieldname: "marriage_date", fieldtype: "Date", label:__('Marrige Date'),hidden:true},
 			{fieldname: "seb1", fieldtype: "Section Break"},
 			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
 			{fieldname: "cb1", fieldtype: "Column Break"},
@@ -108,7 +133,7 @@ var show_dialog = function(frm, table, field_labels) {
 			if(d.data) {
 				var input = $('[data-fieldname="field_html"] input');
 				console.log("**********")
-				console.log(input)
+				console.log("88888888888888888888888888888888888888888888888",input)
 				d.data.new = input.val();
 				d.data.require_attachment = dataValues['require_attachment']
 				if (dataValues['require_attachment']){
@@ -123,6 +148,7 @@ var show_dialog = function(frm, table, field_labels) {
 	});
 	d.fields_dict["property"].df.onchange = () => {
 		let property = d.get_values().property;
+		
 		d.data.fieldname = property;
 		if(!property){return;}
 		frappe.call({
@@ -159,7 +185,7 @@ var show_dialog = function(frm, table, field_labels) {
 	d.data = {};
 	frappe.run_serially([
 		() => d.show(),
-		// () => onchange_load()
+		() => onchange_load()
 	])
 	// d.show();
 	
@@ -170,27 +196,85 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 		() => {
 			console.log("fieldname", fieldname);
 			d.data.new = null;
-			var dynamic_field = frappe.ui.form.make_control({
-				df: {
-					"fieldtype": fieldtype,
-					"fieldname": fieldname,
-					"options": options || '',
-				},
-				parent: d.fields_dict.field_html.wrapper,
-				only_input: false
-			});
+			if(d.data.fieldname == "l1_manager" || d.data.fieldname == "l2_manager" || d.data.fieldname == "hr_manager"){
+				var dynamic_field = frappe.ui.form.make_control({
+					df: {
+						"fieldtype": fieldtype,
+						"fieldname": fieldname,
+						"options": options || '',
+						change: function () {
+							let value = d.get_value(fieldname);
+	
+							if (value === "Married") {
+								d.set_df_property(
+									"marriage_date",
+									"hidden",
+									false
+								);
+							} else {
+								d.set_df_property(
+									"marriage_date",
+									"hidden",
+									true
+								);
+							}
+						},	
+						
+					},
+					get_query: function () {
+						return {
+							query:"vastu.vastu.custom_scripts.employee_transfer.employee_transfer.role_wise_users",
+							filters: {
+								'role': d.data.fieldname,
+								'enabled': 1,
+							}
+						}
+					},
+					
+					parent: d.fields_dict.field_html.wrapper,
+					only_input: false
+				});
+			}
+			else{
+				var dynamic_field = frappe.ui.form.make_control({
+					df: {
+						"fieldtype": fieldtype,
+						"fieldname": fieldname,
+						"options": options || '',
+						change: function () {
+							let value = dynamic_field.get_value();
+							if (value === "Married") {
+								d.set_df_property(
+									"marriage_date",
+									"hidden",
+									false
+								);
+							} else {
+								d.set_df_property(
+									"marriage_date",
+									"hidden",
+									true
+								);
+							}
+						},
+					},
+					
+					parent: d.fields_dict.field_html.wrapper,
+					only_input: false
+				});
+	
+	
+			}
+			
 			dynamic_field.make_input();
 			$(dynamic_field.label_area).text(__("New"));
+			
 		},
 		() => {
-			console.log("AAAAAAAAAAAAAAAAAAAAa")
 			$("[data-fieldname='marital_status']").on('change', function() {
-				console.log("111111")
 				if ($("[data-fieldname='marital_status']").length != 0 && $("[data-fieldname='marital_status']")[1].value == 'Married'){
-					console.log("222222")
 					$("[data-fieldname='marriage_date']").show()
 				}else{
-					console.log("3333")
 					$("[data-fieldname='marriage_date']").hide()	
 				}
 			  });

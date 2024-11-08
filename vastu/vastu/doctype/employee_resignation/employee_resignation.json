@@ -160,7 +160,8 @@
   {
    "fieldname": "expected_relieving_date",
    "fieldtype": "Date",
-   "label": "Expected Relieving Date"
+   "label": "Expected Relieving Date",
+   "read_only": 1
   },
   {
    "fieldname": "undertaking",
@@ -303,7 +304,7 @@
    "fetch_from": "employee.l1_manager",
    "fieldname": "l1_manager",
    "fieldtype": "Link",
-   "label": "l1_manager",
+   "label": "L1 Manager",
    "options": "User",
    "read_only": 1
   },
@@ -311,14 +312,14 @@
    "fetch_from": "l1_manager.full_name",
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
-   "label": "l1_manager_name",
+   "label": "L1 Manager Name",
    "read_only": 1
   },
   {
    "fetch_from": "employee.l2_manager",
    "fieldname": "l2_manager",
    "fieldtype": "Link",
-   "label": "l2_manager",
+   "label": "L2 Manager",
    "options": "User",
    "read_only": 1
   },
@@ -326,14 +327,14 @@
    "fetch_from": "l2_manager.full_name",
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
-   "label": "l2_manager_name",
+   "label": "L2 Manager Name",
    "read_only": 1
   },
   {
    "fetch_from": "employee.hr_manager",
    "fieldname": "hr_manager",
    "fieldtype": "Link",
-   "label": "hr_manager",
+   "label": "HR Manager",
    "options": "User",
    "read_only": 1
   },
@@ -341,7 +342,7 @@
    "fetch_from": "hr_manager.full_name",
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
-   "label": "hr_manager_name",
+   "label": "HR Manager Name",
    "read_only": 1
   },
   {
@@ -355,7 +356,7 @@
    "fetch_from": "employee.user_id",
    "fieldname": "user_id",
    "fieldtype": "Link",
-   "label": "user_id",
+   "label": "User Id",
    "options": "User",
    "read_only": 1
   },
@@ -377,7 +378,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-07-30 21:33:05.287518",
+ "modified": "2024-10-11 14:20:31.821828",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

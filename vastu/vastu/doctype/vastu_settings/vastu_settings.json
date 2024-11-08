@@ -11,6 +11,7 @@
   "column_break_olvfz",
   "date",
   "column_break_mxhrr",
+  "last_update_for_update_emolyee_status",
   "send_mail",
   "section_break_4mdjx",
   "employee_confirmation_abbreviates",
@@ -28,7 +29,16 @@
   "leave_policy_for_employees_on_probation",
   "leave_policy_for_confirmed_employees",
   "column_break_30equ",
-  "current_leave_period"
+  "current_leave_period",
+  "section_break_1yhs3",
+  "l1_manager",
+  "date1",
+  "column_break_k547f",
+  "l2_manager",
+  "date2",
+  "column_break_693cj",
+  "hr_manager",
+  "date3"
  ],
  "fields": [
   {
@@ -144,12 +154,64 @@
    "fieldtype": "Link",
    "label": "Current Leave Period",
    "options": "Leave Period"
+  },
+  {
+   "fieldname": "last_update_for_update_emolyee_status",
+   "fieldtype": "Data",
+   "label": "Last update for Update Emolyee Status"
+  },
+  {
+   "fieldname": "l1_manager",
+   "fieldtype": "Button",
+   "label": "L1 Manager",
+   "options": "l1_manager"
+  },
+  {
+   "fieldname": "column_break_k547f",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "l2_manager",
+   "fieldtype": "Button",
+   "label": "L2 Manager",
+   "options": "l2_manager"
+  },
+  {
+   "fieldname": "column_break_693cj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hr_manager",
+   "fieldtype": "Button",
+   "label": "HR Manager",
+   "options": "hr_manager"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_1yhs3",
+   "fieldtype": "Section Break",
+   "label": "User Permission"
+  },
+  {
+   "fieldname": "date1",
+   "fieldtype": "Datetime",
+   "label": "Date"
+  },
+  {
+   "fieldname": "date2",
+   "fieldtype": "Datetime",
+   "label": "Date"
+  },
+  {
+   "fieldname": "date3",
+   "fieldtype": "Datetime",
+   "label": "Date"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-06-11 17:05:03.341922",
+ "modified": "2024-10-23 17:38:45.627359",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",

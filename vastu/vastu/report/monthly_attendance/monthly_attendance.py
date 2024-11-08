@@ -1,23 +1,13 @@
-# Copyright (c) 2024, Indictarns and contributors
-# For license information, please see license.txt
-
-# import frappe
-
-
-# def execute(filters=None):
-# 	columns, data = [], []
-# 	return columns, data
-
-
 from calendar import monthrange
 from itertools import groupby
 
 import frappe
 from frappe import _
-from frappe.query_builder.functions import Count, Extract, Sum
+from frappe.query_builder.functions import Count, Extract, Sum, Concat, Cast ,LiteralValue,Concat_ws
 from frappe.utils import cint, cstr, getdate
 import datetime
 import calendar
+
 
 Filters = frappe._dict
 
@@ -37,9 +27,13 @@ day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 def execute(filters: Filters | None = None) -> tuple:
 	filters = frappe._dict(filters or {})
 
-	if not (filters.month and filters.year):
-		frappe.throw(_("Please select month and year."))
+	# if not (filters.month and filters.year):
+	# 	frappe.throw(_("Please select month and year OR From Date and To Date."))
 
+	if not (filters.month and filters.year) and not (filters.from_date and filters.to_date):
+		frappe.throw(_("Please select month and year OR From Date and To Date."))	
+
+	
 	attendance_map = get_attendance_map(filters)
 	if not attendance_map:
 		frappe.msgprint(_("No attendance records found."), alert=True, indicator="orange")
@@ -100,17 +94,21 @@ def get_columns(filters: Filters) -> list[dict]:
 			{
 				"label": _("Employee"),
 				"fieldname": "employee",
-				"fieldtype": "Link",
-				"options": "Employee",
+				"fieldtype": "Data",
+				# "options": "Employee",
 				"width": 135,
 			},
 			{"label": _("Employee Name"), "fieldname": "employee_name", "fieldtype": "Data", "width": 120},
+
+			{"label": _("Status"), "fieldname": "status", "fieldtype": "data", "width":120},
+
+			{"label": _("Company"), "fieldname": "company", "fieldtype": "Link", "options": "Company", "width": 300},
 		]
 	)
 
 	if filters.summarized_view:
 		columns.extend(
-			[
+			[	
 				{
 					"label": _("Total Present"),
 					"fieldname": "total_present",
@@ -203,20 +201,51 @@ def get_columns_for_leave_types() -> list[dict]:
 
 
 def get_columns_for_days(filters: Filters) -> list[dict]:
-	total_days = get_total_days_in_month(filters)
 	days = []
+	# print("..............days...............",days)
+	if filters.from_date and filters.to_date:
+		from_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d')
+		to_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d')
+		date_list = []
+    
+		# Current date initialized as the start_date
+		current_date = from_date
+		
+		# Loop through until the current_date is after the end_date
+		while current_date <= to_date:
+			# Append the current date to the list
+			date_list.append(current_date)
+			
+			# Increment the current date by 1 day
+			current_date += datetime.timedelta(days=1)
+		# print("...............date_list.....................",date_list)
+		for day in date_list:
+			day1 = cstr(day.day)
+			month1 = cstr(day.month)
+			x_day = f"{day1}-{month1}"
+			date_str = day.strftime('%Y-%m-%d')
 
-	for day in range(1, total_days + 1):
-		day = cstr(day)
-		# forms the dates from selected year and month from filters
-		date = f"{cstr(filters.year)}-{cstr(filters.month)}-{day}"
-		# gets abbr from weekday number
-		weekday = day_abbr[getdate(date).weekday()]
-		# sets days as 1 Mon, 2 Tue, 3 Wed
-		label = f"{day} {weekday}"
-		days.append({"label": label, "fieldtype": "Data", "fieldname": day, "width": 65})
+			weekday = day_abbr[getdate(date_str).weekday()]
+			# sets days as 1 Mon, 2 Tue, 3 Wed
+			label = f"{day1} {weekday}"
+			days.append({"label": label, "fieldtype": "Data", "fieldname": x_day, "width": 65}) 
+	else:	
+		total_days = get_total_days_in_month(filters)
+		for day in range(1, total_days + 1):
+			day = cstr(day)
+			# forms the dates from selected year and month from filters
+			date = f"{cstr(filters.year)}-{cstr(filters.month)}-{day}"
+			# gets abbr from weekday number
+			weekday = day_abbr[getdate(date).weekday()]
+			# sets days as 1 Mon, 2 Tue, 3 Wed
+			label = f"{day} {weekday}"
+			x_day = f"{day}-{cstr(filters.month)}"
+			days.append({"label": label, "fieldtype": "Data", "fieldname": x_day, "width": 65})
 
+		# print("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",days)
 	return days
+
+
 
 
 def get_total_days_in_month(filters: Filters) -> int:
@@ -244,45 +273,48 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 		data = get_rows(employee_details, filters, holiday_map, attendance_map)
 
 
-    
-	year= int(filters.get("year"))
-	month = int(filters.get("month"))
-	first, last = calendar.monthrange(year, month)
-	print(first, last)
-	start_date = datetime.datetime(year, month, 1)
-	end_date  = datetime.datetime(year, month, last)
-	
-	for rec in data:
-		frappe.log_error(
-            title=_("total present"),
-            message=rec,
-        )
-		print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
-		holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
-		no_of_holiday = 0
-		if holiday_list:
-			holiday_doc = frappe.get_doc("Holiday List", holiday_list)
-			holiday_list = frappe.get_all("Holiday", filters={'parent':holiday_doc.name, 'weekly_off': 1 ,"holiday_date": ["between",[start_date, end_date]]})
-			no_of_holiday = len(holiday_list)
-		rec['total_weekly_off']=no_of_holiday
+	if filters.from_date and filters.to_date:
+		start_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d')
+		end_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d')
+	else:	
+		year= int(filters.get("year"))
+		month = int(filters.get("month"))
+		first, last = calendar.monthrange(year, month)
+		# print(first, last)
+		start_date = datetime.datetime(year, month, 1)
+		end_date  = datetime.datetime(year, month, last)
+
+	if filters.summarized_view:
+		for rec in data:
+			# frappe.log_error(
+			# 	title=_("total present"),
+			# 	message=rec,
+			# )
+			# print(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",rec)
+			holiday_list = frappe.get_value("Employee", rec.get("employee"), "holiday_list")
+			no_of_holiday = 0
+			if holiday_list:
+				holiday_doc = frappe.get_doc("Holiday List", holiday_list)
+				holiday_list = frappe.get_all("Holiday", filters={'parent':holiday_doc.name, 'weekly_off': 1 ,"holiday_date": ["between",[start_date, end_date]]})
+				no_of_holiday = len(holiday_list)
+			rec['total_weekly_off']=no_of_holiday
 
 
-		count_of_leave = frappe.get_all("Leave Application", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']] ,"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
-		rec['total_leave_r_p_a']=len(count_of_leave)
-		
-		count_of_attendance = frappe.get_all("Attendance Request", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']],"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
-		rec['total_regula_r_p_a']=len(count_of_attendance)
+			count_of_leave = frappe.get_all("Leave Application", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']] ,"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
+			rec['total_leave_r_p_a']=len(count_of_leave)
+			
+			count_of_attendance = frappe.get_all("Attendance Request", filters={'employee': rec.get("employee"), 'workflow_state':['in',['Pending With L1','Pending With L2']],"from_date": ['between', [start_date, end_date]],"to_date": ['between', [start_date, end_date]]})
+			rec['total_regula_r_p_a']=len(count_of_attendance)
 
-		rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
-		print("........dddddddd.......",rec['total_present'])
+			rec['actual_present_days'] = rec['total_present'] + rec['total_leaves'] + rec['total_holidays']
 
-		rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
+			rec['actual_lop'] = rec['total_absent'] + rec['total_leave_r_p_a'] + rec['total_regula_r_p_a']
 
-		rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
-
+			rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
 
 
 
+	# print("............11..................",data)				
 	return data
 
 
@@ -336,27 +368,43 @@ def get_attendance_records(filters: Filters) -> list[dict]:
 		frappe.qb.from_(Attendance)
 		.select(
 			Attendance.employee,
-			Extract("day", Attendance.attendance_date).as_("day_of_month"),
+			(Concat_ws("-", Extract("day", Attendance.attendance_date), Extract("month", Attendance.attendance_date))).as_("day_of_month"),
+			# Concat(Cast(Extract("day", Attendance.attendance_date),"CHAR"),LiteralValue(' - '), Cast(Extract("month", Attendance.attendance_date),"CHAR")).as_("day_of_month"),
+			# Extract("day", Attendance.attendance_date).as_("day_of_month"),
 			Attendance.status,
 			Attendance.shift,
 		)
 		.where(
 			(Attendance.docstatus == 1)
-			& (Attendance.company == filters.company)
-			& (Extract("month", Attendance.attendance_date) == filters.month)
-			& (Extract("year", Attendance.attendance_date) == filters.year)
+			# & (Attendance.company == filters.company)
+			# & (Extract("month", Attendance.attendance_date) == filters.month)
+			# & (Extract("year", Attendance.attendance_date) == filters.year)
 		)
 	)
+	if filters.from_date and filters.to_date:
+		query = query.where(
+				(Attendance.attendance_date >= filters.from_date)
+				& (Attendance.attendance_date <= filters.to_date)
+			)
+	else:
+		query = query.where(
+				(Extract("month", Attendance.attendance_date) == filters.month)
+			& (Extract("year", Attendance.attendance_date) == filters.year)
+			)
+	
 
 	if filters.employee:
 		query = query.where(Attendance.employee == filters.employee)
-	query = query.orderby(Attendance.employee, Attendance.attendance_date)
+	query = query.orderby(Attendance.employee, Attendance.attendance_date)	
+	data = query.run(as_dict=1)
+	# print("$$$$$$$$$$$$$$$$$$....................................",data)
+	return data
+		
 
-	return query.run(as_dict=1)
-
+	
 
 def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
-	"""Returns
+	"""Returns	
 	1. nested dict for employee details
 	2. list of values for the group by filter
 	"""
@@ -371,19 +419,23 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 			Employee.department,
 			Employee.branch,
 			Employee.company,
+			Employee.status,
 			Employee.holiday_list,
 		)
-		.where(Employee.company == filters.company)
+		# .where(Employee.company == filters.company)
 	)
 
 	if filters.employee:
 		query = query.where(Employee.name == filters.employee)
 
+	if filters.company:
+		query = query.where(Employee.company == filters.company)
+
 	group_by = filters.group_by
 	if group_by:
 		group_by = group_by.lower()
 		query = query.orderby(group_by)
-
+	# print(".....................11111.........................",query)
 	employee_details = query.run(as_dict=True)
 
 	group_by_param_values = []
@@ -420,7 +472,8 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 	"""
 	# add default holiday list too
 	holiday_lists = frappe.db.get_all("Holiday List", pluck="name")
-	default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
+	# default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
+	default_holiday_list = None
 	holiday_lists.append(default_holiday_list)
 
 	holiday_map = frappe._dict()
@@ -432,25 +485,45 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 
 		holidays = (
 			frappe.qb.from_(Holiday)
-			.select(Extract("day", Holiday.holiday_date).as_("day_of_month"), Holiday.weekly_off)
+			.select(
+				# Extract("day", Holiday.holiday_date).as_("day_of_month"), 
+				(Concat_ws("-", Extract("day", Holiday.holiday_date), Extract("month", Holiday.holiday_date))).as_("day_of_month"),
+				
+				Holiday.weekly_off)
 			.where(
 				(Holiday.parent == d)
-				& (Extract("month", Holiday.holiday_date) == filters.month)
-				& (Extract("year", Holiday.holiday_date) == filters.year)
+				# & (Extract("month", Holiday.holiday_date) == filters.month)
+				# & (Extract("year", Holiday.holiday_date) == filters.year)
 			)
-		).run(as_dict=True)
+		)
+
+		if filters.from_date and filters.to_date:
+			holidays = holidays.where(
+					(Holiday.holiday_date >= filters.from_date)
+					& (Holiday.holiday_date <= filters.to_date)
+				)
+		else:
+			holidays = holidays.where(
+					(Extract("month", Holiday.holiday_date) == filters.month)
+				& (Extract("year", Holiday.holiday_date) == filters.year)
+				)
+		# print("-----------------------Qqqqqqqqqq",holidays)
+
+		holidays = holidays.run(as_dict=True)
 
 		holiday_map.setdefault(d, holidays)
-
+	# print(".............................holiday_map....................................",holiday_map)
 	return holiday_map
 
 
 def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attendance_map: dict) -> list[dict]:
+	# print("============================================================================================",employee_details)
 	records = []
-	default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
+	# default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
 
 	for employee, details in employee_details.items():
-		emp_holiday_list = details.holiday_list or default_holiday_list
+		# emp_holiday_list = details.holiday_list or default_holiday_list
+		emp_holiday_list = details.holiday_list
 		holidays = holiday_map.get(emp_holiday_list)
 
 		if filters.summarized_view:
@@ -461,7 +534,7 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 			leave_summary = get_leave_summary(employee, filters)
 			entry_exits_summary = get_entry_exits_summary(employee, filters)
 
-			row = {"employee": employee, "employee_name": details.employee_name}
+			row = {"employee": employee, "employee_name": details.employee_name, "company": details.company, "status":details.status}
 			set_defaults_for_summarized_view(filters, row)
 			row.update(attendance)
 			row.update(leave_summary)
@@ -477,7 +550,7 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 				employee, filters, employee_attendance, holidays
 			)
 			# set employee details in the first row
-			attendance_for_employee[0].update({"employee": employee, "employee_name": details.employee_name})
+			attendance_for_employee[0].update({"employee": employee, "employee_name": details.employee_name, "company": details.company,"status":details.status})
 
 			records.extend(attendance_for_employee)
 
@@ -495,22 +568,51 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 	{'total_present': 1.5, 'total_leaves': 0.5, 'total_absent': 13.5, 'total_holidays': 8, 'unmarked_days': 5}
 	"""
 	
+	# print("......>>>>>>>>>>>>>>>>",employee)
 	summary, attendance_days = get_attendance_summary_and_days(employee, filters)
 	if not any(summary.values()):
 		return {}
-	print("......>>>>>>>>>>>>>>>>",summary.total_present)
-	total_days = get_total_days_in_month(filters)
+	
 	total_holidays = total_unmarked_days = 0
+	
+	if filters.from_date and filters.to_date:
+		from_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d')
+		to_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d')
+		date_list = []
+	
+		current_date = from_date
+		
+		while current_date <= to_date:
+			date_list.append(current_date)
+			
+			current_date += datetime.timedelta(days=1)
+		# print("...............date_list.....................",date_list)
+		for day in date_list:
+			day1 = cstr(day.day)
+			month = cstr(day.month)
+			day = int(day.day)
+			x_day = f"{day1}-{month}"
+			if x_day in attendance_days:
+				continue
 
-	for day in range(1, total_days + 1):
-		if day in attendance_days:
-			continue
+			status = get_holiday_status(x_day, holidays)
+			if status in ["Weekly Off", "Holiday"]:
+				total_holidays += 1
+			elif not status:
+				total_unmarked_days += 1
+	else:
+		total_days = get_total_days_in_month(filters)		
+		for day in range(1, total_days + 1):
+			x_day = f"{day}-{cstr(filters.month)}"
+			if x_day in attendance_days:
+				continue
 
-		status = get_holiday_status(day, holidays)
-		if status in ["Weekly Off", "Holiday"]:
-			total_holidays += 1
-		elif not status:
-			total_unmarked_days += 1
+			status = get_holiday_status(x_day, holidays)
+			# print(".................status..................................",status)
+			if status in ["Weekly Off", "Holiday"]:
+				total_holidays += 1
+			elif not status:
+				total_unmarked_days += 1
 
 	
 	return {
@@ -553,24 +655,60 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 		.where(
 			(Attendance.docstatus == 1)
 			& (Attendance.employee == employee)
-			& (Attendance.company == filters.company)
-			& (Extract("month", Attendance.attendance_date) == filters.month)
-			& (Extract("year", Attendance.attendance_date) == filters.year)
+			# & (Attendance.company == filters.company)
+			# & (Extract("month", Attendance.attendance_date) == filters.month)
+			# & (Extract("year", Attendance.attendance_date) == filters.year)
 		)
-	).run(as_dict=True)
+	)
+
+	if filters.from_date and filters.to_date:
+		summary = summary.where(
+				(Attendance.attendance_date >= filters.from_date)
+				& (Attendance.attendance_date <= filters.to_date)
+			)
+	else:
+		summary = summary.where(
+				(Extract("month", Attendance.attendance_date) == filters.month)
+			& (Extract("year", Attendance.attendance_date) == filters.year)
+			)
+
+	if filters.company:
+		summary = summary.where(Attendance.company == filters.company)
+	# print("..............;;;;;;;;;;;;;;;;;;;;;;;;.........",summary)
+	summary = summary.run(as_dict=True)
 
 	days = (
 		frappe.qb.from_(Attendance)
-		.select(Extract("day", Attendance.attendance_date).as_("day_of_month"))
+		
+		.select(
+			# Extract("day", Attendance.attendance_date).as_("day_of_month")
+			(Concat_ws("-", Extract("day", Attendance.attendance_date), Extract("month", Attendance.attendance_date))).as_("day_of_month"),
+			)
 		.distinct()
 		.where(
 			(Attendance.docstatus == 1)
 			& (Attendance.employee == employee)
-			& (Attendance.company == filters.company)
-			& (Extract("month", Attendance.attendance_date) == filters.month)
-			& (Extract("year", Attendance.attendance_date) == filters.year)
+			# & (Attendance.company == filters.company)
+			# & (Extract("month", Attendance.attendance_date) == filters.month)
+			# & (Extract("year", Attendance.attendance_date) == filters.year)
 		)
-	).run(pluck=True)
+	)
+
+	if filters.from_date and filters.to_date:
+		days = days.where(
+				(Attendance.attendance_date >= filters.from_date)
+				& (Attendance.attendance_date <= filters.to_date)
+			)
+	else:
+		days = days.where(
+				(Extract("month", Attendance.attendance_date) == filters.month)
+			& (Extract("year", Attendance.attendance_date) == filters.year)
+			)
+
+	if filters.company:
+		days = days.where(Attendance.company == filters.company)
+	# print("............................................................",days)	
+	days = days.run(pluck=True)
 
 	return summary[0], days
 
@@ -584,26 +722,60 @@ def get_attendance_status_for_detailed_view(
 	        {'shift': 'Evening Shift', 1: 'P', 2: 'A', 3: 'P'....}
 	]
 	"""
-	total_days = get_total_days_in_month(filters)
+	# print("***********************************************************************",holidays)
 	attendance_values = []
 
 	for shift, status_dict in employee_attendance.items():
+		# print("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",shift)
+
+		# print("YYYYYYYYYYYYYYYYYYYYYYYYY",status_dict)
 		row = {"shift": shift}
+		if filters.from_date and filters.to_date:
+			from_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d')
+			to_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d')
+			date_list = []
+		
+			current_date = from_date
+			
+			while current_date <= to_date:
+				date_list.append(current_date)
+				
+				current_date += datetime.timedelta(days=1)
+			# print("...............date_list.....................",date_list)
+			for day in date_list:
+				day1 = cstr(day.day)
+				month = cstr(day.month)
+				day = int(day.day)
+				x_day = f"{day1}-{month}"
+				status = status_dict.get(x_day)
+				if status is None and holidays:
+					status = get_holiday_status(x_day, holidays)
 
-		for day in range(1, total_days + 1):
-			status = status_dict.get(day)
-			if status is None and holidays:
-				status = get_holiday_status(day, holidays)
+				abbr = status_map.get(status, "")
+				# print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....",abbr)
+				row[cstr(x_day)] = abbr
 
-			abbr = status_map.get(status, "")
-			row[cstr(day)] = abbr
+			attendance_values.append(row)
+		else:
+			total_days = get_total_days_in_month(filters)
+			for day in range(1, total_days + 1):
+				x_day = f"{day}-{cstr(filters.month)}"
+				status = status_dict.get(x_day)
+				# print("=====================================",status)
 
-		attendance_values.append(row)
+				if status is None and holidays:
+					status = get_holiday_status(x_day, holidays)
+
+				abbr = status_map.get(status, "")
+				row[cstr(x_day)] = abbr
+
+			attendance_values.append(row)
 
 	return attendance_values
 
 
-def get_holiday_status(day: int, holidays: list) -> str:
+def get_holiday_status(day , holidays: list) -> str:
+	# print("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",holidays)
 	status = None
 	if holidays:
 		for holiday in holidays:
@@ -630,13 +802,28 @@ def get_leave_summary(employee: str, filters: Filters) -> dict[str, float]:
 		.where(
 			(Attendance.employee == employee)
 			& (Attendance.docstatus == 1)
-			& (Attendance.company == filters.company)
+			# & (Attendance.company == filters.company)
 			& ((Attendance.leave_type.isnotnull()) | (Attendance.leave_type != ""))
-			& (Extract("month", Attendance.attendance_date) == filters.month)
-			& (Extract("year", Attendance.attendance_date) == filters.year)
+			# & (Extract("month", Attendance.attendance_date) == filters.month)
+			# & (Extract("year", Attendance.attendance_date) == filters.year)
 		)
 		.groupby(Attendance.leave_type)
-	).run(as_dict=True)
+	)
+	if filters.from_date and filters.to_date:
+		leave_details = leave_details.where(
+				(Attendance.attendance_date >= filters.from_date)
+				& (Attendance.attendance_date <= filters.to_date)
+			)
+	else:
+		leave_details = leave_details.where(
+				(Extract("month", Attendance.attendance_date) == filters.month)
+			& (Extract("year", Attendance.attendance_date) == filters.year)
+			)
+
+	if filters.company:
+		leave_details = leave_details.where(Attendance.company == filters.company)
+	# print("..........................................................................",leave_details)
+	leave_details = leave_details.run(as_dict=True)
 
 	leaves = {}
 	for d in leave_details:
@@ -664,12 +851,26 @@ def get_entry_exits_summary(employee: str, filters: Filters) -> dict[str, float]
 		.where(
 			(Attendance.docstatus == 1)
 			& (Attendance.employee == employee)
-			& (Attendance.company == filters.company)
-			& (Extract("month", Attendance.attendance_date) == filters.month)
-			& (Extract("year", Attendance.attendance_date) == filters.year)
+			# & (Attendance.company == filters.company)
+			# & (Extract("month", Attendance.attendance_date) == filters.month)
+			# & (Extract("year", Attendance.attendance_date) == filters.year)
 		)
-	).run(as_dict=True)
+	)
+	if filters.from_date and filters.to_date:
+		entry_exits = entry_exits.where(
+				(Attendance.attendance_date >= filters.from_date)
+				& (Attendance.attendance_date <= filters.to_date)
+			)
+	else:
+		entry_exits = entry_exits.where(
+				(Extract("month", Attendance.attendance_date) == filters.month)
+			& (Extract("year", Attendance.attendance_date) == filters.year)
+			)
 
+	if filters.company:
+		entry_exits = entry_exits.where(Attendance.company == filters.company)
+	# print("...............................................................",entry_exits)
+	entry_exits = entry_exits.run(as_dict=True)
 	return entry_exits[0]
 
 

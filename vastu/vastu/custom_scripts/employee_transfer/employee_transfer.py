@@ -3,6 +3,7 @@ from hrms.hr.doctype.employee_transfer.employee_transfer import EmployeeTransfer
 from hrms.hr.utils import update_employee_work_history
 from frappe.utils import cint, flt, today, now
 from frappe.desk.reportview import get_match_cond
+from frappe.model.naming import make_autoname
 
 class CustomEmployeeTransfer(EmployeeTransfer):
 
@@ -46,6 +47,10 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             employee.save()
 
 
+def autoname(doc,method):
+    prefix = "TLV_"+doc.employee+".#"
+    x = make_autoname(prefix)[0:-1]
+    doc.name = x
 
 def validate(doc,method):
     for i in  doc.transfer_details:
