@@ -58,7 +58,7 @@ def execute(filters: Filters | None = None) -> tuple:
 
 def get_message() -> str:
 	message = ""
-	colors = ["green", "red", "orange", "green", "#318AD8", "", ""]
+	colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "",""]
 
 	count = 0
 	for status, abbr in status_map.items():
@@ -345,7 +345,17 @@ def get_attendance_map(filters: Filters) -> dict:
 	for d in attendance_list:
 		print(d)
 		if d.status == "On Leave":
-			leave_map.setdefault(d.employee, []).append(d.day_of_month)
+			if d.leave_type == "Leave Without Pay":
+				d_status = "Leave Without Pay"
+			elif d.leave_type == "Maternity Leave":
+				d_status = "Maternity Leave"
+			elif d.leave_type == "Paternity Leave":
+				d_status = "Paternity Leave"
+			elif d.leave_type == "Sick Leave":
+				d_status = "Sick Leave"
+			else:
+				d_status = "On Leave"
+			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status})
 			continue
 
 		if d.shift is None:
@@ -377,7 +387,7 @@ def get_attendance_map(filters: Filters) -> dict:
 
 		for day in leave_days:
 			for shift in attendance_map[employee].keys():
-				attendance_map[employee][shift][day] = "On Leave"
+				attendance_map[employee][shift][day.get("l_day")] = day.get("l_type")
 
 	return attendance_map
 
