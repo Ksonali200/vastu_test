@@ -759,7 +759,8 @@ def get_attendance_status_for_detailed_view(
 	        {'shift': 'Evening Shift', 1: 'P', 2: 'A', 3: 'P'....}
 	]
 	"""
-	# print("***********************************************************************",holidays)
+
+
 	attendance_values = []
 
 	for shift, status_dict in employee_attendance.items():
@@ -784,9 +785,10 @@ def get_attendance_status_for_detailed_view(
 				month = cstr(day.month)
 				day = int(day.day)
 				x_day = f"{day1}-{month}"
+				x_year = f"{cstr(day.year)}-{cstr(day.month)}-{cstr(day.day)}"
 				status = status_dict.get(x_day)
 				if status is None and holidays:
-					status = get_holiday_status(x_day, holidays)
+					status = get_holiday_status(x_day, holidays, employee, x_year)
 
 				abbr = status_map.get(status, "")
 				# print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....",abbr)
@@ -797,11 +799,12 @@ def get_attendance_status_for_detailed_view(
 			total_days = get_total_days_in_month(filters)
 			for day in range(1, total_days + 1):
 				x_day = f"{day}-{cstr(filters.month)}"
+				x_year = f"{cstr(filters.year)}-{cstr(filters.month)}-{day}"
 				status = status_dict.get(x_day)
 				# print("=====================================",status)
 
 				if status is None and holidays:
-					status = get_holiday_status(x_day, holidays)
+					status = get_holiday_status(x_day, holidays, employee, x_year)
 
 				abbr = status_map.get(status, "")
 				row[cstr(x_day)] = abbr
@@ -811,17 +814,41 @@ def get_attendance_status_for_detailed_view(
 	return attendance_values
 
 
-def get_holiday_status(day , holidays: list) -> str:
-	# print("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",holidays)
+def get_holiday_status(day , holidays: list, employee=None, x_year=None) -> str:
+
 	status = None
-	if holidays:
-		for holiday in holidays:
-			if day == holiday.get("day_of_month"):
-				if holiday.get("weekly_off"):
-					status = "Weekly Off"
-				else:
-					status = "Holiday"
-				break
+	if employee and x_year:
+		emp_doc = frappe.get_doc("Employee", employee)
+		compare_date = datetime.datetime.strptime(x_year, '%Y-%m-%d').date()
+		if compare_date >= emp_doc.date_of_joining: 
+			if emp_doc.relieving_date:
+				if compare_date <= emp_doc.relieving_date:
+					if holidays:
+						for holiday in holidays:
+							if day == holiday.get("day_of_month"):
+								if holiday.get("weekly_off"):
+									status = "Weekly Off"
+								else:
+									status = "Holiday"
+								break
+			else:
+				if holidays:
+						for holiday in holidays:
+							if day == holiday.get("day_of_month"):
+								if holiday.get("weekly_off"):
+									status = "Weekly Off"
+								else:
+									status = "Holiday"
+								break
+	else:
+		if holidays:
+			for holiday in holidays:
+				if day == holiday.get("day_of_month"):
+					if holiday.get("weekly_off"):
+						status = "Weekly Off"
+					else:
+						status = "Holiday"
+					break
 	return status
 
 
