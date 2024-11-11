@@ -12,7 +12,9 @@ from pytz import timezone
 import calendar
 from datetime import datetime
 import json
+import logging
 from frappe.core.doctype.user.user import *
+
 
 
 @frappe.whitelist()
@@ -27,36 +29,21 @@ def get_vastu_settings():
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
-	emp_get_all = frappe.get_all("Employee" , filters={'confirmation_status' :["!=" ,'Confirmed']})
+	emp_get_all = frappe.get_all("Employee" , filters={'status':'Active','confirmation_status':['in',['On Probation', 'Probation extended']]})
+	print(".........emp_get_all.........",len(emp_get_all))
+	no = 1
 	for i in emp_get_all:
+		# print("-----",no)
+		no += 1
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
 		today_date = today()
 		xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 		y = (confimed_date -xx).days
+		# print("=======",y)
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
-			print(y)
-			print("MSG SENT")
- 		
-	    
-		
-
-	# try:
-	# 	vastu_settings = get_vastu_settings()
-	# 	query = """	SELECT name,employee_name,designation,department,final_confirmation_date,l1_manager,
-	# 		reports_to_name,l2_manager,l2_manager_name,hr_manager,hr_manager_name,
-	# 		DATEDIFF(final_confirmation_date,CURDATE()) as datediff 
-	# 		FROM tabEmployee where confirmation_status != 'Confirmed'"""
-	# 	pending_confirmation = frappe.db.sql(query,debug =1,as_dict=1)
-	# 	if pending_confirmation:
-	# 		pending_confirmation = [ employee for employee in pending_confirmation if employee.get('datediff') < 15 ]
-	# 		for employee in pending_confirmation:
-	# 			send_pre_incubation_offer_email(employee)
-	# except Exception as e:
-	# 	frappe.log_error(e)
-
 
 
 @frappe.whitelist()
@@ -75,93 +62,239 @@ def send_pre_incubation_offer_email(emp_get_doc , y):
 		enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
 	except Exception as e:
 		frappe.log_error(e)
-    
+
 
 
 @frappe.whitelist()
 def allocate_wellness_leaves():
 	#allocate leaves only to female employees
-	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Active' and gender = 'Female' """,as_dict=1)
+	get_female_emp = frappe.db.sql("""SELECT name from `tabEmployee` where status in ('Active', 'Resigned') and gender = 'Female' """,as_dict=1)
 	get_female_emp_list = [item.name for item in get_female_emp]
 	todays_date = date.today() 
-	print(todays_date, todays_date.day, todays_date.month, todays_date.year)
 	res = calendar.monthrange(todays_date.year, todays_date.month)[1]
-	print(res)
-
 	for row in get_female_emp:
-		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1}, 'name')
+		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1, 'to_date':['!=',datetime(todays_date.year, todays_date.month, res).date()]}, 'name')
 		if check_leave_allocation:
-			frappe.msgprint('Leaves are allocated to this employee:{0}'.format(row.get('name')))
+			get_doc = frappe.get_doc('Leave Allocation', check_leave_allocation)
+			frappe.db.set_value('Leave Allocation', {'name':check_leave_allocation}, 'docstatus', 2)
+			frappe.db.commit()
+			#frappe.msgprint('Leaves are allocated to this employee:{0}'.format(row.get('name')))
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1, 'to_date':datetime(todays_date.year, todays_date.month, res).date()}, 'name')
+			if check_leave_allocation1:
+				pass
+			else:
+				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
+				leave_allocation = frappe.new_doc('Leave Allocation')
+				leave_allocation.employee = row.get('name')
+				leave_allocation.from_date = datetime(todays_date.year, todays_date.month,1).date()
+				leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
+				leave_allocation.leave_type = 'Wellness Leave'
+				leave_allocation.new_leaves_allocated = get_leaves
+				leave_allocation.save()
+				leave_allocation.submit()
+				frappe.msgprint('Leaves are allocated to this employee.')
 		else:
-			get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
-			leave_allocation = frappe.new_doc('Leave Allocation')
-			leave_allocation.employee = row.get('name')
-			leave_allocation.from_date = todays_date
-			leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
-			leave_allocation.leave_type = 'Wellness Leave'
-			leave_allocation.new_leaves_allocated = get_leaves
-			leave_allocation.save()
-			leave_allocation.submit()
-			frappe.msgprint('Leaves are allocated to this employee.')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Wellness Leave','docstatus':1, 'to_date':datetime(todays_date.year, todays_date.month, res).date()}, 'name')
+			if check_leave_allocation1:
+				pass
+			else:
+				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Wellness Leave'}, 'max_leaves_allowed')
+				leave_allocation = frappe.new_doc('Leave Allocation')
+				leave_allocation.employee = row.get('name')
+				leave_allocation.from_date = datetime(todays_date.year, todays_date.month, 1).date()
+				leave_allocation.to_date = datetime(todays_date.year, todays_date.month, res).date()
+				leave_allocation.leave_type = 'Wellness Leave'
+				leave_allocation.new_leaves_allocated = get_leaves
+				leave_allocation.save()
+				leave_allocation.submit()
+				frappe.msgprint('Leaves are allocated to this employee.')
 
 
 
 @frappe.whitelist()
 def allocate_maternity_leave():
-	get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status = 'Active' and gender = 'Female' and marital_status = 'Married' """,as_dict=1)
-	get_female_emp_list = [item.name for item in get_female_emp]
-	todays_date = date.today() 
+	get_leave_allocation = frappe.db.sql("""SELECT employee from `tabLeave Allocation` where leave_type in ('Maternity Leave', 'Maternity Leave for 3rd Child') """, as_dict=1)
 
-	for row in get_female_emp:
-		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
-		check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
-		if check_leave_allocation != None or check_leave_allocation1 != None:
-			pass
-		else:
-			if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
-				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
-				leave_allocation = frappe.new_doc('Leave Allocation')
-				leave_allocation.employee = row.get('name')
-				leave_allocation.from_date = todays_date
-				leave_allocation.to_date = datetime(2099, 12, 31).date()
-				leave_allocation.leave_type = 'Maternity Leave'
-				leave_allocation.new_leaves_allocated = get_leaves
-				leave_allocation.save()
-				leave_allocation.submit()
-				frappe.msgprint('Leaves are allocated to this employee.')
-			elif row.get('custom_number_of_children') == '2':
-				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
-				leave_allocation = frappe.new_doc('Leave Allocation')
-				leave_allocation.employee = row.get('name')
-				leave_allocation.from_date = todays_date
-				leave_allocation.to_date = datetime(2099, 12, 31).date()
-				leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
-				leave_allocation.new_leaves_allocated = get_leaves
-				leave_allocation.save()
-				leave_allocation.submit()
-				frappe.msgprint('Leaves are allocated to this employee.')
+	get_leave_allocation_list = [item.employee for item in get_leave_allocation]
+
+	if len(get_leave_allocation_list) > 1:
+		get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status in ('Active','Resigned') and gender = 'Female' and marital_status = 'Married' and name not in {0} """.format(tuple(get_leave_allocation_list)),as_dict=1)
+		get_female_emp_list = [item.name for item in get_female_emp]
+		todays_date = date.today() 
+
+		for row in get_female_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+			if check_leave_allocation != None or check_leave_allocation1 != None:
+				pass
+			else:
+				if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == '2':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				else:
+					pass
+	elif len(get_leave_allocation_list) == 1:
+		get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status in ('Active','Resigned') and gender = 'Female' and marital_status = 'Married' and name != {0} """.format(get_leave_allocation_list[0]),as_dict=1)
+		get_female_emp_list = [item.name for item in get_female_emp]
+		
+
+
+		todays_date = date.today() 
+
+		for row in get_female_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+			if check_leave_allocation != None or check_leave_allocation1 != None:
+				pass
+			else:
+				if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == '2':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				else:
+					pass
+	else:
+		get_female_emp = frappe.db.sql("""SELECT name, custom_number_of_children from `tabEmployee` where status in ('Active','Resigned') and gender = 'Female' and marital_status = 'Married' """,as_dict=1)
+		
+		get_female_emp_list = [item.name for item in get_female_emp]
+		
+		todays_date = date.today() 
+
+
+		for row in get_female_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave','docstatus':1}, 'name')
+			check_leave_allocation1 = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Maternity Leave for 3rd Child','docstatus':1}, 'name')
+			if check_leave_allocation != None or check_leave_allocation1 != None:
+				pass
+			else:
+				if row.get('custom_number_of_children') == '0' or row.get('custom_number_of_children') == '1':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == '2':
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave for 3rd Child'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave for 3rd Child'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+					frappe.msgprint('Leaves are allocated to this employee.')
+				elif row.get('custom_number_of_children') == None:
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
+				else:
+					get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Maternity Leave'}, 'max_leaves_allowed')
+					leave_allocation = frappe.new_doc('Leave Allocation')
+					leave_allocation.employee = row.get('name')
+					leave_allocation.from_date = todays_date
+					leave_allocation.to_date = datetime(2099, 12, 31).date()
+					leave_allocation.leave_type = 'Maternity Leave'
+					leave_allocation.new_leaves_allocated = get_leaves
+					leave_allocation.save()
+					leave_allocation.submit()
 
 
 
 @frappe.whitelist()
 def allocate_paternity_leave():
-	get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' """,as_dict=1)
-	todays_date = date.today()
+	get_leave_allocation = frappe.db.sql("""SELECT employee, employee_name from `tabLeave Allocation` where docstatus =1 and leave_type = 'Paternity Leave' """, as_dict=1)
 
-	for row in get_male_emp:
-		check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Paternity Leave','docstatus':1}, 'name')
-		if check_leave_allocation:
-			pass
-		else:
-			get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Paternity Leave'}, 'max_leaves_allowed')
-			leave_allocation = frappe.new_doc('Leave Allocation')
-			leave_allocation.employee = row.get('name')
-			leave_allocation.from_date = todays_date
-			leave_allocation.to_date = datetime(2099, 12, 31).date()
-			leave_allocation.leave_type = 'Paternity Leave'
-			leave_allocation.new_leaves_allocated = get_leaves
-			leave_allocation.save()
-			leave_allocation.submit()
+	get_leave_allocation_list = [item.employee for item in get_leave_allocation]
+
+
+	if len(get_leave_allocation_list) > 1:
+		get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' and status in ('Active', 'Resigned') and name not in {0} limit 200 """.format(tuple(get_leave_allocation_list)),as_dict=1)
+		todays_date = date.today()
+
+		for row in get_male_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Paternity Leave','docstatus':1}, 'name')
+			if check_leave_allocation:
+				pass
+			else:
+				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Paternity Leave'}, 'max_leaves_allowed')
+				leave_allocation = frappe.new_doc('Leave Allocation')
+				leave_allocation.employee = row.get('name')
+				leave_allocation.from_date = todays_date
+				leave_allocation.to_date = datetime(2099, 12, 31).date()
+				leave_allocation.leave_type = 'Paternity Leave'
+				leave_allocation.new_leaves_allocated = get_leaves
+				leave_allocation.save()
+				leave_allocation.submit()
+	elif len(get_leave_allocation_list) == 1:
+		get_male_emp = frappe.db.sql("""SELECT name from `tabEmployee` where gender = 'Male' and marital_status = 'Married' and status in ('Active', 'Resigned') and name != '{0}' limit 200 """.format(get_leave_allocation_list[0]),as_dict=1)
+		todays_date = date.today()
+
+		for row in get_male_emp:
+			check_leave_allocation = frappe.db.get_value('Leave Allocation', {'employee':row.get('name'), 'leave_type':'Paternity Leave','docstatus':1}, 'name')
+			if check_leave_allocation:
+				pass
+			else:
+				get_leaves = frappe.db.get_value('Leave Type',{'leave_type_name':'Paternity Leave'}, 'max_leaves_allowed')
+				leave_allocation = frappe.new_doc('Leave Allocation')
+				leave_allocation.employee = row.get('name')
+				leave_allocation.from_date = todays_date
+				leave_allocation.to_date = datetime(2099, 12, 31).date()
+				leave_allocation.leave_type = 'Paternity Leave'
+				leave_allocation.new_leaves_allocated = get_leaves
+				leave_allocation.save()
+				leave_allocation.submit()
+	else:
+		pass
+
 
 
 @frappe.whitelist()
@@ -247,9 +380,7 @@ def schedular_of_retired_employees():
 def sending_notification_of_employee_survey():
 	#this method sends notification to submit the form of employee survey to the new joinee.
 	todays_datetime = datetime.now()
-	print(todays_datetime.month)
 	prev_month = int(todays_datetime.month) - 1
-	print(prev_month)
 	get_emp = frappe.db.sql("""SELECT name,company_email, employee_name from `tabEmployee` where month(date_of_joining) = {0}""".format(prev_month), as_dict=1)
 
 	for row in get_emp:
@@ -264,6 +395,8 @@ def sending_notification_of_employee_survey():
 
 @frappe.whitelist()
 def calculate_age_of_employee():
+	batch_size = 200
+	todays_date = datetime.now()
 	todays_datetime = datetime.now()
 	
 	month = todays_datetime.month
@@ -272,34 +405,52 @@ def calculate_age_of_employee():
 	
 	day = todays_datetime.day
 
-	print(type(day), type(month))
+	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` where status = 'Active' or status = 'Resigned' order by modified desc """, as_dict=1)
+	total_employees = len(get_emp_data)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_data[batch_start:batch_end]
+		enqueue(method="vastu.vastu.scheduler.calculate_age_of_employee_in_batches",get_emp_data=emp,queue='long',timeout=6000)
 
-	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` """, as_dict=1)
-	
+
+
+@frappe.whitelist()
+def calculate_age_of_employee_in_batches(get_emp_data):
+	todays_datetime = datetime.now()
+	month = todays_datetime.month
+	year = todays_datetime.year
+	day = todays_datetime.day
 	for row in get_emp_data:
 		if row.get('month') == int(month):
 			if row.get('day') == int(day):
 				start_date = todays_datetime.date()
 				difference  = start_date - row.get('date_of_birth')
 				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
-				get_doc = frappe.get_doc('Employee', row.get('name'))
-				get_doc.age = "{0}".format(difference_in_years)
-				get_doc.save(ignore_permissions= True)
-				frappe.db.commit()
-				get_doc.reload()
+				try:
+					frappe.db.set_value("Employee",row['name'], "age", difference_in_years)
+				except Exception as e:
+					frappe.error_log(e)
 			else:
 				pass
 		else:
-			pass
+			start_date = todays_datetime.date()
+			difference  = start_date - row.get('date_of_birth')
+			difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+			try:
+				frappe.db.set_value("Employee",row['name'], "age", difference_in_years)
+			except Exception as e:
+				frappe.error_log(e)
+
 
 
 @frappe.whitelist()
 def employee_attachments():
 	employee_attachments = frappe.db.sql("""SELECT eq.name,r.recipient, eq.attachments from `tabEmail Queue` eq join `tabEmail Queue Recipient` r on eq.name = r.parent LIMIT 100""", as_dict=1)
 	for row in employee_attachments:
-		print('type', type(row.get('attachments')), row.get('attachments'), row.get('name'))
 		for i in row.get('attachments'):
-			print('iiiiiiiiiiii',type(i))
+			pass
 
 
 
@@ -472,29 +623,37 @@ def employee_leave_policy_assignment():
 
 
 @frappe.whitelist()
-def employee_backdated_attendance():
+def generate_backdated_attendance_in_batches():
+	batch_size = 200
 	todays_date = datetime.now()
+	end_date = todays_date - timedelta(5)
+	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
+	total_employees = len(get_emp_checkin)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_checkin[batch_start:batch_end]
+		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
 
-	end_date = todays_date - timedelta(60)
-	
-	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
 
-	for row in get_emp_checkin:
+
+@frappe.whitelist()
+def employee_backdated_attendance(employees=None):
+	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' where status != 'Present' """.format(date1, row.get('employee')), as_list=1)
-
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
 		if get_attendance:
-			if get_attendance[0][2] == 'Absent':
+			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
 				frappe.db.commit()
-			elif get_attendance[0][2] == 'Present':
+			elif get_attendance[0][3] == 'Present':
 				pass
 			else:
 				pass
 		else:
 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
 			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-
 			attendance = frappe.new_doc('Attendance')
 			attendance.employee = row.get('employee')
 			attendance.employee_name = row.get('employee_name')
@@ -509,65 +668,18 @@ def employee_backdated_attendance():
 
 
 
-
-
-	# for row in get_emp_attendance:
-	# 	for row1 in get_emp_checkin:
-	# 		date1 = (row1.get('time')).date()
-
-	# 		if row.get('attendance_date') == date1 and row.get('employee') == row1.get('employee') and row.get('status') == 'Absent':
-	# 			get_attendance = frappe.get_doc('Attendance', row.get('name'))
-
-	# 			update_attendance = frappe.db.sql("""UPDATE `tabAttendance` SET status = 'Present' where name = '{0}' """.format(row.get('name')))
-	# 			frappe.db.commit()
-	# 			get_doc = frappe.get_doc('Attendance', row.get('name'))
-	# 			get_doc.submit()
-	# 		elif row.get('attendance_date') == date1 and row.get('employee') == row1.get('employee_name') and row.get('status') == 'Present':
-	# 			pass
-	# 		else:
-	# 			check_absent_attendance = frappe.db.get_value('Attendance', {'employee':row.get('employee'), 'status':'Absent','attendance_date':str(date1),'docstatus':1}, 'name')
-
-	# 			if check_absent_attendance:
-	# 				update_attendance = frappe.db.sql("""UPDATE `tabAttendance` SET status = 'Present' where name = '{0}' """.format(check_absent_attendance))
-	# 				frappe.db.commit()
-	# 				get_doc = frappe.get_doc('Attendance', check_absent_attendance)
-	# 				get_doc.submit()
-	# 			else:
-	# 				check_present_attendance = frappe.db.get_value('Attendance', {'employee':row.get('employee'), 'status':'Present','attendance_date':str(date1),'docstatus':1}, 'name')
-
-	# 				if check_present_attendance:
-	# 					pass
-	# 				else:
-	# 					pass
-						# get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-						# get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-
-						# attendance = frappe.new_doc('Attendance')
-						# attendance.employee = row.get('employee')
-						# attendance.employee_name = row.get('employee_name')
-						# attendance.attendance_date = str(date1)
-						# attendance.status = 'Present'
-						# attendance.company = get_company
-						# attendance.shift = get_shift
-						# attendance.save(ignore_permissions=True)
-						# attendance.submit()
-						# frappe.db.commit()
-
-
-
-
 @frappe.whitelist(allow_guest=True)
 def custom_generate_keys_scheduler():
-    get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
-    
-    get_user_list = [item.name for item in get_users]
+	get_users = frappe.db.sql("""SELECT name from `tabUser` where api_key is NULL and api_secret is NULL limit 100""", as_dict=1)
+	
+	get_user_list = [item.name for item in get_users]
 
-    try:
-        if get_users:
-            for i in get_user_list:
-            	get_api_secret = generate_keys(i)
-    except Exception as e:
-    	frappe.log_error("Error while create stock inward", e)
+	try:
+		if get_users:
+			for i in get_user_list:
+				get_api_secret = generate_keys(i)
+	except Exception as e:
+		frappe.log_error("Error while create stock inward", e)
 
 
 #vastu.vastu.scheduler.get_employee_updates
@@ -576,11 +688,7 @@ def custom_generate_keys_scheduler():
 def get_employee_updates():
 	get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 120 minute)""", as_dict=1)
 
-	# field_list = ['confirmation_status', 'l1_manager_code', 'gender', 'notice_period', 'workcenter', 'designation_name', 'hr_manager_code', 'esi_applicableOnOT', 'pf_applicable', 'citizenship', 'nps_no', 'disability_type', 'mother_tongue', 'employee_category_type', 'is_disabled', 'offered_date', 'unitname', 'employee_type', 'branch_address', 'is_whatsapp_no', 'esi_number', 'pf_account_number', 'employee_code', 'contract_end_date', 'first_name', 'group_doj', 'religion', 'confirmation_date', 'pan_no', 'org_unit2', 'personal_email', 'probation_period', 'fathers_name', 'aadhar_number', 'employment_type', 'l2_manager_code', 'l1_manager_name', 'employment_status', 'date_of_relieving', 'branch_number', 'work_site_name', 'marital_status', 'last_name', 'birth_date', 'blood_group', 'l2_manager_name', 'disability_percentage', 'work_site4', 'work_site5', 'uan_number', 'title', 'middle_name', 'official_mail_id', 'org_unit3', 'org_unit4', 'functional_manager_code', 'hr_manager_name', 'employee_name', 'area_code', 'spoke_person', 'job_role', 'date_of_birth', 'department', 'employment_type']
-
 	get_emp_fields = frappe.db.sql("""desc `tabEmployee`""", as_list=1)
-
-	
 
 	get_emp_fields_list = ['name', 'creation', 'modified', 'modified_by', 'owner', 'docstatus', 'idx', 'employee', 'naming_series', 'first_name', 'middle_name', 'last_name', 'employee_name', 'gender', 'date_of_birth', 'salutation', 'date_of_joining', 'image', 'status', 'user_id', 'create_user_permission', 'company', 'department', 'employee_number', 'designation', 'reports_to', 'branch', 'scheduled_confirmation_date', 'final_confirmation_date', 'contract_end_date', 'notice_number_of_days', 'date_of_retirement', 'cell_number', 'personal_email', 'company_email', 'prefered_contact_email', 'prefered_email', 'unsubscribed', 'current_address', 'current_accommodation_type', 'permanent_address', 'permanent_accommodation_type', 'person_to_be_contacted', 'emergency_phone_number', 'relation', 'attendance_device_id', 'holiday_list', 'ctc', 'salary_currency', 'salary_mode', 'bank_name', 'bank_ac_no', 'iban', 'marital_status', 'family_background', 'blood_group', 'health_details', 'passport_number', 'valid_upto', 'date_of_issue', 'place_of_issue', 'bio', 'resignation_letter_date', 'relieving_date', 'held_on', 'new_workplace', 'leave_encashed', 'encashment_date', 'reason_for_leaving', 'feedback', 'lft', 'rgt', 'old_parent', '_user_tags', '_comments', '_assign', '_liked_by', 'employment_type', 'grade', 'job_applicant', 'default_shift', 'expense_approver', 'leave_approver', 'shift_request_approver', 'payroll_cost_center', 'health_insurance_provider', 'health_insurance_no', 'pan_number', 'provident_fund_account', 'ifsc_code', 'micr_code', 'custom_sign', 'name_as_per_aadhar', 'fathers_name', 'age', 'abbreviates', 'parent_designation', 'l2_manager', 'hr_manager', 'business_vertical', 'function', 'sub_function', 'branch_name', 'branch_cost_center', 'city', 'area', 'state_bifurcation', 'state', 'zone', 'spoke', 'confirmation_status', 'esic_applicable', 'esi_number', 'lwf_applicable', 'nps_account_number', 'aadhar_number', 'pf_applicable', 'uan_number', 'pf_grosslimit', 'food_card_number', 'marriage_date', 'photo_uploaded', 'is_disabled', 'type_of_disability', 'reports_to_name', 'l2_manager_name', 'hr_manager_name', 'l1_manager', 'custom_test', 'previous_l2_manager', 'previous_hr_manager', 'exit_manager', 'exit_manager_name', 'custom_pip_status', 'sent_confirmation', 'pip_status', 'custom_employee_pre_joning', 'entity_date_of_joining', 'sub_department', 'custom_mother_tongue', 'custom_cibil_report', 'custom_medical_fitness_certificate', 'custom_resignation_acceptance_mail', 'custom_self_declaration', 'custom_cancelled_chequepassbook', 'custom_highest_education_certificate__marksheet', 'custom_hr_compliance_form', 'custom_passport_size_photo', 'previous_exit_manager', 'aadhar_card_document', 'pan_card_document', 'previous_reports_to', 'previous_l1_manager', 'job_requisition', 'custom_requested_by_email', 'custom_requested_by_name', 'custom_number_of_children', 'custom_api_key', 'custom_api_secret', 'custom_abbreviation', 'custom_citizenship', 'custom_probation_period', 'custom_percentage_of_disability', 'custom_religion', 'custom_l2_manager_code', 'custom_hr_manager_code', 'custom_is_geo_fencing', 'custom_branch_address', 'custom_is_whatsapp_no', 'custom_branch_code', 'custom_is_geo_fencings', 'custom_aadhar__pan_linked_status']
 
@@ -597,6 +705,7 @@ def get_employee_updates():
 
 @frappe.whitelist()
 def set_user_permission_for_holiday_list():
+	print('**')
 	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
 
 	for row in get_emp:
@@ -622,19 +731,237 @@ def set_user_permission_for_holiday_list():
 			pass
 
 
+# @frappe.whitelist()
+# def generate_backdated_attendance_in_batches():
+# 	batch_size = 200
+# 	todays_date = datetime.now()
+# 	end_date = todays_date - timedelta(5)
+# 	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
+# 	total_employees = len(get_emp_checkin)
+# 	batches = (total_employees + batch_size - 1) // batch_size
+# 	for batch in range(batches):
+# 		batch_start = batch * batch_size
+# 		batch_end = batch_start + batch_size
+# 		emp = get_emp_checkin[batch_start:batch_end]
+# 		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
+
+
+
+# @frappe.whitelist()
+# def employee_backdated_attendance(employees=None):
+# 	for row in employees:
+# 		date1 = (row.get('time')).date()
+# 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+# 		if get_attendance:
+# 			if get_attendance[0][3] == 'Absent':
+# 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+# 				frappe.db.commit()
+# 			elif get_attendance[0][3] == 'Present':
+# 				pass
+# 			else:
+# 				pass
+# 		else:
+# 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+# 			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+# 			attendance = frappe.new_doc('Attendance')
+# 			attendance.employee = row.get('employee')
+# 			attendance.employee_name = row.get('employee_name')
+# 			attendance.attendance_date = str(date1)
+# 			attendance.status = 'Present'
+# 			attendance.company = get_company
+# 			if get_shift:
+# 				attendance.shift = get_shift
+# 			attendance.save(ignore_permissions=True)
+# 			attendance.submit()
+# 			frappe.db.commit()
+
+
+
 @frappe.whitelist()
-def employee_attendance_based_on_checkin():
-	todays_date = datetime.now()
+def update_holidaylist():
+	emp_list = frappe.get_all("Employee", filters={"holiday_list" :["is", "not set"] ,"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		if emp_doc.state:
+			get_holiday = frappe.get_all('Holiday List', filters={'custom_state':emp_doc.state})
+			if get_holiday:
+				frappe.db.set_value("Employee", emp_doc.name, "holiday_list", get_holiday[0].name)
+				ignore_permissions= True
+				if emp_doc.user_id:
+					holiday_user_permission_exists = frappe.db.exists(
+						"User Permission", {"allow": "Holiday List", "for_value": get_holiday[0].name, "user": emp_doc.user_id})
+					if not holiday_user_permission_exists:
+						doc = frappe.get_doc(
+							dict(
+								doctype="User Permission",
+								user = emp_doc.user_id,
+								allow="Holiday List",
+								for_value= get_holiday[0].name,
+								is_default=0,
+								applicable_for=None,
+								apply_to_all_doctypes=1,
+								hide_descendants=0,
+							)).insert(ignore_permissions=ignore_permissions)
 
-	end_date = todays_date - timedelta(30)
 
-	get_emp_attendance = frappe.db.sql("""SELECT name,status, employee, employee_name, attendance_date from `tabAttendance` where status = 'Absent' and attendance_date >= '{0}' order by attendance_date desc""".format(end_date.date(), todays_date.date()),as_dict=1, debug=1)
+@frappe.whitelist()
+def update_employee_status():
+	today_date = today()
+	xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
-	for row in get_emp_attendance:
-		get_emp_checkin = frappe.db.sql("""SELECT name, employee from `tabEmployee Checkin` where date(time) = '{0}' and employee = '{1}' """.format(row.get('attendance_date'), row.get('employee')), as_list=1)
+	todays_date = date.today()
+	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date < '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
+	if emp:
+		for i in emp:
+			emp_doc = frappe.get_doc("Employee", i.get('name'))
+			if not frappe.db.exists("Employee Separation", {'employee': emp_doc.name}):
+				emp_doc.db_set("status","Inactive")
+			elif frappe.db.exists("Employee Separation", {'employee': emp_doc.name, 'boarding_status' : 'Pending'}):
+				emp_doc.db_set("status","Inactive")
+			else:
+				emp_doc.db_set("status","Inactive")
 
-		if get_emp_checkin:
-			frappe.db.set_value('Attendance', {'name':row.get('name')}, 'status', 'Present')
+			if emp_doc.user_id:
+				user_doc = frappe.get_doc("User", emp_doc.user_id)
+				user_doc.db_set("enabled", 0)	
 			frappe.db.commit()
-		else:
-			pass
+	else:
+		pass
+
+@frappe.whitelist()
+def update_resignation_docstatus():
+	emp_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Submitted" """, as_dict=1)
+	for i in emp_list:
+		frappe.db.set_value("Employee Resignation", i.name, "docstatus", 1)
+		frappe.db.commit()
+		
+
+		
+@frappe.whitelist()
+def x_update_user_permission(): 
+	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
+			
+@frappe.whitelist()
+def update_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+		if emp_doc.l1_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
+			if not employee_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.l1_manager,
+						allow="Employee",
+						for_value=emp_doc.name,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+
+		if emp_doc.l2_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
+			if not employee_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.l2_manager,
+						allow="Employee",
+						for_value=emp_doc.name,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+		
+		if emp_doc.hr_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.hr_manager})
+			if not employee_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.hr_manager,
+						allow="Employee",
+						for_value=emp_doc.name,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+
+
+		if emp_doc.exit_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.exit_manager})
+			if not employee_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=emp_doc.exit_manager,
+						allow="Employee",
+						for_value=emp_doc.name,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)									
+
+
+@frappe.whitelist()
+def delete_previous_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.previous_l1_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l1_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+
+
+		if emp_doc.previous_l2_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l2_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l2_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+
+		
+		if emp_doc.previous_hr_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_hr_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_hr_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+
+		
+		if emp_doc.previous_exit_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_exit_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)			
+
+
+@frappe.whitelist()
+def delete_lms_enrollmenr():
+	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND te.date_of_joining < '2024-08-01' AND tle.course = 'Excel For Beginners'; """ , as_dict=1)
+	for i in emp_doc:
+		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
+		# print("...........",emp_doc)
+		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
+		if employee_user_permission_exists:
+			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
+
+		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
+		# print("11111111")
+		if employee_course_permission:
+			# print("........2")
+			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
+			# print(".........333")
+
+		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
+		# print("ooooooooooooooo")

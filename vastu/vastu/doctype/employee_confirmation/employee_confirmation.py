@@ -6,10 +6,16 @@ from frappe.model.document import Document
 from frappe.utils import nowdate,getdate
 from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
+from frappe.model.naming import make_autoname
 
 
 class EmployeeConfirmation(Document):
 	
+	def autoname(self):
+		prefix = "TMV_."+self.employee+".#"
+		x = make_autoname(prefix)[0:-1]
+		self.name = x
+
 	def validate(self):
 		self.validate_workflow()
 		self.update_employee_confirmation()
@@ -17,9 +23,10 @@ class EmployeeConfirmation(Document):
 	def update_employee_confirmation(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
 		if self.confirmation_status == "Confirmed":
-			if self.workflow_state == "Pending With HR":
+			if self.workflow_state == "Submitted":
 				content = "Employee confirmation status updated to <b> confirmed </b>"
 				emp_doc.confirmation_status = 'Confirmed'
+				emp_doc.custom_probation_period  = 0
 				emp_doc.save()
 				add_comment("Employee",emp_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 				frappe.db.commit()

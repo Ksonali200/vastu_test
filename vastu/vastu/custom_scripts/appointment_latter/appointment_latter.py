@@ -6,6 +6,14 @@ import json
 import base64
 import os
 from PyPDF2 import PdfFileMerger
+from frappe.model.naming import make_autoname
+
+
+
+def autoname(doc,method):
+    prefix = "ALV_"+doc.custom_employee+".#"
+    x = make_autoname(prefix)[0:-1]
+    doc.name = x
 
 
 
@@ -48,45 +56,12 @@ def esign_process(doc):
               }
     
     try:
-        print(headers)
-        print(payload)
         response = requests.request("POST",URL, headers=headers, data=payload, files=files)
-        print(response)
         text = ""
         new_json = json.loads(response.text)
-        print(new_json)
         text += str(new_json)
         response.raise_for_status()
-        # new_json =  {
-        #             'id': 'DID24070307394382825DREWYFQ7TR4K', 
-        #             'is_agreement': True, 
-        #             'agreement_type': 'outbound', 
-        #             'agreement_status': 'requested', 
-        #             'file_name': 'test.pdf', 
-        #             'created_at': '2024-07-03 07:39:43', 
-        #             'self_signed': False, 
-        #             'self_sign_type': 'aadhaar', 
-        #             'no_of_pages': 2, 
-        #             'signing_parties': [
-        #                 {'name': 'Pankaj Sharam', 
-        #                  'status': 'requested', 
-        #                  'type': 'self', 
-        #                  'signature_type': 'aadhaar', 
-        #                  'identifier': '9737538995', 
-        #                  'reason': 'Document Verification', 
-        #                  'expire_on': '2024-07-13 23:59:59'
-        #                  }], 
-        #             'sign_request_details': {
-        #                 'name': 'Vastu Finserve India Private Limited', 
-        #                 'requested_on': '2024-07-03 07:39:44', 
-        #                 'expire_on': '2024-07-13 23:59:59', 
-        #                 'identifier': 'it@vastufinserve.com', 
-        #                 'requester_type': 'org'
-        #                 }, 
-        #             'channel': 'api', 
-        #             'other_doc_details': {'web_hook_available': True}, 'attached_estamp_details': {}}
-
-        # NEED TO CREATE NEW DOC FOR ESIGN
+        
         esignDoc = frappe.new_doc("E sign Request")
         esignDoc.reference_doctype = "Appointment Letter"
         esignDoc.reference_doc = appointment_latter_doc.name
@@ -97,10 +72,8 @@ def esign_process(doc):
         return "sandbox", new_json["id"], identifier, 1
        
     except requests.HTTPError as e:
-        print(e)
         return 0, 0, 0, 0
     except Exception as e:
-        print(e)
         return 0, 0, 0, 0
 
 
@@ -112,9 +85,7 @@ def prepare_mr_esign(appointment_latter_doc):
         name=appointment_latter_doc.name.replace(" ", "-").replace("/", "-")
     )
     filecontent = get_pdf(html)
-    print(filecontent)
     setting_temp_path = digio_setting.file_path
-    print("...........setting_temp_path.............",setting_temp_path)
     merger = PdfFileMerger()
    
     file = open(str(setting_temp_path) + str(appointment_latter_doc.name) + '.pdf', 'wb')
@@ -127,10 +98,8 @@ def prepare_mr_esign(appointment_latter_doc):
 
 @frappe.whitelist()
 def email_esign_url(doc, url):
-    print("......................................")
     appointment_latter_doc = frappe.get_doc("Appointment Letter", doc)
     reciever = appointment_latter_doc.custom_email_address
-    print("...........................",reciever)
     subject = "Complete your E-Sign Process"
 
     msg = """"""

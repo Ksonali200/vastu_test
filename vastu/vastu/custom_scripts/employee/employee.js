@@ -1,3 +1,20 @@
+frappe.ui.form.on('Employee', {
+	refresh: function(frm) {
+		{
+			if (frappe.user.has_role('Employee') && !frappe.user.has_role('HR Manager')){
+				$(".form-assignments").hide();
+				$(".form-attachments").hide();
+				$(".form-shared").hide();
+				$(".form-tags").hide();
+				$(".form-sidebar-stats").hide();
+				$(".list-unstyled.sidebar-menu.text-muted").hide();
+			}
+		}
+		
+	},
+});	
+
+
 frappe.ui.form.on("Employee",{
 	l2_manager:function(frm){
 		frappe.call({
@@ -68,7 +85,46 @@ frappe.ui.form.on("Employee",{
 		if(frm.doc.confirmation_status == 'Probation extended'){
 			frm.set_value("custom_probation_period", 0);
 		}
+		
 	},
+
+	designation:function(frm){
+		var abriv = ['FOS', 'SM']
+		if(frm.doc.confirmation_status == 'On Probation' && abriv.includes(frm.doc.abbreviates)){
+			frm.set_value("notice_number_of_days", 7);
+		}
+
+		else{
+
+			if(frm.doc.confirmation_status == 'On Probation'){
+				frm.set_value("notice_number_of_days", 60);
+			}
+	
+			if(frm.doc.confirmation_status == 'Probation extended'){
+				frm.set_value("notice_number_of_days", 60);
+			}
+	
+			if(frm.doc.confirmation_status == 'Confirmed'){
+				frm.set_value("notice_number_of_days", 90);
+			}
+			if(frm.doc.confirmation_status == 'Resigned'){
+				frm.set_value("notice_number_of_days", 0);
+			}
+			if(frm.doc.confirmation_status == 'On Probation'){
+				frm.set_value("custom_probation_period", 365);
+			}
+			if(frm.doc.confirmation_status == 'Confirmed'){
+				frm.set_value("custom_probation_period", 0);
+			}
+			if(frm.doc.confirmation_status == 'Probation extended'){
+				frm.set_value("custom_probation_period", 0);
+			}
+			if(frm.doc.confirmation_status == 'On Probation' && frm.doc.abbreviates == 'FOS'){
+				frm.set_value("notice_number_of_days", 7);
+			}
+		}
+	},
+
 	date_of_birth:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.calculate_age_of_employee",
@@ -151,7 +207,6 @@ frappe.ui.form.on("Employee",{
 				args: {'sub_department':frm.doc.sub_department},
 				callback: function (r) {
 					if(r.message){
-						console.log('*********')
 						frm.set_value('department', r.message)
 					}
 				},
@@ -169,16 +224,27 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
-	holiday_list:function(frm){
-		if(frm.doc.holiday_list){
-			if(frm.doc.user_id){
-				frappe.call({
-					method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
-					args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
-				});
+	after_save:function(frm){
+		if(!frm.is_new()){
+			if(frm.doc.holiday_list){
+				if(frm.doc.user_id){
+					frappe.call({
+						method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
+						args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
+					});
+				}
 			}
-			else{
-				frappe.throw('Please set user id of the employee to set user permissions')
+		}
+	},
+	holiday_list:function(frm){
+		if(!frm.is_new()){
+			if(frm.doc.holiday_list){
+				if(frm.doc.user_id){
+					frappe.call({
+						method: "vastu.vastu.custom_scripts.employee.employee.set_user_permissions",
+						args: {'holiday_list':frm.doc.holiday_list, 'user_id':frm.doc.user_id},
+					});
+				}
 			}
 		}
 	},
@@ -340,8 +406,6 @@ cur_frm.fields_dict["l1_manager"].get_query = function(doc){
 	}
 }
 
-
-
 cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 	return {
 		query:"vastu.vastu.custom_scripts.employee.employee.role_wise_users",
@@ -406,12 +470,31 @@ frappe.ui.form.on("Employee", {
 			frm.set_df_property("abbreviates", "hidden", 1)
 			frm.set_df_property("holiday_list", "hidden", 1)
 			frm.set_df_property("default_shift", "hidden", 1)
+			frm.set_df_property("state_bifurcation", "hidden", 1)
 		}
 		else{
 			frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("abbreviates", "hidden", 0)
+			frm.set_df_property("state_bifurcation", "hidden", 0)
 		}
+
+		// if (frappe.user.has_role('HR Manager')){
+		// 	frm.set_df_property("custom_is_whatsapp_no", "reqd", 0)
+		// 	frm.set_df_property("current_address", "reqd", 0)
+		// 	frm.set_df_property("permanent_address", "reqd", 0)
+		// 	frm.set_df_property("person_to_be_contacted", "reqd", 0)
+		// 	frm.set_df_property("emergency_phone_number", "reqd", 0)
+		// 	frm.set_df_property("relation", "reqd", 0)
+		// }
+		// else{
+		// 	frm.set_df_property("custom_is_whatsapp_no", "reqd", 1)
+		// 	frm.set_df_property("current_address", "reqd", 1)
+		// 	frm.set_df_property("permanent_address", "reqd", 1)
+		// 	frm.set_df_property("person_to_be_contacted", "reqd", 1)
+		// 	frm.set_df_property("emergency_phone_number", "reqd", 1)
+		// 	frm.set_df_property("relation", "reqd", 1)
+		// }
 	},
 })			
 

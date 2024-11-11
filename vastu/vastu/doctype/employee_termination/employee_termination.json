@@ -1,7 +1,6 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:employee",
  "creation": "2024-03-15 18:26:40.596658",
  "default_view": "List",
  "doctype": "DocType",
@@ -273,11 +272,10 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-07-30 21:40:58.494868",
+ "modified": "2024-09-13 15:33:43.002935",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Termination",
- "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {

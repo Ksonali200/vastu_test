@@ -22,6 +22,11 @@ from pytz import timezone
 from frappe.utils.file_manager import save_file, save_file_on_filesystem
 from functools import reduce
 from frappe.core.doctype.user.user import *
+# from dateutil import relativedelta
+import datetime
+from dateutil.relativedelta import relativedelta
+from lms.lms.md import find_macros
+from lms.lms.utils import get_course_progress
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -29,7 +34,6 @@ def create_vastu_career_page():
     res = {}
     try:
         x = json.loads(frappe.request.data)
-        print(x)
         vastu_doc = frappe.new_doc("Vastu Career Page")
 
         vastu_doc.applicant_name = x["applicant_name"]
@@ -160,31 +164,34 @@ def check_absent_employee(X_date=None):
                         )
 
 
-# login API
+#login API
 @frappe.whitelist(allow_guest=True)
 def login(data=None):
     data = json.loads(frappe.request.data)
+    return {"status_code":200, "success":True, "error":"", "data":'This API is not in use'}
     
-    site_url = frappe.utils.get_url()
+#     site_url = frappe.utils.get_url()
 
-    url = f"{site_url}/api/method/login"
+#     url = f"{site_url}/api/method/login"
+
+#     print('uuuuuuuuuuu', url)
     
-    response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
-    if response.status_code == 200:
-        response_text = json.loads(response.text)
-        token=generate_token(data)      
-        response_text["Authorization"] = token.get("Authorization")
-        response_text["email_id"] = frappe.db.get_value("User", data.get("username"), "email")
-        # response_text["sid"] = frappe.session.sid
-        if "System Manager" in frappe.get_roles(data.get("username")) :
-            response_text["role_profile_name"] = "Administrator"
-        else:
-            response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
-        response_text["user_id"] = frappe.db.get_value("User Details",{"user_email":data.get("username")},"name")
+#     response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+    # if response.status_code == 200:
+    #     response_text = json.loads(response.text)
+    #     token=generate_token(data)      
+    #     response_text["Authorization"] = token.get("Authorization")
+    #     response_text["email_id"] = frappe.db.get_value("User", data.get("username"), "email")
+    #     # response_text["sid"] = frappe.session.sid
+    #     if "System Manager" in frappe.get_roles(data.get("username")) :
+    #         response_text["role_profile_name"] = "Administrator"
+    #     else:
+    #         response_text["role_profile_name"] = frappe.db.get_value('User', data.get("username"), "role_profile_name")
+    #     response_text["user_id"] = frappe.db.get_value("User Details",{"user_email":data.get("username")},"name")
         
-        return {"status_code":200, "success":True, "error":"", "data":response_text}
-    else:
-        return {"status_code":401, "success":False, "error":"Invalid Username or Password"}
+    #     return {"status_code":200, "success":True, "error":"", "data":response_text}
+    # else:
+    #     return {"status_code":401, "success":False, "error":"Invalid Username or Password"}
 
 
 def generate_token(data=None):
@@ -207,43 +214,20 @@ def employees_checkin(data=None):
     try:
         if frappe.request.method == "POST":
             get_timezone = frappe.db.get_single_value('System Settings', 'time_zone') or 'Asia/Kolkata'
-            
-            todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
-            
+            #todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
+            todays_date = date.today()
             data = json.loads(frappe.request.data)
+            datetime_object = datetime.datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')
+            emp_holiday_list = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'holiday_list')
 
-            emp_company = frappe.db.get_value('Employee',{'name':data['emp_id']},'company')
-
-            user = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'user_id')
-
-            
-            if user:
-                data['username'] = user
-                token=generate_token(data)
-                shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
-
-                api_key = frappe.db.get_value('User', {'email':user}, 'api_key')
-
-                api_secret = frappe.utils.password.get_decrypted_password("User", user, fieldname='api_secret')
-
-                site_url = frappe.utils.get_url()
-
-                url = f"{site_url}/api/method/vastu.api.employees_checkin"
-
-                keys = 'token {0}:{1}'.format(api_key,api_secret)
-                
-                headers = {
-                    'contentType':'application/json',
-                    'charset': 'utf-8',
-                    'Authorization': keys
-                }
-
-                if data['Punch Type'] == 'IN':
-                    get_employee_checkin = frappe.db.sql("""SELECT name from `tabEmployee Checkin` where employee = '{0}' and log_type = 'IN' and time = '{1}' """.format(data['emp_id'], data['Punch Time']))
-
-                    if get_employee_checkin:
-                        return {"status_code":200, "success":True, "error":"", "data":{"Note":"Checkin is already marked"}}
-                    else:
+            shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
+            if emp_holiday_list:
+                get_holidays = frappe.db.sql("""SELECT holiday_date from `tabHoliday` where parent = '{0}' """.format(emp_holiday_list), as_dict=1)
+                get_holiday_list = [(item.holiday_date) for item in get_holidays]
+                if datetime_object.date() in get_holiday_list:
+                    return {'Error':'You can not checkin/checkout on holiday!'}
+                else:
+                    if data['Punch Type'] == 'IN':
                         employee_checkin = frappe.new_doc("Employee Checkin")
                         employee_checkin.employee = data['emp_id']
                         employee_checkin.time = data['Punch Time']
@@ -255,32 +239,30 @@ def employees_checkin(data=None):
                             get_doc = frappe.get_doc('Employee Checkin', employee_checkin.name)
                             get_doc.fetch_shift()
                             get_doc.reload()
-                            return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkin.name}}
+                            return {"status_code":200, "success":True,"data":{"Refeence ID":employee_checkin.name}}
                         else:
-                            pass    
-                elif data['Punch Type'] == 'OUT':
-                    employee_checkout = frappe.new_doc("Employee Checkin")
-                    employee_checkout.employee = data['emp_id']
-                    employee_checkout.time = data['Punch Time']
-                    employee_checkout.log_type = 'OUT'
-                    employee_checkout.shift = str(shift)
-                    employee_checkout.save(ignore_permissions=True)
-                    frappe.db.commit()
-                    if employee_checkout.name != 'None':
-                        get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
-                        get_doc.fetch_shift()
-                        get_doc.reload()
-                        return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
-                    else:
-                        pass
-                else:
-                    return {"error":"Punch Type is not correct"}
-            else:
-                return {'Error':"Please create user id of employee:{0}".format(data['emp_id'])}
+                            pass
+                    elif data['Punch Type'] == 'OUT':
+                        employee_checkout = frappe.new_doc("Employee Checkin")
+                        employee_checkout.employee = data['emp_id']
+                        employee_checkout.time = data['Punch Time']
+                        employee_checkout.log_type = 'OUT'
+                        employee_checkout.shift = str(shift)
+                        employee_checkout.save(ignore_permissions=True)
+                        frappe.db.commit()
+                        if employee_checkout.name != 'None':
+                            get_doc = frappe.get_doc('Employee Checkin', employee_checkout.name)
+                            get_doc.fetch_shift()
+                            get_doc.reload()
+                            return {"status_code":200, "success":True, "error":"", "data":{"Refeence ID":employee_checkout.name}}
+                        else:
+                            pass
         else:
-            return {'Error':"Please create user id of employee:{0}".format(data['emp_id'])}
+            return {'status_code':400, "Error":"Method is POST"}
     except Exception as e:
-        raise e
+        return {"status_code":200, "success":True,"data":{e}}
+
+#/home/user/vastu_finance/frappe-bench/apps/vastu/vastu/api.py
 
 
 @frappe.whitelist(methods = ["POST"], allow_guest=True)
@@ -328,25 +310,44 @@ def employee_creation(data=None):
 def employee_updation(data=None):
     try:
         if frappe.request.method == "POST":
-            get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 120 minute)""", as_dict=1)
+            data = json.loads(frappe.request.data)
+    
+            site_url = frappe.utils.get_url()
 
-            if get_emp:
-                for row in get_emp:
-                    data = json.loads(row['data'])
-                    for i in data['changed']:
-                        if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
-                            data1 = json.loads(row['data'])
-                            get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
-                            data1.update({'changed':get_data})
-                            row['data'] = data1
-                            row.update({'Action':'Create'})
-                        else:
-                            row.update({'Action':'Update'})
-                return {"status_code":200, "success":True, 'Emp_data':get_emp}
+            url = f"{site_url}/api/method/login"
+            
+            response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+
+            if response.status_code == 200:
+                get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation >= (now() - interval 4 HOUR)""", as_dict=1)
+                get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 4 HOUR) """, as_dict =1)
+
+                if get_new_emp:
+                    for row in get_new_emp:
+                        row.update({'Action':'Create'})
+
+                if len(get_emp) != 0:
+                    for row in get_emp:
+                        data = json.loads(row['data'])
+                        for i in data['changed']:
+                            if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                data1 = json.loads(row['data'])
+                                get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                data1.update({'changed':get_data})
+                                row['data'] = data1
+                                row.update({'Action':'Create'})
+                            else:
+                                row.update({'Action':'Update'})
+                    get_emp.append(get_new_emp)
+                    return {"status_code":200, "success":True, 'Emp_data':get_emp}
+                elif len(get_new_emp) != 0 and len(get_emp) == 0:
+                    return {"status_code":200, "success":True, 'Emp_data':get_new_emp}
+                else:
+                    return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
             else:
-                return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
+                return {'status_code':500, 'message':'Invalid login credentials'}
         else:
-            frappe.log_error("Error while getting employee updates")
+            return {'status_code':400, "success":False, 'message':'This is POST API'}
     except Exception as e:
         frappe.log_error("Error while getting employee updates", e)
 
@@ -355,7 +356,6 @@ def employee_updation(data=None):
 
 @frappe.whitelist(allow_guest=True)
 def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
-    print("............data.............",frappe.form_dict['docid'])
     digio_setting = frappe.get_single("Digio Setting")
     if digio_setting.select_mode == "Sendbox":
         URL = "https://ext.digio.in:444/v2/client/document/download?document_id=%s" %(docid)
@@ -390,7 +390,6 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
                             folder=None, decode=True, is_private=0, df='attechment')
         # eDoc.save(ignore_permissions=True)
         eDoc.db_set("e_sign_completed",1)
-        print("............e_sign_completed.................",eDoc.e_sign_completed)
         appointment_latter_doc = frappe.get_doc("Appointment Letter", eDoc.reference_doc)
         y=[]
         temp={}
@@ -421,3 +420,309 @@ def custom_generate_keys(data = None):
             pass
     except Exception as e:
         frappe.log_error("Error while create stock inward", e)
+
+@frappe.whitelist()
+def validate_lesson(course,lesson):
+    quiz_ids = frappe.get_value("Course Lesson", lesson , "quiz_id")
+    lessons = frappe.get_list("Course Lesson" ,filters={'course':course})
+    progress_lesson = frappe.get_all("LMS Course Progress",filters={'course':course , 'member':frappe.session.user})
+    if quiz_ids:
+        if len(progress_lesson)>=len(lessons)-1:
+            return 0
+        else:
+            return 1
+
+
+@frappe.whitelist()
+def save_progress(lesson, course, status):
+    print("11111111111")
+    membership = frappe.db.exists(
+        "LMS Enrollment", {"member": frappe.session.user, "course": course}
+    )
+    print("2222222")
+    if not membership:
+        return 0
+
+    body = frappe.db.get_value("Course Lesson", lesson, "body")
+    print("333333")
+    macros = find_macros(body)
+    print("44444444")
+    quizzes = [value for name, value in macros if name == "Quiz"]
+    print("55555555")
+
+    for quiz in quizzes:
+        print("6666666")
+        passing_percentage = frappe.db.get_value("LMS Quiz", quiz, "passing_percentage")
+        print("77777777777")
+        if not frappe.db.exists(
+
+            "LMS Quiz Submission",
+            {
+                "quiz": quiz,
+                "owner": frappe.session.user,
+                "percentage": [">=", passing_percentage],
+            },
+        ):
+            return 0
+
+    filters = {"lesson": lesson, "owner": frappe.session.user, "course": course}
+    print("999999999")
+    if frappe.db.exists("LMS Course Progress", filters):
+        print("..........................100000000000")
+        doc = frappe.get_doc("LMS Course Progress", filters)
+        doc.status = status
+        doc.save(ignore_permissions=True)
+    else:
+        print("..........12")
+        frappe.get_doc(
+            {
+                "doctype": "LMS Course Progress",
+                "lesson": lesson,
+                "status": status,
+                "member": frappe.session.user,
+            }
+        ).save(ignore_permissions=True)
+        print("..........eeee..........6666666")
+
+
+    progress = get_course_progress(course)
+    print("........................14",progress)
+
+    print(".............13")
+
+    lesson_quiz = frappe.get_value("Course Lesson" , lesson , "quiz_id")
+    print(".....****....",lesson_quiz)
+    if not lesson_quiz:
+        print(".........%")
+        frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
+
+    return progress
+
+
+
+
+
+
+
+
+@frappe.whitelist()
+def save_current_lesson(course_name, lesson_name):
+    """Saves the current lesson for a student/mentor."""
+    print("............11111111111111111111111111111111.............",course_name)
+    name = frappe.get_value(
+        doctype="LMS Enrollment",
+        filters={"course": course_name, "member": frappe.session.user},
+        fieldname="name",
+    )
+    if not name:
+        return
+    doc = frappe.get_doc("LMS Enrollment", name)
+    doc.current_lesson = lesson_name
+    doc.save(ignore_permissions=True)
+    return {"current_lesson": doc.current_lesson}
+            
+
+@frappe.whitelist()
+def get_details_report(employee=None):
+    html = """
+                <style>
+                    h1,h2,h3,h4,h5,p{
+                        margin: 0 !important;
+                    }
+                   
+                    table tr td,
+                    table tr th{
+                        padding: 3px; 
+                        border: 1px solid black; 
+                        border-collapse: collapse;
+                    }
+                    .purchase_padding{
+                        padding: 3px 3px 5px 8px; 
+                    }
+                    .bg_cell{
+                        background-color: #D5D8DC;
+                    }
+                    .terms_padding{
+                        padding: 3px 3px 3px 27px;
+                    }
+                    .padding5{
+                        padding: 5px;
+                    }
+                    .border0{
+                        border:none;
+                    }
+                    </style> """
+
+    query = """
+                SELECT te.state,
+                    COUNT(ter.name) as no_of_rec 
+                FROM `tabEmployee Resignation` ter 
+                LEFT JOIN tabEmployee te on te.name =ter.employee 
+                GROUP BY te.state 
+            """
+    data = frappe.db.sql(query, as_dict=1)
+
+    html_inner_row = """"""
+    for i in data:
+        print("-------------------",i)
+        html_inner_row +="""
+                            <tr>
+                                <th>%s</th>
+                                <th>%s</th>
+                            </tr>"""%(i["state"],
+                                      i["no_of_rec"])
+
+        print("[[[[[[[[[[[]]]]]]]]]]]",html_inner_row)
+
+    html_inner ="""
+                    
+                    <table width="30%" bgcolor="#fff" align="left" cellpadding="0" cellspacing="0" style="@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500;1,400&display=swap');">
+                       <tbody>
+                            <table width="30%" style="border-collapse: collapse; font-family: 'Roboto', sans-serif;">
+
+                                <tr style="background-color: lightblue">
+                                     
+                                      <th colspan="1" style="width:15%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: 1px solid black; border-bottom: 1px solid black;">
+                                          State
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Count Of Resignations
+                                      </th>
+                                      
+                                </tr>{0}
+                            </table>
+                        </tbody>    
+                    </table>""".format(html_inner_row)
+
+    html += html_inner   
+
+    query1 = """
+                SELECT te.name as emp_code,
+                    te.employee_name,
+                    te.status,
+                    te.company,
+                    te.designation,
+                    te.`function`,
+                    te.branch,
+                    te.state,
+                    te.date_of_joining,
+                    te.cell_number,
+                    te.business_vertical
+                FROM `tabEmployee` te
+                LEFT JOIN `tabEmployee Resignation` ter on te.name =ter.employee
+                WHERE te.status = 'Resigned' 
+                ORDER BY te.state ASC
+            """
+    data1 = frappe.db.sql(query1, as_dict=1)
+    # print("===============================================",data1)
+    html_heading_row =""""""
+    years = None
+    months = None
+    tenture = ''
+    for j in data1:
+        doj = frappe.get_value("Employee", j['emp_code'] , 'date_of_joining')
+        print("======================111=========================",doj)
+        print("===============================================",type(doj))
+
+
+        rlt = frappe.get_value("Employee", j['emp_code'] , 'resignation_letter_date')
+        print("=====================222==========================",rlt)
+        print("===============================================",type(rlt))
+        
+        
+
+        if doj and rlt:
+            difference = relativedelta(rlt, doj)
+            years = difference.years
+            print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>",years)
+            months = difference.months
+            print("<<<<<<<<<<<<<<<<<<<<",months)
+            tenture = str(years) +' Years ' + str(months) + ' Months '
+        else:
+            tenture = ''
+            years = None
+            months = None
+        
+
+
+        html_heading_row += """
+                                <tr>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                    <th>%s</th>
+                                  </tr>"""%(
+                                            j['emp_code'],
+                                            j['employee_name'],
+                                            j['status'],
+                                            j['company'],
+                                            j['designation'],
+                                            j['function'] or "",
+                                            j['branch'],
+                                            j['state'],
+                                            j['date_of_joining'],
+                                            tenture,
+                                            j['cell_number'],
+                                            j['business_vertical'],)
+        # print("-------------------------------------",html_heading_row)
+
+    html_heading = """ <br><br>
+                <center class="t1" style="border:none">
+                    <table width="100%" bgcolor="#fff" align="center" cellpadding="0" cellspacing="0" style="@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,500;1,400&display=swap');">
+                       <tbody>
+                            <table width="100%" style="border-collapse: collapse; font-family: 'Roboto', sans-serif;">
+
+                                <tr style="background-color: lightblue">
+                                      <th colspan="1" style="width:9%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left:1px solid black; border-bottom: 1px solid black;">
+                                          Employee Code
+                                      </th>
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Employee Name
+                                      </th>
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Employee Status
+                                      </th>
+                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Entity
+                                      </th>
+                                       <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Designation
+                                      </th>
+                                       <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Function
+                                      </th>
+                                       <th colspan="1" style="width:5%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Branch
+                                      </th>
+                                      <th colspan="1" style="width:8%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          State
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Date Of Joining
+                                      </th>
+                                      <th colspan="1" style="width:16%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Tenture at Vastu
+                                      </th>
+                                      <th colspan="1" style="width:10%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Mobile No.
+                                      </th>
+                                      <th colspan="1" style="width:12%; border-bottom: 0; border-collapse: collapse; text-align: center; vertical-align: top; border-top: 1px solid black; border-left: none; border-bottom: 1px solid black;">
+                                          Business Vertical
+                                      </th>{0}
+                                  </tr>
+                            </table>
+                        </tbody>    
+                    </table>
+                </center>""".format(html_heading_row)
+
+    html += html_heading
+    return html
+

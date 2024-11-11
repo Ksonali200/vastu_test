@@ -17,7 +17,6 @@ def validate(doc,method):
 
 def validate_fields(doc):
 		for data_field in doc.meta.get_data_fields():
-			print(data_field.get("fieldname"))
 			data = doc.get(data_field.fieldname)
 			data_field_options = data_field.get("options")
 
@@ -111,7 +110,6 @@ def get_permission_query_conditions(user):
 	
 	if user != 'Administrator':
 		if 'Functional Head' in user_roles and 'HR Manager' not in user_roles:
-			print('111111111111111111')
 			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant` where custom_functional_head = '{0}' """.format(user), as_dict=1, debug=1)
 			
 
@@ -120,7 +118,6 @@ def get_permission_query_conditions(user):
 				
 				if get_ja:
 					if len(get_ja) >= 1:
-						print('222222222222')
 						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
 					else:
 						conditions = '`tabJob Applicant`.name = "00000" '
