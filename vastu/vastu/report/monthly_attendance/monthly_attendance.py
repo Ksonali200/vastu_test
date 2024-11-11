@@ -627,31 +627,41 @@ def get_attendance_status_for_summarized_view(employee: str, filters: Filters, h
 		for day in date_list:
 			day1 = cstr(day.day)
 			month = cstr(day.month)
-			day = int(day.day)
 			x_day = f"{day1}-{month}"
+
 			if x_day in attendance_days:
 				continue
 
-			status = get_holiday_status(x_day, holidays)
+			# frappe.log_error("if")
+			x_year = f"{cstr(day.year)}-{cstr(day.month)}-{cstr(day.day)}"
+
+			status = get_holiday_status(x_day, holidays, employee, x_year)
 			if status in ["Weekly Off", "Holiday"]:
 				total_holidays += 1
 			elif not status:
 				total_unmarked_days += 1
 	else:
-		total_days = get_total_days_in_month(filters)		
+		# frappe.log_error("else")
+		total_days = get_total_days_in_month(filters)	
+			
 		for day in range(1, total_days + 1):
 			x_day = f"{day}-{cstr(filters.month)}"
+			# x_year = f"{cstr(day.year)}-{cstr(day.month)}-{cstr(day.day)}"
+			x_year = f"{cstr(filters.year)}-{cstr(filters.month)}-{day}"
+
+			
 			if x_day in attendance_days:
 				continue
 
-			status = get_holiday_status(x_day, holidays)
+			status = get_holiday_status(x_day, holidays,employee,x_year)
 			# print(".................status..................................",status)
+			# frappe.log_error(status)
 			if status in ["Weekly Off", "Holiday"]:
 				total_holidays += 1
 			elif not status:
 				total_unmarked_days += 1
 
-	
+	# frappe.log_error(total_holidays)
 	return {
 		"total_present": summary.total_present + summary.total_half_days,
 		"total_leaves": summary.total_leaves + summary.total_half_days,
@@ -820,6 +830,10 @@ def get_holiday_status(day , holidays: list, employee=None, x_year=None) -> str:
 	if employee and x_year:
 		emp_doc = frappe.get_doc("Employee", employee)
 		compare_date = datetime.datetime.strptime(x_year, '%Y-%m-%d').date()
+		# frappe.log_error(compare_date)
+		# frappe.log_error(f"Compare Date: {compare_date}")
+		# frappe.log_error(f"emp_doc.date_of_joining: {emp_doc.date_of_joining}")
+		# frappe.log_error(f"emp_doc.relieving_date: {emp_doc.relieving_date}")
 		if compare_date >= emp_doc.date_of_joining: 
 			if emp_doc.relieving_date:
 				if compare_date <= emp_doc.relieving_date:
