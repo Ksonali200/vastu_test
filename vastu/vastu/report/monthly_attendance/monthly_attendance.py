@@ -16,7 +16,7 @@ status_map = {
 	"Absent": "A",
 	"Half Day": "HD",
 	"Work From Home": "WFH",
-	"On Leave": "L",
+	"On Leave": "LP",
 	"Holiday": "H",
 	"Weekly Off": "WO",
 	"Leave Without Pay": "LWP",
@@ -793,16 +793,16 @@ def get_attendance_status_for_detailed_view(
 			for day in date_list:
 				day1 = cstr(day.day)
 				month = cstr(day.month)
-				day = int(day.day)
 				x_day = f"{day1}-{month}"
 				x_year = f"{cstr(day.year)}-{cstr(day.month)}-{cstr(day.day)}"
 				status = status_dict.get(x_day)
+
 				if status is None and holidays:
 					status = get_holiday_status(x_day, holidays, employee, x_year)
 
 				abbr = status_map.get(status, "")
-				# print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....",abbr)
 				row[cstr(x_day)] = abbr
+
 
 			attendance_values.append(row)
 		else:
@@ -821,6 +821,7 @@ def get_attendance_status_for_detailed_view(
 
 			attendance_values.append(row)
 
+	# frappe.log_error(attendance_values)
 	return attendance_values
 
 
