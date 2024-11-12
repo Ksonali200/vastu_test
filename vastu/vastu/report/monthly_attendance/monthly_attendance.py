@@ -343,11 +343,11 @@ def get_attendance_map(filters: Filters) -> dict:
 	attendance_list = get_attendance_records(filters)
 	attendance_map = {}
 	leave_map = {}
-	filtered_data = [entry for entry in attendance_list if entry.get('employee') == '06278']
+	# filtered_data = [entry for entry in attendance_list if entry.get('employee') == '06278']
 
-	# Convert the filtered data to a string and truncate if needed
-	full_data = str(filtered_data)[:5000]  # Limit to the first 5000 characters
-	frappe.log_error(title="Attendance List for Employee 06278", message=full_data)
+	# # Convert the filtered data to a string and truncate if needed
+	# full_data = str(filtered_data)[:5000]  # Limit to the first 5000 characters
+	# frappe.log_error(title="Attendance List for Employee 06278", message=full_data)
 
 	for d in attendance_list:
 		# print(d)
