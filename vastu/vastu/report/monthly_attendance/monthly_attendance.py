@@ -342,7 +342,7 @@ def get_attendance_map(filters: Filters) -> dict:
 	attendance_list = get_attendance_records(filters)
 	attendance_map = {}
 	leave_map = {}
-	frappe.log_error(str(attendance_list))
+	# frappe.log_error(str(attendance_list))
 	for d in attendance_list:
 		# print(d)
 		if d.status == "On Leave":
