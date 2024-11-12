@@ -774,40 +774,45 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 def get_attendance_status_for_detailed_view(
 	employee: str, filters: Filters, employee_attendance: dict, holidays: list
 ) -> list[dict]:
-	"""Returns list of shift-wise attendance status for employee
-	[
-	        {'shift': 'Morning Shift', 1: 'A', 2: 'P', 3: 'A'....},
-	        {'shift': 'Evening Shift', 1: 'P', 2: 'A', 3: 'P'....}
-	]
-	"""
-
 	attendance_values = []
+
+	# Retrieve employee's date of joining and relieving date
+	emp_doc = frappe.get_doc("Employee", employee)
+	date_of_joining = emp_doc.date_of_joining
+	relieving_date = emp_doc.relieving_date if emp_doc.relieving_date else None
 
 	for shift, status_dict in employee_attendance.items():
 		row = {"shift": shift}
 		if filters.from_date and filters.to_date:
-			from_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d')
-			to_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d')
-			date_list = []
-		
-			current_date = from_date
+			from_date = datetime.datetime.strptime(filters.from_date, '%Y-%m-%d').date()
+			to_date = datetime.datetime.strptime(filters.to_date, '%Y-%m-%d').date()
 			
-			while current_date <= to_date:
-				date_list.append(current_date)
-				current_date += datetime.timedelta(days=1)
+			# Ensure from_date and to_date are within the employee's service period
+			if from_date < date_of_joining:
+				from_date = date_of_joining
+			if relieving_date and to_date > relieving_date:
+				to_date = relieving_date
+
+			# Generate date list within range
+			date_list = [from_date + datetime.timedelta(days=x) for x in range((to_date - from_date).days + 1)]
 
 			for day in date_list:
-				day1 = cstr(day.day)
-				month = cstr(day.month)
-				x_day = f"{day1}-{month}"
-				x_year = f"{cstr(day.year)}-{cstr(day.month)}-{cstr(day.day)}"
+				day_str = cstr(day.day)
+				month_str = cstr(day.month)
+				x_day = f"{day_str}-{month_str}"
+				x_year = f"{day.year}-{day.month}-{day.day}"
 				status = status_dict.get(x_day)
 
-				if status is None and holidays:
+				if status is None:
+					# Check if it's a holiday or weekly off
 					status = get_holiday_status(x_day, holidays, employee, x_year)
+					
+					# If status is still None, default to "Absent" within service period
+					if status is None:
+						status = "Absent"
 
 				# Use status_map to get the abbreviation (e.g., 'P' for Present, 'A' for Absent)
-				abbr = status_map.get(status, "")
+				abbr = status_map.get(status, "A")  # Default to "A" for "Absent"
 				row[cstr(x_day)] = abbr
 
 			attendance_values.append(row)
@@ -815,20 +820,30 @@ def get_attendance_status_for_detailed_view(
 			total_days = get_total_days_in_month(filters)
 			for day in range(1, total_days + 1):
 				x_day = f"{day}-{cstr(filters.month)}"
-				x_year = f"{cstr(filters.year)}-{cstr(filters.month)}-{day}"
+				x_year = f"{filters.year}-{filters.month}-{day}"
+				current_date = datetime.date(int(filters.year), int(filters.month), day)
+
+				# Skip processing if the current date is outside the employment period
+				if current_date < date_of_joining or (relieving_date and current_date > relieving_date):
+					continue
+
 				status = status_dict.get(x_day)
 
-				if status is None and holidays:
+				if status is None:
+					# Check if it's a holiday or weekly off
 					status = get_holiday_status(x_day, holidays, employee, x_year)
+					
+					# If status is still None, default to "Absent" within service period
+					if status is None:
+						status = "Absent"
 
 				# Use status_map to get the abbreviation
-				abbr = status_map.get(status, "")
+				abbr = status_map.get(status, "A")  # Default to "A" for "Absent"
 				row[cstr(x_day)] = abbr
 
 			attendance_values.append(row)
 
 	return attendance_values
-
 
 
 def get_holiday_status(day , holidays: list, employee=None, x_year=None) -> str:
