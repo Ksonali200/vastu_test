@@ -16,13 +16,14 @@ status_map = {
 	"Absent": "A",
 	"Half Day": "HD",
 	"Work From Home": "WFH",
-	"On Leave": "LP",
+	"On Leave": "PL",
 	"Holiday": "H",
 	"Weekly Off": "WO",
 	"Leave Without Pay": "LWP",
 	"Maternity Leave": "ML",
-	"Paternity Leave": "PL",
-	"Sick Leave": "SL"
+	"Paternity Leave": "PTL",
+	"Sick Leave": "SL",
+	"Wellness Leave":"WL",
 }
 
 day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -341,9 +342,9 @@ def get_attendance_map(filters: Filters) -> dict:
 	attendance_list = get_attendance_records(filters)
 	attendance_map = {}
 	leave_map = {}
-
+	frappe.log_error(str(attendance_list))
 	for d in attendance_list:
-		print(d)
+		# print(d)
 		if d.status == "On Leave":
 			if d.leave_type == "Leave Without Pay":
 				d_status = "Leave Without Pay"
@@ -353,6 +354,8 @@ def get_attendance_map(filters: Filters) -> dict:
 				d_status = "Paternity Leave"
 			elif d.leave_type == "Sick Leave":
 				d_status = "Sick Leave"
+			elif d.leave_tyee == "Wellness Leave":
+				d_status = "Wellness Leave"
 			else:
 				d_status = "On Leave"
 			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status})
@@ -372,6 +375,8 @@ def get_attendance_map(filters: Filters) -> dict:
 				d_status = "Paternity Leave"
 			elif d.leave_type == "Sick Leave":
 				d_status = "Sick Leave"
+			elif d.leave_tyee == "Wellness Leave":
+				d_status = "Wellness Leave"
 			else:
 				d_status = "On Leave"
 		else:
@@ -821,6 +826,7 @@ def get_attendance_status_for_detailed_view(
 
 			attendance_values.append(row)
 
+	# frappe.log_error(str(attendance_values))
 	# frappe.log_error(attendance_values)
 	return attendance_values
 
