@@ -58,19 +58,20 @@ def execute(filters: Filters | None = None) -> tuple:
 
 
 def get_message() -> str:
-	message = ""
-	colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "",""]
+    message = ""
+    colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "", "", "purple", "blue"]
 
-	count = 0
-	for status, abbr in status_map.items():
-		message += f"""
-			<span style='border-left: 2px solid {colors[count]}; padding-right: 12px; padding-left: 5px; margin-right: 3px;'>
-				{status} - {abbr}
-			</span>
-		"""
-		count += 1
+    count = 0
+    for status, abbr in status_map.items():
+        message += f"""
+            <span style='border-left: 2px solid {colors[count]}; padding-right: 12px; padding-left: 5px; margin-right: 3px;'>
+                {status} - {abbr}
+            </span>
+        """
+        count += 1
 
-	return message
+    return message
+
 
 
 def get_columns(filters: Filters) -> list[dict]:
@@ -826,8 +827,6 @@ def get_attendance_status_for_detailed_view(
 
 			attendance_values.append(row)
 
-	# frappe.log_error(str(attendance_values))
-	# frappe.log_error(attendance_values)
 	return attendance_values
 
 
@@ -837,10 +836,6 @@ def get_holiday_status(day , holidays: list, employee=None, x_year=None) -> str:
 	if employee and x_year:
 		emp_doc = frappe.get_doc("Employee", employee)
 		compare_date = datetime.datetime.strptime(x_year, '%Y-%m-%d').date()
-		# frappe.log_error(compare_date)
-		# frappe.log_error(f"Compare Date: {compare_date}")
-		# frappe.log_error(f"emp_doc.date_of_joining: {emp_doc.date_of_joining}")
-		# frappe.log_error(f"emp_doc.relieving_date: {emp_doc.relieving_date}")
 		if compare_date >= emp_doc.date_of_joining: 
 			if emp_doc.relieving_date:
 				if compare_date <= emp_doc.relieving_date:
