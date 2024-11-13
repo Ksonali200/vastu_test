@@ -217,8 +217,9 @@ def employees_checkin(data=None):
             #todays_datetime = datetime.now(timezone(get_timezone)).strftime('%Y-%m-%d %H:%M:%S')
             todays_date = date.today()
             data = json.loads(frappe.request.data)
-            datetime_object = datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')
+            datetime_object = datetime.datetime.strptime(data['Punch Time'], '%Y-%m-%d %H:%M:%S')
             emp_holiday_list = frappe.db.get_value('Employee', {'name':data['emp_id']}, 'holiday_list')
+
             shift = frappe.db.get_value('Employee', {'name':data['emp_id']},'default_shift')
             if emp_holiday_list:
                 get_holidays = frappe.db.sql("""SELECT holiday_date from `tabHoliday` where parent = '{0}' """.format(emp_holiday_list), as_dict=1)

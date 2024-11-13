@@ -12,6 +12,7 @@ from pytz import timezone
 import calendar
 from datetime import datetime
 import json
+import logging
 from frappe.core.doctype.user.user import *
 
 
@@ -394,6 +395,8 @@ def sending_notification_of_employee_survey():
 
 @frappe.whitelist()
 def calculate_age_of_employee():
+	batch_size = 200
+	todays_date = datetime.now()
 	todays_datetime = datetime.now()
 	
 	month = todays_datetime.month
@@ -402,23 +405,44 @@ def calculate_age_of_employee():
 	
 	day = todays_datetime.day
 
-	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` """, as_dict=1)
-	
+	get_emp_data = frappe.db.sql("""SELECT name, date_of_birth,year(date_of_birth) as year, month(date_of_birth) as month, day(date_of_birth) as day from `tabEmployee` where status = 'Active' or status = 'Resigned' order by modified desc """, as_dict=1)
+	total_employees = len(get_emp_data)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_data[batch_start:batch_end]
+		enqueue(method="vastu.vastu.scheduler.calculate_age_of_employee_in_batches",get_emp_data=emp,queue='long',timeout=6000)
+
+
+
+@frappe.whitelist()
+def calculate_age_of_employee_in_batches(get_emp_data):
+	todays_datetime = datetime.now()
+	month = todays_datetime.month
+	year = todays_datetime.year
+	day = todays_datetime.day
 	for row in get_emp_data:
 		if row.get('month') == int(month):
 			if row.get('day') == int(day):
 				start_date = todays_datetime.date()
 				difference  = start_date - row.get('date_of_birth')
 				difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
-				get_doc = frappe.get_doc('Employee', row.get('name'))
-				get_doc.age = "{0}".format(difference_in_years)
-				get_doc.save(ignore_permissions= True)
-				frappe.db.commit()
-				get_doc.reload()
+				try:
+					frappe.db.set_value("Employee",row['name'], "age", difference_in_years)
+				except Exception as e:
+					frappe.error_log(e)
 			else:
 				pass
 		else:
-			pass
+			start_date = todays_datetime.date()
+			difference  = start_date - row.get('date_of_birth')
+			difference_in_years = int((difference.days + difference.seconds/86400)/365.2425)
+			try:
+				frappe.db.set_value("Employee",row['name'], "age", difference_in_years)
+			except Exception as e:
+				frappe.error_log(e)
+
 
 
 @frappe.whitelist()
@@ -664,11 +688,7 @@ def custom_generate_keys_scheduler():
 def get_employee_updates():
 	get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation > (now() - interval 120 minute)""", as_dict=1)
 
-	# field_list = ['confirmation_status', 'l1_manager_code', 'gender', 'notice_period', 'workcenter', 'designation_name', 'hr_manager_code', 'esi_applicableOnOT', 'pf_applicable', 'citizenship', 'nps_no', 'disability_type', 'mother_tongue', 'employee_category_type', 'is_disabled', 'offered_date', 'unitname', 'employee_type', 'branch_address', 'is_whatsapp_no', 'esi_number', 'pf_account_number', 'employee_code', 'contract_end_date', 'first_name', 'group_doj', 'religion', 'confirmation_date', 'pan_no', 'org_unit2', 'personal_email', 'probation_period', 'fathers_name', 'aadhar_number', 'employment_type', 'l2_manager_code', 'l1_manager_name', 'employment_status', 'date_of_relieving', 'branch_number', 'work_site_name', 'marital_status', 'last_name', 'birth_date', 'blood_group', 'l2_manager_name', 'disability_percentage', 'work_site4', 'work_site5', 'uan_number', 'title', 'middle_name', 'official_mail_id', 'org_unit3', 'org_unit4', 'functional_manager_code', 'hr_manager_name', 'employee_name', 'area_code', 'spoke_person', 'job_role', 'date_of_birth', 'department', 'employment_type']
-
 	get_emp_fields = frappe.db.sql("""desc `tabEmployee`""", as_list=1)
-
-	
 
 	get_emp_fields_list = ['name', 'creation', 'modified', 'modified_by', 'owner', 'docstatus', 'idx', 'employee', 'naming_series', 'first_name', 'middle_name', 'last_name', 'employee_name', 'gender', 'date_of_birth', 'salutation', 'date_of_joining', 'image', 'status', 'user_id', 'create_user_permission', 'company', 'department', 'employee_number', 'designation', 'reports_to', 'branch', 'scheduled_confirmation_date', 'final_confirmation_date', 'contract_end_date', 'notice_number_of_days', 'date_of_retirement', 'cell_number', 'personal_email', 'company_email', 'prefered_contact_email', 'prefered_email', 'unsubscribed', 'current_address', 'current_accommodation_type', 'permanent_address', 'permanent_accommodation_type', 'person_to_be_contacted', 'emergency_phone_number', 'relation', 'attendance_device_id', 'holiday_list', 'ctc', 'salary_currency', 'salary_mode', 'bank_name', 'bank_ac_no', 'iban', 'marital_status', 'family_background', 'blood_group', 'health_details', 'passport_number', 'valid_upto', 'date_of_issue', 'place_of_issue', 'bio', 'resignation_letter_date', 'relieving_date', 'held_on', 'new_workplace', 'leave_encashed', 'encashment_date', 'reason_for_leaving', 'feedback', 'lft', 'rgt', 'old_parent', '_user_tags', '_comments', '_assign', '_liked_by', 'employment_type', 'grade', 'job_applicant', 'default_shift', 'expense_approver', 'leave_approver', 'shift_request_approver', 'payroll_cost_center', 'health_insurance_provider', 'health_insurance_no', 'pan_number', 'provident_fund_account', 'ifsc_code', 'micr_code', 'custom_sign', 'name_as_per_aadhar', 'fathers_name', 'age', 'abbreviates', 'parent_designation', 'l2_manager', 'hr_manager', 'business_vertical', 'function', 'sub_function', 'branch_name', 'branch_cost_center', 'city', 'area', 'state_bifurcation', 'state', 'zone', 'spoke', 'confirmation_status', 'esic_applicable', 'esi_number', 'lwf_applicable', 'nps_account_number', 'aadhar_number', 'pf_applicable', 'uan_number', 'pf_grosslimit', 'food_card_number', 'marriage_date', 'photo_uploaded', 'is_disabled', 'type_of_disability', 'reports_to_name', 'l2_manager_name', 'hr_manager_name', 'l1_manager', 'custom_test', 'previous_l2_manager', 'previous_hr_manager', 'exit_manager', 'exit_manager_name', 'custom_pip_status', 'sent_confirmation', 'pip_status', 'custom_employee_pre_joning', 'entity_date_of_joining', 'sub_department', 'custom_mother_tongue', 'custom_cibil_report', 'custom_medical_fitness_certificate', 'custom_resignation_acceptance_mail', 'custom_self_declaration', 'custom_cancelled_chequepassbook', 'custom_highest_education_certificate__marksheet', 'custom_hr_compliance_form', 'custom_passport_size_photo', 'previous_exit_manager', 'aadhar_card_document', 'pan_card_document', 'previous_reports_to', 'previous_l1_manager', 'job_requisition', 'custom_requested_by_email', 'custom_requested_by_name', 'custom_number_of_children', 'custom_api_key', 'custom_api_secret', 'custom_abbreviation', 'custom_citizenship', 'custom_probation_period', 'custom_percentage_of_disability', 'custom_religion', 'custom_l2_manager_code', 'custom_hr_manager_code', 'custom_is_geo_fencing', 'custom_branch_address', 'custom_is_whatsapp_no', 'custom_branch_code', 'custom_is_geo_fencings', 'custom_aadhar__pan_linked_status']
 
