@@ -94,6 +94,21 @@ class CustomEmployee(Employee):
 
 		ignore_permissions= True
 		if self.branch:
+			if self.user_id:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.user_id})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=self.user_id,
+							allow="Branch",
+							for_value=self.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
 			if self.l1_manager:
 				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": self.branch, "user": self.l1_manager})
 				if not brach_user_permission_exists:
