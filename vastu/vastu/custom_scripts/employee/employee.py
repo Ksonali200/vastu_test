@@ -16,6 +16,7 @@ from frappe.model.rename_doc import rename_doc
 
 class CustomEmployee(Employee):
 	def validate(self):
+		# print(".......................",selfname)
 		from erpnext.controllers.status_updater import validate_status
 
 		validate_status(self.status, ["Active", "Inactive", "Suspended", "Left","Resigned"])
