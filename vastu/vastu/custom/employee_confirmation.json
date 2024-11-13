@@ -11,34 +11,27 @@
    "collapsible": 0,
    "collapsible_depends_on": null,
    "columns": 0,
-
    "creation": "2024-11-12 15:48:42.315700",
-
    "default": null,
    "depends_on": null,
    "description": null,
    "docstatus": 0,
    "dt": "Employee Confirmation",
-
    "fetch_from": "employee.company_email",
    "fetch_if_empty": 0,
    "fieldname": "custom_company_email",
-
    "fieldtype": "Data",
    "hidden": 0,
    "hide_border": 0,
    "hide_days": 0,
    "hide_seconds": 0,
-
-   "idx": 6,
-
+   "idx": 8,
    "ignore_user_permissions": 0,
    "ignore_xss_filter": 0,
    "in_global_search": 0,
    "in_list_view": 0,
    "in_preview": 0,
    "in_standard_filter": 0,
-
    "insert_after": "personal_email",
    "is_system_generated": 0,
    "is_virtual": 0,
@@ -49,7 +42,6 @@
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Confirmation-custom_company_email",
-
    "no_copy": 0,
    "non_negative": 0,
    "options": null,
@@ -59,9 +51,68 @@
    "print_hide": 0,
    "print_hide_if_no_value": 0,
    "print_width": null,
-
    "read_only": 0,
-
+   "read_only_depends_on": null,
+   "report_hide": 0,
+   "reqd": 0,
+   "search_index": 0,
+   "sort_options": 0,
+   "translatable": 1,
+   "unique": 0,
+   "width": null
+  },
+  {
+   "_assign": null,
+   "_comments": null,
+   "_liked_by": null,
+   "_user_tags": null,
+   "allow_in_quick_entry": 0,
+   "allow_on_submit": 0,
+   "bold": 0,
+   "collapsible": 0,
+   "collapsible_depends_on": null,
+   "columns": 0,
+   "creation": "2024-11-13 13:20:26.335218",
+   "default": null,
+   "depends_on": null,
+   "description": null,
+   "docstatus": 0,
+   "dt": "Employee Confirmation",
+   "fetch_from": "employee.designation",
+   "fetch_if_empty": 1,
+   "fieldname": "custom_designation",
+   "fieldtype": "Data",
+   "hidden": 0,
+   "hide_border": 0,
+   "hide_days": 0,
+   "hide_seconds": 0,
+   "idx": 3,
+   "ignore_user_permissions": 0,
+   "ignore_xss_filter": 0,
+   "in_global_search": 0,
+   "in_list_view": 0,
+   "in_preview": 0,
+   "in_standard_filter": 0,
+   "insert_after": "employee",
+   "is_system_generated": 0,
+   "is_virtual": 0,
+   "label": "Designation",
+   "length": 0,
+   "mandatory_depends_on": null,
+   "modified": "2024-11-13 13:20:26.335218",
+   "modified_by": "Administrator",
+   "module": null,
+   "name": "Employee Confirmation-custom_designation",
+   "no_copy": 0,
+   "non_negative": 0,
+   "options": null,
+   "owner": "Administrator",
+   "permlevel": 0,
+   "precision": "",
+   "print_hide": 0,
+   "print_hide_if_no_value": 0,
+   "print_width": null,
+   "read_only": 1,
    "read_only_depends_on": null,
    "report_hide": 0,
    "reqd": 0,
@@ -146,11 +197,9 @@
    "is_child_table": 0,
    "link_doctype": "Employee Confirmation",
    "link_fieldname": "employee",
-
-   "modified": "2024-09-13 18:43:29.805914",
+   "modified": "2024-09-13 18:45:26.591158",
    "modified_by": "Administrator",
-   "name": "ki62dqakni",
-
+   "name": "kjahe05qdb",
    "owner": "Administrator",
    "parent": "Employee Confirmation",
    "parent_doctype": null,
@@ -165,9 +214,7 @@
    "_comments": null,
    "_liked_by": null,
    "_user_tags": null,
-
-   "creation": "2024-11-12 15:48:42.038298",
-
+   "creation": "2024-11-13 16:50:06.354660",
    "default_value": null,
    "doc_type": "Employee Confirmation",
    "docstatus": 0,
@@ -175,9 +222,7 @@
    "field_name": null,
    "idx": 0,
    "is_system_generated": 0,
-
-   "modified": "2024-11-12 15:48:42.038298",
-
+   "modified": "2024-11-13 16:50:06.354660",
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Confirmation-main-field_order",
@@ -185,9 +230,7 @@
    "property": "field_order",
    "property_type": "Data",
    "row_name": null,
-
-   "value": "[\"workflow_state\", \"employee\", \"custom_designation\", \"confirmation_status\", \"column_break_zfipw\", \"employee_name\", \"personal_email\", \"final_confirmation_date\", \"section_break_dkhfw\", \"key_achievement\", \"functional_knowledge\", \"column_break_fyfoj\", \"discipline\", \"vastu_values\", \"externally_focused_customer_centric\", \"execution_excellence\", \"column_break_tpi6w\", \"ethical_transparent\", \"engaging_inclusive\", \"section_break_eex3e\", \"l1_additional_feedback\", \"column_break_5ut3y\", \"l2_additional_feedback\", \"section_break_1wzsm\", \"amended_from\", \"section_break_fzwxh\", \"l1_manager\", \"l1_manager_name\", \"column_break_myikq\", \"l2_manager\", \"l2_manager_name\", \"column_break_kznme\", \"hr_manager\", \"hr_manager_name\", \"column_break_wppot\", \"company\"]"
-
+   "value": "[\"workflow_state\", \"employee\", \"custom_designation\", \"confirmation_status\", \"column_break_zfipw\", \"employee_name\", \"personal_email\", \"custom_company_email\", \"final_confirmation_date\", \"section_break_dkhfw\", \"key_achievement\", \"functional_knowledge\", \"column_break_fyfoj\", \"discipline\", \"vastu_values\", \"externally_focused_customer_centric\", \"execution_excellence\", \"column_break_tpi6w\", \"ethical_transparent\", \"engaging_inclusive\", \"section_break_eex3e\", \"l1_additional_feedback\", \"column_break_5ut3y\", \"l2_additional_feedback\", \"section_break_1wzsm\", \"amended_from\", \"section_break_fzwxh\", \"l1_manager\", \"l1_manager_name\", \"column_break_myikq\", \"l2_manager\", \"l2_manager_name\", \"column_break_kznme\", \"hr_manager\", \"hr_manager_name\", \"column_break_wppot\", \"company\"]"
   },
   {
    "_assign": null,
@@ -202,9 +245,7 @@
    "field_name": "personal_email",
    "idx": 0,
    "is_system_generated": 0,
-
-   "modified": "2024-11-12 10:31:42.446919",
-
+   "modified": "2024-11-13 13:47:19.540187",
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Confirmation-personal_email-fieldtype",
@@ -227,9 +268,7 @@
    "field_name": "personal_email",
    "idx": 0,
    "is_system_generated": 0,
-
-   "modified": "2024-11-12 10:31:42.425098",
-
+   "modified": "2024-11-13 13:47:19.561464",
    "modified_by": "Administrator",
    "module": null,
    "name": "Employee Confirmation-personal_email-options",

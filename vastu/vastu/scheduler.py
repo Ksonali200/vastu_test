@@ -847,6 +847,23 @@ def update_user_permission():
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.user_id:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.user_id})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.user_id,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
 		if emp_doc.l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
 			if not employee_user_permission_exists:
@@ -917,6 +934,18 @@ def delete_previous_user_permission():
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
+
+		if emp_doc.branch:
+			print("............11.........")
+			branch_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.user_id})
+			print(".........2........")
+			if branch_user_permission_exists:
+				print("............33.........")
+				branch_user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.user_id, allow="Branch", for_value=emp_doc.branch))
+				print("..........4.........")
+				frappe.delete_doc("User Permission", branch_user_permission_name, ignore_permissions =True)
+				print(".......5..........")
+
 
 		if emp_doc.previous_l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
