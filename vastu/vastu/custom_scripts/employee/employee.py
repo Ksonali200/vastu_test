@@ -259,6 +259,12 @@ def on_after_insert(doc, method):
 
 def before_validate(doc,method):
 	if doc:
+		if doc.user_id:
+			user_permission_list = frappe.get_all("User Permission" , filters={"user":doc.user_id , "allow":"Branch"})
+			for users in user_permission_list:
+				frappe.delete_doc("User Permission", users.name, ignore_permissions =True)
+
+
 		hr_manager = frappe.db.get_value("Employee",{'name':doc.get('name')},"hr_manager")
 		if hr_manager != doc.get('hr_manager'):
 			k = doc.previous_hr_manager = hr_manager
