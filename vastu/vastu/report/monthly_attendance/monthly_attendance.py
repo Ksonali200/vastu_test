@@ -314,7 +314,7 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 
 
 
-	# print("............11..................",data)				
+	print("............11..................",data)				
 	return data
 
 
@@ -397,7 +397,7 @@ def get_attendance_records(filters: Filters) -> list[dict]:
 		query = query.where(Attendance.employee == filters.employee)
 	query = query.orderby(Attendance.employee, Attendance.attendance_date)	
 	data = query.run(as_dict=1)
-	# print("$$$$$$$$$$$$$$$$$$....................................",data)
+	print("$$$$$$$$$$$$$$$$$$....................................",data)
 	return data
 		
 
@@ -435,7 +435,7 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 	if group_by:
 		group_by = group_by.lower()
 		query = query.orderby(group_by)
-	# print(".....................11111.........................",query)
+	print(".....................11111.........................",query)
 	employee_details = query.run(as_dict=True)
 
 	group_by_param_values = []
@@ -507,17 +507,17 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 					(Extract("month", Holiday.holiday_date) == filters.month)
 				& (Extract("year", Holiday.holiday_date) == filters.year)
 				)
-		# print("-----------------------Qqqqqqqqqq",holidays)
+		print("-----------------------Qqqqqqqqqq",holidays)
 
 		holidays = holidays.run(as_dict=True)
 
 		holiday_map.setdefault(d, holidays)
-	# print(".............................holiday_map....................................",holiday_map)
+	print(".............................holiday_map....................................",holiday_map)
 	return holiday_map
 
 
 def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attendance_map: dict) -> list[dict]:
-	# print("============================================================================================",employee_details)
+	print("============================================================================================",employee_details)
 	records = []
 	# default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
 
@@ -716,6 +716,7 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 def get_attendance_status_for_detailed_view(
 	employee: str, filters: Filters, employee_attendance: dict, holidays: list
 ) -> list[dict]:
+	
 	"""Returns list of shift-wise attendance status for employee
 	[
 	        {'shift': 'Morning Shift', 1: 'A', 2: 'P', 3: 'A'....},
@@ -724,7 +725,8 @@ def get_attendance_status_for_detailed_view(
 	"""
 	# print("***********************************************************************",holidays)
 	attendance_values = []
-
+	
+	
 	for shift, status_dict in employee_attendance.items():
 		# print("XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",shift)
 
@@ -822,7 +824,7 @@ def get_leave_summary(employee: str, filters: Filters) -> dict[str, float]:
 
 	if filters.company:
 		leave_details = leave_details.where(Attendance.company == filters.company)
-	# print("..........................................................................",leave_details)
+	print("....................................leave details .....................................",leave_details)
 	leave_details = leave_details.run(as_dict=True)
 
 	leaves = {}
