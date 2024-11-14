@@ -847,6 +847,23 @@ def update_user_permission():
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.user_id:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.user_id})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.user_id,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
 		if emp_doc.l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
 			if not employee_user_permission_exists:
@@ -918,6 +935,13 @@ def delete_previous_user_permission():
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
 
+		if emp_doc.branch:
+			branch_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.user_id})
+			if branch_user_permission_exists:
+				branch_user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.user_id, allow="Branch", for_value=emp_doc.branch))
+				frappe.delete_doc("User Permission", branch_user_permission_name, ignore_permissions =True)
+
+
 		if emp_doc.previous_l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
 			if employee_user_permission_exists:
@@ -951,17 +975,12 @@ def delete_lms_enrollmenr():
 	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND te.date_of_joining < '2024-08-01' AND tle.course = 'Excel For Beginners'; """ , as_dict=1)
 	for i in emp_doc:
 		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
-		# print("...........",emp_doc)
 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
 		if employee_user_permission_exists:
 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
 
 		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
-		# print("11111111")
 		if employee_course_permission:
-			# print("........2")
 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
-			# print(".........333")
 
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
-		# print("ooooooooooooooo")
