@@ -942,32 +942,32 @@ def delete_previous_user_permission():
 				frappe.delete_doc("User Permission", branch_user_permission_name, ignore_permissions =True)
 
 
-		# if emp_doc.previous_l1_manager:
-		# 	employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
-		# 	if employee_user_permission_exists:
-		# 		user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l1_manager, allow="Employee", for_value=emp_doc.name))
-		# 		frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+		if emp_doc.previous_l1_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l1_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
 
-		# if emp_doc.previous_l2_manager:
-		# 	employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l2_manager})
-		# 	if employee_user_permission_exists:
-		# 		user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l2_manager, allow="Employee", for_value=emp_doc.name))
-		# 		frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
-
-		
-		# if emp_doc.previous_hr_manager:
-		# 	employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_hr_manager})
-		# 	if employee_user_permission_exists:
-		# 		user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_hr_manager, allow="Employee", for_value=emp_doc.name))
-		# 		frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+		if emp_doc.previous_l2_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l2_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l2_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
 		
-		# if emp_doc.previous_exit_manager:
-		# 	employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
-		# 	if employee_user_permission_exists:
-		# 		user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_exit_manager, allow="Employee", for_value=emp_doc.name))
-		# 		frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)			
+		if emp_doc.previous_hr_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_hr_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_hr_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+
+		
+		if emp_doc.previous_exit_manager:
+			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
+			if employee_user_permission_exists:
+				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_exit_manager, allow="Employee", for_value=emp_doc.name))
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)			
 
 
 @frappe.whitelist()
