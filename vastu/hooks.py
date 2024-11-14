@@ -365,9 +365,9 @@ doctype_js = {
 
 
 fixtures = [
-	# {"dt":"Workflow State"},
-	# {"dt":"Workflow Action Master"},
-	# {"dt":"Workflow"},
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
     
 # 	{"dt":"Role", 
 # 		"filters":
