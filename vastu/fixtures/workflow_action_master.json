@@ -2,6 +2,13 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+  "modified": "2024-11-05 14:15:16.643786",
+  "name": "Edit",
+  "workflow_action_name": "Edit"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
   "modified": "2024-08-30 15:50:12.787845",
   "name": "Helpdesk workflow",
   "workflow_action_name": "Helpdesk workflow"
