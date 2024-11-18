@@ -237,7 +237,7 @@ after_migrate = "vastu.vastu.scheduler.update_user_permission"
 
 doc_events = {
     "Employee": {
-    	"on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
+    	# "on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
     	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
     	# "before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
         "after_insert" :["vastu.vastu.custom_scripts.employee.employee.on_after_insert"],
@@ -457,7 +457,7 @@ scheduler_events = {
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
         "0 22 * * *":["vastu.vastu.scheduler.update_employee_status"],
-        "0 2 * * *":["vastu.vastu.scheduler.x_update_user_permission"],
+        "0 2 * * *":["vastu.vastu.scheduler.update_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
 
@@ -472,4 +472,4 @@ override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
     "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson",
     "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress"
-}  
+} 

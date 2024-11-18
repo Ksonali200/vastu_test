@@ -837,9 +837,9 @@ def update_resignation_docstatus():
 		
 
 		
-@frappe.whitelist()
-def x_update_user_permission(): 
-	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
+# @frappe.whitelist()
+# def x_update_user_permission(): 
+# 	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
 			
 @frappe.whitelist()
 def update_user_permission():
@@ -864,36 +864,36 @@ def update_user_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
-		if emp_doc.l1_manager:
-			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
-			if not employee_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=emp_doc.l1_manager,
-						allow="Employee",
-						for_value=emp_doc.name,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+		# if emp_doc.l1_manager:
+		# 	employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
+		# 	if not employee_user_permission_exists:
+		# 		doc = frappe.get_doc(
+		# 			dict(
+		# 				doctype="User Permission",
+		# 				user=emp_doc.l1_manager,
+		# 				allow="Employee",
+		# 				for_value=emp_doc.name,
+		# 				is_default=0,
+		# 				applicable_for=None,
+		# 				apply_to_all_doctypes=1,
+		# 				hide_descendants=0,
+		# 			)).insert(ignore_permissions=ignore_permissions)
 
 
-		if emp_doc.l2_manager:
-			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
-			if not employee_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=emp_doc.l2_manager,
-						allow="Employee",
-						for_value=emp_doc.name,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
+		# if emp_doc.l2_manager:
+		# 	employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
+		# 	if not employee_user_permission_exists:
+		# 		doc = frappe.get_doc(
+		# 			dict(
+		# 				doctype="User Permission",
+		# 				user=emp_doc.l2_manager,
+		# 				allow="Employee",
+		# 				for_value=emp_doc.name,
+		# 				is_default=0,
+		# 				applicable_for=None,
+		# 				apply_to_all_doctypes=1,
+		# 				hide_descendants=0,
+		# 			)).insert(ignore_permissions=ignore_permissions)
 
 		
 		if emp_doc.hr_manager:
