@@ -45,11 +45,9 @@ class CustomEmployee(Employee):
 					"doctype": "Has Role",
 					"role":"LMS Student"
 					})
-			print("......................................2")		
 			user.save(ignore_permissions=True)
 		if self.user_id and self.status == "Active":
-		# and self.is_new():
-			print("...................................3")
+			#  and self.is_new():
 			lms_course_list = frappe.get_all("LMS Course" , filters={'custom_enrollment' : 1})
 			for i in lms_course_list:
 				lms_course_doc = frappe.get_doc("LMS Course",i.name)
@@ -73,6 +71,27 @@ class CustomEmployee(Employee):
 				self.custom_l2_manager_code = employee_doc.get('name')
 		
 	    
+
+		# holiday List User Permission Create
+		ignore_permissions= True
+		if self.user_id:
+			if self.holiday_list:
+				holiday_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Holiday List", "for_value": self.holiday_list, "user": self.user_id})
+				if not holiday_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user = self.user_id,
+							allow="Holiday List",
+							for_value= self.holiday_list,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+
+			
 		#employee user desable status== Inactive
 		# if self.status == "Inactive" and self.user_id:
 		# 	user_doc = frappe.get_doc("User", self.user_id)
