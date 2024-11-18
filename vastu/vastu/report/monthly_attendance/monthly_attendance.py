@@ -318,9 +318,9 @@ def get_data(filters: Filters, attendance_map: dict) -> list[dict]:
 
 			rec['total_days_check'] = rec['actual_present_days'] - rec['actual_lop']
 
+	data = [row for row in data if row.get('employee')]
 
-
-	print("............11..................",data)				
+	# print("............11..................",data)				
 	return data
 
 

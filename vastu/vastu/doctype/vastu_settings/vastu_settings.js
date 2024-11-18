@@ -1,6 +1,22 @@
 // Copyright (c) 2024, Indictarns and contributors
 // For license information, please see license.txt
 
+
+frappe.ui.form.on('Vastu Settings', {
+	refresh: function(frm) {
+		frm.add_custom_button(__("Delete Old Job Offer Print Format"), function(){
+			frm.call({
+				method: "vastu.install.delete_custom_records",
+				callback: function (r) {
+					if (!r.exc) {
+						frappe.msgprint("Records Deleted !!")
+					}
+				}
+			})			
+		  });
+	}
+});
+
 frappe.ui.form.on('Vastu Settings', {
 	// refresh: function(frm) {
 
