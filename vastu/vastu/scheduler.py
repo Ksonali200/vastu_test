@@ -703,32 +703,32 @@ def get_employee_updates():
 		print(data1)
 
 
-@frappe.whitelist()
-def set_user_permission_for_holiday_list():
-	print('**')
-	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
+# @frappe.whitelist()
+# def set_user_permission_for_holiday_list():
+# 	print('**')
+# 	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
 
-	for row in get_emp:
-		if row.get('user_id') != None and row.get('user_id') != '':
-			if row.get('holiday_list') != None:
-				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
-					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
-					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
-					frappe.db.commit()
-				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
-					new_doc = frappe.new_doc('User Permission')
-					new_doc.user = row.get('user_id')
-					new_doc.allow = 'Holiday List'
-					new_doc.for_value = row.get('holiday_list')
-					new_doc.apply_to_all_doctypes = 1
-					frappe.db.commit()
-					new_doc.save(ignore_permissions=True)
-				else:
-					pass
-			else:
-				pass
-		else:
-			pass
+# 	for row in get_emp:
+# 		if row.get('user_id') != None and row.get('user_id') != '':
+# 			if row.get('holiday_list') != None:
+# 				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
+# 					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
+# 					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
+# 					frappe.db.commit()
+# 				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
+# 					new_doc = frappe.new_doc('User Permission')
+# 					new_doc.user = row.get('user_id')
+# 					new_doc.allow = 'Holiday List'
+# 					new_doc.for_value = row.get('holiday_list')
+# 					new_doc.apply_to_all_doctypes = 1
+# 					frappe.db.commit()
+# 					new_doc.save(ignore_permissions=True)
+# 				else:
+# 					pass
+# 			else:
+# 				pass
+# 		else:
+# 			pass
 
 
 # @frappe.whitelist()
