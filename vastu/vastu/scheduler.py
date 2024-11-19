@@ -16,7 +16,7 @@ import logging
 from frappe.core.doctype.user.user import *
 
 
-
+	
 @frappe.whitelist()
 def get_vastu_settings():
 	vastu_settings = frappe.get_doc("Vastu Settings","Vastu Settings")
