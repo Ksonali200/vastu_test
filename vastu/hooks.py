@@ -126,6 +126,7 @@ override_doctype_class = {
     "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
     "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
+    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
 }
 
 
@@ -403,9 +404,9 @@ fixtures = [
 #     {"dt":"Report","filters":
 #         {"module": "Vastu"}
 #     },
-    {"dt":"Print Format","filters":{"module": "Vastu"}},
+    # {"dt":"Print Format","filters":{"module": "Vastu"}},
 
-    # {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
 #     {"dt":"Workspace","filters":
@@ -460,6 +461,8 @@ scheduler_events = {
         "0 2 * * *":["vastu.vastu.scheduler.update_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
+
+        # "0 4 * * *":["vastu.vastu.scheduler.send_email_for_last_working_days"],
 
     },
     "daily": [
