@@ -26,6 +26,32 @@ def get_vastu_settings():
 		return False
 
 
+
+@frappe.whitelist()
+def send_email_for_last_working_days():
+	todays_date = date.today()
+	print("........",todays_date)
+
+	employee_list = []
+	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date = '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
+	print(".....11!!!!!!!!!!........",emp)
+	if emp:
+		for i in emp:
+			print("...................222...........",i)
+			emp_doc = frappe.get_doc("Employee", i.get('name'))
+			employee_list.append(emp_doc.email_id)
+
+	frappe.sendmail(recipients=email,
+					sender = '  ',
+					subject= subject,
+					message= msg,
+					attachments=x,
+					now=True)	
+
+
+
+
+
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
