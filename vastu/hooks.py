@@ -1,3 +1,5 @@
+# import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
+
 app_name = "vastu"
 app_title = "Vastu"
 app_publisher = "Indictarns"
@@ -128,6 +130,9 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
 
+
+    # "Appraisal Template": "vastu.vastu.custom_scripts.appraisal_template.appraisal_template.CustomAppraisalTemplate",
+
     # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }
 
@@ -228,12 +233,13 @@ scheduler_events = {
 # 	"vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.update_user_permission"
+# after_migrate = "vastu.vastu.scheduler.update_user_permission"
 
-# after_install = [
-#                   "vastu.vastu.scheduler.delete_previous_user_permission",
-
-#                 ]
+after_install = [
+                #  "vastu.vastu.scheduler.update_user_permission",
+                #   "vastu.vastu.scheduler.delete_previous_user_permission",
+                  "vastu.vastu.scheduler.disable_report"
+                ]
 
 
 

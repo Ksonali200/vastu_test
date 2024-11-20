@@ -27,39 +27,40 @@ def get_vastu_settings():
 
 
 
+# @frappe.whitelist()
+# def send_email_for_last_working_days():
+# 	todays_date = date.today()
+# 	print("........",todays_date)
+
+# 	employee_list = []
+# 	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date = '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
+# 	print(".....11!!!!!!!!!!........",emp)
+# 	if emp:
+# 		for i in emp:
+# 			print("...................222...........",i)
+# 			emp_doc = frappe.get_doc("Employee", i.get('name'))
+# 			employee_list.append(emp_doc.email_id)
+
+# 	frappe.sendmail(recipients=email,
+# 					sender = '  ',
+# 					subject= subject,
+# 					message= msg,
+# 					attachments=x,
+# 					now=True)	
+
+
 @frappe.whitelist()
-def send_email_for_last_working_days():
-	todays_date = date.today()
-	print("........",todays_date)
-
-	employee_list = []
-	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date = '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
-	print(".....11!!!!!!!!!!........",emp)
-	if emp:
-		for i in emp:
-			print("...................222...........",i)
-			emp_doc = frappe.get_doc("Employee", i.get('name'))
-			employee_list.append(emp_doc.email_id)
-
-	frappe.sendmail(recipients=email,
-					sender = '  ',
-					subject= subject,
-					message= msg,
-					attachments=x,
-					now=True)	
-
-
-
+def disable_report():
+	x = frappe.get_doc("Report","Employee Details")
+	x.db_set("disable_prepared_report",1)
 
 
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
 	emp_get_all = frappe.get_all("Employee" , filters={'status':'Active','confirmation_status':['in',['On Probation', 'Probation extended']]})
-	print(".........emp_get_all.........",len(emp_get_all))
 	no = 1
 	for i in emp_get_all:
-		# print("-----",no)
 		no += 1
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
@@ -67,7 +68,6 @@ def employee_confirmation_daily_reminder():
 		xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 		y = (confimed_date -xx).days
-		# print("=======",y)
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
 
