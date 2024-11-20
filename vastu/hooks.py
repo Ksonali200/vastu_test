@@ -366,9 +366,9 @@ doctype_js = {
 
 
 fixtures = [
-	# {"dt":"Workflow State"},
-	# {"dt":"Workflow Action Master"},
-	# {"dt":"Workflow"},
+	{"dt":"Workflow State"},
+	{"dt":"Workflow Action Master"},
+	{"dt":"Workflow"},
     
 # 	{"dt":"Role", 
 # 		"filters":
@@ -406,7 +406,7 @@ fixtures = [
 #     },
     # {"dt":"Print Format","filters":{"module": "Vastu"}},
 
-    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    # {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
 #     {"dt":"Workspace","filters":
