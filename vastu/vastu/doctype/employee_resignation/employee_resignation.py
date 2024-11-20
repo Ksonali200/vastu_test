@@ -21,7 +21,6 @@ class EmployeeResignation(Document):
 				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
-
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -42,7 +41,6 @@ class EmployeeResignation(Document):
 
 
 		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
-		print(".......................................))))))))))))0)))))))....",total_days)
 		if self.waive_off == "No":
 			if total_days.days < 0:
 				self.recover_days = abs(total_days.days)
@@ -93,6 +91,11 @@ class EmployeeResignation(Document):
 
 
 	def after_insert(self):
+		# If HR Manager Raise Resignation of Employee
+		emp_doc = frappe.get_doc("Employee", self.employee)
+		if emp_doc.hr_manager == frappe.session.user:
+			self.workflow_state = "Submitted"
+
 		if self.employee:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc.get('notice_number_of_days'):
