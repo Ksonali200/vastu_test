@@ -13,6 +13,8 @@ from frappe.utils.background_jobs import enqueue
 from erpnext.setup.doctype.employee.employee import Employee
 from frappe.desk.reportview import get_match_cond
 from frappe.model.rename_doc import rename_doc
+from frappe.utils import today
+
 
 class CustomEmployee(Employee):
 	def validate(self):
@@ -33,6 +35,7 @@ class CustomEmployee(Employee):
 		self.create_exit_manager_user_permission()
 		self.create_userid_branch_permission()
 		# self.inactive_employees_lwd_blank()
+		# self.inactive_employee_for_future_lwd()
 		
 		
 
@@ -118,9 +121,28 @@ class CustomEmployee(Employee):
 			pass
 			# frappe.throw("Employee cannot reports to himself")
 		 	
+
+
+
 	# def inactive_employees_lwd_blank(self):
 	# 	if self.status == 'Inactive' and not self.relieving_date:
 	# 		frappe.throw("System not Allow Without LWD Date")
+
+	# def inactive_employee_for_future_lwd(self):
+	# 	today_date = today()
+	# 	todays_date = datetime.strptime(today_date, "%Y-%m-%d")
+	# 	relievings_date = datetime.strptime(self.relieving_date, "%Y-%m-%d")
+		
+	# 	date = " "
+	# 	if relievings_date < todays_date:
+	# 		date = "Previous"
+
+	# 	if relievings_date > todays_date:
+	# 		date = "Future"	
+			
+	# 	if self.status == 'Inactive' and relievings_date != todays_date:
+	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
+
 
 	def create_userid_branch_permission(self):
 		ignore_permissions= True
