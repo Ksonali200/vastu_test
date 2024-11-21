@@ -32,6 +32,7 @@ class CustomEmployee(Employee):
 		self.create_hr_manager_user_permission()
 		self.create_exit_manager_user_permission()
 		self.create_userid_branch_permission()
+		# self.inactive_employees_lwd_blank()
 		
 		
 
@@ -117,6 +118,10 @@ class CustomEmployee(Employee):
 			pass
 			# frappe.throw("Employee cannot reports to himself")
 		 	
+	# def inactive_employees_lwd_blank(self):
+	# 	if self.status == 'Inactive' and not self.relieving_date:
+	# 		frappe.throw("System not Allow Without LWD Date")
+
 	def create_userid_branch_permission(self):
 		ignore_permissions= True
 		if self.branch:

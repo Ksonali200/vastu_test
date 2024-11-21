@@ -64,6 +64,7 @@ frappe.ui.form.on("Employee",{
 	confirmation_status:function(frm){
 		if(frm.doc.confirmation_status == 'On Probation'){
 			frm.set_value("notice_number_of_days", 60);
+			// frm.set_value("notice_number_of_days", 90);
 		}
 
 		if(frm.doc.confirmation_status == 'Probation extended'){
@@ -98,6 +99,7 @@ frappe.ui.form.on("Employee",{
 
 			if(frm.doc.confirmation_status == 'On Probation'){
 				frm.set_value("notice_number_of_days", 60);
+				// frm.set_value("notice_number_of_days", 90);
 			}
 	
 			if(frm.doc.confirmation_status == 'Probation extended'){
