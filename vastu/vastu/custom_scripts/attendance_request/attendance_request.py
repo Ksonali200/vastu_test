@@ -28,5 +28,4 @@ def custom_validate_active_employee(employee, method=None):
     # 		),
     # 		InactiveEmployeeStatusError,
     # 	)
-
 hrms.hr.utils.validate_active_employee = custom_validate_active_employee
