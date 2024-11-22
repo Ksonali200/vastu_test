@@ -1,4 +1,5 @@
 # import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
+import vastu.vastu.custom_scripts.attendance_request.attendance_request
 
 app_name = "vastu"
 app_title = "Vastu"
