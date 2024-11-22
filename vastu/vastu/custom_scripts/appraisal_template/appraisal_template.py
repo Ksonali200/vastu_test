@@ -2,16 +2,47 @@ import frappe
 from frappe.utils import flt
 from frappe import _
 from hrms.mixins.appraisal import AppraisalMixin
+from frappe.desk.reportview import get_match_cond
 
-from  hrms.hr.utils import validate_active_employee
-from frappe.model.document import Document
-import hrms
+def validate(doc,method):
+    for i in doc.goals:
+        weightage = 0
+        for j in doc.rating_criteria:
+            if i.key_result_area == j.custom_kra_:
+                weightage += j.per_weightage
+        if weightage != 100:
+            frappe.throw("Total weightage for <b>{0}</b> must add up to 100. Currently, it is <b>{1}%</b>".format(i.key_result_area,weightage))        
+
+        
 
 
-# class CustomAppraisalTemplate(AppraisalMixin):
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_filters(doctype, txt, searchfield, start, page_len, filters):
+    print("...........1111")
+    print("...........11122221",filters)
+    d_query = """SELECT name from `tabEmployee Feedback Criteria` tefc where tefc.custom_kra = '{kra}' """.format(**{
+            'key': searchfield,
+            'mcond': get_match_cond(doctype),
+            'kra': filters.get('kra')
+        })
+    print("-----------------",d_query)    
+    query = frappe.db.sql(d_query, {
+                                'txt': "%{}%".format(txt),
+                                '_txt': txt.replace("%", ""),
+                                'start': start,
+                                'page_len': page_len
+                            })
+    return query   
+
+    # else:
+    #     query = frappe.db.sql("""SELECT name from `tabExit Interview Answers` teia WHERE teia.name in ("Yes", "No")""")
+    #     return query  
+
+
+
 
 def validate_total_weightage(self, table_name: str, table_label: str) -> None:
-    print("3333.............---------------------------------------")
     if not self.get(table_name):
         return
 
@@ -26,19 +57,3 @@ def validate_total_weightage(self, table_name: str, table_label: str) -> None:
     # 	)
 
 AppraisalMixin.validate_total_weightage = validate_total_weightage
-
-
-def custom_validate_active_employee(employee, method=None):
-    print("----------------------------1111")
-    if isinstance(employee, dict | Document):
-        employee = employee.get("employee")
-
-    # if employee and frappe.db.get_value("Employee", employee, "status") == "Inactive":
-    # 	frappe.throw(
-    # 		_("Transactions cannot be created for an Inactive Employee {0}.").format(
-    # 			get_link_to_form("Employee", employee)
-    # 		),
-    # 		InactiveEmployeeStatusError,
-    # 	)
-
-hrms.hr.utils.validate_active_employee = custom_validate_active_employee
