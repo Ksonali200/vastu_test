@@ -241,12 +241,6 @@ after_migrate = [
                 #   "vastu.vastu.scheduler.delete_previous_user_permission",
                 ]
 
-# after_install = [
-#                 #  "vastu.vastu.scheduler.update_user_permission",
-#                 #   "vastu.vastu.scheduler.delete_previous_user_permission",
-#                   "vastu.vastu.scheduler.disable_report"
-#                 ]
-
 
 
 
@@ -479,8 +473,9 @@ scheduler_events = {
         "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
     #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
+        "0 23 * * *":["vastu.vastu.scheduler.update_branch_user_permission"],
         "0 22 * * *":["vastu.vastu.scheduler.update_employee_status"],
-        "0 2 * * *":["vastu.vastu.scheduler.update_user_permission"],
+        "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
 

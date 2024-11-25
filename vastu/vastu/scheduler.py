@@ -862,13 +862,15 @@ def update_resignation_docstatus():
 		frappe.db.commit()
 		
 
-		
-# @frappe.whitelist()
-# def x_update_user_permission(): 
-# 	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
-			
 @frappe.whitelist()
-def update_user_permission():
+def update_branch_user_permission():
+	update_branch_userid_permission()
+	update_branch_l1manager_permission()
+	update_branch_l2manager_permission()
+	update_branch_hrmanager_permission()
+	update_branch_exitmanager_permission()
+
+def update_branch_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
@@ -890,6 +892,111 @@ def update_user_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
+def update_branch_l1manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.l1_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l1_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l1_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_l2manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.l2_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l2_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l2_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_hrmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.hr_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.hr_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.hr_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_exitmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.exit_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.exit_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.exit_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+# @frappe.whitelist()
+# def x_update_user_permission(): 
+# 	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
+
+@frappe.whitelist()
+def update_employee_user_permission():
+	update_l1manager_user_permission()
+	update_l2manager_user_permission()
+	update_hrmanager_user_permission()
+	update_exitmanager_user_permission()
+	
+def update_l1manager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+	
 		if emp_doc.l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
 			if not employee_user_permission_exists:
@@ -904,7 +1011,12 @@ def update_user_permission():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
-
+					
+def update_l2manager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.l2_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
@@ -921,7 +1033,12 @@ def update_user_permission():
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
-		
+def update_hrmanager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
 		if emp_doc.hr_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.hr_manager})
 			if not employee_user_permission_exists:
@@ -937,6 +1054,11 @@ def update_user_permission():
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
+def update_exitmanager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.exit_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.exit_manager})
@@ -954,8 +1076,18 @@ def update_user_permission():
 					)).insert(ignore_permissions=ignore_permissions)									
 
 
+
+
 @frappe.whitelist()
 def delete_previous_user_permission():
+	delete_previous_userid_permission()
+	delete_previous_l1manager_permission()
+	delete_previous_l2manager_permission()
+	delete_previous_hrmanager_permission()
+	delete_previous_exitmanager_permission()
+
+	
+def delete_previous_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
@@ -966,7 +1098,12 @@ def delete_previous_user_permission():
 			if branch_user_permission_exists:
 				branch_user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.user_id, allow="Branch", for_value=emp_doc.branch))
 				frappe.delete_doc("User Permission", branch_user_permission_name, ignore_permissions =True)
-
+	
+def delete_previous_l1manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.previous_l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
@@ -974,6 +1111,11 @@ def delete_previous_user_permission():
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l1_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
+def delete_previous_l2manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.previous_l2_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l2_manager})
@@ -981,14 +1123,25 @@ def delete_previous_user_permission():
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l2_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
-		
+def delete_previous_hrmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+	
 		if emp_doc.previous_hr_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_hr_manager})
 			if employee_user_permission_exists:
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_hr_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
-		
+def delete_previous_exitmanager_permission():
+	print("333333")
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True	
+
 		if emp_doc.previous_exit_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
 			if employee_user_permission_exists:
