@@ -17,23 +17,6 @@
 
 frappe.ui.form.on('Employee Resignation', {
 	refresh: function(frm) {
-		// if (frm.doc.l2_manager){
-		// 	if (frappe.user.has_role('L2 Manager')){
-		// 		// alert("okkkkkk")
-		// 		frm.set_df_property("resignation_type", "reqd", 1)
-		// 		frm.set_df_property("future_hire", "reqd", 1)
-		// 		frm.set_df_property("approved_relieving_date", "reqd", 1)
-		// 		frm.set_df_property("reason_of_saperation", "reqd", 1)
-		// 	}}
-
-		// if (frm.doc.workflow_state == 'Pending With L2'){
-		// 	alert("ok")
-		// 	frm.set_df_property("resignation_type", "reqd", 1)
-		// 	frm.set_df_property("future_hire", "reqd", 1)
-		// 	frm.set_df_property("approved_relieving_date", "reqd", 1)
-		// 	frm.set_df_property("reason_of_saperation", "reqd", 1)
-		// }
-		
 		if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
 
 			if (frm.doc.resignation_type =="Voluntary"){

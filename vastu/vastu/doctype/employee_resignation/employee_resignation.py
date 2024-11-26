@@ -40,7 +40,8 @@ class EmployeeResignation(Document):
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 
-		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		total_days = approved_relieving_date - expected_relieving_date
 		if self.waive_off == "No":
 			if total_days.days < 0:
 				self.recover_days = abs(total_days.days)
