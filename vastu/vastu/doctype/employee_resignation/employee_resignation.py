@@ -21,6 +21,11 @@ class EmployeeResignation(Document):
 				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
+		# print("..........",self.workflow_state)
+		# self.validation_for_fields()
+		# if self.workflow_state == 'Pending With L1':
+			# frappe.throw(".....w")
+
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -85,11 +90,7 @@ class EmployeeResignation(Document):
 			emp_docs.db_set("status", "Active")	
 		frappe.db.commit()
 		
-
-
-        
-
-
+	
 	def after_insert(self):
 		# If HR Manager Raise Resignation of Employee
 		emp_doc = frappe.get_doc("Employee", self.employee)
