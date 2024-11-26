@@ -1165,25 +1165,18 @@ def delete_lms_enrollmenr():
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
 
 
-# @frappe.whitelist()
-# def delete_attendance():
-# 	print("......1111")
-# 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
-# 	print("..........",len(emp_list))
-# 	for i in emp_list:
-# 		emp_doc = frappe.get_doc("Employee", i.name)
-# 		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
-# 		# print(",,,,22,,,,",len(attendance_list))
-# 		for j in attendance_list:
-# 			attendance_doc = frappe.get_doc("Attendance",j.name)
-# 			attendance_doc.status = 'Cancelled'
-# 			attendance_doc.save()
-# 			print(".....1",attendance_doc.status)
-
-# 			# frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
-# 			# print("......77777")
+@frappe.whitelist()
+def delete_attendance():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
+		for j in attendance_list:
+			attendance_doc = frappe.get_doc("Attendance",j.name)
+			if attendance_doc.docstatus == 1:
+				attendance_doc.cancel()
+			frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
 
 
-# 		# attendance_list = frappe.get_doc("Attendance",emp_doc)
 
 
