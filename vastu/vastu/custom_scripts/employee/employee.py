@@ -34,6 +34,7 @@ class CustomEmployee(Employee):
 		self.create_hr_manager_user_permission()
 		self.create_exit_manager_user_permission()
 		self.create_userid_branch_permission()
+		self.create_holiday_user_permission()
 		# self.inactive_employees_lwd_blank()
 		# self.inactive_employee_for_future_lwd()
 		
@@ -79,28 +80,6 @@ class CustomEmployee(Employee):
 			employee_doc = frappe.get_doc("Employee",{'user_id':self.l2_manager},"name")
 			if employee_doc:
 				self.custom_l2_manager_code = employee_doc.get('name')
-		
-	    
-
-		# holiday List User Permission Create
-		ignore_permissions= True
-		if self.user_id:
-			if self.holiday_list:
-				holiday_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Holiday List", "for_value": self.holiday_list, "user": self.user_id})
-				if not holiday_user_permission_exists:
-					doc = frappe.get_doc(
-						dict(
-							doctype="User Permission",
-							user = self.user_id,
-							allow="Holiday List",
-							for_value= self.holiday_list,
-							is_default=0,
-							applicable_for=None,
-							apply_to_all_doctypes=1,
-							hide_descendants=0,
-						)).insert(ignore_permissions=ignore_permissions)
-
-
 			
 		#employee user desable status== Inactive
 		# if self.status == "Inactive" and self.user_id:
@@ -143,6 +122,23 @@ class CustomEmployee(Employee):
 	# 	if self.status == 'Inactive' and relievings_date != todays_date:
 	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
 
+	def create_holiday_user_permission(self):
+		ignore_permissions= True
+		if self.user_id:
+			if self.holiday_list:
+				holiday_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Holiday List", "for_value": self.holiday_list, "user": self.user_id})
+				if not holiday_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user = self.user_id,
+							allow="Holiday List",
+							for_value= self.holiday_list,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
 
 	def create_userid_branch_permission(self):
 		ignore_permissions= True
@@ -316,7 +312,6 @@ class CustomEmployee(Employee):
 		self.create_exit_manager_employee_user_permission()
 
 	def create_l1_manager_employee_user_permission(self):
-		print(".........55555555")
 		ignore_permissions= True
 		if self.l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": self.name, "user": self.l1_manager})
