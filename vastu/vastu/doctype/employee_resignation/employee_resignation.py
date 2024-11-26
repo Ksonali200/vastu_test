@@ -56,6 +56,35 @@ class EmployeeResignation(Document):
 		frappe.db.commit()
 
 
+		if frappe.session.user == self.l1_manager:
+			if not self.resignation_type:
+				frappe.throw("Value missing for Employee Resignation : Resignation Type")
+				
+			if not self.reason_of_separation:
+				frappe.throw("Value missing for Employee Resignation : Reason of Separation")
+
+			if not self.future_hire:
+				frappe.throw("Value missing for Employee Resignation : Future Hire")
+
+			if not self.approved_relieving_date:
+				frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
+
+
+
+		if frappe.session.user == self.l2_manager:
+			if not self.resignation_type:
+				frappe.throw("Value missing for Employee Resignation : Resignation Type")
+
+			if not self.reason_of_separation:
+				frappe.throw("Value missing for Employee Resignation : Reason of Separation")
+
+			if not self.future_hire:
+				frappe.throw("Value missing for Employee Resignation : Future Hire")
+
+			if not self.approved_relieving_date:
+				frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
+
+
 	# def on_update(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Withdrawn":
