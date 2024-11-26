@@ -133,6 +133,18 @@ frappe.ui.form.on('Employee Resignation', {
 			}
 		}
 	},
+
+	// employee:function(frm){
+	// 	if (frm.doc.employee){
+	// 		alert("ok")
+	// 		if(frm.doc.workflow_state == 'Pending With L2'){	
+	// 			frm.set_df_property("resignation_type", "reqd", 1)
+	// 			frm.set_df_property("future_hire", "reqd", 1)
+	// 			frm.set_df_property("approved_relieving_date", "reqd", 1)
+	// 			frm.set_df_property("reason_of_saperation", "reqd", 1)
+	// 		}
+	// 	}
+	// },
 	
 	employee:function(frm){
 		if (frm.doc.employee){
@@ -268,6 +280,8 @@ cur_frm.fields_dict["employee"].get_query = function (doc) {
 		},
 	};
 };
+
+
 
 // frappe.ui.form.on("Employee Resignation", "resignation_type", function (frm, cdt, cdn) {
 // if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){

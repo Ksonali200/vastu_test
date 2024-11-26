@@ -864,11 +864,11 @@ def update_resignation_docstatus():
 
 @frappe.whitelist()
 def update_branch_user_permission():
-	update_branch_userid_permission()
-	update_branch_l1manager_permission()
-	update_branch_l2manager_permission()
+	# update_branch_userid_permission()
+	# update_branch_l1manager_permission()
+	# update_branch_l2manager_permission()
 	update_branch_hrmanager_permission()
-	update_branch_exitmanager_permission()
+	# update_branch_exitmanager_permission()
 
 def update_branch_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
@@ -986,10 +986,10 @@ def update_branch_exitmanager_permission():
 
 @frappe.whitelist()
 def update_employee_user_permission():
-	update_l1manager_user_permission()
-	update_l2manager_user_permission()
+	# update_l1manager_user_permission()
+	# update_l2manager_user_permission()
 	update_hrmanager_user_permission()
-	update_exitmanager_user_permission()
+	# update_exitmanager_user_permission()
 	
 def update_l1manager_user_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
@@ -1163,3 +1163,27 @@ def delete_lms_enrollmenr():
 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
 
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
+
+
+# @frappe.whitelist()
+# def delete_attendance():
+# 	print("......1111")
+# 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
+# 	print("..........",len(emp_list))
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee", i.name)
+# 		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
+# 		# print(",,,,22,,,,",len(attendance_list))
+# 		for j in attendance_list:
+# 			attendance_doc = frappe.get_doc("Attendance",j.name)
+# 			attendance_doc.status = 'Cancelled'
+# 			attendance_doc.save()
+# 			print(".....1",attendance_doc.status)
+
+# 			# frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
+# 			# print("......77777")
+
+
+# 		# attendance_list = frappe.get_doc("Attendance",emp_doc)
+
+
