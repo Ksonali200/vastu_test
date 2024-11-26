@@ -15,7 +15,6 @@ def validate(doc,method):
 
         
 
-
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def get_filters(doctype, txt, searchfield, start, page_len, filters):

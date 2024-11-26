@@ -17,20 +17,22 @@
 
 frappe.ui.form.on('Employee Resignation', {
 	refresh: function(frm) {
-		if (frm.doc.workflow_state == 'Pending With L1'){
-			alert("ok")
-			frm.set_df_property("resignation_type", "reqd", 1)
-			frm.set_df_property("future_hire", "reqd", 1)
-			frm.set_df_property("approved_relieving_date", "reqd", 1)
-			frm.set_df_property("reason_of_saperation", "reqd", 1)
-		}
-		if (frm.doc.workflow_state == 'Pending With L2'){
-			alert("ok")
-			frm.set_df_property("resignation_type", "reqd", 1)
-			frm.set_df_property("future_hire", "reqd", 1)
-			frm.set_df_property("approved_relieving_date", "reqd", 1)
-			frm.set_df_property("reason_of_saperation", "reqd", 1)
-		}
+		// if (frm.doc.l2_manager){
+		// 	if (frappe.user.has_role('L2 Manager')){
+		// 		// alert("okkkkkk")
+		// 		frm.set_df_property("resignation_type", "reqd", 1)
+		// 		frm.set_df_property("future_hire", "reqd", 1)
+		// 		frm.set_df_property("approved_relieving_date", "reqd", 1)
+		// 		frm.set_df_property("reason_of_saperation", "reqd", 1)
+		// 	}}
+
+		// if (frm.doc.workflow_state == 'Pending With L2'){
+		// 	alert("ok")
+		// 	frm.set_df_property("resignation_type", "reqd", 1)
+		// 	frm.set_df_property("future_hire", "reqd", 1)
+		// 	frm.set_df_property("approved_relieving_date", "reqd", 1)
+		// 	frm.set_df_property("reason_of_saperation", "reqd", 1)
+		// }
 		
 		if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
 
@@ -100,6 +102,29 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property('upload_undertaking', 'read_only', 0);	
 		}
 
+		else{
+			frm.set_df_property("future_hire","hidden",0)
+			frm.set_df_property("hold_salary","hidden",0)
+			frm.set_df_property("recover_days","hidden",0)
+			frm.set_df_property("recover_days","read_only",1)
+			frm.set_df_property("waive_off","hidden",0)
+			frm.set_df_property("future_hire","reqd",1)
+			frm.set_df_property('documents', 'read_only', 0);
+			frm.set_df_property('reason_of_separation', 'read_only', 0);
+			frm.set_df_property('reason_of_separation', 'reqd', 1);
+			frm.set_df_property('approved_relieving_date', 'read_only', 0);
+			frm.set_df_property('approved_relieving_date', 'reqd', 1);
+			frm.set_df_property('reason_of_leaving', 'read_only', 1);
+			frm.set_df_property('reason_of_leaving', 'reqd', 0);
+			frm.set_df_property('resignation_type', 'read_only', 0);
+			frm.set_df_property('resignation_type', 'reqd', 1);
+			frm.set_df_property('resignee_comment', 'read_only', 1);
+			frm.set_df_property('upload_undertaking', 'read_only', 1);
+			frm.set_df_property('declaration', 'read_only', 1);
+			frm.set_df_property('declaration', 'reqd', 0);
+				}
+
+
 		if(!frm.is_new()){
 			if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager')){
 
@@ -147,6 +172,28 @@ frappe.ui.form.on('Employee Resignation', {
 				frm.set_df_property('declaration', 'reqd', 1);
 				frm.set_df_property('resignee_comment', 'read_only', 0);
 				frm.set_df_property('upload_undertaking', 'read_only', 0);
+			}
+			else{
+			
+				frm.set_df_property("future_hire","hidden",0)
+				frm.set_df_property("hold_salary","hidden",0)
+				frm.set_df_property("recover_days","hidden",0)
+				frm.set_df_property("waive_off","hidden",0)
+				
+				frm.set_df_property("future_hire","reqd",1)
+				frm.set_df_property('documents', 'read_only', 0);
+				frm.set_df_property('reason_of_separation', 'read_only', 0);
+				frm.set_df_property('reason_of_separation', 'reqd', 1);
+				frm.set_df_property('approved_relieving_date', 'read_only', 0);
+				frm.set_df_property('approved_relieving_date', 'reqd', 1);
+				frm.set_df_property('reason_of_leaving', 'read_only', 1);
+				frm.set_df_property('reason_of_leaving', 'reqd', 0);
+				frm.set_df_property('resignation_type', 'read_only', 0);
+				frm.set_df_property('resignation_type', 'reqd', 1);
+				frm.set_df_property('resignee_comment', 'read_only', 1);
+				frm.set_df_property('upload_undertaking', 'read_only', 1);
+				frm.set_df_property('declaration', 'read_only', 1);
+				frm.set_df_property('declaration', 'reqd', 0);	
 			}
 			
 		
