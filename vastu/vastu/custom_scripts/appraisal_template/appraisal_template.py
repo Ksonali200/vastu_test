@@ -19,14 +19,11 @@ def validate(doc,method):
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def get_filters(doctype, txt, searchfield, start, page_len, filters):
-    print("...........1111")
-    print("...........11122221",filters)
     d_query = """SELECT name from `tabEmployee Feedback Criteria` tefc where tefc.custom_kra = '{kra}' """.format(**{
             'key': searchfield,
             'mcond': get_match_cond(doctype),
             'kra': filters.get('kra')
         })
-    print("-----------------",d_query)    
     query = frappe.db.sql(d_query, {
                                 'txt': "%{}%".format(txt),
                                 '_txt': txt.replace("%", ""),
@@ -34,10 +31,6 @@ def get_filters(doctype, txt, searchfield, start, page_len, filters):
                                 'page_len': page_len
                             })
     return query   
-
-    # else:
-    #     query = frappe.db.sql("""SELECT name from `tabExit Interview Answers` teia WHERE teia.name in ("Yes", "No")""")
-    #     return query  
 
 
 

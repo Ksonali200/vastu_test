@@ -864,11 +864,11 @@ def update_resignation_docstatus():
 
 @frappe.whitelist()
 def update_branch_user_permission():
-	# update_branch_userid_permission()
-	# update_branch_l1manager_permission()
-	# update_branch_l2manager_permission()
+	update_branch_userid_permission()
+	update_branch_l1manager_permission()
+	update_branch_l2manager_permission()
 	update_branch_hrmanager_permission()
-	# update_branch_exitmanager_permission()
+	update_branch_exitmanager_permission()
 
 def update_branch_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
@@ -986,10 +986,10 @@ def update_branch_exitmanager_permission():
 
 @frappe.whitelist()
 def update_employee_user_permission():
-	# update_l1manager_user_permission()
-	# update_l2manager_user_permission()
+	update_l1manager_user_permission()
+	update_l2manager_user_permission()
 	update_hrmanager_user_permission()
-	# update_exitmanager_user_permission()
+	update_exitmanager_user_permission()
 	
 def update_l1manager_user_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
