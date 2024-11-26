@@ -319,9 +319,9 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
     },
 
-    # "Appraisal Template": {
-    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    # },
+    "Appraisal Template": {
+        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    },
 
     "Attendance": {
         "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
@@ -364,7 +364,7 @@ doctype_js = {
     "Appointment Letter" : "vastu/custom_scripts/appointment_latter/appointment_latter.js",
     "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
 
-    # "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
+    "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
 
     # "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
 }
