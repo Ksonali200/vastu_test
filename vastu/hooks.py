@@ -241,7 +241,6 @@ after_migrate = [
                   "vastu.vastu.scheduler.update_employee_user_permission",
                   "vastu.vastu.scheduler.update_holidaylist",
                   "vastu.vastu.scheduler.disable_report",
-                  "vastu.vastu.scheduler.delete_attendance",
                 #   "vastu.vastu.scheduler.delete_previous_user_permission",
                 ]
 
