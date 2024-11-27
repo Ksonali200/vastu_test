@@ -54,6 +54,9 @@ def disable_report():
 	x = frappe.get_doc("Report","Employee Details")
 	x.db_set("disable_prepared_report",1)
 
+	y = frappe.get_doc("Report","Monthly Attendance")
+	y.db_set("disable_prepared_report",1)
+
 
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
@@ -1165,17 +1168,17 @@ def delete_lms_enrollmenr():
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
 
 
-@frappe.whitelist()
-def delete_attendance():
-	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
-	for i in emp_list:
-		emp_doc = frappe.get_doc("Employee", i.name)
-		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
-		for j in attendance_list:
-			attendance_doc = frappe.get_doc("Attendance",j.name)
-			if attendance_doc.docstatus == 1:
-				attendance_doc.cancel()
-			frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
+# @frappe.whitelist()
+# def delete_attendance():
+# 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee", i.name)
+# 		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
+# 		for j in attendance_list:
+# 			attendance_doc = frappe.get_doc("Attendance",j.name)
+# 			if attendance_doc.docstatus == 1:
+# 				attendance_doc.cancel()
+# 			frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
 
 
 # @frappe.whitelist()
