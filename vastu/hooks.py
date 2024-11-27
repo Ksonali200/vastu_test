@@ -134,7 +134,7 @@ override_doctype_class = {
 
     "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
 
-    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }
 
 
