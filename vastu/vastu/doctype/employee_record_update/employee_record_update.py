@@ -10,10 +10,10 @@ class EmployeeRecordUpdate(Document):
 	def validate(self):
     # Limit For Employee Record Update
 
-		x = self.date
-		y = (str(x)).split('-')
-		if int(y[2]) > 15:
-			frappe.throw("User Can not Allow Update Record After 15th date of the Month")
+		# x = self.date
+		# y = (str(x)).split('-')
+		# if int(y[2]) > 15:
+		# 	frappe.throw("User Can not Allow Update Record After 15th date of the Month")
 
      
 		if self.workflow_state in ['Draft']:
