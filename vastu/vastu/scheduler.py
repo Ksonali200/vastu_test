@@ -1178,5 +1178,31 @@ def delete_attendance():
 			frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
 
 
+# @frappe.whitelist()
+# def set_recover_days():
+# 	# resignation_list = frappe.get_all("Employee Resignation", filters={"waive_off": ["is", "set"], "holiday_list" : 'Maharashtra Holiday List'})
+# 	resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where waive_off = 'No' and waive_off is not NULL """, as_dict=1)
+# 	print(".........11.........",resignation_list)
+# 	print(".........22..........",len(resignation_list))
+# 	for i in resignation_list:
+# 		res_doc = frappe.get_doc("Employee Resignation", i.get('name'))
+# 		print(".......3.....",res_doc.name)
 
+# 		if type(res_doc.expected_relieving_date) != str:
+# 			expected_relieving_date = res_doc.expected_relieving_date
+# 		else:
+# 			expected_relieving_date = datetime.strptime(res_doc.expected_relieving_date, "%Y-%m-%d").date()
 
+# 		if type(res_doc.approved_relieving_date) != str:
+# 			approved_relieving_date = res_doc.approved_relieving_date
+# 		else:		
+# 			approved_relieving_date = datetime.strptime(res_doc.approved_relieving_date, "%Y-%m-%d").date()
+
+# 		total_days = approved_relieving_date - expected_relieving_date
+# 		# print(".....44.....",type(total_days))
+# 		print(".....444.....",total_days)
+
+# 		res_doc.db_set("recover_days", abs(total_days.days))
+# 		print(".........55")
+
+		

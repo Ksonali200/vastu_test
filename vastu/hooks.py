@@ -132,6 +132,8 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
 
+    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+
     # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }
 
@@ -493,5 +495,5 @@ scheduler_events = {
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
     "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson",
-    "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress"
+    "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress",
 } 
