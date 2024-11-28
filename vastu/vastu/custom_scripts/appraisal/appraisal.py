@@ -10,6 +10,13 @@ class CustomAppraisal(Appraisal):
         if not self.custom_competency_assessment1:
             frappe.throw("Please Click Competency Assessment for Question")   
 
+        # calculate Avg
+        if self.custom_competency_assessment1:
+            for i in self.custom_competency_assessment1:
+                remark = round((i.remark_by_l1_manager + i.remark_by_l2_manager + i.remark_by_functional_head)/3)
+                i.appraiser_rating = remark
+                
+
 
     @frappe.whitelist()
     def fetch_questionnaire(self):
