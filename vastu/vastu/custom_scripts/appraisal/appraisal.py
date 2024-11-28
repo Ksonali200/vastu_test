@@ -14,7 +14,7 @@ class CustomAppraisal(Appraisal):
         if self.custom_competency_assessment1:
             for i in self.custom_competency_assessment1:
                 remark = i.remark_by_l1_manager + i.remark_by_l2_manager + i.remark_by_functional_head
-                avg = round(remark)/3)
+                avg = round((remark)/3)
                 i.appraiser_rating = avg
                 
 
