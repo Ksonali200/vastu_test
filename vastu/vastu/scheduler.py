@@ -1168,6 +1168,12 @@ def delete_lms_enrollmenr():
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
 
 
+
+# @frappe.whitelist()
+# def leave_allocation_for_confirmaed_employee():
+# 	emp_list = frappe.get_all("Employee", filters={"status": 'Active', "final_confirmation_date": ["is", "set"], "final_confirmation_date": today})
+
+
 # @frappe.whitelist()
 # def delete_attendance():
 # 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
