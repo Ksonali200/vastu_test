@@ -481,27 +481,29 @@ frappe.ui.form.on("Employee", {
 	},
 })			
 
-frappe.ui.form.on("Employee", {
-	refresh(frm){
+
+
+// frappe.ui.form.on("Employee", {
+// 	refresh(frm){
 		
-		if (frappe.user.has_role('HR Manager')){
-			frm.set_df_property("custom_is_whatsapp_no", "reqd", 0)
-			frm.set_df_property("current_address", "reqd", 0)
-			frm.set_df_property("permanent_address", "reqd", 0)
-			frm.set_df_property("person_to_be_contacted", "reqd", 0)
-			frm.set_df_property("emergency_phone_number", "reqd", 0)
-			frm.set_df_property("relation", "reqd", 0)
-		}
-		else{
-			frm.set_df_property("custom_is_whatsapp_no", "reqd", 1)
-			frm.set_df_property("current_address", "reqd", 1)
-			frm.set_df_property("permanent_address", "reqd", 1)
-			frm.set_df_property("person_to_be_contacted", "reqd", 1)
-			frm.set_df_property("emergency_phone_number", "reqd", 1)
-			frm.set_df_property("relation", "reqd", 1)
-		}
-	},
-})			
+// 		if (frappe.user.has_role('HR Manager')){
+// 			frm.set_df_property("custom_is_whatsapp_no", "reqd", 0)
+// 			frm.set_df_property("current_address", "reqd", 0)
+// 			frm.set_df_property("permanent_address", "reqd", 0)
+// 			frm.set_df_property("person_to_be_contacted", "reqd", 0)
+// 			frm.set_df_property("emergency_phone_number", "reqd", 0)
+// 			frm.set_df_property("relation", "reqd", 0)
+// 		}
+// 		else{
+// 			frm.set_df_property("custom_is_whatsapp_no", "reqd", 1)
+// 			frm.set_df_property("current_address", "reqd", 1)
+// 			frm.set_df_property("permanent_address", "reqd", 1)
+// 			frm.set_df_property("person_to_be_contacted", "reqd", 1)
+// 			frm.set_df_property("emergency_phone_number", "reqd", 1)
+// 			frm.set_df_property("relation", "reqd", 1)
+// 		}
+// 	},
+// })			
 
 
 

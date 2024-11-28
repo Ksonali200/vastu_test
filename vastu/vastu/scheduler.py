@@ -10,7 +10,7 @@ from hrms.hr.doctype.shift_type.shift_type import *
 import pytz
 from pytz import timezone
 import calendar
-from datetime import datetime
+from datetime import datetime,timedelta
 import json
 import logging
 from frappe.core.doctype.user.user import *
@@ -1166,6 +1166,56 @@ def delete_lms_enrollmenr():
 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
 
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
+
+
+
+# @frappe.whitelist()
+# def leave_allocation_for_confirmaed_employee():
+# 	current_date = datetime.now()
+	
+# 	first_day = current_date.replace(day=1)
+# 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+# 	# first_day_next_month
+# 	if current_date.month == 12:
+# 		next_month = 1
+# 		year = current_date.year + 1
+# 	else:
+# 		next_month = current_date.month + 1
+# 		year = current_date.year
+
+# 	first_day_next_month = datetime(year, next_month, 1)
+# 	# last_day_next_month
+# 	if next_month == 12:  
+# 		month_after_next = 1
+# 		year_after_next = year + 1
+# 	else:
+# 		month_after_next = next_month + 1
+# 		year_after_next = year
+
+# 	first_day_after_next_month = datetime(year_after_next, month_after_next, 1)
+
+# 	last_day_next_month = first_day_after_next_month - timedelta(days=1)
+
+# 	emp_list = frappe.get_all("Employee", filters={"status": 'Active', "final_confirmation_date": ["is", "set"], 'final_confirmation_date': ["between",  (first_day, last_day)]})
+# 	print("..................555......",len(emp_list))
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee", i.name)
+
+# 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': emp_doc.name, 'leave_type': 'Privilege Leave for Employees on Probation'})
+# 		if leave_allocation:
+# 			for j in leave_allocation:
+# 				frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
+
+# 		new_leave_allocation = frappe.new_doc("Leave Allocation")
+# 		new_leave_allocation.employee = emp_doc.name
+# 		new_leave_allocation.leave_type = "Privilege Leave for Confirmed Employees"
+# 		new_leave_allocation.new_leaves_allocated = 2.5
+# 		new_leave_allocation.total_leaves_allocated = 2.5
+# 		new_leave_allocation.from_date = first_day_next_month
+# 		new_leave_allocation.to_date = last_day_next_month
+# 		new_leave_allocation.save()
+# 		new_leave_allocation.submit()
 
 
 # @frappe.whitelist()
