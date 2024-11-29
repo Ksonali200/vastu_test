@@ -84,7 +84,6 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property('resignee_comment', 'read_only', 0);
 			frm.set_df_property('upload_undertaking', 'read_only', 0);	
 		}
-
 		else{
 			frm.set_df_property("future_hire","hidden",0)
 			frm.set_df_property("hold_salary","hidden",0)
