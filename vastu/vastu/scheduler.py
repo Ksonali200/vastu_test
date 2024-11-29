@@ -1217,25 +1217,21 @@ def leave_allocation_for_confirmaed_employee():
 		total_leave_days = 0
 		for i in leave_application:
 			leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
-
-			# print("....2.....",leavea_app_doc.total_leave_days)
-
 			total_leave_days += leavea_app_doc.total_leave_days
 
 		# print("....total_leave_days.....",total_leave_days)
 		# print("...x.....",x)
-		print(".....emp......",emp_doc.name)
+		# print(".....emp......",emp_doc.name)
+
 		xx = x-total_leave_days
 		# print("============xx===========",xx)
-
 		ppp = xx+2.5
-		print("......yy.......",ppp)
+		# print("......yy.......",ppp)
 
 		new_leave_allocation = frappe.new_doc("Leave Allocation")
 		new_leave_allocation.employee = emp_doc.name
 		new_leave_allocation.leave_type = "Privilege Leave for Confirmed Employees"
 		new_leave_allocation.new_leaves_allocated = ppp
-		# new_leave_allocation.total_leaves_allocated = ppp
 		new_leave_allocation.from_date = first_day_next_month
 		new_leave_allocation.to_date = last_day_next_month
 		new_leave_allocation.save()
@@ -1281,5 +1277,14 @@ def leave_allocation_for_confirmaed_employee():
 
 # 		res_doc.db_set("recover_days", abs(total_days.days))
 # 		print(".........55")
+
+# @frappe.whitelist()
+# def user_password():
+# 	user = frappe.get_all("User",filters={'enabled': 1})
+# 	for i in user:
+# 		# users = frappe.get_doc("User",i.name)
+# 		frappe.db.set_value("User", i.name, "new_password", 'admin@1234')
+# 		frappe.db.commit()
+# 		print("............................Successfully...................................")
 
 		
