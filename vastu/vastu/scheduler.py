@@ -10,13 +10,16 @@ from hrms.hr.doctype.shift_type.shift_type import *
 import pytz
 from pytz import timezone
 import calendar
-from datetime import datetime
+from datetime import datetime,timedelta
 import json
 import logging
 from frappe.core.doctype.user.user import *
+from hrms.hr.doctype.leave_application.leave_application import get_leave_details
+from datetime import date
 
 
 
+	
 @frappe.whitelist()
 def get_vastu_settings():
 	vastu_settings = frappe.get_doc("Vastu Settings","Vastu Settings")
@@ -26,14 +29,44 @@ def get_vastu_settings():
 		return False
 
 
+
+# @frappe.whitelist()
+# def send_email_for_last_working_days():
+# 	todays_date = date.today()
+# 	print("........",todays_date)
+
+# 	employee_list = []
+# 	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date = '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
+# 	print(".....11!!!!!!!!!!........",emp)
+# 	if emp:
+# 		for i in emp:
+# 			print("...................222...........",i)
+# 			emp_doc = frappe.get_doc("Employee", i.get('name'))
+# 			employee_list.append(emp_doc.email_id)
+
+# 	frappe.sendmail(recipients=email,
+# 					sender = '  ',
+# 					subject= subject,
+# 					message= msg,
+# 					attachments=x,
+# 					now=True)	
+
+
+@frappe.whitelist()
+def disable_report():
+	x = frappe.get_doc("Report","Employee Details")
+	x.db_set("disable_prepared_report",1)
+
+	y = frappe.get_doc("Report","Monthly Attendance")
+	y.db_set("disable_prepared_report",1)
+
+
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
 	emp_get_all = frappe.get_all("Employee" , filters={'status':'Active','confirmation_status':['in',['On Probation', 'Probation extended']]})
-	print(".........emp_get_all.........",len(emp_get_all))
 	no = 1
 	for i in emp_get_all:
-		# print("-----",no)
 		no += 1
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
@@ -41,7 +74,6 @@ def employee_confirmation_daily_reminder():
 		xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 		y = (confimed_date -xx).days
-		# print("=======",y)
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
 
@@ -703,32 +735,32 @@ def get_employee_updates():
 		print(data1)
 
 
-@frappe.whitelist()
-def set_user_permission_for_holiday_list():
-	print('**')
-	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
+# @frappe.whitelist()
+# def set_user_permission_for_holiday_list():
+# 	print('**')
+# 	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
 
-	for row in get_emp:
-		if row.get('user_id') != None and row.get('user_id') != '':
-			if row.get('holiday_list') != None:
-				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
-					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
-					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
-					frappe.db.commit()
-				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
-					new_doc = frappe.new_doc('User Permission')
-					new_doc.user = row.get('user_id')
-					new_doc.allow = 'Holiday List'
-					new_doc.for_value = row.get('holiday_list')
-					new_doc.apply_to_all_doctypes = 1
-					frappe.db.commit()
-					new_doc.save(ignore_permissions=True)
-				else:
-					pass
-			else:
-				pass
-		else:
-			pass
+# 	for row in get_emp:
+# 		if row.get('user_id') != None and row.get('user_id') != '':
+# 			if row.get('holiday_list') != None:
+# 				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
+# 					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
+# 					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
+# 					frappe.db.commit()
+# 				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
+# 					new_doc = frappe.new_doc('User Permission')
+# 					new_doc.user = row.get('user_id')
+# 					new_doc.allow = 'Holiday List'
+# 					new_doc.for_value = row.get('holiday_list')
+# 					new_doc.apply_to_all_doctypes = 1
+# 					frappe.db.commit()
+# 					new_doc.save(ignore_permissions=True)
+# 				else:
+# 					pass
+# 			else:
+# 				pass
+# 		else:
+# 			pass
 
 
 # @frappe.whitelist()
@@ -836,13 +868,15 @@ def update_resignation_docstatus():
 		frappe.db.commit()
 		
 
-		
 @frappe.whitelist()
-def x_update_user_permission(): 
-	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
-			
-@frappe.whitelist()
-def update_user_permission():
+def update_branch_user_permission():
+	update_branch_userid_permission()
+	update_branch_l1manager_permission()
+	update_branch_l2manager_permission()
+	update_branch_hrmanager_permission()
+	update_branch_exitmanager_permission()
+
+def update_branch_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
@@ -864,6 +898,111 @@ def update_user_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
+def update_branch_l1manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.l1_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l1_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l1_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_l2manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.l2_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l2_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l2_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_hrmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.hr_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.hr_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.hr_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_exitmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.exit_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.exit_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.exit_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+# @frappe.whitelist()
+# def x_update_user_permission(): 
+# 	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
+
+@frappe.whitelist()
+def update_employee_user_permission():
+	update_l1manager_user_permission()
+	update_l2manager_user_permission()
+	update_hrmanager_user_permission()
+	update_exitmanager_user_permission()
+	
+def update_l1manager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+	
 		if emp_doc.l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
 			if not employee_user_permission_exists:
@@ -878,7 +1017,12 @@ def update_user_permission():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
-
+					
+def update_l2manager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.l2_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
@@ -895,7 +1039,12 @@ def update_user_permission():
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
-		
+def update_hrmanager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
 		if emp_doc.hr_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.hr_manager})
 			if not employee_user_permission_exists:
@@ -911,6 +1060,11 @@ def update_user_permission():
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
+def update_exitmanager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.exit_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.exit_manager})
@@ -928,8 +1082,18 @@ def update_user_permission():
 					)).insert(ignore_permissions=ignore_permissions)									
 
 
+
+
 @frappe.whitelist()
 def delete_previous_user_permission():
+	delete_previous_userid_permission()
+	delete_previous_l1manager_permission()
+	delete_previous_l2manager_permission()
+	delete_previous_hrmanager_permission()
+	delete_previous_exitmanager_permission()
+
+	
+def delete_previous_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
@@ -940,7 +1104,12 @@ def delete_previous_user_permission():
 			if branch_user_permission_exists:
 				branch_user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.user_id, allow="Branch", for_value=emp_doc.branch))
 				frappe.delete_doc("User Permission", branch_user_permission_name, ignore_permissions =True)
-
+	
+def delete_previous_l1manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.previous_l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l1_manager})
@@ -948,6 +1117,11 @@ def delete_previous_user_permission():
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l1_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
+def delete_previous_l2manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.previous_l2_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l2_manager})
@@ -955,14 +1129,25 @@ def delete_previous_user_permission():
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l2_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
-		
+def delete_previous_hrmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+	
 		if emp_doc.previous_hr_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_hr_manager})
 			if employee_user_permission_exists:
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_hr_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
-		
+def delete_previous_exitmanager_permission():
+	print("333333")
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True	
+
 		if emp_doc.previous_exit_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
 			if employee_user_permission_exists:
@@ -984,3 +1169,122 @@ def delete_lms_enrollmenr():
 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
 
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
+
+
+
+@frappe.whitelist()
+def leave_allocation_for_confirmaed_employee():
+	current_date = datetime.now()
+
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+	# first_day_next_month
+	if current_date.month == 12:
+		next_month = 1
+		year = current_date.year + 1
+	else:
+		next_month = current_date.month + 1
+		year = current_date.year
+
+	first_day_next_month = datetime(year, next_month, 1)
+	# last_day_next_month
+	if next_month == 12:  
+		month_after_next = 1
+		year_after_next = year + 1
+	else:
+		month_after_next = next_month + 1
+		year_after_next = year
+
+	first_day_after_next_month = datetime(year_after_next, month_after_next, 1)
+
+	last_day_next_month = first_day_after_next_month - timedelta(days=1)
+
+	emp_list = frappe.get_all("Employee", filters={"status": 'Active', "final_confirmation_date": ["is", "set"], 'final_confirmation_date': ["between",  (first_day, last_day)]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+
+		x = 0
+		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': emp_doc.name, 'leave_type': 'Privilege Leave for Employees on Probation'})
+		if leave_allocation:
+			for j in leave_allocation:
+				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+				x += leavea_app_docs.total_leaves_allocated
+				frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
+
+		leave_application = frappe.get_all("Leave Application", filters={'employee':i.name , 'leave_type': 'Privilege Leave for Employees on Probation'})
+
+		total_leave_days = 0
+		for i in leave_application:
+			leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
+			total_leave_days += leavea_app_doc.total_leave_days
+
+		# print("....total_leave_days.....",total_leave_days)
+		# print("...x.....",x)
+		# print(".....emp......",emp_doc.name)
+
+		xx = x-total_leave_days
+		# print("============xx===========",xx)
+		ppp = xx+2.5
+		# print("......yy.......",ppp)
+
+		new_leave_allocation = frappe.new_doc("Leave Allocation")
+		new_leave_allocation.employee = emp_doc.name
+		new_leave_allocation.leave_type = "Privilege Leave for Confirmed Employees"
+		new_leave_allocation.new_leaves_allocated = ppp
+		new_leave_allocation.from_date = first_day_next_month
+		new_leave_allocation.to_date = last_day_next_month
+		new_leave_allocation.save()
+		new_leave_allocation.submit()
+
+
+# @frappe.whitelist()
+# def delete_attendance():
+# 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee", i.name)
+# 		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
+# 		for j in attendance_list:
+# 			attendance_doc = frappe.get_doc("Attendance",j.name)
+# 			if attendance_doc.docstatus == 1:
+# 				attendance_doc.cancel()
+# 			frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
+
+
+# @frappe.whitelist()
+# def set_recover_days():
+# 	# resignation_list = frappe.get_all("Employee Resignation", filters={"waive_off": ["is", "set"], "holiday_list" : 'Maharashtra Holiday List'})
+# 	resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where waive_off = 'No' and waive_off is not NULL """, as_dict=1)
+# 	print(".........11.........",resignation_list)
+# 	print(".........22..........",len(resignation_list))
+# 	for i in resignation_list:
+# 		res_doc = frappe.get_doc("Employee Resignation", i.get('name'))
+# 		print(".......3.....",res_doc.name)
+
+# 		if type(res_doc.expected_relieving_date) != str:
+# 			expected_relieving_date = res_doc.expected_relieving_date
+# 		else:
+# 			expected_relieving_date = datetime.strptime(res_doc.expected_relieving_date, "%Y-%m-%d").date()
+
+# 		if type(res_doc.approved_relieving_date) != str:
+# 			approved_relieving_date = res_doc.approved_relieving_date
+# 		else:		
+# 			approved_relieving_date = datetime.strptime(res_doc.approved_relieving_date, "%Y-%m-%d").date()
+
+# 		total_days = approved_relieving_date - expected_relieving_date
+# 		# print(".....44.....",type(total_days))
+# 		print(".....444.....",total_days)
+
+# 		res_doc.db_set("recover_days", abs(total_days.days))
+# 		print(".........55")
+
+# @frappe.whitelist()
+# def user_password():
+# 	user = frappe.get_all("User",filters={'enabled': 1})
+# 	for i in user:
+# 		# users = frappe.get_doc("User",i.name)
+# 		frappe.db.set_value("User", i.name, "new_password", 'admin@1234')
+# 		frappe.db.commit()
+# 		print("............................Successfully...................................")
+
+		
