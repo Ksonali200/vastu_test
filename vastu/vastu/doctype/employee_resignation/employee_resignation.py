@@ -21,8 +21,6 @@ class EmployeeResignation(Document):
 				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
-
-
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -41,12 +39,15 @@ class EmployeeResignation(Document):
 		else:		
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
-		# if frappe.session.user == self.l1_manager or frappe.session.user == self.l2_manager:
+		
+		print("............1",approved_relieving_date)
+		print("............22",expected_relieving_date)
 		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
-		# total_days = approved_relieving_date - expected_relieving_date
-		# print("222222222")
+		# if frappe.session.user == self.l1_manager:
+			# total_days = approved_relieving_date - expected_relieving_date
+		print("................",total_days)
 		if self.waive_off == "No":
-			if total_days.days < 0:
+			if total_days.days < 0:	
 				self.recover_days = abs(total_days.days)
 			else:
 
@@ -60,37 +61,7 @@ class EmployeeResignation(Document):
 		emp_doc.db_set("resignation_letter_date", self.resignation_date)
 		frappe.db.commit()
 
-
-		if frappe.session.user == self.l1_manager:
-			if not self.resignation_type:
-				frappe.throw("Value missing for Employee Resignation : Resignation Type")
-				
-			if not self.reason_of_separation:
-				frappe.throw("Value missing for Employee Resignation : Reason of Separation")
-
-			if not self.future_hire:
-				frappe.throw("Value missing for Employee Resignation : Future Hire")
-
-			if not self.approved_relieving_date:
-				frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
-
-
-
-		if frappe.session.user == self.l2_manager:
-			if not self.resignation_type:
-				frappe.throw("Value missing for Employee Resignation : Resignation Type")
-
-			if not self.reason_of_separation:
-				frappe.throw("Value missing for Employee Resignation : Reason of Separation")
-
-			if not self.future_hire:
-				frappe.throw("Value missing for Employee Resignation : Future Hire")
-
-			if not self.approved_relieving_date:
-				frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
-
-
-	# def on_update(self):
+	# def change_employee_status(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Withdrawn":
 			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
@@ -107,24 +78,59 @@ class EmployeeResignation(Document):
 			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
 			emp_docs.db_set("status", "Active")
 
-
-		if self.workflow_state == "Cancelled":
-			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
-			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
-			emp_docs.db_set("status", "Active")
-
 		if self.workflow_state == "Closed":
 			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
 			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
 			emp_docs.db_set("status", "Active")	
 		frappe.db.commit()
+
+
+		if frappe.session.user == self.l1_manager:
+			if self.workflow_state == 'Pending With L2':
+				if not self.resignation_type:
+					frappe.throw("Value missing for Employee Resignation : Resignation Type")
+					
+				if not self.reason_of_separation:
+					frappe.throw("Value missing for Employee Resignation : Reason of Separation")
+
+				if not self.future_hire:
+					frappe.throw("Value missing for Employee Resignation : Future Hire")
+
+				if not self.approved_relieving_date:
+					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
 		
-	
+		if frappe.session.user == self.l2_manager:
+			if self.workflow_state == 'Pending With HR':
+				if not self.resignation_type:
+					frappe.throw("Value missing for Employee Resignation : Resignation Type")
+
+				if not self.reason_of_separation:
+					frappe.throw("Value missing for Employee Resignation : Reason of Separation")
+
+				if not self.future_hire:
+					frappe.throw("Value missing for Employee Resignation : Future Hire")
+
+				if not self.approved_relieving_date:
+					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
+
+		
+
+	def on_cancel(self):
+		emp_docs =frappe.get_doc("Employee", self.employee)  
+		if self.workflow_state == "Cancelled":
+			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
+			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
+			emp_docs.db_set("status", "Active")
+		frappe.db.commit()
+
+
 	def after_insert(self):
 		# If HR Manager Raise Resignation of Employee
 		emp_doc = frappe.get_doc("Employee", self.employee)
 		if emp_doc.hr_manager == frappe.session.user:
 			self.workflow_state = "Submitted"
+			self.docstatus = 1
+			
 
 		if self.employee:
 			employee_doc = frappe.get_doc("Employee",self.employee)
