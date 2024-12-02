@@ -39,13 +39,10 @@ class EmployeeResignation(Document):
 		else:		
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
-		
-		print("............1",approved_relieving_date)
-		print("............22",expected_relieving_date)
+
 		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
 		# if frappe.session.user == self.l1_manager:
-			# total_days = approved_relieving_date - expected_relieving_date
-		print("................",total_days)
+		# total_days = approved_relieving_date - expected_relieving_date
 		if self.waive_off == "No":
 			if total_days.days < 0:	
 				self.recover_days = abs(total_days.days)
@@ -98,7 +95,10 @@ class EmployeeResignation(Document):
 
 				if not self.approved_relieving_date:
 					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
-		
+
+				if not self.waive_off:
+					frappe.throw("Value missing for Employee Resignation : Notice Period Waive off")			
+
 		if frappe.session.user == self.l2_manager:
 			if self.workflow_state == 'Pending With HR':
 				if not self.resignation_type:
@@ -111,7 +111,10 @@ class EmployeeResignation(Document):
 					frappe.throw("Value missing for Employee Resignation : Future Hire")
 
 				if not self.approved_relieving_date:
-					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
+					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")
+
+				if not self.waive_off:
+					frappe.throw("Value missing for Employee Resignation : Notice Period Waive off")							
 
 		
 

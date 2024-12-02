@@ -86,10 +86,11 @@ frappe.ui.form.on('Employee Resignation', {
 		}
 		else{
 			frm.set_df_property("future_hire","hidden",0)
-			frm.set_df_property("hold_salary","hidden",0)
+			frm.set_df_property("hold_salary","hidden",1)
 			frm.set_df_property("recover_days","hidden",0)
 			frm.set_df_property("recover_days","read_only",1)
 			frm.set_df_property("waive_off","hidden",0)
+			// frm.set_df_property("waive_off","reqd",1)
 			frm.set_df_property("future_hire","reqd",1)
 			frm.set_df_property('documents', 'read_only', 0);
 			frm.set_df_property('reason_of_separation', 'read_only', 0);
@@ -158,9 +159,10 @@ frappe.ui.form.on('Employee Resignation', {
 			else{
 			
 				frm.set_df_property("future_hire","hidden",0)
-				frm.set_df_property("hold_salary","hidden",0)
+				frm.set_df_property("hold_salary","hidden",1)
 				frm.set_df_property("recover_days","hidden",0)
 				frm.set_df_property("waive_off","hidden",0)
+				// frm.set_df_property("waive_off","reqd",1)
 				
 				frm.set_df_property("future_hire","reqd",1)
 				frm.set_df_property('documents', 'read_only', 0);
