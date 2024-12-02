@@ -21,7 +21,6 @@ class EmployeeResignation(Document):
 				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
-		print("111111")
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -29,7 +28,6 @@ class EmployeeResignation(Document):
 			frappe.throw("Please upload Undertaking")
 
 		# self.check_resignation_already_exists()
-		print("222222222")
 		if type(self.expected_relieving_date) != str:
 			expected_relieving_date = self.expected_relieving_date
 		else:
@@ -43,7 +41,6 @@ class EmployeeResignation(Document):
 		if frappe.session.user == self.l1_manager or frappe.session.user == self.l2_manager:
 			# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
 			total_days = approved_relieving_date - expected_relieving_date
-			print("222222222")
 			if self.waive_off == "No":
 				if total_days.days < 0:
 					self.recover_days = abs(total_days.days)
