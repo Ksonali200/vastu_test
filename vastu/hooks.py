@@ -1,6 +1,6 @@
-import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
+# import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
 
-import vastu.vastu.custom_scripts.attendance_request.attendance_request
+# import vastu.vastu.custom_scripts.attendance_request.attendance_request
 
 app_name = "vastu"
 app_title = "Vastu"
@@ -130,10 +130,10 @@ override_doctype_class = {
     "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
     "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
-    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
-
-    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
-    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+   
+    # "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
+    # "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }
 
 
@@ -320,9 +320,9 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.attendance_request.attendance_request.validate"],
     },
 
-    "Appraisal Template": {
-        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    },
+    # "Appraisal Template": {
+    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    # },
 
     "Attendance": {
         "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
