@@ -235,6 +235,7 @@
    "fieldtype": "Section Break"
   },
   {
+   "depends_on": "eval:doc.declaration == 1;",
    "fieldname": "upload_undertaking",
    "fieldtype": "Attach",
    "label": "Upload Undertaking "
@@ -267,6 +268,7 @@
   {
    "fieldname": "hold_salary",
    "fieldtype": "Select",
+   "hidden": 1,
    "label": "Hold Salary",
    "options": "\nYes\nNo"
   },
@@ -363,6 +365,7 @@
   },
   {
    "fetch_from": "employee.date_of_joining",
+   "fetch_if_empty": 1,
    "fieldname": "date_of_joining",
    "fieldtype": "Data",
    "label": "Date Of Joining",
@@ -379,7 +382,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-11-19 11:30:19.269083",
+ "modified": "2024-12-02 17:40:47.548504",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",
