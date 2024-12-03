@@ -14,6 +14,27 @@
 // 	},
 // });	
 
+frappe.ui.form.on('Employee Resignation', {
+    validate: function(frm) {
+        if (!frm.confirmed_save) {
+            frappe.validated = false; // Stop the save process
+            frappe.confirm(
+                'Are you sure you want to save The Employee Resignation?',
+                function() {
+                    frm.confirmed_save = true; // Set a flag to avoid looping
+                    frm.save(); // Trigger save again
+                },
+                function() {
+                    frappe.msgprint('Save operation cancelled.');
+                }
+            );
+        } else {
+            // Reset the flag for subsequent saves
+            frm.confirmed_save = false;
+        }
+    }
+});
+
 
 frappe.ui.form.on('Employee Resignation', {
 	refresh: function(frm) {
@@ -84,7 +105,7 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property('resignee_comment', 'read_only', 0);
 			frm.set_df_property('upload_undertaking', 'read_only', 0);	
 		}
-		else{
+		if(frappe.session.user == frm.doc.l1_manager){
 			frm.set_df_property("future_hire","hidden",0)
 			frm.set_df_property("hold_salary","hidden",1)
 			frm.set_df_property("recover_days","hidden",0)
@@ -156,14 +177,11 @@ frappe.ui.form.on('Employee Resignation', {
 				frm.set_df_property('resignee_comment', 'read_only', 0);
 				frm.set_df_property('upload_undertaking', 'read_only', 0);
 			}
-			else{
-			
+			if(frappe.session.user == frm.doc.l1_manager){
 				frm.set_df_property("future_hire","hidden",0)
 				frm.set_df_property("hold_salary","hidden",1)
 				frm.set_df_property("recover_days","hidden",0)
 				frm.set_df_property("waive_off","hidden",0)
-				// frm.set_df_property("waive_off","reqd",1)
-				
 				frm.set_df_property("future_hire","reqd",1)
 				frm.set_df_property('documents', 'read_only', 0);
 				frm.set_df_property('reason_of_separation', 'read_only', 0);

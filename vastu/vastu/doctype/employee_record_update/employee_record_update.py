@@ -37,6 +37,8 @@ class EmployeeRecordUpdate(Document):
 					# to update record property in Employee Master
 
 					for i in self.update_details:
+						print("..........11..............",i.new)
+						print("..........2222..............",type(i.new))
 						if i.fieldname == 'date_of_joining':
 							employee_doc.update({i.fieldname:datetime.strptime(i.new, '%d-%m-%Y')})
 						elif i.fieldname == 'marital_status':
