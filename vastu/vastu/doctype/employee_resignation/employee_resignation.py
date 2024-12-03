@@ -29,6 +29,16 @@ class EmployeeResignation(Document):
 
 		# self.check_resignation_already_exists()
 
+		if self.workflow_state == 'Pending With L1':
+			self.l1 = 1
+
+		if self.workflow_state == 'Pending With L2':
+			self.l2 = 1
+
+		if self.workflow_state == 'Pending With HR':
+			self.hr = 1		
+
+
 		if type(self.expected_relieving_date) != str:
 			expected_relieving_date = self.expected_relieving_date
 		else:

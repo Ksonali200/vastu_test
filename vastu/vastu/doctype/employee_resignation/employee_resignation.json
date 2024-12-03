@@ -52,12 +52,15 @@
   "user_id",
   "l1_manager",
   "l1_manager_name",
+  "l1",
   "column_break_o62xw",
   "l2_manager",
   "l2_manager_name",
+  "l2",
   "column_break_0wzwq",
   "hr_manager",
   "hr_manager_name",
+  "hr",
   "exit_manager",
   "exit_manager_name"
  ],
@@ -368,8 +371,7 @@
    "fetch_if_empty": 1,
    "fieldname": "date_of_joining",
    "fieldtype": "Data",
-   "label": "Date Of Joining",
-   "read_only": 1
+   "label": "Date Of Joining"
   },
   {
    "fetch_from": "employee.notice_number_of_days",
@@ -377,12 +379,33 @@
    "fieldtype": "Data",
    "label": "Notice Period",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "l1",
+   "fieldtype": "Check",
+   "label": "L1",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "l2",
+   "fieldtype": "Check",
+   "label": "L2",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "hr",
+   "fieldtype": "Check",
+   "label": "HR",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-12-02 17:40:47.548504",
+ "modified": "2024-12-03 15:29:52.568780",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

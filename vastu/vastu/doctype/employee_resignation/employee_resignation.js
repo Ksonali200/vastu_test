@@ -14,6 +14,27 @@
 // 	},
 // });	
 
+frappe.ui.form.on('Employee Resignation', {
+    validate: function(frm) {
+        if (!frm.confirmed_save) {
+            frappe.validated = false; // Stop the save process
+            frappe.confirm(
+                'Are you sure you want to save The Employee Resignation?',
+                function() {
+                    frm.confirmed_save = true; // Set a flag to avoid looping
+                    frm.save(); // Trigger save again
+                },
+                function() {
+                    frappe.msgprint('Save operation cancelled.');
+                }
+            );
+        } else {
+            // Reset the flag for subsequent saves
+            frm.confirmed_save = false;
+        }
+    }
+});
+
 
 frappe.ui.form.on('Employee Resignation', {
 	refresh: function(frm) {
