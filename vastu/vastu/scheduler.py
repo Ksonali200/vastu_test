@@ -57,10 +57,7 @@ def disable_report():
 	x = frappe.get_doc("Report","Employee Details")
 	x.db_set("disable_prepared_report",1)
 
-	y = frappe.get_doc("Report","Monthly Attendance")
-	y.db_set("disable_prepared_report",1)
-
-
+	
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
