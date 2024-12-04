@@ -16,9 +16,19 @@ def validate_lesson_courese(doc, method):
           
         doc.body = data
 
+    if doc.custom_file_link:
+        data1 = """<embed 
+                    src={0}
+                    type="application/pdf" width="400%" height="800px" />""".format(doc.custom_file_link)
+            
+        doc.body = data1
+
+
 def on_update_lc(doc,method):    
     if doc.quiz_id:
         quizID = frappe.get_doc("LMS Quiz", doc.quiz_id)
         quizID.db_set("course", doc.course)
         quizID.db_set("lesson",doc.name)
         frappe.db.commit()
+
+        
