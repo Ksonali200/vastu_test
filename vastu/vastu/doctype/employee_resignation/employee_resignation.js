@@ -19,7 +19,7 @@ frappe.ui.form.on('Employee Resignation', {
         if (!frm.confirmed_save) {
             frappe.validated = false; // Stop the save process
             frappe.confirm(
-                'Are you sure you want to save The Employee Resignation?',
+                'Are you sure you want to Submit your Resignation ?',
                 function() {
                     frm.confirmed_save = true; // Set a flag to avoid looping
                     frm.save(); // Trigger save again
