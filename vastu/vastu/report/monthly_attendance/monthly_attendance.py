@@ -41,7 +41,7 @@ def execute(filters: Filters | None = None) -> tuple:
 	
 	attendance_map = get_attendance_map(filters)
 	if not attendance_map:
-		frappe.msgprint(_("No attendance records found."), alert=True, indicator="orange")
+		frappe.msg (_("No attendance records found."), alert=True, indicator="orange")
 		return [], [], None, None
 
 	columns = get_columns(filters)
@@ -251,7 +251,7 @@ def get_columns_for_days(filters: Filters) -> list[dict]:
 			x_day = f"{day}-{cstr(filters.month)}"
 			days.append({"label": label, "fieldtype": "Data", "fieldname": x_day, "width": 65})
 
-		# print("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",days)
+		print("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",days)
 	return days
 
 
