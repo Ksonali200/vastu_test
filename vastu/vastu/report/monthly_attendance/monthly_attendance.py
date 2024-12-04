@@ -47,6 +47,7 @@ def execute(filters: Filters | None = None) -> tuple:
 	columns = get_columns(filters)
 	data = get_data(filters, attendance_map)
 
+
 	if not data:
 		frappe.msgprint(_("No attendance records found for this criteria."), alert=True, indicator="orange")
 		return columns, [], None, None
@@ -54,6 +55,8 @@ def execute(filters: Filters | None = None) -> tuple:
 	message = get_message() if not filters.summarized_view else ""
 	chart = get_chart_data(attendance_map, filters)
 
+
+	# print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",data)
 	return columns, data, message, chart
 
 
@@ -445,7 +448,7 @@ def get_attendance_records(filters: Filters) -> list[dict]:
 		query = query.where(Attendance.employee == filters.employee)
 	query = query.orderby(Attendance.employee, Attendance.attendance_date)	
 	data = query.run(as_dict=1)
-	print("$$$$$$$$$$$$$$$$$$....................................",data)
+	# print("..................................$$$$$$$$$$$$$$$$$$....................................",data)
 	return data
 		
 
@@ -483,7 +486,6 @@ def get_employee_related_details(filters: Filters) -> tuple[dict, list]:
 	if group_by:
 		group_by = group_by.lower()
 		query = query.orderby(group_by)
-	print(".....................11111.........................",query)
 	employee_details = query.run(as_dict=True)
 
 	group_by_param_values = []
@@ -555,17 +557,17 @@ def get_holiday_map(filters: Filters) -> dict[str, list[dict]]:
 					(Extract("month", Holiday.holiday_date) == filters.month)
 				& (Extract("year", Holiday.holiday_date) == filters.year)
 				)
-		print("-----------------------Qqqqqqqqqq",holidays)
+		# print("-----------------------Qqqqqqqqqq",holidays)
 
 		holidays = holidays.run(as_dict=True)
 
 		holiday_map.setdefault(d, holidays)
-	print(".............................holiday_map....................................",holiday_map)
+	# print(".............................holiday_map....................................",holiday_map)
 	return holiday_map
 
 
 def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attendance_map: dict) -> list[dict]:
-	print("============================================================================================",employee_details)
+	# print("============================================22222================================================",employee_details)
 	records = []
 	# default_holiday_list = frappe.get_cached_value("Company", filters.company, "default_holiday_list")
 
@@ -701,7 +703,6 @@ def get_attendance_summary_and_days(employee: str, filters: Filters) -> tuple[di
 
 	half_day_case = frappe.qb.terms.Case().when(Attendance.status == "Half Day", 0.5).else_(0)
 	sum_half_day = Sum(half_day_case).as_("total_half_days")
-
 	summary = (
 		frappe.qb.from_(Attendance)
 		.select(
@@ -815,6 +816,7 @@ def get_attendance_status_for_detailed_view(
 
 				# Use status_map to get the abbreviation (e.g., 'P' for Present, 'A' for Absent)
 				abbr = status_map.get(status, "A")  # Default to "A" for "Absent"
+				# print(".................................abbr....................................",abbr)
 				row[cstr(x_day)] = abbr
 
 			attendance_values.append(row)
@@ -833,6 +835,7 @@ def get_attendance_status_for_detailed_view(
 
 				if status is None:
 					# Check if it's a holiday or weekly off
+
 					status = get_holiday_status(x_day, holidays, employee, x_year)
 					
 					# If status is still None, default to "Absent" within service period
@@ -841,10 +844,12 @@ def get_attendance_status_for_detailed_view(
 
 				# Use status_map to get the abbreviation
 				abbr = status_map.get(status, "A")  # Default to "A" for "Absent"
+				# print(".................11111111......",status)
+				# print(".................222......",abbr)
 				row[cstr(x_day)] = abbr
 
 			attendance_values.append(row)
-
+	# print("..........................attendance..........",attendance_values)
 	return attendance_values
 
 
@@ -920,7 +925,6 @@ def get_leave_summary(employee: str, filters: Filters) -> dict[str, float]:
 
 	if filters.company:
 		leave_details = leave_details.where(Attendance.company == filters.company)
-	print("....................................leave details .....................................",leave_details)
 	leave_details = leave_details.run(as_dict=True)
 
 	leaves = {}
