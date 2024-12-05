@@ -2,67 +2,91 @@ import frappe
 from hrms.hr.doctype.appraisal.appraisal import Appraisal
 
 class CustomAppraisal(Appraisal):
-
+    
+   
     def validate(self):
-        if not self.custom_questionnaires:
-            frappe.throw("Please Click Fetch Questionnaire for Question")
+        super().validate()
+        # if not self.custom_questionnaires:
+        #     frappe.throw("Please Click Fetch Questionnaire for Question")
 
-        if not self.custom_competency_assessment1:
-            frappe.throw("Please Click Competency Assessment for Question")   
+        # if not self.custom_competency_assessment1:
+        #     frappe.throw("Please Click Competency Assessment for Question")   
+
 
         # calculate Avg
         if self.custom_competency_assessment1:
             for i in self.custom_competency_assessment1:
-                remark = i.remark_by_l1_manager + i.remark_by_l2_manager + i.remark_by_functional_head
-                avg = round((remark)/3)
-                i.appraiser_rating = avg
+
+                if i.remark_by_functional_head and i.remark_by_functional_head != 0:
+                    if i.remark_by_functional_head > 5:
+                        frappe.throw("Rating by <b>Functional Head</b> must up to 5, Currently it is {0}".format(i.remark_by_functional_head))
+                    else:
+                        i.appraiser_rating = i.remark_by_functional_head
+
+                
+                elif i.remark_by_l2_manager and i.remark_by_l2_manager != 0:
+                    if i.remark_by_l2_manager > 5:
+                        frappe.throw("Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l2_manager))
+                    else:
+                        i.appraiser_rating = i.remark_by_l2_manager
+
+                elif i.remark_by_l1_manager and i.remark_by_l1_manager != 0:
+                    if i.remark_by_l1_manager > 5:
+                        frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l1_manager))
+                    else:
+                        i.appraiser_rating = i.remark_by_l1_manager         
+                
+            
+
+    
+               
                 
 
 
-    @frappe.whitelist()
-    def fetch_questionnaire(self):
-        self.custom_questionnaires = []
-        survay_details=	[
-                            'What according to you were your key achievements in the duration of the review period?',
-                            'What factors, according to you helped in achieving your targets?',
-                            'What factors do you think hindered your achievement of your goals / targets?',
-                            'What factors according to you would help in meeting / exceeding your targets going forward ?  Are there any challenges that you forsee & what is the support that you seek?',
-                            'How would you like your career to shape up in the next 1-2 years in the company?  Are you willing to take additional responsibility in your role & if yes what are these?'
-                        ]
+    # @frappe.whitelist()
+    # def fetch_questionnaire(self):
+    #     self.custom_questionnaires = []
+    #     survay_details=	[
+    #                         'What according to you were your key achievements in the duration of the review period?',
+    #                         'What factors, according to you helped in achieving your targets?',
+    #                         'What factors do you think hindered your achievement of your goals / targets?',
+    #                         'What factors according to you would help in meeting / exceeding your targets going forward ?  Are there any challenges that you forsee & what is the support that you seek?',
+    #                         'How would you like your career to shape up in the next 1-2 years in the company?  Are you willing to take additional responsibility in your role & if yes what are these?'
+    #                     ]
 
-        for i in survay_details:
-            self.append("custom_questionnaires",{
-                                                'question': i,
-                                                })
+    #     for i in survay_details:
+    #         self.append("custom_questionnaires",{
+    #                                             'question': i,
+    #                                             })
 
                                                 
 
 
-    @frappe.whitelist()
-    def competency_assessment(self):
-        self.custom_competency_assessment1 = []
+    # @frappe.whitelist()
+    # def competency_assessment(self):
+    #     self.custom_competency_assessment1 = []
 
-        details =       [
-                            'Quality of work',
-                            'Attendance & Punctuality',
-                            'Reliability/Dependability',
-                            'Communication skills',
-                            'Initiative & Flexibility',
-                            'Cooperation & Teamwork'
-                        ]
+    #     details =       [
+    #                         'Quality of work',
+    #                         'Attendance & Punctuality',
+    #                         'Reliability/Dependability',
+    #                         'Communication skills',
+    #                         'Initiative & Flexibility',
+    #                         'Cooperation & Teamwork'
+    #                     ]
 
-        defination =   [
-                            'Work is completed accurately, efficiently and within deadlines with minimal supervision',
-                            'Reports for work on time, provides advance notice of need for absence.',
-                            'Consistently performs at a high level; manages time and workload effectively to meet responsibilities',
-                            'Written and oral communications are clear, organized and effective; listens and comprehends well',
-                            'Demonstrates initiative, often seeking out additional responsibility; identifies problems and solutions; thrives on new challenges and adjusts to unexpected changes',
-                            'Respectful of colleagues when working with others and makes valuable contributions to help the group achieve its goals'
-                        ]                
+    #     defination =   [
+    #                         'Work is completed accurately, efficiently and within deadlines with minimal supervision',
+    #                         'Reports for work on time, provides advance notice of need for absence.',
+    #                         'Consistently performs at a high level; manages time and workload effectively to meet responsibilities',
+    #                         'Written and oral communications are clear, organized and effective; listens and comprehends well',
+    #                         'Demonstrates initiative, often seeking out additional responsibility; identifies problems and solutions; thrives on new challenges and adjusts to unexpected changes',
+    #                         'Respectful of colleagues when working with others and makes valuable contributions to help the group achieve its goals'
+    #                     ]                
 
-        for i in range(len(details)):
-            self.append("custom_competency_assessment1",
-                                                    {'competency' : details[i] ,'definition' : defination[i]})
+    #     for i in range(len(details)):
+    #         self.append("custom_competency_assessment1",
+    #                                                 {'competency' : details[i] ,'definition' : defination[i]})
 
         
 

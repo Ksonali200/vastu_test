@@ -389,6 +389,7 @@
    "default": "0",
    "fieldname": "l1",
    "fieldtype": "Check",
+   "hidden": 1,
    "label": "L1",
    "read_only": 1
   },
@@ -396,6 +397,7 @@
    "default": "0",
    "fieldname": "l2",
    "fieldtype": "Check",
+   "hidden": 1,
    "label": "L2",
    "read_only": 1
   },
@@ -403,6 +405,7 @@
    "default": "0",
    "fieldname": "hr",
    "fieldtype": "Check",
+   "hidden": 1,
    "label": "HR",
    "read_only": 1
   }
@@ -410,7 +413,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-12-04 10:23:31.865673",
+ "modified": "2024-12-05 16:54:21.076506",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",
