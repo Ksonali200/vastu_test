@@ -19,7 +19,7 @@ def validate_lesson_courese(doc, method):
     if doc.custom_file_link:
         data1 = """<embed 
                     src={0}
-                    type="application/pdf" width="400%" height="800px" />""".format(doc.custom_file_link)
+                    type="application/pdf" width="100%" height="600px" />""".format(doc.custom_file_link)
             
         doc.body = data1
 
