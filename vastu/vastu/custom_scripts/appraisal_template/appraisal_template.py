@@ -14,6 +14,14 @@ def validate(doc,method):
             frappe.throw("Total weightage for <b>{0}</b> must add up to 100. Currently, it is <b>{1}%</b>".format(i.key_result_area,weightage))        
 
         
+    x_weightage = 0
+    for j in doc.goals:
+        x_weightage += j.per_weightage
+    if x_weightage != 100:
+        frappe.throw("Total weightage for must add up to 100. Currently, it is <b>{0}%</b>".format(x_weightage))         
+
+
+
 
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs

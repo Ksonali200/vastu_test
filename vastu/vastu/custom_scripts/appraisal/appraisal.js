@@ -3,6 +3,15 @@ frappe.ui.form.on('Appraisal', {
 	refresh: function(frm) {
         if(frm.doc.custom_user_id == frappe.session.user){
 		    cur_frm.fields_dict['custom_questionnaires'].grid.wrapper.find('.grid-add-row').hide();
+        }
+		if(frm.doc.custom_l1_manager == frappe.session.user){
+		    cur_frm.fields_dict['custom_questionnaires'].grid.wrapper.find('.grid-add-row').hide();
+        }
+		if(frm.doc.custom_l2_manager == frappe.session.user){
+		    cur_frm.fields_dict['custom_questionnaires'].grid.wrapper.find('.grid-add-row').hide();
+        } 
+		if(frm.doc.custom_functional_head == frappe.session.user){
+		    cur_frm.fields_dict['custom_questionnaires'].grid.wrapper.find('.grid-add-row').hide();
         } 
         
         if(frm.doc.custom_user_id == frappe.session.user){
@@ -98,7 +107,6 @@ frappe.ui.form.on("Appraisal", {
 
 	setup_chart(frm) {
         if(frm.doc.custom_user_id == frappe.session.user){
-            alert("okkkkkkkkkkkk")
             const labels = [];
             const maximum_scores = [];
             const scores = [];
