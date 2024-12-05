@@ -109,6 +109,9 @@ class EmployeeConfirmation(Document):
 
 
 				# if self.confirmation_status == "Confirmed":
+				# 	employee_doc.final_confirmation_date = self.final_confirmation_date
+				# 	employee_doc.save()
+
 				# 	content = "Employee confirmation status updated to <b> confirmed </b>"
 				# 	employee_doc.confirmation_status = 'Confirmed'
 				# 	employee_doc.save()
