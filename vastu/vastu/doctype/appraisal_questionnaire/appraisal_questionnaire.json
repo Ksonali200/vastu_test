@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "field:question",
  "creation": "2024-12-05 12:54:10.127866",
  "default_view": "List",
  "doctype": "DocType",
@@ -13,15 +14,17 @@
   {
    "fieldname": "question",
    "fieldtype": "Data",
-   "label": "Question"
+   "label": "Question",
+   "unique": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-05 12:54:10.127866",
+ "modified": "2024-12-06 11:14:34.874756",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Appraisal Questionnaire",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {

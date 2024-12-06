@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "creation": "2024-11-27 11:21:06.396999",
+ "creation": "2024-12-06 11:06:18.796708",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -12,9 +12,10 @@
  "fields": [
   {
    "fieldname": "question",
-   "fieldtype": "Small Text",
+   "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Question"
+   "label": "Question ",
+   "options": "Appraisal Questionnaire"
   },
   {
    "fieldname": "answer",
@@ -26,7 +27,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-12-06 10:15:43.757717",
+ "modified": "2024-12-06 11:13:41.840606",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Question Answer",
