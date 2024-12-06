@@ -426,9 +426,9 @@ fixtures = [
 #     {"dt":"Report","filters":
 #         {"module": "Vastu"}
 #     },
-    # {"dt":"Print Format","filters":{"module": "Vastu"}},
+    {"dt":"Print Format","filters":{"module": "Vastu"}},
 
-    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    # {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
 #     {"dt":"Workspace","filters":
