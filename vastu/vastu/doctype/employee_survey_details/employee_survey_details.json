@@ -12,10 +12,9 @@
  "fields": [
   {
    "fieldname": "questiona",
-   "fieldtype": "Select",
+   "fieldtype": "Small Text",
    "in_list_view": 1,
    "label": "Questiona",
-   "options": "\nThe interview process was smooth and well managed.\nThe Role Expectations were clearly explained by the interviewer.\nI understand the Vastu Culture, Values and the Growth story.\nI received clear and detailed communication about Vastu Onboarding process.\nMy Manager welcomed me to his / her team and made me feel comfortable.\nMy Manager clearly shared what he expected out of me (Role Expectation).\nI got all the tools required to do my job in time example (Knowledge about Pulse, ID Card, Visiting Card, Laptop - as per eligibility in Company Policy).\nMy team members were supportive and made me feel welcomed.\nThe Online Induction (Pre-recorded) was very helpful in understanding about the organization, its policies & processes.\nThe weekly HR Induction (Live Session) is a good way to understand Vastu.\nI am very confident that I will perform well at Vastu.\nI have clarity on my compensation and benefits (Monthly salary, Performance Pay / Incentive, mediclaim/accident/Life insurance).\nAny other feedback you would like to Share?",
    "reqd": 1
   },
   {
@@ -30,7 +29,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-05-08 16:31:59.665306",
+ "modified": "2024-12-06 14:52:21.677738",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Survey Details",

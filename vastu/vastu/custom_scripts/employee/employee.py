@@ -35,7 +35,7 @@ class CustomEmployee(Employee):
 		self.create_exit_manager_user_permission()
 		self.create_userid_branch_permission()
 		self.create_holiday_user_permission()
-		# self.inactive_employees_lwd_blank()
+		self.inactive_employees_lwd_blank()
 		# self.inactive_employee_for_future_lwd()
 		
 		
@@ -103,9 +103,9 @@ class CustomEmployee(Employee):
 
 
 
-	# def inactive_employees_lwd_blank(self):
-	# 	if self.status == 'Inactive' and not self.relieving_date:
-	# 		frappe.throw("System not Allow Without LWD Date")
+	def inactive_employees_lwd_blank(self):
+		if self.status == 'Inactive' and not self.relieving_date:
+			frappe.throw("System not Allow Without LWD Date")
 
 	# def inactive_employee_for_future_lwd(self):
 	# 	today_date = today()
