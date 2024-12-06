@@ -1235,6 +1235,20 @@ def leave_allocation_for_confirmaed_employee():
 		new_leave_allocation.submit()
 
 
+
+# @frappe.whitelist()
+# def change_leave_allocation_enddate():
+# 	emp_list = ['06888','V2185','V2174','V2173','V2167','V2074','V2040','V1385','07906']
+# 	for i in emp_list:
+# 		print("......1.......",i)
+# 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': i, 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1,'from_date':'2024-01-01'})
+# 		print("..............leave_allocation................",leave_allocation)
+# 		for j in leave_allocation:
+# 			frappe.db.set_value("Leave Allocation", j.name, "to_date", '2024-12-02')
+# 			frappe.db.commit()	
+
+
+
 # @frappe.whitelist()
 # def delete_attendance():
 # 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})

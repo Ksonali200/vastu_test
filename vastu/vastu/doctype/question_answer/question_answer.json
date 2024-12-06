@@ -12,7 +12,7 @@
  "fields": [
   {
    "fieldname": "question",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "in_list_view": 1,
    "label": "Question"
   },
@@ -26,7 +26,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-12-05 17:55:20.378412",
+ "modified": "2024-12-06 10:15:43.757717",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Question Answer",
