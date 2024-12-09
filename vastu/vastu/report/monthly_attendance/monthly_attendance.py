@@ -24,6 +24,7 @@ status_map = {
 	"Paternity Leave": "PTL",
 	"Sick Leave": "SL",
 	"Wellness Leave":"WL",
+	"Sabbatical" : "SB",
 }
 
 day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -62,7 +63,7 @@ def execute(filters: Filters | None = None) -> tuple:
 
 def get_message() -> str:
     message = ""
-    colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "", "", "purple", "blue"]
+    colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "", "", "","purple", "blue"]
 
     count = 0
     for status, abbr in status_map.items():

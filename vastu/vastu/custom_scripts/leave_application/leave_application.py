@@ -40,7 +40,7 @@ def validate(doc, method):
     if doc.workflow_state == "Rejected by L2":
         doc.db_set("status", "Rejected")
 
-
+    
     #Nagative Leave Balance
     total_days_leave =[]
     

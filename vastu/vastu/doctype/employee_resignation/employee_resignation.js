@@ -105,7 +105,8 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property('resignee_comment', 'read_only', 0);
 			frm.set_df_property('upload_undertaking', 'read_only', 0);	
 		}
-		if(frappe.session.user == frm.doc.l1_manager){
+		// if(frappe.session.user == frm.doc.l1_manager){
+		else{
 			frm.set_df_property("future_hire","hidden",0)
 			frm.set_df_property("hold_salary","hidden",1)
 			frm.set_df_property("recover_days","hidden",0)
@@ -177,7 +178,7 @@ frappe.ui.form.on('Employee Resignation', {
 				frm.set_df_property('resignee_comment', 'read_only', 0);
 				frm.set_df_property('upload_undertaking', 'read_only', 0);
 			}
-			if(frappe.session.user == frm.doc.l1_manager){
+			else{
 				frm.set_df_property("future_hire","hidden",0)
 				frm.set_df_property("hold_salary","hidden",1)
 				frm.set_df_property("recover_days","hidden",0)
