@@ -375,16 +375,6 @@ doctype_js = {
 }
 
 
-# fixtures = [
-    
-# 	{"dt":"Web Form","filters":
-# 		{"doc_type": "Employee Pre Joining"}
-# 	},
-# 	{"dt":"Workflow State"},
-# 	{"dt":"Workflow Action Master"},
-# 	{"dt":"Workflow"},
-	
-# ]
 
 
 fixtures = [
@@ -426,9 +416,9 @@ fixtures = [
 #     {"dt":"Report","filters":
 #         {"module": "Vastu"}
 #     },
-    {"dt":"Print Format","filters":{"module": "Vastu"}},
+    # {"dt":"Print Format","filters":{"module": "Vastu"}},
 
-    # {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
 #     {"dt":"Workspace","filters":
