@@ -157,6 +157,12 @@ def get_columns():
 			"width": 100,
 		},
 		{
+			"fieldname": "certificate",
+			"label": "LMS Certificate",
+			"fieldtype": "Data",
+			"width": 130,
+		},
+		{
 			"fieldname": "question",
 			"label": "Question",
 			"fieldtype": "Data",
@@ -215,12 +221,14 @@ def get_data(filter):
 					tle.progress,
 					tlqs.percentage,
 					tlqs.custom_result as result,
+					tlc.name as certificate,
 					tlqr.question,
 					tlqr.answer
-				FROM `tabLMS Enrollment` tle
-				left join tabEmployee te on te.user_id = tle.`member`
-				left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
-				left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
+					FROM `tabLMS Enrollment` tle
+					left join tabEmployee te on te.user_id = tle.`member`
+					left join `tabLMS Certificate` tlc on tlc.`member` = tle.`member` and tlc.course = tle.course 
+					left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
+					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
 				
 	print(".....dddd...",query)
 	data = frappe.db.sql(query, as_dict=True)
@@ -229,6 +237,11 @@ def get_data(filter):
 	emp = None
 	course = None
 	for i in data:
+		if i.certificate:
+			i['certificate']='Yes'
+		else:
+			i['certificate']= 'No'	
+
 		if i.emp_code != emp or i.course != course:
 			emp=i.emp_code
 			course= i.course
