@@ -843,7 +843,6 @@ def get_attendance_status_for_detailed_view(
 					if status is None:
 						status = "Absent"
 
-				# Use status_map to get the abbreviation
 				abbr = status_map.get(status, "A")  # Default to "A" for "Absent"
 				# print(".................11111111......",status)
 				# print(".................222......",abbr)

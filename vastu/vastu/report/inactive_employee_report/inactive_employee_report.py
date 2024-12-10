@@ -2,11 +2,16 @@
 # For license information, please see license.txt
 
 import frappe
+from frappe.utils import formatdate
 
 
 def execute(filters=None):
 	columns = get_columns()
 	data = get_data(filters)
+
+	# for row in data:
+    #     row['reliving_date'] = formatdate(row['date'], "dd-MM-yyyy")
+
 	return columns, data
 
 
@@ -24,6 +29,18 @@ def get_columns():
 			"label": "Employee Name",
 			"fieldtype": "Data",
 			"width": 160,
+		},
+		{
+			"fieldname": "date_of_joining",
+			"label": "Group Date of Joining",
+			"fieldtype": "Data",
+			"width": 150,
+		},
+		{
+			"fieldname": "entity_date_of_joining",
+			"label": "Entity Date of Joining",
+			"fieldtype": "Data",
+			"width": 150,
 		},
 		{
 			"fieldname": "status",
@@ -44,6 +61,37 @@ def get_columns():
 			"width": 100,
 		},
 		{
+			"fieldname": "department",
+			"label": "Department",
+			"fieldtype": "Data",
+			"width": 130,
+		},
+		{
+			"fieldname": "designation",
+			"label": "Designation",
+			"fieldtype": "Data",
+			"width": 130,
+		},
+		{
+			"fieldname": "business_vertical",
+			"label": "Business Vertical",
+			"fieldtype": "Data",
+			"width": 130,
+		},
+		{
+			"fieldname": "state",
+			"label": "State",
+			"fieldtype": "Data",
+			"width": 130,
+		},
+		{
+			"fieldname": "notice_number_of_days",
+			"label": "Notice (days)",
+			"fieldtype": "Data",
+			"width": 110,
+		},
+		
+		{
 			"fieldname": "company",
 			"label": "Company",
 			"fieldtype": "Data",
@@ -56,11 +104,42 @@ def get_columns():
 			"width": 100,
 		},
 		{
+			"fieldname": "workflow_state",
+			"label": "workflow State",
+			"fieldtype": "Data",
+			"width": 130,
+		},
+		{
 			"fieldname": "reason_for_leaving",
 			"label": "Reason for Leaving",
 			"fieldtype": "Data",
 			"width": 150,
 		},
+		{
+			"fieldname": "reliving_date",
+			"label": "Reliving Date",
+			"fieldtype": "Data",
+			"width": 150,
+		},
+		{
+			"fieldname": "future_hire",
+			"label": "Future Hire",
+			"fieldtype": "Data",
+			"width": 100,
+		},
+		{
+			"fieldname": "waive_off",
+			"label": "Notice Period Waive off",
+			"fieldtype": "Data",
+			"width": 150,
+		},
+		{
+			"fieldname": "recover_days",
+			"label": "Recover Days",
+			"fieldtype": "Data",
+			"width": 150,
+		},
+		
 	]
 	
 	return columns
@@ -72,12 +151,24 @@ def get_data(filter):
 				SELECT
 					te.name as emp_code,
 					te.employee_name as emp_name,
+					te.date_of_joining as date_of_joining,
+					te.entity_date_of_joining as entity_date_of_joining,
 					te.status,
 					te.branch,
 					te.branch_name,
+					te.department,
+					te.designation,
+					te.business_vertical,
+					te.state,
+					te.notice_number_of_days,
 					te.company,
 					'Resign'as exit_type,
-					ter.reason_of_leaving as reason_for_leaving
+					ter.workflow_state as workflow_state,
+					ter.reason_of_leaving as reason_for_leaving,
+					ter.approved_relieving_date as reliving_date,
+					ter.future_hire as future_hire,
+					ter.waive_off as waive_off,
+					ter.recover_days as recover_days
 				FROM `tabEmployee Resignation` ter
 				left join `tabEmployee` te on  ter.employee = te.name
 				WHERE te.status = 'Inactive'
@@ -91,11 +182,20 @@ def get_data(filter):
 				SELECT
 					te.name as emp_code,
 					te.employee_name as emp_name,
+					te.date_of_joining as date_of_joining,
+					te.entity_date_of_joining as entity_date_of_joining,
 					te.status,
 					te.branch,
 					te.branch_name,
+					te.department,
+					te.designation,
+					te.business_vertical,
+					te.state,
+					te.notice_number_of_days,
 					te.company,
-					'Termination'as exit_type
+					'Termination'as exit_type,
+					tet.docstatus as workflow_state,
+					tet.termination_date as reliving_date
 				FROM `tabEmployee Termination` tet 
 				left join `tabEmployee` te on  tet.employee = te.name
 				WHERE te.status = 'Inactive'
@@ -109,11 +209,20 @@ def get_data(filter):
 				SELECT
 					te.name as emp_code,
 					te.employee_name as emp_name,
+					te.date_of_joining as date_of_joining,
+					te.entity_date_of_joining as entity_date_of_joining,
 					te.status,
 					te.branch,
 					te.branch_name,
+					te.department,
+					te.designation,
+					te.business_vertical,
+					te.state,
+					te.notice_number_of_days,
 					te.company,
-					'Absconding'as exit_type
+					'Absconding'as exit_type,
+					tea.workflow_state as workflow_state,
+					tea.absconding_date as reliving_date
 				FROM `tabEmployee Absconding` tea 
 				left join `tabEmployee` te on  tea.employee = te.name
 				WHERE te.status = 'Inactive'
@@ -129,3 +238,5 @@ def get_data(filter):
 
 
 	
+
+
