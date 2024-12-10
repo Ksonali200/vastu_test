@@ -9,8 +9,10 @@ def execute(filters=None):
 	columns = get_columns()
 	data = get_data(filters)
 
-	# for row in data:
-    #     row['reliving_date'] = formatdate(row['date'], "dd-MM-yyyy")
+	for row in data:
+		row['reliving_date'] = formatdate(row['reliving_date'], "dd-MM-yyyy")
+		row['date_of_joining'] = formatdate(row['date_of_joining'], "dd-MM-yyyy")
+		row['entity_date_of_joining'] = formatdate(row['entity_date_of_joining'], "dd-MM-yyyy")
 
 	return columns, data
 
