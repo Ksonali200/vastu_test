@@ -192,7 +192,7 @@ def get_columns():
 	# 		"width": 300,
 	# 	}
 	# 	)
-	print("...........",columns)
+	# print("...........",columns)
 	return columns
 
 def get_data(filter):
@@ -230,9 +230,9 @@ def get_data(filter):
 					left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
 					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
 				
-	print(".....dddd...",query)
+	# print(".....dddd...",query)
 	data = frappe.db.sql(query, as_dict=True)
-	print("....0000000000000",data)
+	# print("....0000000000000",data)
 	x_data = []
 	emp = None
 	course = None

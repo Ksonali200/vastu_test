@@ -252,7 +252,7 @@ def get_columns_for_days(filters: Filters) -> list[dict]:
 			x_day = f"{day}-{cstr(filters.month)}"
 			days.append({"label": label, "fieldtype": "Data", "fieldname": x_day, "width": 65})
 
-		print("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",days)
+		# print("[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",days)
 	return days
 
 
@@ -366,6 +366,8 @@ def get_attendance_map(filters: Filters) -> dict:
 				d_status = "Sick Leave"
 			elif d.leave_type == "Wellness Leave":
 				d_status = "Wellness Leave"
+			elif d.leave_type == "Sabbatical":
+				d_status = "Sabbatical"	
 			else:
 				d_status = "On Leave"
 			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status})
@@ -387,6 +389,8 @@ def get_attendance_map(filters: Filters) -> dict:
 				d_status = "Sick Leave"
 			elif d.leave_type == "Wellness Leave":
 				d_status = "Wellness Leave"
+			elif d.leave_type == "Sabbatical":
+				d_status = "Sabbatical"	
 			else:
 				d_status = "On Leave"
 		else:
@@ -844,7 +848,7 @@ def get_attendance_status_for_detailed_view(
 						status = "Absent"
 
 				abbr = status_map.get(status, "A")  # Default to "A" for "Absent"
-				# print(".................11111111......",status)
+				# print(".................11111111..................................................",abbr)
 				# print(".................222......",abbr)
 				row[cstr(x_day)] = abbr
 
