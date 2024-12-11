@@ -336,6 +336,7 @@ doc_events = {
 
     "Leave Application": {
         "validate" :["vastu.vastu.custom_scripts.leave_application.leave_application.validate"],
+        "after_insert" :["vastu.vastu.custom_scripts.leave_application.leave_application.after_insert"],
     },
 
     "LMS Certificate": {

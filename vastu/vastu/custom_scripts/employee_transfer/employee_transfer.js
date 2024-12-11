@@ -1,3 +1,15 @@
+frappe.ui.form.on('Employee Transfer', {
+	refresh: function(frm) {
+		if(frappe.session.user == frm.doc.custom_hr_manager){
+			frm.set_df_property('create_new_employee_id', 'hidden', 0);
+		}
+		else{
+			frm.set_df_property("create_new_employee_id","hidden",1)
+			}
+	},
+});
+
+
 frappe.ui.form.on("Employee Transfer", {
 	setup: function (frm) {
         frm.set_query("employee", function () {
