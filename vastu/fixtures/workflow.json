@@ -2212,7 +2212,7 @@
   "doctype": "Workflow",
   "document_type": "Appraisal",
   "is_active": 1,
-  "modified": "2024-12-11 16:28:27.052227",
+  "modified": "2024-12-11 18:44:00.324349",
   "name": "Appraisal",
   "override_status": 0,
   "send_email_alert": 0,
@@ -2312,6 +2312,20 @@
     "parentfield": "states",
     "parenttype": "Workflow",
     "state": "Submitted",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Employee",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Appraisal",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With Employee",
     "update_field": null,
     "update_value": null
    }
