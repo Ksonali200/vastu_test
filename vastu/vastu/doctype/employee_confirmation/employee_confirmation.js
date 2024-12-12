@@ -14,10 +14,13 @@
 // 	},
 // });	
 
-// frappe.ui.form.on('Employee Confirmation', {
-	
-
-// });
+frappe.ui.form.on('Employee Confirmation', {
+	refresh: function(frm){
+		if(frm.doc.l1_manager == frappe.session.user){
+			frm.set_df_property('final_confirmation_date','read_only',1);
+		}
+	}
+});
 
 frappe.ui.form.on('Employee Confirmation', {
 
