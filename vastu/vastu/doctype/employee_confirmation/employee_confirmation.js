@@ -14,6 +14,11 @@
 // 	},
 // });	
 
+// frappe.ui.form.on('Employee Confirmation', {
+	
+
+// });
+
 frappe.ui.form.on('Employee Confirmation', {
 
 	confirmation_status: function (frm) {

@@ -91,6 +91,7 @@ class EmployeeConfirmation(Document):
 			return user_id if user_id else False
 	
 	def on_submit(self):
+		# self.confirmed_leave_allocate()
 		try:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
@@ -120,3 +121,15 @@ class EmployeeConfirmation(Document):
 		except Exception as e:
 			raise e
 
+	# def confirmed_leave_allocate(self):
+	# 	emp_doc = frappe.get_doc("Employee",self.employee)
+	# 	emp_doc.final_confirmation_date = self.final_confirmation_date
+	# 	emp_doc.save()
+
+	# 	leave_allocat = frappe.new_doc("Leave Allocation")
+	# 	leave_allocat.employee = self.employee
+	# 	leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
+	# 	leave_allocat.new_leaves_allocated = 2.5
+	# 	leave_allocat.from_date = '2025-01-01'
+	# 	leave_allocat.to_date = '2025-12-31'
+	# 	leave_allocat.employee = self.employee
