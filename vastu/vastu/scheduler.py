@@ -948,4 +948,53 @@ def delete_previous_user_permission():
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
 			if employee_user_permission_exists:
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_exit_manager, allow="Employee", for_value=emp_doc.name))
-				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)				
+				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
+
+
+
+
+
+@frappe.whitelist()
+def update_attendance_via_vs(attendance_date):
+	batch_size = 200
+	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where  log_type = 'IN' and date(time) >= '{0}' - INTERVAL 1 DAY order by time desc""".format(attendance_date), as_dict=1, debug=1)	
+	total_employees = len(get_emp_checkin)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_checkin[batch_start:batch_end]
+		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance_via_vs",employees=emp,queue='long',timeout=6000)
+
+
+
+
+@frappe.whitelist()
+def employee_backdated_attendance_via_vs(employees=None):
+	for row in employees:
+		date1 = (row.get('time')).date()
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+		if get_attendance:
+			if get_attendance[0][3] == 'Absent':
+				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+				frappe.db.commit()
+			elif get_attendance[0][3] == 'Present':
+				pass
+			else:
+				pass
+		else:
+			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+			attendance = frappe.new_doc('Attendance')
+			attendance.employee = row.get('employee')
+			attendance.employee_name = row.get('employee_name')
+			attendance.attendance_date = str(date1)
+			attendance.status = 'Present'
+			attendance.company = get_company
+			if get_shift:
+				attendance.shift = get_shift
+			attendance.save(ignore_permissions=True)
+			attendance.submit()
+			frappe.db.commit()
+
+		return 'yes'			
