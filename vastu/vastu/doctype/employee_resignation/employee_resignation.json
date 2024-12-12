@@ -66,6 +66,7 @@
  ],
  "fields": [
   {
+   "allow_on_submit": 1,
    "fieldname": "employee",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -78,6 +79,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "allow_on_submit": 1,
    "fetch_from": "employee.first_name",
    "fieldname": "first_name",
    "fieldtype": "Data",
@@ -85,13 +87,14 @@
    "label": "First Name"
   },
   {
+   "allow_on_submit": 1,
    "fetch_from": "employee.employee_name",
+   "fetch_if_empty": 1,
    "fieldname": "employee_name",
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Employee Name",
-   "print_hide": 1,
-   "read_only": 1
+   "print_hide": 1
   },
   {
    "depends_on": "eval:doc.employee;",
@@ -151,17 +154,22 @@
    "label": "Documents "
   },
   {
+   "allow_on_submit": 1,
+   "fetch_if_empty": 1,
    "fieldname": "reason_of_leaving",
    "fieldtype": "Link",
    "label": "Reason of Leaving",
    "options": "Reason of Leaving"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "resignee_comment",
    "fieldtype": "Small Text",
    "label": "Resignee Comment"
   },
   {
+   "allow_on_submit": 1,
+   "fetch_if_empty": 1,
    "fieldname": "expected_relieving_date",
    "fieldtype": "Date",
    "label": "Expected Relieving Date",
@@ -203,12 +211,15 @@
    "fieldtype": "Section Break"
   },
   {
+   "allow_on_submit": 1,
    "fieldname": "personal_email",
    "fieldtype": "Data",
    "label": "Personal Email"
   },
   {
+   "allow_on_submit": 1,
    "fetch_from": "employee.company_email",
+   "fetch_if_empty": 1,
    "fieldname": "company_email",
    "fieldtype": "Data",
    "label": "Company Email"
@@ -380,6 +391,7 @@
   {
    "allow_on_submit": 1,
    "fetch_from": "employee.notice_number_of_days",
+   "fetch_if_empty": 1,
    "fieldname": "notice_period",
    "fieldtype": "Data",
    "label": "Notice Period",
@@ -413,7 +425,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-12-05 16:54:21.076506",
+ "modified": "2024-12-12 16:04:15.108750",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",

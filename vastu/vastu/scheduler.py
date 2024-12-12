@@ -872,6 +872,7 @@ def update_branch_user_permission():
 	update_branch_l2manager_permission()
 	update_branch_hrmanager_permission()
 	update_branch_exitmanager_permission()
+	
 
 def update_branch_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
@@ -895,6 +896,7 @@ def update_branch_userid_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
+
 def update_branch_l1manager_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
@@ -916,6 +918,7 @@ def update_branch_l1manager_permission():
 							apply_to_all_doctypes=1,
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
+
 
 def update_branch_l2manager_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
@@ -939,6 +942,7 @@ def update_branch_l2manager_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
+
 def update_branch_hrmanager_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
@@ -961,6 +965,7 @@ def update_branch_hrmanager_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
+
 def update_branch_exitmanager_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
@@ -982,6 +987,7 @@ def update_branch_exitmanager_permission():
 							apply_to_all_doctypes=1,
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
+						
 
 # @frappe.whitelist()
 # def x_update_user_permission(): 
