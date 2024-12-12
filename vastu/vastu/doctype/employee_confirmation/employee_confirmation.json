@@ -120,7 +120,9 @@
    "reqd": 1
   },
   {
+   "bold": 1,
    "fetch_from": "employee.final_confirmation_date",
+   "fetch_if_empty": 1,
    "fieldname": "final_confirmation_date",
    "fieldtype": "Date",
    "label": "Confirmation Date"
@@ -258,7 +260,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-12-05 17:38:07.084024",
+ "modified": "2024-12-12 17:19:46.163262",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
