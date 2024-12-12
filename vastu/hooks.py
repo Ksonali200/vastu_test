@@ -1,5 +1,5 @@
-import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
-import vastu.vastu.custom_scripts.attendance_request.attendance_request
+# import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
+# import vastu.vastu.custom_scripts.attendance_request.attendance_request
 #........
 
 app_name = "vastu"
@@ -55,7 +55,7 @@ doctype_list_js = {"Attendance" : "vastu/custom_scripts/attendance/attendance_li
 
 # website user home page (by Role)
 # role_home_page = {
-# 	"Role": "home_page"
+#   "Role": "home_page"
 # }
 
 # Generators
@@ -69,8 +69,8 @@ doctype_list_js = {"Attendance" : "vastu/custom_scripts/attendance/attendance_li
 
 # add methods and filters to jinja environment
 # jinja = {
-# 	"methods": "vastu.utils.jinja_methods",
-# 	"filters": "vastu.utils.jinja_filters"
+#   "methods": "vastu.utils.jinja_methods",
+#   "filters": "vastu.utils.jinja_filters"
 # }
 
 # Installation
@@ -118,7 +118,7 @@ permission_query_conditions = {
 }
 #
 # has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
+#   "Event": "frappe.desk.doctype.event.event.has_permission",
 # }
 
 # DocType Class
@@ -126,15 +126,15 @@ permission_query_conditions = {
 # Override standard doctype classes
 
 override_doctype_class = {
-	"Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
+    "Employee Transfer": "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.CustomEmployeeTransfer",
     "Job Requisition": "vastu.vastu.custom_scripts.job_requisition.job_requisition.JobRequisition",
     "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
    
     #..........
-    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
-    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
-    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    # "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
+    # "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }
 
 
@@ -149,20 +149,20 @@ override_doctype_class = {
 # ---------------
 
 scheduler_events = {
-# 	"all": [
-# 		"vastu.tasks.all"
-# 	],
-# 	"daily": [
-# 		"vastu.tasks.daily"
-# 	],
-	# "hourly": [
-	# ],
-# 	"weekly": [
-# 		"vastu.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"vastu.tasks.monthly"
-# 	],
+#   "all": [
+#       "vastu.tasks.all"
+#   ],
+#   "daily": [
+#       "vastu.tasks.daily"
+#   ],
+    # "hourly": [
+    # ],
+#   "weekly": [
+#       "vastu.tasks.weekly"
+#   ],
+#   "monthly": [
+#       "vastu.tasks.monthly"
+#   ],
 }
 
 # Testing
@@ -174,14 +174,14 @@ scheduler_events = {
 # ------------------------------
 #
 # override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "vastu.event.get_events"
+#   "frappe.desk.doctype.event.event.get_events": "vastu.event.get_events"
 # }
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps
 # override_doctype_dashboards = {
-# 	"Task": "vastu.task.get_dashboard_data"
+#   "Task": "vastu.task.get_dashboard_data"
 # }
 
 # exempt linked doctypes from being automatically cancelled
@@ -207,31 +207,31 @@ scheduler_events = {
 # --------------------
 
 # user_data_fields = [
-# 	{
-# 		"doctype": "{doctype_1}",
-# 		"filter_by": "{filter_by}",
-# 		"redact_fields": ["{field_1}", "{field_2}"],
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_2}",
-# 		"filter_by": "{filter_by}",
-# 		"partial": 1,
-# 	},
-# 	{
-# 		"doctype": "{doctype_3}",
-# 		"strict": False,
-# 	},
-# 	{
-# 		"doctype": "{doctype_4}"
-# 	}
+#   {
+#       "doctype": "{doctype_1}",
+#       "filter_by": "{filter_by}",
+#       "redact_fields": ["{field_1}", "{field_2}"],
+#       "partial": 1,
+#   },
+#   {
+#       "doctype": "{doctype_2}",
+#       "filter_by": "{filter_by}",
+#       "partial": 1,
+#   },
+#   {
+#       "doctype": "{doctype_3}",
+#       "strict": False,
+#   },
+#   {
+#       "doctype": "{doctype_4}"
+#   }
 # ]
 
 # Authentication and authorization
 # --------------------------------
 
 # auth_hooks = [
-# 	"vastu.auth.validate"
+#   "vastu.auth.validate"
 # ]
 
 # after_migrate = "vastu.vastu.scheduler.update_user_permission"
@@ -249,9 +249,9 @@ after_migrate = [
 
 doc_events = {
     "Employee": {
-    	# "on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
-    	"before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
-    	# "before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
+        # "on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
+        "before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
+        # "before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
         "after_insert" :["vastu.vastu.custom_scripts.employee.employee.on_after_insert"],
     },
 
@@ -322,9 +322,9 @@ doc_events = {
     },
 
     # ...........
-    "Appraisal Template": {
-        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    },
+    # "Appraisal Template": {
+    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    # },
     # .........
     "Attendance": {
         "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
@@ -353,10 +353,10 @@ doc_events = {
 
 # include js in doctype views
 doctype_js = {
-	"Designation" : "vastu/custom_scripts/designation/designation.js",
+    "Designation" : "vastu/custom_scripts/designation/designation.js",
     "Employee Checkin" : "vastu/custom_scripts/employee_checkin/employee_checkin.js",
-	"Employee" : "vastu/custom_scripts/employee/employee.js",
-	"Employee Onboarding" : "vastu/custom_scripts/employee_onboarding/employee_onboarding.js",
+    "Employee" : "vastu/custom_scripts/employee/employee.js",
+    "Employee Onboarding" : "vastu/custom_scripts/employee_onboarding/employee_onboarding.js",
     "Employee Separation" : "vastu/custom_scripts/employee_separation/employee_separation.js",
     "Exit Interview" : "vastu/custom_scripts/exit_interview/exit_interview.js",
     "Job Offer":"vastu/custom_scripts/job_offer/job_offer.js",
@@ -379,20 +379,20 @@ doctype_js = {
 
 
 fixtures = [
-	{"dt":"Workflow State"},
-	{"dt":"Workflow Action Master"},
-	{"dt":"Workflow"},
+    {"dt":"Workflow State"},
+    {"dt":"Workflow Action Master"},
+    {"dt":"Workflow"},
     
-# 	{"dt":"Role", 
-# 		"filters":
-# 			{"name":
+#   {"dt":"Role", 
+#       "filters":
+#           {"name":
 #                 ["in",
 #                     [
-#                     	'HR Head',
-#                     	'L1 Manager',
-#                     	'L2 Manager',
+#                       'HR Head',
+#                       'L1 Manager',
+#                       'L2 Manager',
 #                         'Exit Function Manager',
-#                     	'Employee Pre Joining',
+#                       'Employee Pre Joining',
 #                         'Applicant',
 #                         'Pre joining approver',
 #                         'Data Import'
@@ -403,11 +403,11 @@ fixtures = [
 #     },
 
 #    {"dt":"Module Profile", 
-# 		"filters":
-# 			{"name":
+#       "filters":
+#           {"name":
 #                 ["in",
 #                     [
-#                     	'Pre Joining'
+#                       'Pre Joining'
 #                     ],
 #                 ]
 #             }
@@ -441,7 +441,7 @@ fixtures = [
 ]
 
 override_doctype_dashboards = {
-	"Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee",
+    "Employee": "vastu.vastu.custom_scripts.employee.employee_dashboard.get_dashboard_for_employee",
 }
 
 
@@ -451,37 +451,22 @@ override_doctype_dashboards = {
 scheduler_events = {                               
     "cron": {
         "0 15 * * *":["vastu.vastu.scheduler.calculate_age_of_employee"],
-        # "0 16 * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
-     	"1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
+        "1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
         "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
         "0 0 2 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
         "10 18 * * *":["vastu.vastu.scheduler.generate_backdated_attendance_in_batches"],
-    #     #"0 20 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
-    #     # "30 11 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
-    #     # "0 5 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
-    #     #"*/30 * * * *":["vastu.vastu.scheduler.employee_attendance_based_on_checkin"],
-    #     # "0 17 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
-    #     #"0 */2 * * *":[ "vastu.vastu.scheduler.employee_backdated_attendance"],
-    #     #"0 19 * * *":["vastu.vastu.scheduler.employee_backdated_attendance"],
-    #     # "0 0 * * *":["vastu.vastu.scheduler.schedular_of_retired_employees","vastu.vastu.scheduler.allocate_wellness_leaves","vastu.vastu.scheduler.allocate_maternity_leave", "vastu.vastu.scheduler.allocate_paternity_leave"],
-    #     # "0 0 15 * *":["vastu.vastu.scheduler.sending_notification_of_employee_survey"],
-    #     #"*/10 * * * *":["vastu.vastu.scheduler.set_user_permission_for_holiday_list"],
         "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
-    #     # "1 0 * * *": ["vastu.api.check_absent_employee"],
         "0 0 * * *":["vastu.vastu.scheduler.update_holidaylist"],
         "0 23 * * *":["vastu.vastu.scheduler.update_branch_user_permission"],
         "0 22 * * *":["vastu.vastu.scheduler.update_employee_status"],
         "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
-
-        # "0 4 * * *":["vastu.vastu.scheduler.send_email_for_last_working_days"],
-
     },
     "daily": [
-		"vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
-	],
+        "vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
+    ],
 
 }
 
