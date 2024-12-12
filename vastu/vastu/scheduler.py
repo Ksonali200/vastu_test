@@ -995,6 +995,4 @@ def employee_backdated_attendance_via_vs(employees=None):
 				attendance.shift = get_shift
 			attendance.save(ignore_permissions=True)
 			attendance.submit()
-			frappe.db.commit()
-
-		return 'yes'			
+			frappe.db.commit()		

@@ -16,13 +16,13 @@ frappe.ui.form.on('Job Offer', {
 
 
 frappe.ui.form.on("Job Offer",{
-	custom_state:function(frm){
-		if(frm.doc.custom_state){
-			if(frm.doc.custom_ctc_per_annum){
-				salary_calculator(frm)
-			}
-		}
-	},
+	// custom_state:function(frm){
+	// 	if(frm.doc.custom_state){
+	// 		if(frm.doc.custom_ctc_per_annum){
+	// 			salary_calculator(frm)
+	// 		}
+	// 	}
+	// },
 	custom_ctc_per_annum:function(frm){
 		if(frm.doc.custom_state){
 			if(frm.doc.custom_ctc_per_annum){
@@ -71,7 +71,7 @@ function salary_calculator(frm){
 	        args: 
 	        {
 				custom_ctc_per_annum:frm.doc.custom_ctc_per_annum, 
-				'custom_state':frm.doc.custom_state,
+				// 'custom_state':frm.doc.custom_state,
 				'name':frm.doc.name
 	        },
 	        callback: function(r) 

@@ -40,6 +40,22 @@ def validate(doc, method):
     if doc.workflow_state == "Rejected by L2":
         doc.db_set("status", "Rejected")
 
+    if doc.custom_hr_manager == frappe.session.user:
+        if doc.leave_type != 'Sabbatical':
+            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
+    if doc.custom_user_id == frappe.session.user:
+        if doc.leave_type == 'Sabbatical':
+            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
+    if doc.custom_l1_manager == frappe.session.user:
+        if doc.leave_type == 'Sabbatical':
+            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
+    if doc.custom_l2_manager == frappe.session.user:
+        if doc.leave_type == 'Sabbatical':
+            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
 
     #Nagative Leave Balance
     total_days_leave =[]
@@ -73,7 +89,12 @@ def validate(doc, method):
                 frappe.throw("Not Sufficient Leave Balance")
     
             
-           
+def after_insert(doc, method):
+    emp_doc = frappe.get_doc("Employee", doc.employee)
+    if emp_doc.hr_manager == frappe.session.user:
+        doc.workflow_state = "Submitted"
+        doc.docstatus = 1  
+        doc.save()
            
         
            

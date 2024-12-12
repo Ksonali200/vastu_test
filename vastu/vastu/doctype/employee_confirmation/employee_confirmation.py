@@ -49,6 +49,7 @@ class EmployeeConfirmation(Document):
 				if self.get(field) in ["1-Excellent / Exceeds Expectations at all times","2-Good & Exceeds Expectations sometimes"]:
 					frappe.throw("In the Employee extension, positive ratings are not permitted to be submitted.")
 		
+		
 	def before_insert(self):
 		if self.employee:
 			try:
@@ -108,6 +109,9 @@ class EmployeeConfirmation(Document):
 
 
 				# if self.confirmation_status == "Confirmed":
+				# 	employee_doc.final_confirmation_date = self.final_confirmation_date
+				# 	employee_doc.save()
+
 				# 	content = "Employee confirmation status updated to <b> confirmed </b>"
 				# 	employee_doc.confirmation_status = 'Confirmed'
 				# 	employee_doc.save()

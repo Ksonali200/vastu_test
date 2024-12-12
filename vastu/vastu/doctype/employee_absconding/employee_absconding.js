@@ -16,7 +16,7 @@
 
 frappe.ui.form.on('Employee Absconding', {
 	refresh: function(frm) {
-		if (frm.doc.workflow_state == "sent 2nd Warning"){
+		if (frm.doc.workflow_state == "Sent 2nd Warning"){
 
 			frm.add_custom_button(__('Employee Termination'), () => {
 				frappe.model.open_mapped_doc({

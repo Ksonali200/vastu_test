@@ -8,6 +8,20 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 
+@frappe.whitelist()
+def delete_custom_records():
+    records_to_delete = [
+        "Job Offer Print - Vastu",
+        "Job Offer",
+        "Job Offer print"
+    ]
+
+    for record in records_to_delete:
+        frappe.db.sql("DELETE FROM `tabPrint Format` WHERE name = %s", (record,))
+
+    frappe.db.commit()
+
+
 # def update_lms_user_permission():
 # 	emp_list = frappe.get_all("LMS Enrollment")
 # 	for i in emp_list:
@@ -243,6 +257,24 @@ from frappe.permissions import (
 
 
 
+# emp_list = frappe.get_all("Employee", filters={"status": "Inactive"})
+# for i in emp_list:
+# 	emp_doc = frappe.get_doc("Employee", i.name)
+# 	if emp_doc.user_id:
+# 		user_doc = frappe.get_doc("User", emp_doc.user_id)
+# 		user_doc.db_set("enabled", 0)	
+
+
+def update_attendance_shift():
+	atendace_list = frappe.get_all("Attendance" ,filters={"shift": ["is", "not set"],'attendance_date' :['between', ['2024-09-01', '2024-09-30']]},fields=["*"])
+	for i in atendace_list:
+		empl_shift = frappe.get_value("Employee",i.employee,"default_shift")
+		frappe.db.set_value("Attendance", i.name, "shift", empl_shift)
+	frappe.db.commit()
+
+		
+
+
 def set_user_permissions():
 	x = frappe.get_single("Vastu Settings")
 	x.exeute_upload_process()
@@ -278,4 +310,10 @@ def update_holidaylist():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
+				
+
+
+
+
+
 				

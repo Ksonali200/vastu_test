@@ -25,10 +25,14 @@ def on_submit(doc,method):
     exit_interview.save()
     frappe.msgprint("Exit Interview Created ")
     
-    if doc.boarding_status =="Completed":
-        emp_doc =frappe.get_doc("Employee", doc.employee)  
-        emp_doc.db_set("status", "Inactive")
-        frappe.db.commit()
+# def on_update_after_submit(doc,method):
+#     if doc.boarding_status =="Completed":
+#         emp_doc =frappe.get_doc("Employee", doc.employee)  
+#         emp_doc.db_set("status", "Inactive")
+#         if emp_doc.user_id:
+#             user_doc = frappe.get_doc("User", emp_doc.user_id)
+#             user_doc.db_set("enabled", 0)
+#         frappe.db.commit()
     
 
 @frappe.whitelist()
