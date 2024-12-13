@@ -1320,7 +1320,7 @@ def update_attendance_via_vs(attendance_date):
 def employee_backdated_attendance_via_vs(employees=None):
 	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' and employee_name = '{2}' """.format(date1, row.get('employee') ,row.get('employee_name')), as_list=1)
 		if get_attendance:
 			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
@@ -1330,16 +1330,4 @@ def employee_backdated_attendance_via_vs(employees=None):
 			else:
 				pass
 		else:
-			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-			attendance = frappe.new_doc('Attendance')
-			attendance.employee = row.get('employee')
-			attendance.employee_name = row.get('employee_name')
-			attendance.attendance_date = str(date1)
-			attendance.status = 'Present'
-			attendance.company = get_company
-			if get_shift:
-				attendance.shift = get_shift
-			attendance.save(ignore_permissions=True)
-			attendance.submit()
-			frappe.db.commit()		
+			pass
