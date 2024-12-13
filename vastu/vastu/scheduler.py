@@ -654,7 +654,7 @@ def employee_leave_policy_assignment():
 def generate_backdated_attendance_in_batches():
 	batch_size = 200
 	todays_date = datetime.now()
-	end_date = todays_date - timedelta(5)
+	end_date = todays_date - timedelta(3)
 	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
