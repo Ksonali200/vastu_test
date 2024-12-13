@@ -10,6 +10,9 @@ def execute(filters=None):
 	data = get_data(filters)
 
 	for row in data:
+		print(".....",row)
+		if 'resignation_date' in row:
+			row['resignation_date'] = formatdate(row['resignation_date'], "dd-MM-yyyy") if row['resignation_date'] else ''
 		row['reliving_date'] = formatdate(row['reliving_date'], "dd-MM-yyyy")
 		row['date_of_joining'] = formatdate(row['date_of_joining'], "dd-MM-yyyy")
 		row['entity_date_of_joining'] = formatdate(row['entity_date_of_joining'], "dd-MM-yyyy")
@@ -124,6 +127,18 @@ def get_columns():
 			"width": 150,
 		},
 		{
+			"fieldname": "reason_of_separation",
+			"label": "Reason of Separation",
+			"fieldtype": "Data",
+			"width": 160,
+		},
+		{
+			"fieldname": "resignation_date",
+			"label": "Resignation Date",
+			"fieldtype": "Data",
+			"width": 150,
+		},
+		{
 			"fieldname": "future_hire",
 			"label": "Future Hire",
 			"fieldtype": "Data",
@@ -168,6 +183,8 @@ def get_data(filter):
 					ter.workflow_state as workflow_state,
 					ter.reason_of_leaving as reason_for_leaving,
 					ter.approved_relieving_date as reliving_date,
+					ter.reason_of_separation as reason_of_separation,
+					ter.resignation_date as resignation_date,
 					ter.future_hire as future_hire,
 					ter.waive_off as waive_off,
 					ter.recover_days as recover_days
@@ -196,7 +213,10 @@ def get_data(filter):
 					te.notice_number_of_days,
 					te.company,
 					'Termination'as exit_type,
-					tet.docstatus as workflow_state,
+					CASE 
+						WHEN tet.docstatus = 1 THEN 'Submitted'
+						ELSE 'Unknown'
+					END AS workflow_state,
 					tet.termination_date as reliving_date
 				FROM `tabEmployee Termination` tet 
 				left join `tabEmployee` te on  tet.employee = te.name
