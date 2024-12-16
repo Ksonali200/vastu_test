@@ -7,6 +7,7 @@ from frappe.utils import nowdate,getdate
 from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
 from frappe.model.naming import make_autoname
+from datetime import datetime
 
 
 class EmployeeConfirmation(Document):
@@ -19,6 +20,7 @@ class EmployeeConfirmation(Document):
 	def validate(self):
 		self.validate_workflow()
 		self.update_employee_confirmation()
+		# self.confirmed_leave_allocate()
 
 	def update_employee_confirmation(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
@@ -48,6 +50,7 @@ class EmployeeConfirmation(Document):
 			for field in fields:
 				if self.get(field) in ["1-Excellent / Exceeds Expectations at all times","2-Good & Exceeds Expectations sometimes"]:
 					frappe.throw("In the Employee extension, positive ratings are not permitted to be submitted.")
+		
 		
 	def before_insert(self):
 		if self.employee:
@@ -90,6 +93,7 @@ class EmployeeConfirmation(Document):
 			return user_id if user_id else False
 	
 	def on_submit(self):
+		self.confirmed_leave_allocate()
 		try:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
@@ -108,6 +112,9 @@ class EmployeeConfirmation(Document):
 
 
 				# if self.confirmation_status == "Confirmed":
+				# 	employee_doc.final_confirmation_date = self.final_confirmation_date
+				# 	employee_doc.save()
+
 				# 	content = "Employee confirmation status updated to <b> confirmed </b>"
 				# 	employee_doc.confirmation_status = 'Confirmed'
 				# 	employee_doc.save()
@@ -116,3 +123,43 @@ class EmployeeConfirmation(Document):
 		except Exception as e:
 			raise e
 
+	def confirmed_leave_allocate(self):
+		emp_doc = frappe.get_doc("Employee",self.employee)
+		emp_doc.final_confirmation_date = self.final_confirmation_date
+		emp_doc.save()
+
+		x = 0
+		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': self.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},
+												 order_by='creation desc', limit = 1)
+		if leave_allocation:
+			for j in leave_allocation:
+				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+				x += leavea_app_docs.total_leaves_allocated
+
+		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation'})
+		total_leave_days_use = 0
+		for i in leave_application:
+			leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
+			total_leave_days_use += leavea_app_doc.total_leave_days
+
+		leave_used = x - total_leave_days_use
+
+		reaming_leave = leave_used+2.5
+
+		datetime_str = self.creation.strftime("%Y-%m-%d %H:%M:%S")
+
+		convert_str = datetime_str.split('-')[0]
+
+		end_date = convert_str+'-12-31'
+
+		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d")
+
+
+		leave_allocat = frappe.new_doc("Leave Allocation")
+		leave_allocat.employee = self.employee
+		leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
+		leave_allocat.from_date = self.creation
+		leave_allocat.to_date = convert_end_date
+		leave_allocat.new_leaves_allocated = reaming_leave
+		leave_allocat.save()
+		leave_allocat.submit()

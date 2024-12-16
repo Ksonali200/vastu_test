@@ -1,0 +1,32 @@
+{
+ "attach_print": 1,
+ "channel": "Email",
+ "condition": "doc.confirmation_status == \"Extend\"",
+ "creation": "2024-08-08 14:37:42.046053",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Employee Confirmation",
+ "enabled": 0,
+ "event": "Submit",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee confirmation for <b>{{doc.name}}, {{doc.employee_name}}</b>, is created .</p>\n\n\n<p>Regards,<br>\n Team HR</p>",
+ "message_type": "Markdown",
+ "modified": "2024-12-03 18:07:00.041968",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Probation extended letter",
+ "owner": "Administrator",
+ "print_format": "Probation extended letter",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Vastu Notification",
+ "sender_email": " hr@vastuhfc.com",
+ "subject": "Notification: Probation extended letter"
+}

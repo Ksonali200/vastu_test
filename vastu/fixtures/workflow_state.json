@@ -3,6 +3,15 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2024-11-27 16:16:29.280882",
+  "name": "Resent for Approval",
+  "style": "",
+  "workflow_state_name": "Resent for Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-09-24 17:43:52.552641",
   "name": "Apply",
   "style": "",
@@ -574,5 +583,23 @@
   "name": "Sent 2nd Warning",
   "style": "",
   "workflow_state_name": "Sent 2nd Warning"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-11 15:20:47.066808",
+  "name": "Pending With Employee",
+  "style": "",
+  "workflow_state_name": "Pending With Employee"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-11 15:39:43.847975",
+  "name": "Pending With Functional Head",
+  "style": "",
+  "workflow_state_name": "Pending With Functional Head"
  }
 ]

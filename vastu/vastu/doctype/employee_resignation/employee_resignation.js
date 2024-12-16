@@ -15,18 +15,29 @@
 // });	
 
 frappe.ui.form.on('Employee Resignation', {
+    validate: function(frm) {
+        if (!frm.confirmed_save) {
+            frappe.validated = false; // Stop the save process
+            frappe.confirm(
+                'Are you sure you want to submit your resignation ?',
+                function() {
+                    frm.confirmed_save = true; // Set a flag to avoid looping
+                    frm.save(); // Trigger save again
+                },
+                function() {
+                    frappe.msgprint('Save operation cancelled.');
+                }
+            );
+        } else {
+            // Reset the flag for subsequent saves
+            frm.confirmed_save = false;
+        }
+    }
+});
+
+
+frappe.ui.form.on('Employee Resignation', {
 	refresh: function(frm) {
-		// if (frm.doc.workflow_state == 'Pending With L1'){
-		// 	alert("ok")
-		// 	frm.set_df_property("resignation_type", "reqd", 1)
-		// 	frm.set_df_property("future_hire", "reqd", 1)
-		// 	frm.set_df_property("approved_relieving_date", "reqd", 1)
-		// 	frm.set_df_property("reason_of_saperation", "reqd", 1)
-		// }
-		
-
-
-
 		if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
 
 			if (frm.doc.resignation_type =="Voluntary"){
@@ -94,12 +105,14 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property('resignee_comment', 'read_only', 0);
 			frm.set_df_property('upload_undertaking', 'read_only', 0);	
 		}
+		// if(frappe.session.user == frm.doc.l1_manager){
 		else{
 			frm.set_df_property("future_hire","hidden",0)
-			frm.set_df_property("hold_salary","hidden",0)
+			frm.set_df_property("hold_salary","hidden",1)
 			frm.set_df_property("recover_days","hidden",0)
 			frm.set_df_property("recover_days","read_only",1)
 			frm.set_df_property("waive_off","hidden",0)
+			// frm.set_df_property("waive_off","reqd",1)
 			frm.set_df_property("future_hire","reqd",1)
 			frm.set_df_property('documents', 'read_only', 0);
 			frm.set_df_property('reason_of_separation', 'read_only', 0);
@@ -114,7 +127,8 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property('upload_undertaking', 'read_only', 1);
 			frm.set_df_property('declaration', 'read_only', 1);
 			frm.set_df_property('declaration', 'reqd', 0);
-		}
+				}
+
 
 		if(!frm.is_new()){
 			if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager')){
@@ -165,12 +179,10 @@ frappe.ui.form.on('Employee Resignation', {
 				frm.set_df_property('upload_undertaking', 'read_only', 0);
 			}
 			else{
-			
 				frm.set_df_property("future_hire","hidden",0)
-				frm.set_df_property("hold_salary","hidden",0)
+				frm.set_df_property("hold_salary","hidden",1)
 				frm.set_df_property("recover_days","hidden",0)
 				frm.set_df_property("waive_off","hidden",0)
-				
 				frm.set_df_property("future_hire","reqd",1)
 				frm.set_df_property('documents', 'read_only', 0);
 				frm.set_df_property('reason_of_separation', 'read_only', 0);
@@ -186,6 +198,7 @@ frappe.ui.form.on('Employee Resignation', {
 				frm.set_df_property('declaration', 'read_only', 1);
 				frm.set_df_property('declaration', 'reqd', 0);	
 			}
+			
 		
 			frappe.call({
 				method: "vastu.vastu.doctype.employee_resignation.employee_resignation.validate_employee",
@@ -268,6 +281,8 @@ cur_frm.fields_dict["employee"].get_query = function (doc) {
 		},
 	};
 };
+
+
 
 // frappe.ui.form.on("Employee Resignation", "resignation_type", function (frm, cdt, cdn) {
 // if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){

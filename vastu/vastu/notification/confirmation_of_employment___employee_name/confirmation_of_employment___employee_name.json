@@ -1,0 +1,32 @@
+{
+ "attach_print": 1,
+ "channel": "Email",
+ "condition": "doc.confirmation_status == \"Confirmed\"",
+ "creation": "2024-11-12 17:16:09.973981",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Employee Confirmation",
+ "enabled": 0,
+ "event": "Submit",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\nWe hope this message finds you well. On behalf of the entire team at Vastu, we are thrilled to officially announce your confirmation with our organization. Following our recent discussions and the formalities we&#39;ve completed, this email serves as confirmation of your employment in the role of Designation, effective from\nConfirmation Date.\n</p>\n\n<p>Regards,<br>\n Team HR</p>\n",
+ "message_type": "Markdown",
+ "modified": "2024-12-03 18:07:00.439346",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Confirmation of Employment - Employee Name",
+ "owner": "Administrator",
+ "print_format": "Letter of Confirmation",
+ "recipients": [
+  {
+   "receiver_by_document_field": "owner"
+  }
+ ],
+ "send_system_notification": 1,
+ "send_to_all_assignees": 0,
+ "sender": "Vastu Notification",
+ "sender_email": " hr@vastuhfc.com",
+ "subject": "Confirmation of Employment - Employee Name {{ doc.employee }}"
+}

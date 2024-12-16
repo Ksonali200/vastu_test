@@ -4,12 +4,12 @@
 
 frappe.query_reports["Inactive Employee Report"] = {
 	"filters": [
-		{
-			"fieldname": "emp_name",
-			"label": __("Employee Name"),
-			"fieldtype": "Link",
-			"options": "Employee"
-		},
+		// {
+		// 	"fieldname": "emp_name",
+		// 	"label": __("Employee Name"),
+		// 	"fieldtype": "Link",
+		// 	"options": "Employee"
+		// },
 
 	]
 };

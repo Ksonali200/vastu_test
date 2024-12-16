@@ -8,6 +8,20 @@ from frappe.permissions import (
 	set_user_permission_if_allowed,
 )
 
+@frappe.whitelist()
+def delete_custom_records():
+    records_to_delete = [
+        "Job Offer Print - Vastu",
+        "Job Offer",
+        "Job Offer print"
+    ]
+
+    for record in records_to_delete:
+        frappe.db.sql("DELETE FROM `tabPrint Format` WHERE name = %s", (record,))
+
+    frappe.db.commit()
+
+
 # def update_lms_user_permission():
 # 	emp_list = frappe.get_all("LMS Enrollment")
 # 	for i in emp_list:
@@ -296,4 +310,10 @@ def update_holidaylist():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
+				
+
+
+
+
+
 				
