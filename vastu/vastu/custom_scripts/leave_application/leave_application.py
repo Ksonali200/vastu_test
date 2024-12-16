@@ -95,6 +95,12 @@ def validate(doc, method):
     
             
 def after_insert(doc, method):
+
+    if doc.leave_type == "Wellness Leave":
+        doc.workflow_state = "Submitted"
+        doc.docstatus = 1  
+        doc.save()
+        
     emp_doc = frappe.get_doc("Employee", doc.employee)
     if emp_doc.hr_manager == frappe.session.user:
         doc.workflow_state = "Submitted"
