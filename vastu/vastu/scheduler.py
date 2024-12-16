@@ -1304,7 +1304,7 @@ def leave_allocation_for_confirmaed_employee():
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
-	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where  log_type = 'IN' and date(time) >= '{0}' - INTERVAL 1 DAY order by time desc""".format(attendance_date), as_dict=1, debug=1)	
+	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where date(time) >= '{0}' - INTERVAL 1 DAY order by time desc""".format(attendance_date), as_dict=1, debug=1)	
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
