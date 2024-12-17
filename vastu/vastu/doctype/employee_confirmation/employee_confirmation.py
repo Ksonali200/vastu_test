@@ -136,7 +136,7 @@ class EmployeeConfirmation(Document):
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 				x += leavea_app_docs.total_leaves_allocated
 
-		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation'})
+		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1})
 		total_leave_days_use = 0
 		for i in leave_application:
 			leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
