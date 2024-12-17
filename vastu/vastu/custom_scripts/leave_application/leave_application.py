@@ -40,21 +40,26 @@ def validate(doc, method):
     if doc.workflow_state == "Rejected by L2":
         doc.db_set("status", "Rejected")
 
-    if doc.custom_hr_manager == frappe.session.user:
-        if doc.leave_type != 'Sabbatical':
-            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
-
-    if doc.custom_user_id == frappe.session.user:
+    usr_roles = frappe.get_roles(frappe.session.user)
+    if "HR Manager" not in usr_roles:
         if doc.leave_type == 'Sabbatical':
             frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
 
-    if doc.custom_l1_manager == frappe.session.user:
-        if doc.leave_type == 'Sabbatical':
-            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+    # if doc.custom_hr_manager == frappe.session.user:
+    #     if doc.leave_type != 'Sabbatical':
+    #         frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
 
-    if doc.custom_l2_manager == frappe.session.user:
-        if doc.leave_type == 'Sabbatical':
-            frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+    # if doc.custom_user_id == frappe.session.user:
+    #     if doc.leave_type == 'Sabbatical':
+    #         frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
+    # if doc.custom_l1_manager == frappe.session.user:
+    #     if doc.leave_type == 'Sabbatical':
+    #         frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
+    # if doc.custom_l2_manager == frappe.session.user:
+    #     if doc.leave_type == 'Sabbatical':
+    #         frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
 
 
     #Nagative Leave Balance
@@ -90,6 +95,12 @@ def validate(doc, method):
     
             
 def after_insert(doc, method):
+
+    if doc.leave_type == "Wellness Leave":
+        doc.workflow_state = "Submitted"
+        doc.docstatus = 1  
+        doc.save()
+        
     emp_doc = frappe.get_doc("Employee", doc.employee)
     if emp_doc.hr_manager == frappe.session.user:
         doc.workflow_state = "Submitted"
