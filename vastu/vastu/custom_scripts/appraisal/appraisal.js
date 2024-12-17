@@ -17,12 +17,7 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("reflections_section", "hidden", 1);
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
         } 
-        
-    },
-})       
 
-frappe.ui.form.on('Appraisal', {
-	refresh: function(frm) {
 		if(frm.doc.custom_user_id == frappe.session.user){
 			cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
 		}
@@ -35,11 +30,7 @@ frappe.ui.form.on('Appraisal', {
 		if(frm.doc.custom_functional_head == frappe.session.user){
 		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
         } 
-    },
-})
 
-frappe.ui.form.on('Appraisal', {
-	refresh: function(frm) {
 		if(frm.doc.custom_user_id == frappe.session.user){
 			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
 		}
@@ -52,8 +43,10 @@ frappe.ui.form.on('Appraisal', {
 		if(frm.doc.custom_functional_head == frappe.session.user){
 		    cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
         } 
+
+        
     },
-})
+})       
 
 
 

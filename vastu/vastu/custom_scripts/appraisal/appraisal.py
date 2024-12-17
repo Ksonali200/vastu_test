@@ -1,5 +1,6 @@
 import frappe
 from hrms.hr.doctype.appraisal.appraisal import Appraisal
+from frappe.utils import flt, get_link_to_form, now
 
 class CustomAppraisal(Appraisal):
     
@@ -35,8 +36,22 @@ class CustomAppraisal(Appraisal):
                         frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l1_manager))
                     else:
                         i.appraiser_rating = i.remark_by_l1_manager         
+          
                 
-            
+    def calculate_self_appraisal_score(self):
+        total = 0
+        for entry in self.self_ratings:
+            score = entry.rating
+            total += score
+            if total > 5:
+                frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(total))
+
+        self.self_score = flt(total, self.precision("self_score"))
+        
+
+    def calculate_final_score(self):
+        final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
+        self.final_score = flt(round(final_score), self.precision("final_score"))  
 
     
                
