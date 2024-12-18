@@ -18,7 +18,7 @@ def validate(doc,method):
     for j in doc.goals:
         x_weightage += j.per_weightage
     if x_weightage != 100:
-        frappe.throw("Total weightage for must add up to 100. Currently, it is <b>{0}%</b>".format(x_weightage))         
+        frappe.throw("Total weightage for <b>KRA</b> must add up to 100. Currently, it is <b>{0}%</b>".format(x_weightage))         
 
 
 
