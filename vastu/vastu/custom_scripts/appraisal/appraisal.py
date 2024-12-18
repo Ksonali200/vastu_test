@@ -7,12 +7,6 @@ class CustomAppraisal(Appraisal):
    
     def validate(self):
         super().validate()
-        # if not self.custom_questionnaires:
-        #     frappe.throw("Please Click Fetch Questionnaire for Question")
-
-        # if not self.custom_competency_assessment1:
-        #     frappe.throw("Please Click Competency Assessment for Question")   
-
 
         # calculate Avg
         if self.custom_competency_assessment1:
@@ -37,6 +31,15 @@ class CustomAppraisal(Appraisal):
                     else:
                         i.appraiser_rating = i.remark_by_l1_manager         
           
+
+        if self.self_ratings:
+            for i in self.self_ratings:
+                if i.custom_l1_manager_rating and i.custom_l1_manager_rating != 0:
+                    if i.custom_l1_manager_rating > 5:
+                        frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager_rating))
+                    else:
+                        self.self_score = i.custom_l1_manager_rating 
+
                 
     def calculate_self_appraisal_score(self):
         total = 0
