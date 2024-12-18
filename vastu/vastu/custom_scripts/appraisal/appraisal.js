@@ -1,21 +1,21 @@
 
 frappe.ui.form.on('Appraisal', {
-	setup: function(frm){
-		if(frm.doc.custom_ho == 1){
-			alert("okkkkk")
-			frm.set_df_property("appraisal_template", "hidden", 1);
-			frm.set_df_property("rate_goals_manually", "hidden", 1);
-			frm.set_df_property("section_break_kras", "hidden", 1);
-			frm.set_df_property("section_break_goals", "hidden", 1);
-			frm.set_df_property("total_section", "hidden", 1);
-			frm.set_df_property("custom_questionnaire1", "hidden", 1);
-
+	
+	appraisal_cycle: function(frm){
+		if(frm.doc.appraisal_cycle){
+			if(frm.doc.custom_ho == 1){
+				frm.set_df_property("appraisal_template", "hidden", 1);
+				frm.set_df_property("rate_goals_manually", "hidden", 1);
+				frm.set_df_property("section_break_kras", "hidden", 1);
+				frm.set_df_property("section_break_goals", "hidden", 1);
+				frm.set_df_property("total_section", "hidden", 1);
+				frm.set_df_property("custom_questionnaire1", "hidden", 1);
+	
+			}
+			if(frm.doc.custom_ho == 0){
+				frm.set_df_property("custom_questionnaire1", "hidden", 1);
+			}
 		}
-		if(frm.doc.custom_ho == 0){
-			alert("okkkkk")
-			frm.set_df_property("custom_questionnaire1", "hidden", 1);
-		}
-
 	},
 
 	refresh: function(frm) {
