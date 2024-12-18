@@ -30,15 +30,18 @@ class CustomAppraisal(Appraisal):
                         frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l1_manager))
                     else:
                         i.appraiser_rating = i.remark_by_l1_manager         
-          
+        
 
         if self.self_ratings:
+            lenth = len(self.self_ratings)
+            ratings_l1 = 0
             for i in self.self_ratings:
-                if i.custom_l1_manager_rating and i.custom_l1_manager_rating != 0:
-                    if i.custom_l1_manager_rating > 5:
-                        frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager_rating))
-                    else:
-                        self.self_score = i.custom_l1_manager_rating 
+                ratings_l1 += i.custom_l1_manager_rating
+            avg_l1 = ratings_l1/lenth    
+            if avg_l1 > 5:
+                frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(round(avg_l1,2)))
+            else:
+                self.self_score = round(avg_l1)
 
 
         if self.custom_l2_manager == frappe.session.user:
@@ -56,17 +59,19 @@ class CustomAppraisal(Appraisal):
                 else:
                     self.final_score = self.custom_rating_by_function_head 
 
-                
     def calculate_self_appraisal_score(self):
-        total = 0
-        for entry in self.self_ratings:
-            score = entry.rating
-            total += score
-            if total > 5:
-                frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(total))
+        if self.self_ratings:
+            lenth = len(self.self_ratings)
+            ratings = 0
+            for i in self.self_ratings:
+                ratings += i.rating
 
-        self.self_score = flt(total, self.precision("self_score"))
-        
+            avg = ratings/lenth
+            if avg > 5:
+                frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(round(avg,2)))
+
+            self.self_score = flt(round(avg), self.precision("self_score"))
+               
 
     def calculate_final_score(self):
         final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
