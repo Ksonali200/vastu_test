@@ -40,6 +40,22 @@ class CustomAppraisal(Appraisal):
                     else:
                         self.self_score = i.custom_l1_manager_rating 
 
+
+        if self.custom_l2_manager == frappe.session.user:
+            if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
+                if self.custom_rating_by_l2_manager > 5:
+                        frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
+                else:
+                    self.final_score = self.custom_rating_by_l2_manager 
+
+
+        if self.custom_functional_head == frappe.session.user:
+            if self.custom_rating_by_function_head and self.custom_rating_by_function_head != 0:
+                if self.custom_rating_by_function_head > 5:
+                        frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
+                else:
+                    self.final_score = self.custom_rating_by_function_head 
+
                 
     def calculate_self_appraisal_score(self):
         total = 0
