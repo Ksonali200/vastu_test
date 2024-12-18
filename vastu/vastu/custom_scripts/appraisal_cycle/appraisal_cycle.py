@@ -11,13 +11,13 @@ class CustomAppraisalCycle(AppraisalCycle):
 
         current_date = datetime.now()
         current_year = current_date.year
-        flt_date = str(current_year)+'-11-10'
+        # flt_date = str(current_year)+'-11-10'
 
 
         filters = {
-            "status": "Active",
+            "status": ['in', ["Active","Resigned"]],
             "company": self.company,
-            "date_of_joining": ['<=', flt_date]
+            # "date_of_joining": ['<=', flt_date]
         }
         if self.department:
             filters["department"] = self.department
@@ -25,6 +25,9 @@ class CustomAppraisalCycle(AppraisalCycle):
             filters["branch"] = self.branch
         if self.designation:
             filters["designation"] = self.designation
+
+        if self.custom_joining_date:
+            filters["date_of_joining"] = ['<=', self.custom_joining_date ]
 
         employees = frappe.db.get_all(
             "Employee",
