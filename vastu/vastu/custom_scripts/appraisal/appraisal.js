@@ -18,6 +18,19 @@ frappe.ui.form.on('Appraisal', {
 	},
 
 	refresh: function(frm) {
+		if(frm.doc.custom_ho == 1){
+			frm.set_df_property("appraisal_template", "hidden", 1);
+			frm.set_df_property("rate_goals_manually", "hidden", 1);
+			frm.set_df_property("section_break_kras", "hidden", 1);
+			frm.set_df_property("section_break_goals", "hidden", 1);
+			frm.set_df_property("total_section", "hidden", 1);
+			frm.set_df_property("custom_questionnaire1", "hidden", 1);
+
+		}
+		if(frm.doc.custom_ho == 0){
+			frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		}
+
         if(frm.doc.custom_user_id == frappe.session.user){
 		    frm.set_df_property("appraisal_template", "hidden", 1);
 		    frm.set_df_property("rate_goals_manually", "hidden", 1);
@@ -34,6 +47,19 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
         } 
+
+		if(frm.doc.custom_l1_manager == frappe.session.user){
+			frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
+		    frm.set_df_property("custom_rating_by_function_head", "read_only", 1);
+		}
+
+		if(frm.doc.custom_l2_manager == frappe.session.user){
+		    frm.set_df_property("custom_rating_by_function_head", "read_only", 1);
+		}
+
+		if(frm.doc.custom_functional_head == frappe.session.user){
+		    frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
+		}
 
 		if(frm.doc.custom_user_id == frappe.session.user){
 			cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
@@ -65,7 +91,19 @@ frappe.ui.form.on('Appraisal', {
     },
 })       
 
+frappe.ui.form.on("Employee Feedback Rating", "rating", function (frm, cdt, cdn) {
+    var row = locals[cdt][cdn];
+    if (row.rating > 5){
+		frappe.throw("Rating by <b>Employee</b> must up to 5, Currently it is "+ row.rating)
+	}
+});
 
+frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", function (frm, cdt, cdn) {
+    var row = locals[cdt][cdn];
+    if (row.custom_l1_manager_rating > 5){
+		frappe.throw("Rating by <b>L1 Manager</b> must up to 5, Currently it is "+ row.custom_l1_manager_rating)
+	}
+});
 
 
 
