@@ -30,8 +30,8 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("feedback_html", "hidden", 1);
 		    frm.set_df_property("section_break_20", "hidden", 1);
 
-		    // frm.set_df_property("section_break_23", "hidden", 1);
-		    // frm.set_df_property("reflections_section", "hidden", 1);
+		    frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
+		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
         } 
 
