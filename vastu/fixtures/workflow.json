@@ -2176,7 +2176,7 @@
   "doctype": "Workflow",
   "document_type": "Appraisal",
   "is_active": 1,
-  "modified": "2024-12-11 18:44:00.324349",
+  "modified": "2024-12-18 18:16:05.376773",
   "name": "Appraisal",
   "override_status": 0,
   "send_email_alert": 0,
@@ -2292,6 +2292,20 @@
     "state": "Pending With Employee",
     "update_field": null,
     "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Appraisal",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Cancelled",
+    "update_field": null,
+    "update_value": null
    }
   ],
   "transitions": [
@@ -2343,7 +2357,7 @@
     "action": "Approve",
     "allow_self_approval": 1,
     "allowed": "Functional Head",
-    "condition": "doc.custom_functional_head==frappe.session.user",
+    "condition": "doc.custom_functional_head == frappe.session.user",
     "next_state": "Pending With HR",
     "parent": "Appraisal",
     "parentfield": "transitions",
@@ -2360,6 +2374,17 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Pending With HR"
+   },
+   {
+    "action": "Cancel",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.custom_hr_manager_==frappe.session.user",
+    "next_state": "Cancelled",
+    "parent": "Appraisal",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Submitted"
    }
   ],
   "workflow_name": "Appraisal",
