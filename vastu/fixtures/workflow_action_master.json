@@ -285,5 +285,40 @@
   "modified": "2024-12-11 15:35:08.210076",
   "name": "Approval from Function Head",
   "workflow_action_name": "Approval from Function Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:49:56.916771",
+  "name": "Send to Employee",
+  "workflow_action_name": "Send to Employee"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:50:19.027454",
+  "name": "Send to L1 Manager",
+  "workflow_action_name": "Send to L1 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:50:34.867073",
+  "name": "Send to L2 Manager",
+  "workflow_action_name": "Send to L2 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:51:07.518600",
+  "name": "Send to Functiona Head",
+  "workflow_action_name": "Send to Functiona Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:51:26.933249",
+  "name": "Send to HR Manager",
+  "workflow_action_name": "Send to HR Manager"
  }
 ]

@@ -107,3 +107,56 @@ frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", functi
 
 
 
+frappe.ui.form.on('Appraisal', {
+    onload: function(frm) {
+		if(frm.doc.custom_l1_manager == frappe.session.user){
+			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'rating', 
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('self_ratings');
+		}
+
+		if(frm.doc.custom_l2_manager == frappe.session.user){
+			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'rating',
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_l1_manager_rating',
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('self_ratings');
+		}
+
+		if(frm.doc.custom_functional_head == frappe.session.user){
+			alert("okyyy")
+			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'rating',
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_l1_manager_rating',
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('self_ratings');
+		}
+		
+    }
+});
