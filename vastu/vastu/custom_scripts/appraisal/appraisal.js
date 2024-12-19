@@ -267,3 +267,12 @@ frappe.ui.form.on('Appraisal', {
     }
 });
 
+
+// cur_frm.fields_dict["employee"].get_query = function(doc){
+// 	return {
+// 		query:"vastu.vastu.custom_scripts.appraisal.appraisal.get_employee_filtration",
+// 		filters: {
+// 			'appraisal_cycle': doc.appraisal_cycle,
+// 		}
+// 	}
+// }
