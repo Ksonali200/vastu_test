@@ -1,12 +1,31 @@
 import frappe
 from hrms.hr.doctype.appraisal.appraisal import Appraisal
 from frappe.utils import flt, get_link_to_form, now
+from frappe.desk.reportview import get_match_cond
+
+from hrms.hr.doctype.appraisal_cycle.appraisal_cycle import validate_active_appraisal_cycle
+from hrms.hr.utils import validate_active_employee
 
 class CustomAppraisal(Appraisal):
     
    
     def validate(self):
-        super().validate()
+        # super().validate()
+        if not self.status:
+            self.status = "Draft"
+
+        self.set_kra_evaluation_method()
+
+        validate_active_employee(self.employee)
+        validate_active_appraisal_cycle(self.appraisal_cycle)
+        self.validate_duplicate()
+        # self.validate_total_weightage("appraisal_kra", "KRAs")
+        # self.validate_total_weightage("self_ratings", "Self Ratings")
+
+        self.set_goal_score()
+        self.calculate_self_appraisal_score()
+        self.calculate_avg_feedback_score()
+        self.calculate_final_score()
 
         if not self.custom_functional_head:
             frappe.throw("Please Add Function Head")
@@ -85,40 +104,7 @@ class CustomAppraisal(Appraisal):
 
 
 
-    def calculate_total_score(self):
-        pass
-        # total_weightage, total, goal_score_percentage = 0, 0, 0
-
-        # if self.rate_goals_manually:
-        #     table = _("Goals")
-        #     for entry in self.goals:
-        #         if flt(entry.score) > 5:
-        #             frappe.throw(_("Row {0}: Goal Score cannot be greater than 5").format(entry.idx))
-
-        #         entry.score_earned = flt(entry.score) * flt(entry.per_weightage) / 100
-        #         total += flt(entry.score_earned)
-        #         total_weightage += flt(entry.per_weightage)
-
-        # else:
-        #     table = _("KRAs")
-        #     for entry in self.appraisal_kra:
-        #         goal_score_percentage += flt(entry.goal_score)
-        #         total_weightage += flt(entry.per_weightage)
-
-        #     self.goal_score_percentage = flt(goal_score_percentage, self.precision("goal_score_percentage"))
-        #     # convert goal score percentage to total score out of 5
-        #     total = flt(goal_score_percentage) / 20
-        
-        # if total_weightage and flt(total_weightage, 2) != 100.0:
-        #     frappe.throw(
-        #         _("Total weightage for all {0} must add up to 100. Currently, it is {1}%").format(
-        #             table, total_weightage
-        #         ),
-        #         title=_("Incorrect Weightage Allocation"),
-        #     )
-
-        # self.total_score = flt(total, self.precision("total_score"))
-
+    
     
     @frappe.whitelist()
     def set_kras_and_rating_criteria(self):
@@ -153,6 +139,68 @@ class CustomAppraisal(Appraisal):
             )
 
         return self
+
+
+# @frappe.whitelist()
+# @frappe.validate_and_sanitize_search_inputs
+# def get_employee_filtration(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+#     users = frappe.db.sql("""
+#                 SELECT DISTINCT ta.employee , ta.employee_name
+#                 FROM tabAppraisee ta
+#                 where ta.parent ='{appraisal_cycle}'
+#                 LIMIT %(start)s, %(page_len)s
+#             """.format(**{
+#                 'key': searchfield,
+#                 'mcond': get_match_cond(doctype),
+#                 'appraisal_cycle': filters.get('appraisal_cycle'),
+#             }), {
+#                         'txt': "%{}%".format(txt),
+#                         '_txt': txt.replace("%", ""),
+#                         'start': start,
+#                         'page_len': page_len
+#                             })
+
+#     return users                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
