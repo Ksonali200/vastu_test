@@ -8,6 +8,9 @@ class CustomAppraisal(Appraisal):
     def validate(self):
         super().validate()
 
+        if not self.custom_functional_head:
+            frappe.throw("Please Add Function Head")
+
         # calculate Avg
         if self.custom_competency_assessment1:
             for i in self.custom_competency_assessment1:

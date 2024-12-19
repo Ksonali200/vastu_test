@@ -1,5 +1,6 @@
 
 frappe.ui.form.on('Appraisal', {
+	
 	appraisal_cycle: function(frm){
 		if(frm.doc.appraisal_cycle){
 			if(frm.doc.custom_ho == 1){
@@ -91,6 +92,7 @@ frappe.ui.form.on('Appraisal', {
     },
 })       
 
+
 frappe.ui.form.on("Employee Feedback Rating", "rating", function (frm, cdt, cdn) {
     var row = locals[cdt][cdn];
     if (row.rating > 5){
@@ -140,7 +142,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 
 		if(frm.doc.custom_functional_head == frappe.session.user){
-			alert("okyyy")
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
@@ -158,5 +159,64 @@ frappe.ui.form.on('Appraisal', {
 			frm.refresh_field('self_ratings');
 		}
 		
+    }
+});
+
+
+frappe.ui.form.on('Appraisal', {
+    onload: function(frm) {
+		if(frm.doc.custom_l1_manager == frappe.session.user){
+			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'remark_by_l2_manager', 
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'remark_by_functional_head', 
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('custom_competency_assessment1');
+		}
+
+		if(frm.doc.custom_l2_manager == frappe.session.user){
+			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'remark_by_l1_manager', 
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'remark_by_functional_head', 
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('custom_competency_assessment1');
+		}
+
+		if(frm.doc.custom_functional_head == frappe.session.user){
+			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'remark_by_l1_manager', 
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'remark_by_l2_manager', 
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('custom_competency_assessment1');
+		}
     }
 });
