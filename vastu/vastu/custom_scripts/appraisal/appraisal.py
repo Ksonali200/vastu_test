@@ -100,6 +100,13 @@ class CustomAppraisal(Appraisal):
 
     def calculate_final_score(self):
         final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
+        # final_score = 0 
+        # if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
+        #     final_score += self.custom_rating_by_l2_manager
+        # else:
+        #     final_score += self.custom_rating_by_function_head
+
+        # print("...............",final_score)
         self.final_score = flt(round(final_score), self.precision("final_score"))  
 
 
@@ -141,26 +148,26 @@ class CustomAppraisal(Appraisal):
         return self
 
 
-# @frappe.whitelist()
-# @frappe.validate_and_sanitize_search_inputs
-# def get_employee_filtration(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
-#     users = frappe.db.sql("""
-#                 SELECT DISTINCT ta.employee , ta.employee_name
-#                 FROM tabAppraisee ta
-#                 where ta.parent ='{appraisal_cycle}'
-#                 LIMIT %(start)s, %(page_len)s
-#             """.format(**{
-#                 'key': searchfield,
-#                 'mcond': get_match_cond(doctype),
-#                 'appraisal_cycle': filters.get('appraisal_cycle'),
-#             }), {
-#                         'txt': "%{}%".format(txt),
-#                         '_txt': txt.replace("%", ""),
-#                         'start': start,
-#                         'page_len': page_len
-#                             })
+@frappe.whitelist()
+@frappe.validate_and_sanitize_search_inputs
+def get_employee_filtration(doctype, txt, searchfield, start, page_len, filters, as_dict=False):
+    users = frappe.db.sql("""
+                SELECT DISTINCT ta.employee , ta.employee_name
+                FROM tabAppraisee ta
+                where ta.parent ='{appraisal_cycle}'
+                LIMIT %(start)s, %(page_len)s
+            """.format(**{
+                'key': searchfield,
+                'mcond': get_match_cond(doctype),
+                'appraisal_cycle': filters.get('appraisal_cycle'),
+            }), {
+                        'txt': "%{}%".format(txt),
+                        '_txt': txt.replace("%", ""),
+                        'start': start,
+                        'page_len': page_len
+                            })
 
-#     return users                        
+    return users                        
 
 
 
