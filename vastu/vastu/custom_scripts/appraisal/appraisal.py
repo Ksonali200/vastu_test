@@ -101,12 +101,13 @@ class CustomAppraisal(Appraisal):
     def calculate_final_score(self):
         final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
         # final_score = 0 
-        # if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
-        #     final_score += self.custom_rating_by_l2_manager
-        # else:
+
+        # if self.custom_rating_by_function_head and self.custom_rating_by_function_head != 0:
         #     final_score += self.custom_rating_by_function_head
 
-        # print("...............",final_score)
+        # elif self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
+        #     final_score += self.custom_rating_by_l2_manager
+
         self.final_score = flt(round(final_score), self.precision("final_score"))  
 
 
