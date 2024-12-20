@@ -1331,3 +1331,37 @@ def employee_backdated_attendance_via_vs(employees=None):
 				pass
 		else:
 			pass
+
+
+
+@frappe.whitelist()
+def delete_confirm_leave_allocate():
+	emp_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted'})
+	# emp = len(emp_list)
+	# print("........111111.....",emp)
+	# confirm = []
+	# leave_apps = []
+	for i in emp_list:
+		emp_conf = frappe.get_doc("Employee Confirmation", i.name)
+		# leave_allocate = frappe.get_all("Leave Allocation", filters={'employee':emp_conf.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
+		# for i in leave_allocate:
+		# 	leave_doc = frappe.get_doc("Leave Allocation", i.name)
+		# 	leave_doc.cancel()
+		# 	frappe.delete_doc("Leave Allocation", leave_doc.name, ignore_permissions =True)
+
+		# 	# leave_app = frappe.get_all("Leave Application", filters={"employee":leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
+		# 	# if len(leave_app) >0:
+		# 	# 	leave_apps.append(leave_app)
+		# 	print("..............confirm..................")
+		# # if len(leave_allocate) > 0:
+		# 	# confirm.append(leave_allocate)
+
+
+@frappe.whitelist()
+def create_confirm_leave_allocates():
+	emp_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted', 'confirmation_status':'Confirmed'})
+	for i in emp_list:
+		emp_conf = frappe.get_doc("Employee Confirmation", i.name)
+		emp_conf.confirmed_leave_allocate()
+		
+
