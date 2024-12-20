@@ -8,6 +8,8 @@ from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
 from frappe.model.naming import make_autoname
 from datetime import datetime
+from datetime import datetime,timedelta
+
 
 
 class EmployeeConfirmation(Document):
@@ -18,6 +20,7 @@ class EmployeeConfirmation(Document):
 		self.name = x
 
 	def validate(self):
+		# print(".............final_confirmation_date..............",type(self.final_confirmation_date))
 		self.validate_workflow()
 		self.update_employee_confirmation()
 		# self.confirmed_leave_allocate()
@@ -128,6 +131,8 @@ class EmployeeConfirmation(Document):
 		emp_doc.final_confirmation_date = self.final_confirmation_date
 		emp_doc.save()
 
+		# previous_date = self.final_confirmation_date - timedelta(days=1)
+
 		x = 0
 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': self.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},
 												 order_by='creation desc', limit = 1)
@@ -135,6 +140,8 @@ class EmployeeConfirmation(Document):
 			for j in leave_allocation:
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 				x += leavea_app_docs.total_leaves_allocated
+				# frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
+
 
 		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1})
 		total_leave_days_use = 0
