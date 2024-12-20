@@ -204,13 +204,7 @@ frappe.ui.form.on('Appraisal', {
 		   
 			frm.refresh_field('self_ratings');
 		}
-		
-    }
-});
 
-
-frappe.ui.form.on('Appraisal', {
-    onload: function(frm) {
 		if(frm.doc.custom_l1_manager == frappe.session.user){
 			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
@@ -268,11 +262,13 @@ frappe.ui.form.on('Appraisal', {
 });
 
 
-// cur_frm.fields_dict["employee"].get_query = function(doc){
-// 	return {
-// 		query:"vastu.vastu.custom_scripts.appraisal.appraisal.get_employee_filtration",
-// 		filters: {
-// 			'appraisal_cycle': doc.appraisal_cycle,
-// 		}
-// 	}
-// }
+
+
+cur_frm.fields_dict["employee"].get_query = function(doc){
+	return {
+		query:"vastu.vastu.custom_scripts.appraisal.appraisal.get_employee_filtration",
+		filters: {
+			'appraisal_cycle': doc.appraisal_cycle,
+		}
+	}
+}
