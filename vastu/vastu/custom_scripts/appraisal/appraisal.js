@@ -4,12 +4,12 @@ frappe.ui.form.on('Appraisal', {
 	appraisal_cycle: function(frm){
 		if(frm.doc.appraisal_cycle){
 			if(frm.doc.custom_ho == 1){
-				// frm.set_df_property("appraisal_template", "hidden", 1);
-				// frm.set_df_property("rate_goals_manually", "hidden", 1);
-				// frm.set_df_property("section_break_kras", "hidden", 1);
-				// frm.set_df_property("section_break_goals", "hidden", 1);
-				// frm.set_df_property("total_section", "hidden", 1);
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
+				frm.set_df_property("appraisal_template", "hidden", 0);
+				frm.set_df_property("rate_goals_manually", "hidden", 0);
+				frm.set_df_property("section_break_kras", "hidden", 0);
+				frm.set_df_property("section_break_goals", "hidden", 0);
+				frm.set_df_property("total_section", "hidden", 0);
+				frm.set_df_property("custom_questionnaire1", "hidden", 0);
 	
 			}
 			if(frm.doc.custom_ho == 0){
@@ -20,13 +20,13 @@ frappe.ui.form.on('Appraisal', {
 
 	refresh: function(frm) {
 		if(frm.doc.custom_ho == 1){
-			// frm.set_df_property("appraisal_template", "hidden", 1);
-			// frm.set_df_property("rate_goals_manually", "hidden", 1);
-			// frm.set_df_property("section_break_kras", "hidden", 1);
-			// frm.set_df_property("section_break_goals", "hidden", 1);
-			// frm.set_df_property("total_section", "hidden", 1);
+			frm.set_df_property("appraisal_template", "hidden", 0);
+			frm.set_df_property("rate_goals_manually", "hidden", 0);
+			frm.set_df_property("section_break_kras", "hidden", 0);
+			frm.set_df_property("section_break_goals", "hidden", 0);
+			frm.set_df_property("total_section", "hidden", 0);
 
-			frm.set_df_property("custom_questionnaire1", "hidden", 1);
+			frm.set_df_property("custom_questionnaire1", "hidden", 0);
 
 		}
 		if(frm.doc.custom_ho == 0){
@@ -50,50 +50,50 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
         }
 		
-		if(frm.doc.custom_l1_manager == frappe.session.user){
-			if(frm.doc.custom_ho == 1){
-				frm.set_df_property("appraisal_template", "hidden", 1);
-				frm.set_df_property("rate_goals_manually", "hidden", 1);
-				frm.set_df_property("section_break_kras", "hidden", 1);
-				frm.set_df_property("section_break_goals", "hidden", 1);
-				frm.set_df_property("total_section", "hidden", 1);
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		// if(frm.doc.custom_l1_manager == frappe.session.user){
+		// 	if(frm.doc.custom_ho == 1){
+		// 		frm.set_df_property("appraisal_template", "hidden", 1);
+		// 		frm.set_df_property("rate_goals_manually", "hidden", 1);
+		// 		frm.set_df_property("section_break_kras", "hidden", 1);
+		// 		frm.set_df_property("section_break_goals", "hidden", 1);
+		// 		frm.set_df_property("total_section", "hidden", 1);
+		// 		frm.set_df_property("custom_questionnaire1", "hidden", 1);
 	
-			}
-			if(frm.doc.custom_ho == 0){
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
-			}
-		}
+		// 	}
+		// 	if(frm.doc.custom_ho == 0){
+		// 		frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		// 	}
+		// }
 		
-		if(frm.doc.custom_l2_manager == frappe.session.user){
-			if(frm.doc.custom_ho == 1){
-				frm.set_df_property("appraisal_template", "hidden", 1);
-				frm.set_df_property("rate_goals_manually", "hidden", 1);
-				frm.set_df_property("section_break_kras", "hidden", 1);
-				frm.set_df_property("section_break_goals", "hidden", 1);
-				frm.set_df_property("total_section", "hidden", 1);
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		// if(frm.doc.custom_l2_manager == frappe.session.user){
+		// 	if(frm.doc.custom_ho == 1){
+		// 		frm.set_df_property("appraisal_template", "hidden", 1);
+		// 		frm.set_df_property("rate_goals_manually", "hidden", 1);
+		// 		frm.set_df_property("section_break_kras", "hidden", 1);
+		// 		frm.set_df_property("section_break_goals", "hidden", 1);
+		// 		frm.set_df_property("total_section", "hidden", 1);
+		// 		frm.set_df_property("custom_questionnaire1", "hidden", 1);
 	
-			}
-			if(frm.doc.custom_ho == 0){
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
-			}
-		}
+		// 	}
+		// 	if(frm.doc.custom_ho == 0){
+		// 		frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		// 	}
+		// }
 
-		if(frm.doc.custom_functional_head == frappe.session.user){
-			if(frm.doc.custom_ho == 1){
-				frm.set_df_property("appraisal_template", "hidden", 1);
-				frm.set_df_property("rate_goals_manually", "hidden", 1);
-				frm.set_df_property("section_break_kras", "hidden", 1);
-				frm.set_df_property("section_break_goals", "hidden", 1);
-				frm.set_df_property("total_section", "hidden", 1);
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		// if(frm.doc.custom_functional_head == frappe.session.user){
+		// 	if(frm.doc.custom_ho == 1){
+		// 		frm.set_df_property("appraisal_template", "hidden", 1);
+		// 		frm.set_df_property("rate_goals_manually", "hidden", 1);
+		// 		frm.set_df_property("section_break_kras", "hidden", 1);
+		// 		frm.set_df_property("section_break_goals", "hidden", 1);
+		// 		frm.set_df_property("total_section", "hidden", 1);
+		// 		frm.set_df_property("custom_questionnaire1", "hidden", 1);
 	
-			}
-			if(frm.doc.custom_ho == 0){
-				frm.set_df_property("custom_questionnaire1", "hidden", 1);
-			}
-		}
+		// 	}
+		// 	if(frm.doc.custom_ho == 0){
+		// 		frm.set_df_property("custom_questionnaire1", "hidden", 1);
+		// 	}
+		// }
 
 		if(frm.doc.custom_l1_manager == frappe.session.user){
 			frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
