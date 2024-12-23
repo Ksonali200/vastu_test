@@ -50,11 +50,11 @@ class EmployeeResignation(Document):
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 
-		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
 		# if frappe.session.user == self.l1_manager:
-		# total_days = approved_relieving_date - expected_relieving_date
+		total_days = approved_relieving_date - expected_relieving_date
 		if self.waive_off == "No":
-			if total_days.days < 0:	
+			if total_days.days != 0:	
 				self.recover_days = abs(total_days.days)
 			else:
 
@@ -218,13 +218,14 @@ class EmployeeResignation(Document):
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 
-		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		total_days = approved_relieving_date - expected_relieving_date
 		print("..........total_days.............",total_days)
+		print("..........type.............",type(total_days))
 		# if frappe.session.user == self.l1_manager:
-		# total_days = approved_relieving_date - expected_relieving_date
 		if self.waive_off == "No":
 			print(".......self.waive_off.........",self.waive_off)
-			if total_days.days < 0:	
+			if total_days.days != 0:	
 				print("............total_days.days.........")
 				self.recover_days = abs(total_days.days)
 			else:

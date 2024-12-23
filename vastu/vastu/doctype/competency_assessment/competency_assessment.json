@@ -43,12 +43,14 @@
   {
    "fieldname": "remark_by_l2_manager",
    "fieldtype": "Int",
+   "hidden": 1,
    "in_list_view": 1,
    "label": "Rating By L2 Manager"
   },
   {
    "fieldname": "remark_by_functional_head",
    "fieldtype": "Int",
+   "hidden": 1,
    "in_list_view": 1,
    "label": "Rating By Functional Head"
   },
@@ -82,7 +84,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2024-12-17 18:57:27.066044",
+ "modified": "2024-12-23 18:42:57.831628",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Competency Assessment",
