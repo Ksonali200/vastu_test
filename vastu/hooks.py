@@ -422,7 +422,7 @@ fixtures = [
 #     },
      
 
-    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    # {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
 #     {"dt":"Workspace","filters":

@@ -56,15 +56,20 @@ frappe.ui.form.on('Appraisal', {
 		if(frm.doc.custom_l1_manager == frappe.session.user){
 			frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
+		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
 		}
 
 		if(frm.doc.custom_l2_manager == frappe.session.user){
 		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
+		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
 		}
 
 		if(frm.doc.custom_functional_head == frappe.session.user){
-		    // frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
+		    frm.set_df_property("custom_rating_by_function_head", "read_only", 0);
+		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
+		    frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
+		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
 		}
 
 		if(frm.doc.custom_user_id == frappe.session.user){

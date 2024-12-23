@@ -27,12 +27,16 @@ class CustomAppraisal(Appraisal):
         self.calculate_avg_feedback_score()
         self.calculate_final_score()
 
-        # if self.custom_l2_manager == frappe.session.user:
-            # if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
-            #     final_score = self.custom_rating_by_l2_manager
+        if self.custom_l1_manager == frappe.session.user:
+            if self.custom_rating_by_l1_manager != 0:
+                self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
+        
 
-            # elif if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
+        if self.custom_l2_manager == frappe.session.user:
+            if self.custom_rating_by_l2_manager != 0:
+                self.custom_rating_by_function_head = self.custom_rating_by_l2_manager
 
+        
 
 
 
