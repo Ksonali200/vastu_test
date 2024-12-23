@@ -127,11 +127,17 @@ class EmployeeConfirmation(Document):
 			raise e
 
 	def confirmed_leave_allocate(self):
+		# print("......................222........",self.final_confirmation_date)
+		# print("......................3333333........",type(self.final_confirmation_date))
 		emp_doc = frappe.get_doc("Employee",self.employee)
+		# print("......4444.........",emp_doc.final_confirmation_date)
+		# print("..........5555.....",type(emp_doc.final_confirmation_date))
 		emp_doc.final_confirmation_date = self.final_confirmation_date
-		emp_doc.save()
+		emp_doc.save(ignore_permissions=True)
 
-		# previous_date = self.final_confirmation_date - timedelta(days=1)
+		previous_date = emp_doc.final_confirmation_date - timedelta(days=1)
+		# print("...............",previous_date)
+		# print("......11.........",type(previous_date))
 
 		x = 0
 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': self.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},
@@ -140,7 +146,7 @@ class EmployeeConfirmation(Document):
 			for j in leave_allocation:
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 				x += leavea_app_docs.total_leaves_allocated
-				# frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
+				frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
 
 
 		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1})
@@ -153,19 +159,20 @@ class EmployeeConfirmation(Document):
 
 		reaming_leave = leave_used+2.5
 
-		datetime_str = self.creation.strftime("%Y-%m-%d %H:%M:%S")
+		datetime_str = self.final_confirmation_date.strftime("%Y-%m-%d %H:%M:%S")
 
 		convert_str = datetime_str.split('-')[0]
 
 		end_date = convert_str+'-12-31'
 
 		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d")
+		# print(",,,,,,,,,,,convert_end_date,,,,,,,,,,,,,",convert_end_date)
 
-
+		print("............employee..............",self.employee)
 		leave_allocat = frappe.new_doc("Leave Allocation")
 		leave_allocat.employee = self.employee
 		leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
-		leave_allocat.from_date = self.creation
+		leave_allocat.from_date = self.final_confirmation_date
 		leave_allocat.to_date = convert_end_date
 		leave_allocat.new_leaves_allocated = reaming_leave
 		leave_allocat.save()

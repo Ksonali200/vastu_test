@@ -196,6 +196,44 @@ class EmployeeResignation(Document):
 		except Exception as e:
 			raise e
     
+	def on_update_after_submit(self):
+		print("......................")
+		employee_doc = frappe.get_doc("Employee",self.employee)
+		if employee_doc:
+			employee_doc.relieving_date = self.approved_relieving_date
+			employee_doc.save()
+
+		if type(self.expected_relieving_date) != str:
+			print("---------1------------",type(self.expected_relieving_date))
+			expected_relieving_date = self.expected_relieving_date
+		else:
+			print("--------2-------------",type(self.expected_relieving_date))
+			expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
+
+		if type(self.approved_relieving_date) != str:
+			print("--------3-------------",type(self.approved_relieving_date))
+			approved_relieving_date = self.approved_relieving_date
+		else:		
+			print("--------4-------------",type(self.approved_relieving_date))
+			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+
+
+		total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+		print("..........total_days.............",total_days)
+		# if frappe.session.user == self.l1_manager:
+		# total_days = approved_relieving_date - expected_relieving_date
+		if self.waive_off == "No":
+			print(".......self.waive_off.........",self.waive_off)
+			if total_days.days < 0:	
+				print("............total_days.days.........")
+				self.recover_days = abs(total_days.days)
+			else:
+				print(".............1.......")
+				self.recover_days = 0
+		else :
+			print(".........2.......")
+			self.recover_days = 0
+
 
 
 @frappe.whitelist(allow_guest=True)

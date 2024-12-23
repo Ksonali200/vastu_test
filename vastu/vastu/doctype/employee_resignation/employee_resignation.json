@@ -301,6 +301,7 @@
   },
   {
    "fetch_from": "employee.exit_manager",
+   "fetch_if_empty": 1,
    "fieldname": "exit_manager",
    "fieldtype": "Link",
    "hidden": 1,
@@ -322,6 +323,7 @@
   },
   {
    "fetch_from": "employee.l1_manager",
+   "fetch_if_empty": 1,
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "L1 Manager",
@@ -330,6 +332,7 @@
   },
   {
    "fetch_from": "l1_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
    "label": "L1 Manager Name",
@@ -337,6 +340,7 @@
   },
   {
    "fetch_from": "employee.l2_manager",
+   "fetch_if_empty": 1,
    "fieldname": "l2_manager",
    "fieldtype": "Link",
    "label": "L2 Manager",
@@ -345,6 +349,7 @@
   },
   {
    "fetch_from": "l2_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
    "label": "L2 Manager Name",
@@ -352,6 +357,7 @@
   },
   {
    "fetch_from": "employee.hr_manager",
+   "fetch_if_empty": 1,
    "fieldname": "hr_manager",
    "fieldtype": "Link",
    "label": "HR Manager",
@@ -360,6 +366,7 @@
   },
   {
    "fetch_from": "hr_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
    "label": "HR Manager Name",
@@ -367,6 +374,7 @@
   },
   {
    "fetch_from": "exit_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "exit_manager_name",
    "fieldtype": "Data",
    "hidden": 1,
@@ -425,7 +433,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-12-12 16:04:15.108750",
+ "modified": "2024-12-23 14:29:19.284456",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Resignation",
