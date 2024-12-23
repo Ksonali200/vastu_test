@@ -45,6 +45,7 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("feedback_html", "hidden", 1);
 		    frm.set_df_property("section_break_20", "hidden", 1);
 
+		    frm.set_df_property("custom_rating_by_l1_manager", "hidden", 1);
 		    frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
@@ -53,16 +54,17 @@ frappe.ui.form.on('Appraisal', {
 		
 
 		if(frm.doc.custom_l1_manager == frappe.session.user){
-			frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
-		    frm.set_df_property("custom_rating_by_function_head", "read_only", 1);
+			frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
+		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		}
 
 		if(frm.doc.custom_l2_manager == frappe.session.user){
-		    frm.set_df_property("custom_rating_by_function_head", "read_only", 1);
+		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
+		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		}
 
 		if(frm.doc.custom_functional_head == frappe.session.user){
-		    frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
+		    // frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
 		}
 
 		if(frm.doc.custom_user_id == frappe.session.user){
@@ -115,7 +117,6 @@ frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", functi
 frappe.ui.form.on('Appraisal', {
     onload: function(frm) {
 		if(frm.doc.custom_l1_manager == frappe.session.user){
-			alert("ok")
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 

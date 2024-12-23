@@ -27,6 +27,15 @@ class CustomAppraisal(Appraisal):
         self.calculate_avg_feedback_score()
         self.calculate_final_score()
 
+        # if self.custom_l2_manager == frappe.session.user:
+            # if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
+            #     final_score = self.custom_rating_by_l2_manager
+
+            # elif if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
+
+
+
+
         if not self.custom_functional_head:
             frappe.throw("Please Add Function Head")
 
