@@ -23,17 +23,24 @@ class CustomAppraisal(Appraisal):
         # self.validate_total_weightage("self_ratings", "Self Ratings")
 
         self.set_goal_score()
+        print("........11.......")
         self.calculate_self_appraisal_score()
+        print(".............222............")
         self.calculate_avg_feedback_score()
+        print("..........33...............")
         self.calculate_final_score()
+        print(".........44............")
 
         if self.custom_l1_manager == frappe.session.user:
-            if self.custom_rating_by_l1_manager != 0:
-                self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
+            if flt(self.custom_rating_by_l1_manager) != 0:
+                if flt(self.custom_rating_by_l1_manager) > 5:
+                    frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+                else:
+                    self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
         
 
         if self.custom_l2_manager == frappe.session.user:
-            if self.custom_rating_by_l2_manager != 0:
+            if flt(self.custom_rating_by_l2_manager) != 0:
                 self.custom_rating_by_function_head = self.custom_rating_by_l2_manager
 
         
@@ -71,19 +78,24 @@ class CustomAppraisal(Appraisal):
 
 
         if self.custom_l2_manager == frappe.session.user:
-            if self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
-                if self.custom_rating_by_l2_manager > 5:
-                        frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
+            print(".............")
+            if flt(self.custom_rating_by_l2_manager) and flt(self.custom_rating_by_l2_manager) != 0:
+                print("........1....")
+                if flt(self.custom_rating_by_l2_manager) > 5:
+                    frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
                 else:
-                    self.final_score = self.custom_rating_by_l2_manager 
+                    print(".......4")
+                    self.final_score = self.custom_rating_by_l2_manager
+                    print("........55")
 
 
         if self.custom_functional_head == frappe.session.user:
-            if self.custom_rating_by_function_head and self.custom_rating_by_function_head != 0:
-                if self.custom_rating_by_function_head > 5:
-                        frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
+            if flt(self.custom_rating_by_function_head) and flt(self.custom_rating_by_function_head) != 0:
+                if flt(self.custom_rating_by_function_head) > 5:
+                    frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
                 else:
                     self.final_score = self.custom_rating_by_function_head 
+
 
     def calculate_self_appraisal_score(self):
         if self.custom_user_id == frappe.session.user:
@@ -91,22 +103,21 @@ class CustomAppraisal(Appraisal):
                 lenth = len(self.self_ratings)
                 ratings = 0
                 for i in self.self_ratings:
-                    ratings += i.rating
-
+                    ratings += int(i.rating)
                 avg = ratings/lenth
                 if avg > 5:
                     frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(round(avg,2)))
+                self.self_score = (round(avg))
 
-                self.self_score = flt(round(avg), self.precision("self_score"))
-       
-        if self.custom_l1_manager == frappe.session.user:      
+        if self.custom_l1_manager == frappe.session.user:   
             if self.self_ratings:
                 lenth = len(self.self_ratings)
                 ratings_l1 = 0
                 for i in self.self_ratings:
-                    ratings_l1 += i.custom_l1_manager_rating
-                avg_l1 = ratings_l1/lenth    
+                    ratings_l1 += int(i.custom_l1_manager_rating) if i.custom_l1_manager_rating else 0
+                avg_l1 = ratings_l1/lenth
                 if avg_l1 > 5:
+                    
                     frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(round(avg_l1,2)))
                 else:
                     self.self_score = round(avg_l1)       
@@ -121,7 +132,7 @@ class CustomAppraisal(Appraisal):
         # elif self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
         #     final_score += self.custom_rating_by_l2_manager
 
-        self.final_score = flt(round(final_score), self.precision("final_score"))  
+        self.final_score = flt(round(final_score))  
 
 
 

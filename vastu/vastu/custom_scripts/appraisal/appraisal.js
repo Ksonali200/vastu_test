@@ -49,6 +49,7 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
+		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
         }
 		
 		
@@ -105,14 +106,14 @@ frappe.ui.form.on('Appraisal', {
 
 frappe.ui.form.on("Employee Feedback Rating", "rating", function (frm, cdt, cdn) {
     var row = locals[cdt][cdn];
-    if (row.rating > 5){
+    if (row.rating > 5 || row.rating < 1){
 		frappe.throw("Rating by <b>Employee</b> must up to 5, Currently it is "+ row.rating)
 	}
 });
 
 frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", function (frm, cdt, cdn) {
     var row = locals[cdt][cdn];
-    if (row.custom_l1_manager_rating > 5){
+    if (row.custom_l1_manager_rating > 5 || row.custom_l1_manager_rating < 1){
 		frappe.throw("Rating by <b>L1 Manager</b> must up to 5, Currently it is "+ row.custom_l1_manager_rating)
 	}
 });
