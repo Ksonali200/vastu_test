@@ -163,7 +163,7 @@ def get_columns():
 
 def get_data(filter):
 	report_data = []
-	print("---------------------------------------------------------------------------------",report_data)
+	# print("---------------------------------------------------------------------------------",report_data)
 	query = """
 				SELECT
 					te.name as emp_code,
@@ -190,12 +190,12 @@ def get_data(filter):
 					ter.recover_days as recover_days
 				FROM `tabEmployee Resignation` ter
 				left join `tabEmployee` te on  ter.employee = te.name
-				WHERE te.status = 'Inactive'
+				WHERE te.status = 'Inactive' and ter.docstatus = 1
 				GROUP by te.name;"""
 				
 	print("....1111111...",query)
 	data = frappe.db.sql(query, as_dict=True)
-	print("...................data.....................................",data)
+	# print("...................data.....................................",data)
 
 	query1 = """
 				SELECT
@@ -247,7 +247,7 @@ def get_data(filter):
 					tea.absconding_date as reliving_date
 				FROM `tabEmployee Absconding` tea 
 				left join `tabEmployee` te on  tea.employee = te.name
-				WHERE te.status = 'Inactive'
+				WHERE te.status = 'Inactive' and tea.docstatus = 1
 				GROUP by te.name;"""
 				
 	print("......3333..........",query2)
