@@ -203,6 +203,12 @@ frappe.ui.form.on('Appraisal', {
 					'remark_by_functional_head',
 					frm.doc.name
 				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'appraiser_rating',
+					frm.doc.name
+				).read_only = true;
 			});
 			frm.refresh_field('custom_competency_assessment1');
 		}
@@ -218,6 +224,12 @@ frappe.ui.form.on('Appraisal', {
 				frappe.meta.get_docfield(
 					'Competency Assessment', 
 					'remark_by_l2_manager',
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Competency Assessment', 
+					'appraiser_rating',
 					frm.doc.name
 				).read_only = true;
 			});

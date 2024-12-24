@@ -127,17 +127,11 @@ class EmployeeConfirmation(Document):
 			raise e
 
 	def confirmed_leave_allocate(self):
-		# print("......................222........",self.final_confirmation_date)
-		# print("......................3333333........",type(self.final_confirmation_date))
 		emp_doc = frappe.get_doc("Employee",self.employee)
-		# print("......4444.........",emp_doc.final_confirmation_date)
-		# print("..........5555.....",type(emp_doc.final_confirmation_date))
 		emp_doc.final_confirmation_date = self.final_confirmation_date
 		emp_doc.save(ignore_permissions=True)
 
 		previous_date = emp_doc.final_confirmation_date - timedelta(days=1)
-		# print("...............",previous_date)
-		# print("......11.........",type(previous_date))
 
 		x = 0
 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': self.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},
@@ -166,7 +160,6 @@ class EmployeeConfirmation(Document):
 		end_date = convert_str+'-12-31'
 
 		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d")
-		# print(",,,,,,,,,,,convert_end_date,,,,,,,,,,,,,",convert_end_date)
 
 		print("............employee..............",self.employee)
 		leave_allocat = frappe.new_doc("Leave Allocation")

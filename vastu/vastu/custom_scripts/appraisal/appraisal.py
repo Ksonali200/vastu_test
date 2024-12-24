@@ -71,22 +71,19 @@ class CustomAppraisal(Appraisal):
                     if i.remark_by_l1_manager > 5:
                         frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l1_manager))
                     else:
-                        i.appraiser_rating = i.remark_by_l1_manager         
+                        i.appraiser_rating = i.remark_by_l1_manager
+                        self.custom_rating_by_l1_manager = i.remark_by_l1_manager       
         
 
         
 
 
         if self.custom_l2_manager == frappe.session.user:
-            print(".............")
             if flt(self.custom_rating_by_l2_manager) and flt(self.custom_rating_by_l2_manager) != 0:
-                print("........1....")
                 if flt(self.custom_rating_by_l2_manager) > 5:
                     frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
                 else:
-                    print(".......4")
                     self.final_score = self.custom_rating_by_l2_manager
-                    print("........55")
 
 
         if self.custom_functional_head == frappe.session.user:
@@ -103,6 +100,8 @@ class CustomAppraisal(Appraisal):
                 lenth = len(self.self_ratings)
                 ratings = 0
                 for i in self.self_ratings:
+                    if int(i.rating) < 1 or int(i.rating) > 5:
+                        frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(i.rating))
                     ratings += int(i.rating)
                 avg = ratings/lenth
                 if avg > 5:
@@ -114,6 +113,8 @@ class CustomAppraisal(Appraisal):
                 lenth = len(self.self_ratings)
                 ratings_l1 = 0
                 for i in self.self_ratings:
+                    if int(i.custom_l1_manager_rating) < 1 or int(i.custom_l1_manager_rating) > 5:
+                        frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager_rating))
                     ratings_l1 += int(i.custom_l1_manager_rating) if i.custom_l1_manager_rating else 0
                 avg_l1 = ratings_l1/lenth
                 if avg_l1 > 5:
