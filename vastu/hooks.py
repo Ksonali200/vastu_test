@@ -239,7 +239,7 @@ scheduler_events = {
 
 
 after_migrate = [
-                #   "vastu.vastu.scheduler.create_confirm_leave_allocates",
+                  "vastu.vastu.scheduler.create_confirm_leave_allocates",
 
                 #   "vastu.vastu.scheduler.update_branch_user_permission",
                 #   "vastu.vastu.scheduler.update_employee_user_permission",
