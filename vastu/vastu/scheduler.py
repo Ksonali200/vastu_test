@@ -1361,17 +1361,19 @@ def delete_confirm_leave_allocate():
 	# print("..............leave_apps..................",leave_apps)
 
 
-@frappe.whitelist()
-def create_confirm_leave_allocates():
-	emp_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted', 'confirmation_status':'Confirmed' })
-	x = 1
-	for i in emp_list:
-		emp_conf = frappe.get_doc("Employee Confirmation", i.name)
-		if emp_conf.employee not in ['05226','07998','08087','08104','08037','07972','07993','V2426','07872','07880','07842','07870','07940','07909','07899','V2425','V2433']:
-			emp_conf.confirmed_leave_allocate()
-			print("..............sucssefully..........",x)
-			x += 1
+# @frappe.whitelist()
+# def create_confirm_leave_allocates():
+# 	emp_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted', 'confirmation_status':'Confirmed' })
+# 	x = 1
+# 	for i in emp_list:
+# 		emp_conf = frappe.get_doc("Employee Confirmation", i.name)
+# 		if emp_conf.employee not in ['05226','07998','08087','08104','08037','07972','07993','V2426','07872','07880','07842','07870','07940','07909','07899','V2425','V2433']:
+# 			emp_conf.confirmed_leave_allocate()
+# 			print("..............sucssefully..........",x)
+# 			x += 1
 
-		# if emp_conf.employee not in ['08081','07981','07998','08087','08104','08037','07972','07993','V2426','07872','V2414','07880','07842','07870','07940','07909','07899','05226''V2425','V2433','V2421']:
+		
+		
+# 		# if emp_conf.employee not in ['08081','07981','07998','08087','08104','08037','07972','07993','V2426','07872','V2414','07880','07842','07870','07940','07909','07899','05226''V2425','V2433','V2421']:
 		
 
