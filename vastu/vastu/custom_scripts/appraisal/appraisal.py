@@ -23,13 +23,9 @@ class CustomAppraisal(Appraisal):
         # self.validate_total_weightage("self_ratings", "Self Ratings")
 
         self.set_goal_score()
-        print("........11.......")
         self.calculate_self_appraisal_score()
-        print(".............222............")
         self.calculate_avg_feedback_score()
-        print("..........33...............")
         self.calculate_final_score()
-        print(".........44............")
 
         if self.custom_l1_manager == frappe.session.user:
             if flt(self.custom_rating_by_l1_manager) != 0:
@@ -37,7 +33,9 @@ class CustomAppraisal(Appraisal):
                     frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
                 else:
                     self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
-        
+            else:
+                frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+
 
         if self.custom_l2_manager == frappe.session.user:
             if flt(self.custom_rating_by_l2_manager) != 0:
@@ -84,6 +82,8 @@ class CustomAppraisal(Appraisal):
                     frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
                 else:
                     self.final_score = self.custom_rating_by_l2_manager
+            else:
+                frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
 
 
         if self.custom_functional_head == frappe.session.user:
@@ -92,6 +92,8 @@ class CustomAppraisal(Appraisal):
                     frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
                 else:
                     self.final_score = self.custom_rating_by_function_head 
+            else:
+                frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
 
 
     def calculate_self_appraisal_score(self):
@@ -238,22 +240,6 @@ def get_employee_filtration(doctype, txt, searchfield, start, page_len, filters,
 
 
 
-
-    # @frappe.whitelist()
-    # def fetch_questionnaire(self):
-    #     self.custom_questionnaires = []
-    #     survay_details=	[
-    #                         'What according to you were your key achievements in the duration of the review period?',
-    #                         'What factors, according to you helped in achieving your targets?',
-    #                         'What factors do you think hindered your achievement of your goals / targets?',
-    #                         'What factors according to you would help in meeting / exceeding your targets going forward ?  Are there any challenges that you forsee & what is the support that you seek?',
-    #                         'How would you like your career to shape up in the next 1-2 years in the company?  Are you willing to take additional responsibility in your role & if yes what are these?'
-    #                     ]
-
-    #     for i in survay_details:
-    #         self.append("custom_questionnaires",{
-    #                                             'question': i,
-    #                                             })
 
                                                 
 
