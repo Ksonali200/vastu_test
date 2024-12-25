@@ -1367,7 +1367,7 @@ def create_confirm_leave_allocates():
 	x = 1
 	for i in emp_list:
 		emp_conf = frappe.get_doc("Employee Confirmation", i.name)
-		if emp_conf.employee not in ['07998','08087','08104','08037','07972','07993','V2426','07872','07880','07842','07870','07940','07909','07899','V2425','V2433']:
+		if emp_conf.employee not in ['05226','07998','08087','08104','08037','07972','07993','V2426','07872','07880','07842','07870','07940','07909','07899','V2425','V2433']:
 			emp_conf.confirmed_leave_allocate()
 			print("..............sucssefully..........",x)
 			x += 1
