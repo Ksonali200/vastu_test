@@ -125,7 +125,8 @@
    "fetch_if_empty": 1,
    "fieldname": "final_confirmation_date",
    "fieldtype": "Date",
-   "label": "Confirmation Date"
+   "label": "Confirmation Date",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_tpi6w",
@@ -260,7 +261,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-12-26 16:43:08.596249",
+ "modified": "2024-12-26 18:30:49.972863",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
