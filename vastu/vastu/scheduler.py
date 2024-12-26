@@ -1377,3 +1377,19 @@ def delete_confirm_leave_allocate():
 # 		# if emp_conf.employee not in ['08081','07981','07998','08087','08104','08037','07972','07993','V2426','07872','V2414','07880','07842','07870','07940','07909','07899','05226''V2425','V2433','V2421']:
 		
 
+
+
+
+
+
+		
+
+# @frappe.whitelist()
+# def course_remove_end_date():
+# 	lms = frappe.get_all("LMS Enrollment",filters={'custom_end_date': ["is", "set"], 'progress':['<', 99]})
+# 	print("..................",len(lms))
+# 	for i in lms:
+# 		lms_doc = frappe.get_doc("LMS Enrollment",i.name)
+# 		lms_doc.db_set("custom_end_date", None)
+# 		frappe.db.commit()
+# 		print("555555555")
