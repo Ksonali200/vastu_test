@@ -20,10 +20,15 @@ class EmployeeConfirmation(Document):
 		self.name = x
 
 	def validate(self):
-		# print(".............final_confirmation_date..............",type(self.final_confirmation_date))
 		self.validate_workflow()
 		self.update_employee_confirmation()
-		# self.confirmed_leave_allocate()
+		self.validate_confirmation()
+
+	def validate_confirmation(self):
+		emp_doc = frappe.get_doc("Employee", self.employee)
+		date = datetime.strptime(self.final_confirmation_date, "%Y-%m-%d").date()
+		if date < emp_doc.final_confirmation_date:
+			frappe.throw("confirmation data can not be less than the confirmation date")
 
 	def update_employee_confirmation(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
@@ -151,7 +156,7 @@ class EmployeeConfirmation(Document):
 
 		leave_used = x - total_leave_days_use
 
-		reaming_leave = leave_used+2.5
+		# reaming_leave = leave_used+2.5
 
 		datetime_str = self.final_confirmation_date.strftime("%Y-%m-%d %H:%M:%S")
 
@@ -167,6 +172,6 @@ class EmployeeConfirmation(Document):
 		leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
 		leave_allocat.from_date = self.final_confirmation_date
 		leave_allocat.to_date = convert_end_date
-		leave_allocat.new_leaves_allocated = reaming_leave
+		leave_allocat.new_leaves_allocated = leave_used
 		leave_allocat.save()
 		leave_allocat.submit()

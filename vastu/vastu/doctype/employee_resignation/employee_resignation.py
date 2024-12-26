@@ -38,30 +38,34 @@ class EmployeeResignation(Document):
 		if self.workflow_state == 'Pending With HR':
 			self.hr = 1		
 
-		
-		if type(self.expected_relieving_date) != str:
-			expected_relieving_date = self.expected_relieving_date
-		else:
-			expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
+		print("........1111111......",self.workflow_state)
+		if self.workflow_state in ['Pending With L1','Pending With L2','Pending With HR','Submitted']:
+			if type(self.expected_relieving_date) != str:
+				expected_relieving_date = self.expected_relieving_date
+			else:
+				expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
 
-		if type(self.approved_relieving_date) != str:
-			approved_relieving_date = self.approved_relieving_date
-		else:		
-			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+			if type(self.approved_relieving_date) != str:
+				approved_relieving_date = self.approved_relieving_date
+			else:		
+				approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
+
+
+			if frappe.session.user != self.user_id:
+				total_days = approved_relieving_date - expected_relieving_date
+				if self.waive_off == "No":
+					if total_days.days != 0:	
+						self.recover_days = abs(total_days.days)
+					else:
+
+						self.recover_days = 0
+				else :
+					self.recover_days = 0
+
+				
 
 		# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
-
-		if frappe.session.user != self.user_id:
-			total_days = approved_relieving_date - expected_relieving_date
-			if self.waive_off == "No":
-				if total_days.days != 0:	
-					self.recover_days = abs(total_days.days)
-				else:
-
-					self.recover_days = 0
-			else :
-				self.recover_days = 0
 
        
 		emp_doc =frappe.get_doc("Employee", self.employee) 
