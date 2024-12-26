@@ -22,10 +22,10 @@ frappe.listview_settings["Leave Application"] = {
 		return [__(status), status_color[status], "status,=," + doc.status];
 	},
 
-    onload: function (listview) {
+    // onload: function (listview) {
 
-        listview.page.add_inner_button(__('Task Interface'), () => {
-        }).removeClass("btn-default").addClass("btn-success").css({'color':'white','font-weight': 'bold'});
+    //     listview.page.add_inner_button(__('Task Interface'), () => {
+    //     }).removeClass("btn-default").addClass("btn-success").css({'color':'white','font-weight': 'bold'});
 
-    },
+    // },
 };

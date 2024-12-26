@@ -26,9 +26,13 @@ class EmployeeConfirmation(Document):
 
 	def validate_confirmation(self):
 		emp_doc = frappe.get_doc("Employee", self.employee)
-		date = datetime.strptime(self.final_confirmation_date, "%Y-%m-%d").date()
+		if type(self.final_confirmation_date) == str:
+			date = datetime.strptime(self.final_confirmation_date, "%Y-%m-%d").date()
+		else:
+			date = self.final_confirmation_date
+		
 		if date < emp_doc.final_confirmation_date:
-			frappe.throw("confirmation data can not be less than the confirmation date")
+			frappe.throw("Employee confirmation not allowed prior to date")
 
 	def update_employee_confirmation(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
@@ -99,7 +103,8 @@ class EmployeeConfirmation(Document):
 		if employee:
 			user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
 			return user_id if user_id else False
-	
+
+
 	def on_submit(self):
 		self.confirmed_leave_allocate()
 		try:
@@ -116,20 +121,11 @@ class EmployeeConfirmation(Document):
 						employee_doc.save()
 						add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 						frappe.db.commit()
-
-
-
-				# if self.confirmation_status == "Confirmed":
-				# 	employee_doc.final_confirmation_date = self.final_confirmation_date
-				# 	employee_doc.save()
-
-				# 	content = "Employee confirmation status updated to <b> confirmed </b>"
-				# 	employee_doc.confirmation_status = 'Confirmed'
-				# 	employee_doc.save()
-				# 	add_comment("Employee",employee_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
-				# 	frappe.db.commit()
+				
 		except Exception as e:
 			raise e
+
+
 
 	def confirmed_leave_allocate(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
@@ -140,7 +136,7 @@ class EmployeeConfirmation(Document):
 
 		x = 0
 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': self.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},
-												 order_by='creation desc', limit = 1)
+												order_by='creation desc', limit = 1)
 		if leave_allocation:
 			for j in leave_allocation:
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
@@ -156,7 +152,7 @@ class EmployeeConfirmation(Document):
 
 		leave_used = x - total_leave_days_use
 
-		# reaming_leave = leave_used+2.5
+		reaming_leave = leave_used+2.5
 
 		datetime_str = self.final_confirmation_date.strftime("%Y-%m-%d %H:%M:%S")
 
