@@ -106,7 +106,7 @@ class EmployeeConfirmation(Document):
 
 
 	def on_submit(self):
-		self.confirmed_leave_allocate()
+		# self.confirmed_leave_allocate()
 		try:
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
