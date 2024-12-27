@@ -1,5 +1,5 @@
-# import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
-# import vastu.vastu.custom_scripts.attendance_request.attendance_request
+import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
+import vastu.vastu.custom_scripts.attendance_request.attendance_request
 #........
 
 app_name = "vastu"
@@ -135,9 +135,9 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
    
     #..........
-    # "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
-    # "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
-    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
+    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }   #............
 
 
@@ -330,9 +330,9 @@ doc_events = {
     },
 
     # ...........
-    # "Appraisal Template": {
-    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    # },
+    "Appraisal Template": {
+        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    },
     # .........
     "Attendance": {
         "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
@@ -377,8 +377,8 @@ doctype_js = {
     "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
 
     #.................
-    # "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
-    # "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
+    "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
+    "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
 
     # "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",

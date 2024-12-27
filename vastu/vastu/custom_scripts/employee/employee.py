@@ -263,7 +263,21 @@ class CustomEmployee(Employee):
 						applicable_for=None,
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)	
+					)).insert(ignore_permissions=ignore_permissions)
+
+			# state_user_permission_exists = frappe.db.exists("User Permission", {"allow": "State", "for_value": self.state, "user": self.hr_manager})
+			# if not state_user_permission_exists:
+			# 	doc = frappe.get_doc(
+			# 		dict(
+			# 			doctype="User Permission",
+			# 			user=self.hr_manager,
+			# 			allow="State",
+			# 			for_value=self.state,
+			# 			is_default=0,
+			# 			applicable_for=None,
+			# 			apply_to_all_doctypes=1,
+			# 			hide_descendants=0,
+			# 		)).insert(ignore_permissions=ignore_permissions)				
 
 	def create_exit_manager_user_permission(self):
 		ignore_permissions= True

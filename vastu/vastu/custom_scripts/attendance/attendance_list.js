@@ -11,6 +11,28 @@ frappe.listview_settings["Attendance"] = {
 		}
 	},
 
+	refresh:function(listview){
+		listview.page.add_action_item(__("Attendance Regularization"), function() {
+			const assets = listview.get_checked_items();
+			var data = {attendance_data:assets};
+			// var data = assets[0]
+			var myJSON = JSON.stringify(data);
+			frappe.call({
+				method : "vastu.vastu.custom_scripts.attendance.attendance.create_attendance_regularization",
+				freeze : true,
+				args:{
+					data : myJSON
+				},
+				callback:function(r){
+					if(r.message){
+						console.log("======================r",r.message)
+						frappe.msgprint("Attendance Regularization Created Succesfully")
+					}
+				}
+			})
+		});
+	},
+
 	// get_indicator: function (doc) {
 	// 	if (["Present", "Work From Home"].includes(doc.status)) {
 	// 		return [__(doc.status), "green", "status,=," + doc.status];
