@@ -50,6 +50,9 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_competency_assessment1", "hidden", 1);
 		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
+			frm.set_df_property("custom_feedback_by_l1_manager", "hidden", 1);
+			frm.set_df_property("custom_feedback_by_l2_manager", "hidden", 1);
+		    frm.set_df_property("custom_feedback_by_function_head", "hidden", 1);
         }
 		
 		
@@ -58,12 +61,21 @@ frappe.ui.form.on('Appraisal', {
 			frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
+		    frm.set_df_property("custom_feedback_by_l2_manager", "read_only", 1);
+		    frm.set_df_property("custom_feedback_by_function_head", "read_only", 1);
+		    frm.set_df_property("final_score", "read_only", 1);
+		    frm.set_df_property("appraisal_template", "read_only", 1);
 		}
 
 		if(frm.doc.custom_l2_manager == frappe.session.user){
 		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
+			frm.set_df_property("custom_feedback_by_l1_manager", "read_only", 1);
+			frm.set_df_property("custom_feedback_by_function_head", "read_only", 1);
+			frm.set_df_property("final_score", "read_only", 1);
+			frm.set_df_property("appraisal_template", "read_only", 1);
+
 		}
 
 		if(frm.doc.custom_functional_head == frappe.session.user){
@@ -71,34 +83,39 @@ frappe.ui.form.on('Appraisal', {
 		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
 		    frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
 		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
+			frm.set_df_property("custom_feedback_by_l1_manager", "read_only", 1);
+			frm.set_df_property("custom_feedback_by_l2_manager", "read_only", 1);
+			frm.set_df_property("final_score", "read_only", 1);
+			frm.set_df_property("appraisal_template", "read_only", 1);
+
+			
 		}
 
 		if(frm.doc.custom_user_id == frappe.session.user){
 			cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
-		}
-		if(frm.doc.custom_l1_manager == frappe.session.user){
-		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
-        }
-		if(frm.doc.custom_l2_manager == frappe.session.user){
-		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
-        } 
-		if(frm.doc.custom_functional_head == frappe.session.user){
-		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
-        } 
-
-		if(frm.doc.custom_user_id == frappe.session.user){
+			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
 		}
 		if(frm.doc.custom_l1_manager == frappe.session.user){
-		    cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
+		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['appraisal_kra'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
         }
 		if(frm.doc.custom_l2_manager == frappe.session.user){
-		    cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
+		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['appraisal_kra'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
         } 
 		if(frm.doc.custom_functional_head == frappe.session.user){
-		    cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
+		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['appraisal_kra'].grid.wrapper.find('.grid-add-row').hide();
+			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
         } 
 
+		
         
     },
 })       
@@ -122,6 +139,31 @@ frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", functi
 
 frappe.ui.form.on('Appraisal', {
     onload: function(frm) {
+		if(frm.doc.custom_user_id == frappe.session.user){
+			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
+				 console.log("11111")
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_kra_', 
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'criteria', 
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'per_weightage', 
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('self_ratings');
+		}
+		
 		if(frm.doc.custom_l1_manager == frappe.session.user){
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
@@ -130,10 +172,30 @@ frappe.ui.form.on('Appraisal', {
 					frm.doc.name
 				).read_only = true;
 
-				
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_feedback_by_employee', 
+					frm.doc.name
+				).read_only = true;
 			});
 		   
 			frm.refresh_field('self_ratings');
+
+			// frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
+			// 	frappe.meta.get_docfield(
+			// 		'Competency Assessment', 
+			// 		'remark_by_l2_manager', 
+			// 		frm.doc.name
+			// 	).read_only = true;
+
+			// 	frappe.meta.get_docfield(
+			// 		'Competency Assessment', 
+			// 		'remark_by_functional_head', 
+			// 		frm.doc.name
+			// 	).read_only = true;
+			// });
+		   
+			// frm.refresh_field('custom_competency_assessment1');
 		}
 
 		if(frm.doc.custom_l2_manager == frappe.session.user){
@@ -147,6 +209,12 @@ frappe.ui.form.on('Appraisal', {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
 					'custom_l1_manager_rating',
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_feedback_by_employee', 
 					frm.doc.name
 				).read_only = true;
 			});
@@ -167,28 +235,18 @@ frappe.ui.form.on('Appraisal', {
 					'custom_l1_manager_rating',
 					frm.doc.name
 				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_feedback_by_employee', 
+					frm.doc.name
+				).read_only = true;
 			});
 		   
 			frm.refresh_field('self_ratings');
 		}
 
-		if(frm.doc.custom_l1_manager == frappe.session.user){
-			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
-				frappe.meta.get_docfield(
-					'Competency Assessment', 
-					'remark_by_l2_manager', 
-					frm.doc.name
-				).read_only = true;
-
-				frappe.meta.get_docfield(
-					'Competency Assessment', 
-					'remark_by_functional_head', 
-					frm.doc.name
-				).read_only = true;
-			});
-		   
-			frm.refresh_field('custom_competency_assessment1');
-		}
+		
 
 		if(frm.doc.custom_l2_manager == frappe.session.user){
 			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {

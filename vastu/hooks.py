@@ -334,6 +334,11 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
     },
     # .........
+
+    # "Leave Type": {
+    #     "autoname" :["vastu.vastu.custom_scripts.leave_type.leave_type.autoname"],
+    # },
+
     "Attendance": {
         "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
     },
@@ -380,8 +385,8 @@ doctype_js = {
     "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
     "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-
-    # "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
+    "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
+    "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
 }
 
 

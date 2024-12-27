@@ -3,6 +3,7 @@ import frappe
 from datetime import datetime
 from datetime import datetime
 from hrms.hr.doctype.leave_application.leave_application import LeaveApplication
+from datetime import datetime,timedelta
 
 
 class CustomLeaveApplication(LeaveApplication):
@@ -34,6 +35,7 @@ class CustomLeaveApplication(LeaveApplication):
 
 
 def validate(doc, method):
+    validate_floating_leaves(doc)
     if doc.workflow_state == "Submitted":
         doc.db_set("status", "Approved")
 
@@ -63,6 +65,9 @@ def validate(doc, method):
 
 
     #Nagative Leave Balance
+
+   
+
     total_days_leave =[]
     
     leave_app_list = frappe.get_all("Leave Application", filters={'status':"Approved" , 'employee': doc.employee, 'name': ["!=", doc.name] })
@@ -93,10 +98,23 @@ def validate(doc, method):
             if max_leave_allocate < Sum + doc.total_leave_days:
                 frappe.throw("Not Sufficient Leave Balance")
     
-            
+def validate_floating_leaves(doc):
+    if doc.leave_type == "Floating Leaves":
+        dates =[]
+        for i in doc.custom_floating_leaves:
+            from_dates = datetime.strptime(doc.from_date, "%Y-%m-%d").date()
+            to_dates = datetime.strptime(doc.to_date, "%Y-%m-%d").date()
+            if i.date == from_dates and i.date == to_dates:
+                dates.append(i.date)
+            if len(dates) == 0:
+                frappe.throw("You are not Eligible to select {0} for <b>Floating Leaves</b>".format(doc.from_date))    
+
+
+
+
 def after_insert(doc, method):
 
-    if doc.leave_type == "Wellness Leave":
+    if doc.leave_type == ["Wellness Leave","Floating Leaves"]:
         doc.workflow_state = "Submitted"
         doc.docstatus = 1  
         doc.save()
@@ -109,7 +127,10 @@ def after_insert(doc, method):
            
         
            
-
+@frappe.whitelist()
+def fetch_floating_leaves(leave_type):
+    leave_doc = frappe.get_doc('Leave Type', leave_type)
+    return leave_doc
                
                 
              

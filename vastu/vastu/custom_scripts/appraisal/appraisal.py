@@ -24,22 +24,27 @@ class CustomAppraisal(Appraisal):
 
         self.set_goal_score()
         self.calculate_self_appraisal_score()
+        print("111111")
         self.calculate_avg_feedback_score()
+        print("222222")
         self.calculate_final_score()
+        print("33333")
 
         if self.custom_l1_manager == frappe.session.user:
-            if flt(self.custom_rating_by_l1_manager) != 0:
-                if flt(self.custom_rating_by_l1_manager) > 5:
-                    frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+            if self.custom_rating_by_l1_manager:
+                if flt(self.custom_rating_by_l1_manager) != 0:
+                    if flt(self.custom_rating_by_l1_manager) > 5:
+                        frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+                    else:
+                        self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
                 else:
-                    self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
-            else:
-                frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+                    frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
 
 
         if self.custom_l2_manager == frappe.session.user:
-            if flt(self.custom_rating_by_l2_manager) != 0:
-                self.custom_rating_by_function_head = self.custom_rating_by_l2_manager
+            if self.custom_rating_by_l2_manager:
+                if flt(self.custom_rating_by_l2_manager) != 0:
+                    self.custom_rating_by_function_head = self.custom_rating_by_l2_manager
 
         
 
@@ -77,7 +82,7 @@ class CustomAppraisal(Appraisal):
 
 
         if self.custom_l2_manager == frappe.session.user:
-            if flt(self.custom_rating_by_l2_manager) and flt(self.custom_rating_by_l2_manager) != 0:
+            if self.custom_rating_by_l2_manager and flt(self.custom_rating_by_l2_manager) != 0:
                 if flt(self.custom_rating_by_l2_manager) > 5:
                     frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
                 else:
@@ -87,7 +92,7 @@ class CustomAppraisal(Appraisal):
 
 
         if self.custom_functional_head == frappe.session.user:
-            if flt(self.custom_rating_by_function_head) and flt(self.custom_rating_by_function_head) != 0:
+            if self.custom_rating_by_function_head and flt(self.custom_rating_by_function_head) != 0:
                 if flt(self.custom_rating_by_function_head) > 5:
                     frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
                 else:
@@ -97,6 +102,7 @@ class CustomAppraisal(Appraisal):
 
 
     def calculate_self_appraisal_score(self):
+        print("........111")
         if self.custom_user_id == frappe.session.user:
             if self.self_ratings:
                 lenth = len(self.self_ratings)
@@ -126,7 +132,7 @@ class CustomAppraisal(Appraisal):
                     frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(round(avg_l1,2)))
                 else:
                     self.self_score = round(avg_l1)       
-
+        print("4444444")
     def calculate_final_score(self):
         final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
         # final_score = 0 
@@ -136,8 +142,9 @@ class CustomAppraisal(Appraisal):
 
         # elif self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
         #     final_score += self.custom_rating_by_l2_manager
+        print("............66666",final_score)
+        self.final_score = flt(round(final_score)) 
 
-        self.final_score = flt(round(final_score))  
 
 
 
