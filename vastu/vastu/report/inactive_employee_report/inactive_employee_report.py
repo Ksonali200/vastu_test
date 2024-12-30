@@ -215,12 +215,11 @@ def get_data(filter):
 					'Termination'as exit_type,
 					CASE 
 						WHEN tet.docstatus = 1 THEN 'Submitted'
-						ELSE 'Unknown'
 					END AS workflow_state,
 					tet.termination_date as reliving_date
 				FROM `tabEmployee Termination` tet 
 				left join `tabEmployee` te on  tet.employee = te.name
-				WHERE te.status = 'Inactive'
+				WHERE te.status = 'Inactive' and tet.docstatus = 1
 				GROUP by te.name;"""
 				
 	print(".....222222...",query1)

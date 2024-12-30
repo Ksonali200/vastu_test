@@ -482,6 +482,7 @@ scheduler_events = {
         "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
+        "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee"],
     },
     "daily": [
         "vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"

@@ -1234,6 +1234,10 @@ def leave_allocation_for_confirmaed_employee():
 
 @frappe.whitelist()
 def leave_allocation_for_onprobation_employee():
+	#Testing Scheduler
+	vastu_setting = frappe.get_single("Vastu Settings")
+	vastu_setting.db_set("leave_allocation", frappe.utils.now())
+
 	current_date = datetime.now().date()
 
 	#using current date of month fetch first day of date & last day of date
