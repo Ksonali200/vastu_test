@@ -140,7 +140,6 @@ frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", functi
 frappe.ui.form.on('Appraisal', {
     onload: function(frm) {
 		if(frm.doc.custom_user_id == frappe.session.user){
-			alert("okkkkkkkkk")
 			frm.hide_timeline();
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(

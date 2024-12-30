@@ -1236,16 +1236,18 @@ def leave_allocation_for_confirmaed_employee():
 def leave_allocation_for_onprobation_employee():
 	current_date = datetime.now().date()
 
+	#using current date of month fetch first day of date & last day of date
 	first_day = current_date.replace(day=1)
 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
-	# print("............1........",type(current_date) ,".........2...........",type(first_day),"........3...........",type(last_day))
 	
+	# using current date of month fetch next year of first day of date & last day of date
 	next_year = current_date.year + 1
-	print(".........",next_year)
-
 	first_day_next_year = date(next_year, 1, 1)
 	last_day_next_year = date(next_year, 12, 31)
-	print(".............",first_day_next_year ,"............",last_day_next_year)
+
+	# using current date fetch next month of first day
+	next_month = current_date.replace(day=28) + timedelta(days=4)  
+	first_day_next_month = next_month.replace(day=1)
 
 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'confirmation_status':'On Probation'})
 	print("...........",len(emp_list))
@@ -1257,7 +1259,7 @@ def leave_allocation_for_onprobation_employee():
 		new_leave_allocation.employee = emp_doc.name
 		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
 		new_leave_allocation.new_leaves_allocated = 1
-		new_leave_allocation.from_date = first_day_next_year
+		new_leave_allocation.from_date = first_day_next_month
 		new_leave_allocation.to_date = last_day_next_year
 		new_leave_allocation.save()
 		new_leave_allocation.submit()
