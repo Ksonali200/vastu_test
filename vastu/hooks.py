@@ -17,7 +17,7 @@ app_license = "MIT"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/vastu/css/vastu.css"
 
-# app_include_js = "/assets/vastu/js/api.js"
+# app_include_js = "/assets/vastu/js/vastu.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/vastu/css/vastu.css"
@@ -42,6 +42,11 @@ app_license = "MIT"
 doctype_list_js = {
     "Attendance" : "vastu/custom_scripts/attendance/attendance_list.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application_list.js",
+
+    # "Employee Transfer" : "vastu/custom_scripts/employee_transfer/employee_transfer_list.js",
+    # "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant_list.js",
+    # "Attendance Request":"vastu/custom_scripts/attendance_request/attendance_request_list.js",
+    # "Appraisal":"vastu/custom_scripts/appraisal/appraisal_list.js",
 }
 
 
@@ -334,6 +339,11 @@ doc_events = {
         "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
     },
     # .........
+
+    # "Leave Type": {
+    #     "autoname" :["vastu.vastu.custom_scripts.leave_type.leave_type.autoname"],
+    # },
+
     "Attendance": {
         "validate" :["vastu.vastu.custom_scripts.attendance.attendance.validate"],
     },
@@ -380,8 +390,8 @@ doctype_js = {
     "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
     "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-
-    # "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
+    "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
+    "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
 }
 
 

@@ -28,24 +28,24 @@ frappe.ui.form.on('Leave Application', {
 	},
 });	
 
+frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
+	frappe.call({
+        method: "vastu.vastu.custom_scripts.leave_application.leave_application.fetch_floating_leaves",
+        args: {
+            'leave_type': frm.doc.leave_type,
+        },
+		callback: function (r) {
+			
+			frm.doc.custom_floating_leaves = [];
+			for (let i = 0; i < r.message.custom_floating_leaves.length; i++) {
 
-// frappe.ui.form.on('Leave Application', {
-//     validate: function(frm) {
-//         if (!frm.confirmed_save) {
-//             frappe.validated = false; // Stop the save process
-//             frappe.confirm(
-//                 'Are you sure you want to submit your resignation ?',
-//                 function() {
-//                     frm.confirmed_save = true; // Set a flag to avoid looping
-//                     frm.save(); // Trigger save again
-//                 },
-//                 function() {
-//                     frappe.msgprint('Save operation cancelled.');
-//                 }
-//             );
-//         } else {
-//             // Reset the flag for subsequent saves
-//             frm.confirmed_save = false;
-//         }
-//     }
-// });
+			frm.add_child('custom_floating_leaves', {
+				'floating_leaves': r.message.custom_floating_leaves[i].floating_leaves,
+				'date': r.message.custom_floating_leaves[i].date,
+			})}
+
+			frm.refresh_field('custom_floating_leaves')
+		}
+	});
+
+})

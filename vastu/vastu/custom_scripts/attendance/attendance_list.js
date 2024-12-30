@@ -25,7 +25,6 @@ frappe.listview_settings["Attendance"] = {
 				},
 				callback:function(r){
 					if(r.message){
-						console.log("======================r",r.message)
 						frappe.msgprint("Attendance Regularization Created Succesfully")
 					}
 				}
