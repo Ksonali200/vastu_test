@@ -1171,11 +1171,8 @@ def delete_lms_enrollmenr():
 @frappe.whitelist()
 def leave_allocation_for_confirmaed_employee():
 	current_date = datetime.now()
-	print(".............current_date..............",current_date)
 	first_day = current_date.replace(day=1)
-	print("............................first_day..............",first_day)
 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
-	print(".......................last_day..........................",last_day)
 
 	# first_day_next_month
 	if current_date.month == 12:
@@ -1186,7 +1183,6 @@ def leave_allocation_for_confirmaed_employee():
 		year = current_date.year
 
 	first_day_next_month = datetime(year, next_month, 1)
-	print("......................first_day_next_month....................",first_day_next_month)
 	# last_day_next_month
 	if next_month == 12:  
 		month_after_next = 1
@@ -1202,39 +1198,76 @@ def leave_allocation_for_confirmaed_employee():
 	emp_list = frappe.get_all("Employee", filters={"status": 'Active', "final_confirmation_date": ["is", "set"], 'final_confirmation_date': ["between",  (first_day, last_day)]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
-	print("....................len...........",len(emp_list))
-		# x = 0
-		# leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': emp_doc.name, 'leave_type': 'Privilege Leave for Employees on Probation'})
-		# if leave_allocation:
-		# 	for j in leave_allocation:
-		# 		leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
-		# 		x += leavea_app_docs.total_leaves_allocated
-		# 		frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
+		x = 0
+		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': emp_doc.name, 'leave_type': 'Privilege Leave for Employees on Probation'})
+		if leave_allocation:
+			for j in leave_allocation:
+				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+				x += leavea_app_docs.total_leaves_allocated
+				frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
 
-		# leave_application = frappe.get_all("Leave Application", filters={'employee':i.name , 'leave_type': 'Privilege Leave for Employees on Probation'})
+		leave_application = frappe.get_all("Leave Application", filters={'employee':i.name , 'leave_type': 'Privilege Leave for Employees on Probation'})
 
-		# total_leave_days = 0
-		# for i in leave_application:
-		# 	leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
-		# 	total_leave_days += leavea_app_doc.total_leave_days
+		total_leave_days = 0
+		for i in leave_application:
+			leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
+			total_leave_days += leavea_app_doc.total_leave_days
 
-		# # print("....total_leave_days.....",total_leave_days)
-		# # print("...x.....",x)
-		# # print(".....emp......",emp_doc.name)
+		# print("....total_leave_days.....",total_leave_days)
+		# print("...x.....",x)
+		# print(".....emp......",emp_doc.name)
 
-		# xx = x-total_leave_days
-		# # print("============xx===========",xx)
-		# ppp = xx+2.5
-		# # print("......yy.......",ppp)
+		xx = x-total_leave_days
+		# print("============xx===========",xx)
+		ppp = xx+2.5
+		# print("......yy.......",ppp)
 
-		# new_leave_allocation = frappe.new_doc("Leave Allocation")
-		# new_leave_allocation.employee = emp_doc.name
-		# new_leave_allocation.leave_type = "Privilege Leave for Confirmed Employees"
-		# new_leave_allocation.new_leaves_allocated = ppp
-		# new_leave_allocation.from_date = first_day_next_month
-		# new_leave_allocation.to_date = last_day_next_month
-		# new_leave_allocation.save()
-		# new_leave_allocation.submit()
+		new_leave_allocation = frappe.new_doc("Leave Allocation")
+		new_leave_allocation.employee = emp_doc.name
+		new_leave_allocation.leave_type = "Privilege Leave for Confirmed Employees"
+		new_leave_allocation.new_leaves_allocated = ppp
+		new_leave_allocation.from_date = first_day_next_month
+		new_leave_allocation.to_date = last_day_next_month
+		new_leave_allocation.save()
+		new_leave_allocation.submit()
+
+
+@frappe.whitelist()
+def leave_allocation_for_onprobation_employee():
+	current_date = datetime.now().date()
+
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+	# print("............1........",type(current_date) ,".........2...........",type(first_day),"........3...........",type(last_day))
+	
+	next_year = current_date.year + 1
+	print(".........",next_year)
+
+	first_day_next_year = date(next_year, 1, 1)
+	last_day_next_year = date(next_year, 12, 31)
+	print(".............",first_day_next_year ,"............",last_day_next_year)
+
+	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'confirmation_status':'On Probation'})
+	print("...........",len(emp_list))
+	x = 1
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		x += 1
+		new_leave_allocation = frappe.new_doc("Leave Allocation")
+		new_leave_allocation.employee = emp_doc.name
+		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+		new_leave_allocation.new_leaves_allocated = 1
+		new_leave_allocation.from_date = first_day_next_year
+		new_leave_allocation.to_date = last_day_next_year
+		new_leave_allocation.save()
+		new_leave_allocation.submit()
+		print("........",x)
+
+
+
+
+
+
 
 
 
@@ -1304,6 +1337,7 @@ def leave_allocation_for_confirmaed_employee():
 
 
 
+
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
@@ -1336,12 +1370,21 @@ def employee_backdated_attendance_via_vs(employees=None):
 			pass
 
 
+@frappe.whitelist()
+def update_floating_leaves_type():
+	today = date.today()
+	first_date_of_year = date(today.year, 1, 1)
+	last_date_of_year = date(today.year, 12, 31)
+	floating_holidays = frappe.get_all("Floating Holidays", filters={'date': ["between",  (first_date_of_year, last_date_of_year)]}, fields=['*'])
+	print("....................",len(floating_holidays))
+	print("....................",floating_holidays)
+
 
 @frappe.whitelist()
 def delete_confirm_leave_allocate():
 	emp_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted'})
 	emp = len(emp_list)
-	print("........111111.....",emp)
+	# print("........111111.....",emp)
 	confirm = []
 	leave_apps = []
 	for i in emp_list:
@@ -1357,7 +1400,7 @@ def delete_confirm_leave_allocate():
 			# leave_app = frappe.get_all("Leave Application", filters={"employee":leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
 			# if len(leave_app) >0:
 			# 	leave_apps.append(leave_app)
-	print("..............confirm..................",confirm)
+	# print("..............confirm..................",confirm)
 	# print("..............leave_apps..................",leave_apps)
 
 
@@ -1387,7 +1430,6 @@ def delete_confirm_leave_allocate():
 # @frappe.whitelist()
 # def course_remove_end_date():
 # 	lms = frappe.get_all("LMS Enrollment",filters={'custom_end_date': ["is", "set"], 'progress':['<', 99]})
-# 	print("..................",len(lms))
 # 	for i in lms:
 # 		lms_doc = frappe.get_doc("LMS Enrollment",i.name)
 # 		lms_doc.db_set("custom_end_date", None)

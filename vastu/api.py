@@ -726,3 +726,10 @@ def get_details_report(employee=None):
     html += html_heading
     return html
 
+@frappe.whitelist()
+def get_employee_data(user):
+    if user:
+        emp_list = frappe.get_all("Employee",filters={"user_id":user})
+        emp_doc = frappe.get_doc("Employee",emp_list[0].name)
+        if not emp_doc.emergency_phone_number:
+            return 1, emp_doc

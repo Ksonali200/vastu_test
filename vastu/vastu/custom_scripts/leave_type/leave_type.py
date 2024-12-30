@@ -23,5 +23,3 @@ def update_floating_leaves(doc):
             'date' : i.date,
         })
     leave_doc.save()
-
-        # print(">>>>>>>",self.custom_floating_leaves)

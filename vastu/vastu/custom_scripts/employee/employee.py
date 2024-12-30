@@ -36,6 +36,7 @@ class CustomEmployee(Employee):
 		self.create_userid_branch_permission()
 		self.create_holiday_user_permission()
 		self.inactive_employees_lwd_blank()
+		# self.update_employee_resignation()
 		# self.inactive_employee_for_future_lwd()
 		
 		
@@ -50,7 +51,6 @@ class CustomEmployee(Employee):
 				remove_user_permission("Employee", self.name, existing_user_id)
         
 		if self.user_id:
-			# print("111111")
 			user = frappe.get_doc("User",self.user_id)
 			user.append('roles',{
 					"doctype": "Has Role",
@@ -121,6 +121,27 @@ class CustomEmployee(Employee):
 			
 	# 	if self.status == 'Inactive' and relievings_date != todays_date:
 	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
+
+	def update_employee_resignation(self):
+		ignore_permissions= True
+		if self.l1_manager:
+			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
+			if docs:
+				resignation = frappe.get_doc("Employee Resignation", docs)
+				resignation.db_set("l1_manager", self.l1_manager)
+
+		if self.l2_manager:
+			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
+			if docs:
+				resignation = frappe.get_doc("Employee Resignation", docs)
+				resignation.db_set("l2_manager", self.l2_manager)
+
+		if self.hr_manager:
+			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
+			if docs:
+				resignation = frappe.get_doc("Employee Resignation", docs)
+				resignation.db_set("hr_manager", self.hr_manager)				
+				
 
 	def create_holiday_user_permission(self):
 		ignore_permissions= True

@@ -99,22 +99,22 @@ def validate(doc, method):
                 frappe.throw("Not Sufficient Leave Balance")
     
 def validate_floating_leaves(doc):
+    from_dates = datetime.strptime(doc.from_date, "%Y-%m-%d").date()
+    to_dates = datetime.strptime(doc.to_date, "%Y-%m-%d").date()
     if doc.leave_type == "Floating Leaves":
         dates =[]
         for i in doc.custom_floating_leaves:
-            from_dates = datetime.strptime(doc.from_date, "%Y-%m-%d").date()
-            to_dates = datetime.strptime(doc.to_date, "%Y-%m-%d").date()
             if i.date == from_dates and i.date == to_dates:
                 dates.append(i.date)
             if len(dates) == 0:
-                frappe.throw("You are not Eligible to select {0} for <b>Floating Leaves</b>".format(doc.from_date))    
+                frappe.throw("You are not Eligible to select {0} for <b>Floating Leaves</b>".format(from_dates))    
 
 
 
 
 def after_insert(doc, method):
-
-    if doc.leave_type == ["Wellness Leave","Floating Leaves"]:
+    # if doc.leave_type == "Wellness Leave":
+    if doc.leave_type in ["Wellness Leave","Floating Leaves"]:
         doc.workflow_state = "Submitted"
         doc.docstatus = 1  
         doc.save()
