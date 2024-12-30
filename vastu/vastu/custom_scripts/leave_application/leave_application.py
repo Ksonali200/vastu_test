@@ -36,6 +36,7 @@ class CustomLeaveApplication(LeaveApplication):
 
 def validate(doc, method):
     validate_floating_leaves(doc)
+
     if doc.workflow_state == "Submitted":
         doc.db_set("status", "Approved")
 
@@ -46,6 +47,10 @@ def validate(doc, method):
     if "HR Manager" not in usr_roles:
         if doc.leave_type == 'Sabbatical':
             frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
+
+
+
+
 
     # if doc.custom_hr_manager == frappe.session.user:
     #     if doc.leave_type != 'Sabbatical':
@@ -106,8 +111,8 @@ def validate_floating_leaves(doc):
         for i in doc.custom_floating_leaves:
             if i.date == from_dates and i.date == to_dates:
                 dates.append(i.date)
-            if len(dates) == 0:
-                frappe.throw("You are not Eligible to select {0} for <b>Floating Leaves</b>".format(from_dates))    
+        if len(dates) == 0:
+            frappe.throw("You are not Eligible to select {0} for <b>Floating Leaves</b>".format(from_dates))    
 
 
 
@@ -115,9 +120,9 @@ def validate_floating_leaves(doc):
 def after_insert(doc, method):
     # if doc.leave_type == "Wellness Leave":
     if doc.leave_type in ["Wellness Leave","Floating Leaves"]:
-        doc.workflow_state = "Submitted"
-        doc.docstatus = 1  
-        doc.save()
+        doc.db_set('workflow_state' , "Submitted")
+        doc.db_set('status' , "Approved")
+        doc.on_submit()
         
     emp_doc = frappe.get_doc("Employee", doc.employee)
     if emp_doc.hr_manager == frappe.session.user:

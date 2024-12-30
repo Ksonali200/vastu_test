@@ -9,6 +9,7 @@ frappe.ui.form.on("Leave Application", {
 			frm.set_df_property("to_date","read_only",1)
 		}
     },
+
    
 });
 
@@ -29,6 +30,12 @@ frappe.ui.form.on('Leave Application', {
 });	
 
 frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
+	if(frm.doc.leave_type =='Floating Leaves' || frm.doc.leave_type =='Wellness Leave'){
+		frm.set_df_property("status","read_only",1)
+	}
+	else{
+		frm.set_df_property("status","read_only",0)
+	}
 	frappe.call({
         method: "vastu.vastu.custom_scripts.leave_application.leave_application.fetch_floating_leaves",
         args: {
@@ -43,8 +50,9 @@ frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
 				'floating_leaves': r.message.custom_floating_leaves[i].floating_leaves,
 				'date': r.message.custom_floating_leaves[i].date,
 			})}
-
+			
 			frm.refresh_field('custom_floating_leaves')
+
 		}
 	});
 
