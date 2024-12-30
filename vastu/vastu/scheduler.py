@@ -1253,7 +1253,7 @@ def leave_allocation_for_onprobation_employee():
 	next_month = current_date.replace(day=28) + timedelta(days=4)  
 	first_day_next_month = next_month.replace(day=1)
 
-	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'confirmation_status':'On Probation'})
+	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
 	print("...........",len(emp_list))
 	x = 1
 	for i in emp_list:
