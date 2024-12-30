@@ -33,6 +33,7 @@
   "section_break_1yhs3",
   "l1_manager",
   "date1",
+  "leave_allocation",
   "column_break_k547f",
   "l2_manager",
   "date2",
@@ -225,12 +226,18 @@
    "fieldtype": "Button",
    "label": "Update Attendance",
    "read_only_depends_on": "eval:doc.attendance_date != 'None'"
+  },
+  {
+   "description": "Probation Leave Allocation",
+   "fieldname": "leave_allocation",
+   "fieldtype": "Datetime",
+   "label": "Leave Allocation"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-12-12 14:51:16.521150",
+ "modified": "2024-12-30 15:25:45.308400",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
