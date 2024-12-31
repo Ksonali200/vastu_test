@@ -42,7 +42,7 @@ def execute(filters: Filters | None = None) -> tuple:
 	
 	attendance_map = get_attendance_map(filters)
 	if not attendance_map:
-		frappe.msg (_("No attendance records found."), alert=True, indicator="orange")
+		frappe.msgprint (_("No attendance records found."), alert=True, indicator="orange")
 		return [], [], None, None
 
 	columns = get_columns(filters)

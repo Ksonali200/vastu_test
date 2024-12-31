@@ -104,9 +104,9 @@ def validate(doc, method):
                 frappe.throw("Not Sufficient Leave Balance")
     
 def validate_floating_leaves(doc):
-    from_dates = datetime.strptime(doc.from_date, "%Y-%m-%d").date()
-    to_dates = datetime.strptime(doc.to_date, "%Y-%m-%d").date()
     if doc.leave_type == "Floating Leaves":
+        from_dates = datetime.strptime(doc.from_date, "%Y-%m-%d").date()
+        to_dates = datetime.strptime(doc.to_date, "%Y-%m-%d").date()
         dates =[]
         for i in doc.custom_floating_leaves:
             if i.date == from_dates and i.date == to_dates:
