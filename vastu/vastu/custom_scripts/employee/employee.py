@@ -34,7 +34,7 @@ class CustomEmployee(Employee):
 		self.create_hr_manager_user_permission()
 		self.create_exit_manager_user_permission()
 		self.create_userid_branch_permission()
-		self.create_holiday_user_permission()
+		# self.create_holiday_user_permission()
 		self.inactive_employees_lwd_blank()
 		# self.update_employee_resignation()
 		# self.inactive_employee_for_future_lwd()
@@ -678,7 +678,7 @@ def set_user_permissions(holiday_list, user_id):
 			get_doc = frappe.get_doc('User Permission', {'user':user_id, 'allow':'Holiday List'})
 			frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
 			frappe.db.commit()
-		else:
+		# else:
 			new_doc = frappe.new_doc('User Permission')
 			new_doc.user = user_id
 			new_doc.allow = 'Holiday List'
