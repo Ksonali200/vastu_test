@@ -1431,13 +1431,47 @@ def delete_confirm_leave_allocate():
 
 
 
-		
+@frappe.whitelist()
+def fix_attandece():
+	holiday_list = [
+		{
+			'new': 'Maharashtra Holiday List 2025',
+			'old' : 'Maharashtra Holiday List'
+		},
+		{
+			'new': 'Gujarat Holiday List 2025',
+			'old' : 'Gujarat Holiday List'
+		},
+		{
+			'new': 'Tamil Nadu Holiday List 2025',
+			'old' : 'Tamil Nadu Holiday List'
+		},
+		{
+			'new': 'Andhra Pradesh Holiday List 2025',
+			'old' : 'Andhra Pradesh Holiday List'
+		},
+		{
+			'new': 'Puducherry Holiday List 2025',
+			'old' : 'Tamil Nadu Holiday List'
+		},
+		]
 
-# @frappe.whitelist()
-# def course_remove_end_date():
-# 	lms = frappe.get_all("LMS Enrollment",filters={'custom_end_date': ["is", "set"], 'progress':['<', 99]})
-# 	for i in lms:
-# 		lms_doc = frappe.get_doc("LMS Enrollment",i.name)
-# 		lms_doc.db_set("custom_end_date", None)
-# 		frappe.db.commit()
-# 		print("555555555")
+	for i in holiday_list:
+		emp_list = frappe.get_all("Employee",filters={'holiday_list':i.get('new')})
+		for emp in emp_list:
+			delete_attendance(emp.name)
+			emp_checkin_fix(emp.name)
+			frappe.db.set_value("Employee", emp.name, "holiday_list", i.get('old'))
+		frappe.db.commit()
+		doc = frappe.get_doc("Shift Type", 'Normal')
+		doc.process_auto_attendance()
+
+	def delete_attendance(employee):
+		query = """DELETE FROM tabAttendance  where employee = '{0}';""".format(employee)
+		frappe.db.sql(query)
+
+	def emp_checkin_fix(employee):
+		emp_checkin = frappe.get_all("Employee Checkin", filters={'employee':employee})
+		for i in emp_checkin:
+			frappe.db.set_value("Employee Checkin", i.name, "attendance", None)
+			frappe.db.set_value("Employee Checkin", i.name, "skip_auto_attendance", 0)
