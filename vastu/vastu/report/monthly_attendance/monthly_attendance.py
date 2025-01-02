@@ -8,6 +8,8 @@ from frappe.utils import cint, cstr, getdate
 import datetime
 import calendar
 
+# import json
+
 
 Filters = frappe._dict
 
@@ -579,7 +581,29 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 	for employee, details in employee_details.items():
 		# emp_holiday_list = details.holiday_list or default_holiday_list
 		emp_holiday_list = details.holiday_list
+
 		holidays = holiday_map.get(emp_holiday_list)
+
+
+		# x_holiday_list = []
+		# data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': employee}, fields=["*"])
+		# for i in data:
+		# 	chg_data = i.get("data")
+		# 	chg_data = json.loads(chg_data)
+		# 	x_data = chg_data.get("changed")
+		# 	if x_data:
+		# 		for x in x_data:
+		# 			for xx in x:
+		# 				if "holiday_list" == xx:
+		# 					x_holiday_list.append(x)
+		# x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
+
+
+		# holidays = []
+		# for xx in x_holiday_list:
+		# 	if holiday_map.get(xx):
+		# 		holidays = holiday_map.get(xx)
+		
 
 		if filters.summarized_view:
 			attendance = get_attendance_status_for_summarized_view(employee, filters, holidays)
