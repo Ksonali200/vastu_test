@@ -1487,7 +1487,7 @@ def emp_checkin_fix(employee):
 @frappe.whitelist()
 def set_attendance_request(employee):
 	print("........................set_attendance_request.................................")
-	emp_req = frappe.get_all("Attendance Request",filters={'employee':employee})
+	emp_req = frappe.get_all("Attendance Request",filters={'employee':employee, 'workflow_state':'Approved'})
 	for i in emp_req:
 		emp_req_doc = frappe.get_doc("Attendance Request",i.name)
 		emp_req_doc.on_submit()
