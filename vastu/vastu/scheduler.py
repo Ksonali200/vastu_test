@@ -1433,45 +1433,61 @@ def delete_confirm_leave_allocate():
 
 @frappe.whitelist()
 def fix_attandece():
+	print("..................fix_attandece.................")
 	holiday_list = [
-		{
-			'new': 'Maharashtra Holiday List 2025',
-			'old' : 'Maharashtra Holiday List'
-		},
+		# {
+		# 	'new': 'Maharashtra Holiday List 2025',
+		# 	'old' : 'Maharashtra Holiday List'
+		# },
 		{
 			'new': 'Gujarat Holiday List 2025',
 			'old' : 'Gujarat Holiday List'
 		},
-		{
-			'new': 'Tamil Nadu Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
-		{
-			'new': 'Andhra Pradesh Holiday List 2025',
-			'old' : 'Andhra Pradesh Holiday List'
-		},
+		# {
+		# 	'new': 'Tamil Nadu Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
+		# {
+		# 	'new': 'Andhra Pradesh Holiday List 2025',
+		# 	'old' : 'Andhra Pradesh Holiday List'
+		# },
 		{
 			'new': 'Puducherry Holiday List 2025',
 			'old' : 'Tamil Nadu Holiday List'
 		},
 		]
-
+	employee_list =[]
 	for i in holiday_list:
 		emp_list = frappe.get_all("Employee",filters={'holiday_list':i.get('new')})
 		for emp in emp_list:
 			delete_attendance(emp.name)
 			emp_checkin_fix(emp.name)
 			frappe.db.set_value("Employee", emp.name, "holiday_list", i.get('old'))
+			employee_list.append(emp.name)
 		frappe.db.commit()
 		doc = frappe.get_doc("Shift Type", 'Normal')
 		doc.process_auto_attendance()
+	for j in employee_list:
+		set_attendance_request(j)
 
-	def delete_attendance(employee):
-		query = """DELETE FROM tabAttendance  where employee = '{0}';""".format(employee)
-		frappe.db.sql(query)
+@frappe.whitelist()
+def delete_attendance(employee):
+	print(".................delete_attendance...........................")
+	query = """DELETE FROM tabAttendance  where employee = '{0}';""".format(employee)
+	frappe.db.sql(query)
 
-	def emp_checkin_fix(employee):
-		emp_checkin = frappe.get_all("Employee Checkin", filters={'employee':employee})
-		for i in emp_checkin:
-			frappe.db.set_value("Employee Checkin", i.name, "attendance", None)
-			frappe.db.set_value("Employee Checkin", i.name, "skip_auto_attendance", 0)
+@frappe.whitelist()
+def emp_checkin_fix(employee):
+	print("........................emp_checkin_fix...............................")
+	emp_checkin = frappe.get_all("Employee Checkin", filters={'employee':employee})
+	for i in emp_checkin:
+		frappe.db.set_value("Employee Checkin", i.name, "attendance", None)
+		frappe.db.set_value("Employee Checkin", i.name, "skip_auto_attendance", 0)
+
+@frappe.whitelist()
+def set_attendance_request(employee):
+	print("........................set_attendance_request.................................")
+	emp_req = frappe.get_all("Attendance Request",filters={'employee':employee})
+	for i in emp_req:
+		emp_req_doc = frappe.get_doc("Attendance Request",i.name)
+		emp_req_doc.on_submit()
