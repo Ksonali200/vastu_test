@@ -244,7 +244,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.fix_attandece"
+# after_migrate = "vastu.vastu.scheduler.update_user_permission"
 
 
 
