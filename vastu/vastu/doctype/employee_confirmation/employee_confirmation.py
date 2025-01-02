@@ -7,8 +7,9 @@ from frappe.utils import nowdate,getdate
 from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
 from frappe.model.naming import make_autoname
-from datetime import datetime
+from datetime import datetime, date
 from datetime import datetime,timedelta
+import calendar
 
 
 
@@ -160,14 +161,25 @@ class EmployeeConfirmation(Document):
 
 		end_date = convert_str+'-12-31'
 
-		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d")
+		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d").date()
+		minus_date = (self.final_confirmation_date - convert_end_date).days
 
-		print("............employee..............",self.employee)
+
+		next_year = self.final_confirmation_date.year + 1
+		day_next_year = date(next_year, 1, 1)
+		last_day_next_year = date(next_year, 12, 31)
+
 		leave_allocat = frappe.new_doc("Leave Allocation")
 		leave_allocat.employee = self.employee
 		leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
-		leave_allocat.from_date = self.final_confirmation_date
-		leave_allocat.to_date = convert_end_date
+		if leave_used >= minus_date:
+			leave_allocat.from_date = day_next_year
+			leave_allocat.to_date = last_day_next_year
+		else:
+			leave_allocat.from_date = self.final_confirmation_date
+			leave_allocat.to_date = convert_end_date
+
 		leave_allocat.new_leaves_allocated = leave_used
 		leave_allocat.save()
 		leave_allocat.submit()
+	
