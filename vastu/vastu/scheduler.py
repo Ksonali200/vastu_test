@@ -1436,25 +1436,30 @@ def fix_attandece():
 	print("..................fix_attandece.................")
 	holiday_list = [
 		{
-			'new': 'Maharashtra Holiday List 2025',
-			'old' : 'Maharashtra Holiday List'
+			'new': 'Telangana Holiday List 2025',
+			'old' : 'Telangana Holiday List'
 		},
-		{
-			'new': 'Gujarat Holiday List 2025',
-			'old' : 'Gujarat Holiday List'
-		},
-		{
-			'new': 'Tamil Nadu Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
-		{
-			'new': 'Andhra Pradesh Holiday List 2025',
-			'old' : 'Andhra Pradesh Holiday List'
-		},
-		{
-			'new': 'Puducherry Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
+		# {
+		# 	'new': 'Maharashtra Holiday List 2025',
+		# 	'old' : 'Maharashtra Holiday List'
+		# },
+		# {
+		# 	'new': 'Gujarat Holiday List 2025',
+		# 	'old' : 'Gujarat Holiday List'
+		# },
+		# {
+		# 	'new': 'Tamil Nadu Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
+		# {
+		# 	'new': 'Andhra Pradesh Holiday List 2025',
+		# 	'old' : 'Andhra Pradesh Holiday List'
+		# },
+		# {
+		# 	'new': 'Puducherry Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
+		
 		]
 	employee_list =[]
 	for i in holiday_list:
