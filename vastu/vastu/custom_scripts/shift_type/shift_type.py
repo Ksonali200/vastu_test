@@ -23,7 +23,6 @@ from hrms.hr.doctype.shift_type.shift_type import ShiftType
 
 class CustomShiftType(ShiftType):
     def get_dates_for_attendance(self, employee: str) -> list[str]:
-        print("-----------------------------------employee--------------------------------------------",employee)
         start_date, end_date = self.get_start_and_end_dates(employee)
 
         # no shift assignment found, no need to process absent attendance records
@@ -67,7 +66,6 @@ def custom_get_holiday_dates_between(
     skip_weekly_offs: bool = False,
 ) -> list:
     Holiday = frappe.qb.DocType("Holiday")
-    print(".......................222222.....................")
     query = (
         frappe.qb.from_(Holiday)
         .select(Holiday.holiday_date)
