@@ -122,10 +122,10 @@ class CustomAppraisal(Appraisal):
                 lenth = len(self.self_ratings)
                 ratings_l1 = 0
                 for i in self.self_ratings:
-                    if i.custom_l1_manager_rating:
-                        if int(i.custom_l1_manager_rating) < 1 or int(i.custom_l1_manager_rating) > 5:
-                            frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager_rating))
-                        ratings_l1 += int(i.custom_l1_manager_rating) if i.custom_l1_manager_rating else 0
+                    if i.custom_l1_manager:
+                        if int(i.custom_l1_manager) < 1 or int(i.custom_l1_manager) > 5:
+                            frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager))
+                        ratings_l1 += int(i.custom_l1_manager) if i.custom_l1_manager else 0
                 avg_l1 = ratings_l1/lenth
                 if avg_l1 > 5:
                     

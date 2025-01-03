@@ -1,16 +1,20 @@
 frappe.listview_settings["Attendance"] = {
 	add_fields: ["status", "attendance_date"],
-
+	
 	get_indicator: function (doc) {
 		if (["Present", "Work From Home"].includes(doc.status)) {
 			return [__(doc.status), "green", "status,=," + doc.status];
-		} else if (["Absent", "On Leave"].includes(doc.status)) {
+
+		}else if (doc.status == "On Leave") {
+			return [__(doc.status), "blue", "status,=," + doc.status];
+		
+		}else if (doc.status == "Absent") {
 			return [__(doc.status), "red", "status,=," + doc.status];
-		} else if (doc.status == "Half Day") {
+				
+		}else if (doc.status == "Half Day") {
 			return [__(doc.status), "orange", "status,=," + doc.status];
 		}
 	},
-
 	refresh:function(listview){
 		listview.page.add_action_item(__("Attendance Regularization"), function() {
 			const assets = listview.get_checked_items();
@@ -32,20 +36,7 @@ frappe.listview_settings["Attendance"] = {
 		});
 	},
 
-	// get_indicator: function (doc) {
-	// 	if (["Present", "Work From Home"].includes(doc.status)) {
-	// 		return [__(doc.status), "green", "status,=," + doc.status];
-
-	// 	}else if (doc.status == "On Leave") {
-	// 		return [__(doc.status), "blue", "status,=," + doc.status];
-		
-	// 	}else if (doc.status == "Absent") {
-	// 		return [__(doc.status), "red", "status,=," + doc.status];
-				
-	// 	}else if (doc.status == "Half Day") {
-	// 		return [__(doc.status), "orange", "status,=," + doc.status];
-	// 	}
-	// },
+	
 
 		onload: function (list_view) {
 			let me = this;

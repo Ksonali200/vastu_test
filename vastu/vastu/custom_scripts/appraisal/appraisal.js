@@ -19,6 +19,8 @@ frappe.ui.form.on('Appraisal', {
 	},
 
 	refresh: function(frm) {
+		frm.refresh_field('self_ratings');
+
 		if(frm.doc.custom_ho == 1){
 			frm.set_df_property("appraisal_template", "hidden", 0);
 			frm.set_df_property("rate_goals_manually", "hidden", 0);
@@ -128,10 +130,10 @@ frappe.ui.form.on("Employee Feedback Rating", "rating", function (frm, cdt, cdn)
 	}
 });
 
-frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager_rating", function (frm, cdt, cdn) {
+frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager", function (frm, cdt, cdn) {
     var row = locals[cdt][cdn];
-    if (row.custom_l1_manager_rating > 5 || row.custom_l1_manager_rating < 1){
-		frappe.throw("Rating by <b>L1 Manager</b> must up to 5, Currently it is "+ row.custom_l1_manager_rating)
+    if (row.custom_l1_manager > 5 || row.custom_l1_manager < 1){
+		frappe.throw("Rating by <b>L1 Manager</b> must up to 5, Currently it is "+ row.custom_l1_manager)
 	}
 });
 
@@ -156,6 +158,12 @@ frappe.ui.form.on('Appraisal', {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
 					'per_weightage', 
+					frm.doc.name
+				).read_only = true;
+				
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_l1_manager',
 					frm.doc.name
 				).read_only = true;
 			});
@@ -207,7 +215,7 @@ frappe.ui.form.on('Appraisal', {
 
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
-					'custom_l1_manager_rating',
+					'custom_l1_manager',
 					frm.doc.name
 				).read_only = true;
 
@@ -219,35 +227,7 @@ frappe.ui.form.on('Appraisal', {
 			});
 		   
 			frm.refresh_field('self_ratings');
-		}
 
-		if(frm.doc.custom_functional_head == frappe.session.user){
-			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
-				frappe.meta.get_docfield(
-					'Employee Feedback Rating', 
-					'rating',
-					frm.doc.name
-				).read_only = true;
-
-				frappe.meta.get_docfield(
-					'Employee Feedback Rating', 
-					'custom_l1_manager_rating',
-					frm.doc.name
-				).read_only = true;
-
-				frappe.meta.get_docfield(
-					'Employee Feedback Rating', 
-					'custom_feedback_by_employee', 
-					frm.doc.name
-				).read_only = true;
-			});
-		   
-			frm.refresh_field('self_ratings');
-		}
-
-		
-
-		if(frm.doc.custom_l2_manager == frappe.session.user){
 			frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Competency Assessment', 
@@ -273,6 +253,28 @@ frappe.ui.form.on('Appraisal', {
 		if(frm.doc.custom_functional_head == frappe.session.user){
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'rating',
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_l1_manager',
+					frm.doc.name
+				).read_only = true;
+
+				frappe.meta.get_docfield(
+					'Employee Feedback Rating', 
+					'custom_feedback_by_employee', 
+					frm.doc.name
+				).read_only = true;
+			});
+		   
+			frm.refresh_field('self_ratings');
+
+			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
+				frappe.meta.get_docfield(
 					'Competency Assessment', 
 					'remark_by_l1_manager',
 					frm.doc.name
@@ -293,6 +295,55 @@ frappe.ui.form.on('Appraisal', {
 		   
 			frm.refresh_field('custom_competency_assessment1');
 		}
+
+		
+
+		// if(frm.doc.custom_l2_manager == frappe.session.user){
+		// 	frm.fields_dict['custom_competency_assessment1'].grid.get_data().forEach(row => {
+		// 		frappe.meta.get_docfield(
+		// 			'Competency Assessment', 
+		// 			'remark_by_l1_manager',
+		// 			frm.doc.name
+		// 		).read_only = true;
+
+		// 		frappe.meta.get_docfield(
+		// 			'Competency Assessment', 
+		// 			'remark_by_functional_head',
+		// 			frm.doc.name
+		// 		).read_only = true;
+
+		// 		frappe.meta.get_docfield(
+		// 			'Competency Assessment', 
+		// 			'appraiser_rating',
+		// 			frm.doc.name
+		// 		).read_only = true;
+		// 	});
+		// 	frm.refresh_field('custom_competency_assessment1');
+		// }
+
+		// if(frm.doc.custom_functional_head == frappe.session.user){
+		// 	frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
+		// 		frappe.meta.get_docfield(
+		// 			'Competency Assessment', 
+		// 			'remark_by_l1_manager',
+		// 			frm.doc.name
+		// 		).read_only = true;
+
+		// 		frappe.meta.get_docfield(
+		// 			'Competency Assessment', 
+		// 			'remark_by_l2_manager',
+		// 			frm.doc.name
+		// 		).read_only = true;
+
+		// 		frappe.meta.get_docfield(
+		// 			'Competency Assessment', 
+		// 			'appraiser_rating',
+		// 			frm.doc.name
+		// 		).read_only = true;
+		// 	});
+		   
+		// 	frm.refresh_field('custom_competency_assessment1');
+		// }
 		
     }
 });
