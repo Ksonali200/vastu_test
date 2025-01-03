@@ -1434,30 +1434,30 @@ def delete_confirm_leave_allocate():
 @frappe.whitelist()
 def fix_attandece():
 	holiday_list = [
-		# {
-		# 	'new': 'Telangana Holiday List 2025',
-		# 	'old' : 'Telangana Holiday List'
-		# },
-		# {
-		# 	'new': 'Maharashtra Holiday List 2025',
-		# 	'old' : 'Maharashtra Holiday List'
-		# },
+		{
+			'new': 'Telangana Holiday List 2025',
+			'old' : 'Telangana Holiday List'
+		},
+		{
+			'new': 'Maharashtra Holiday List 2025',
+			'old' : 'Maharashtra Holiday List'
+		},
 		# {
 		# 	'new': 'Gujarat Holiday List 2025',
 		# 	'old' : 'Gujarat Holiday List'
 		# },
-		{
-			'new': 'Tamil Nadu Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
-		{
-			'new': 'Andhra Pradesh Holiday List 2025',
-			'old' : 'Andhra Pradesh Holiday List'
-		},
-		{
-			'new': 'Puducherry Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
+		# {
+		# 	'new': 'Tamil Nadu Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
+		# {
+		# 	'new': 'Andhra Pradesh Holiday List 2025',
+		# 	'old' : 'Andhra Pradesh Holiday List'
+		# },
+		# {
+		# 	'new': 'Puducherry Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
 		
 		]
 	employee_list =[]
