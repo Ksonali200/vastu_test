@@ -1376,14 +1376,14 @@ def employee_backdated_attendance_via_vs(employees=None):
 			pass
 
 
-@frappe.whitelist()
-def update_floating_leaves_type():
-	today = date.today()
-	first_date_of_year = date(today.year, 1, 1)
-	last_date_of_year = date(today.year, 12, 31)
-	floating_holidays = frappe.get_all("Floating Holidays", filters={'date': ["between",  (first_date_of_year, last_date_of_year)]}, fields=['*'])
-	print("....................",len(floating_holidays))
-	print("....................",floating_holidays)
+# @frappe.whitelist()
+# def update_floating_leaves_type():
+# 	today = date.today()
+# 	first_date_of_year = date(today.year, 1, 1)
+# 	last_date_of_year = date(today.year, 12, 31)
+# 	floating_holidays = frappe.get_all("Floating Holidays", filters={'date': ["between",  (first_date_of_year, last_date_of_year)]}, fields=['*'])
+# 	print("....................",len(floating_holidays))
+# 	print("....................",floating_holidays)
 
 
 @frappe.whitelist()
@@ -1433,7 +1433,6 @@ def delete_confirm_leave_allocate():
 
 @frappe.whitelist()
 def fix_attandece():
-	print("..................fix_attandece.................")
 	holiday_list = [
 		{
 			'new': 'Telangana Holiday List 2025',
@@ -1477,13 +1476,11 @@ def fix_attandece():
 
 @frappe.whitelist()
 def delete_attendance(employee):
-	print(".................delete_attendance...........................")
 	query = """DELETE FROM tabAttendance  where employee = '{0}';""".format(employee)
 	frappe.db.sql(query)
 
 @frappe.whitelist()
 def emp_checkin_fix(employee):
-	print("........................emp_checkin_fix...............................")
 	emp_checkin = frappe.get_all("Employee Checkin", filters={'employee':employee})
 	for i in emp_checkin:
 		frappe.db.set_value("Employee Checkin", i.name, "attendance", None)
@@ -1491,7 +1488,6 @@ def emp_checkin_fix(employee):
 
 @frappe.whitelist()
 def set_attendance_request(employee):
-	print("........................set_attendance_request.................................")
 	emp_req = frappe.get_all("Attendance Request",filters={'employee':employee, 'workflow_state':'Approved'})
 	for i in emp_req:
 		emp_req_doc = frappe.get_doc("Attendance Request",i.name)
