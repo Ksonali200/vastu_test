@@ -9,9 +9,9 @@ frappe.ui.form.on("Leave Application", {
 			frm.set_df_property("to_date","read_only",1)
 		}
     },
-
-   
 });
+	
+   
 
 frappe.ui.form.on('Leave Application', {
 	refresh: function(frm) {
