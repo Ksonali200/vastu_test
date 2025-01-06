@@ -35,6 +35,7 @@ class CustomLeaveApplication(LeaveApplication):
 
 
 def validate(doc, method):
+    print(".................workflow_state...........",doc.workflow_state)
     validate_floating_leaves(doc)
 
     if doc.workflow_state == "Submitted":
@@ -125,7 +126,7 @@ def after_insert(doc, method):
         doc.on_submit()
         
     emp_doc = frappe.get_doc("Employee", doc.employee)
-    if emp_doc.hr_manager == frappe.session.user:
+    if emp_doc.hr_manager == frappe.session.user and doc.custom_user_id != doc.custom_hr_manager:
         doc.workflow_state = "Submitted"
         doc.docstatus = 1  
         doc.save()
