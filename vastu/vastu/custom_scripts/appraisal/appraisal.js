@@ -123,10 +123,10 @@ frappe.ui.form.on('Appraisal', {
 })       
 
 
-frappe.ui.form.on("Employee Feedback Rating", "rating", function (frm, cdt, cdn) {
+frappe.ui.form.on("Employee Feedback Rating", "custom_rating", function (frm, cdt, cdn) {
     var row = locals[cdt][cdn];
-    if (row.rating > 5 || row.rating < 1){
-		frappe.throw("Rating by <b>Employee</b> must up to 5, Currently it is "+ row.rating)
+    if (row.custom_rating > 5 || row.custom_rating < 1){
+		frappe.throw("Rating by <b>Employee</b> must up to 5, Currently it is "+ row.custom_rating)
 	}
 });
 
@@ -175,7 +175,7 @@ frappe.ui.form.on('Appraisal', {
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
-					'rating', 
+					'custom_rating', 
 					frm.doc.name
 				).read_only = true;
 
@@ -209,7 +209,7 @@ frappe.ui.form.on('Appraisal', {
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
-					'rating',
+					'custom_rating',
 					frm.doc.name
 				).read_only = true;
 
@@ -254,7 +254,7 @@ frappe.ui.form.on('Appraisal', {
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
-					'rating',
+					'custom_rating',
 					frm.doc.name
 				).read_only = true;
 
