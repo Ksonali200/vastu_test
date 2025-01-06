@@ -1434,8 +1434,8 @@ def delete_confirm_leave_allocate():
 def fix_attandece():
 	holiday_list = [
 		{
-			'new': 'Maharashtra Holiday List 2025',
-			'old' : 'Maharashtra Holiday List'
+			'new': 'Delhi Holiday List 2025',
+			'old' : 'Delhi Holiday List'
 		},
 		]
 	
