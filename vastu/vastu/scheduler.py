@@ -1435,8 +1435,8 @@ def fix_attandece():
 	holiday_list = [
 		
 		{
-			'new' : 'Delhi Holiday List 2025',
-			'old' : 'Delhi Holiday List'
+			'new' : 'Karnataka Holiday List 2025',
+			'old' : 'Karnataka Holiday List'
 		},
 		]
 	
