@@ -250,7 +250,7 @@ scheduler_events = {
 
 
 after_migrate = [   
-                    "vastu.vastu.scheduler.fix_attandece"
+                    "vastu.vastu.scheduler.fix_attandece",
                     "vastu.vastu.scheduler.disable_report",
                 ]
 
