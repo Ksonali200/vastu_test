@@ -1434,9 +1434,17 @@ def delete_confirm_leave_allocate():
 def fix_attandece():
 	holiday_list = [
 		
+		# {
+		# 	'new' : 'Karnataka Holiday List 2025',
+		# 	'old' : 'Karnataka Holiday List'
+		# },
 		{
-			'new' : 'Karnataka Holiday List 2025',
-			'old' : 'Karnataka Holiday List'
+			'new' : 'Punjab Holiday List 2025',
+			'old' : 'Punjab Holiday List'
+		},
+		{
+			'new' : 'Haryana Holiday List 2025',
+			'old' : 'Haryana Holiday List'
 		},
 		]
 	
