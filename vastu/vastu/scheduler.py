@@ -1433,12 +1433,17 @@ def delete_confirm_leave_allocate():
 @frappe.whitelist()
 def fix_attandece():
 	holiday_list = [
-		{
-			'new' : 'Uttar Pradesh Holiday List 2025',
-			'old' : 'Uttar Pradesh Holiday List'
-		},
 		
-		]
+		{
+			'new' : 'Punjab Holiday List 2025',
+			'old' : 'Punjab Holiday List'
+		},
+		{
+			'new' : 'Haryana Holiday List 2025',
+			'old' : 'Haryana Holiday List'
+		},
+			
+	]
 	
 
 	employee_list =[]
