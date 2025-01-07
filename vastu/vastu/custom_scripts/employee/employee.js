@@ -474,8 +474,8 @@ frappe.ui.form.on("Employee", {
 		}
 		else{
 			frm.set_df_property("abbreviates", "hidden", 0)
-			frm.set_df_property("abbreviates", "hidden", 0)
-			frm.set_df_property("abbreviates", "hidden", 0)
+			// frm.set_df_property("abbreviates", "hidden", 0)
+			// frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("state_bifurcation", "hidden", 0)
 		}
 	},
