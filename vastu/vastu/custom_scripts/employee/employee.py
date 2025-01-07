@@ -57,8 +57,7 @@ class CustomEmployee(Employee):
 					"role":"LMS Student"
 					})
 			user.save(ignore_permissions=True)
-		if self.user_id and self.status == "Active":
-			#  and self.is_new():
+		if self.user_id and self.status == "Active" and self.is_new():
 			lms_course_list = frappe.get_all("LMS Course" , filters={'custom_enrollment' : 1})
 			for i in lms_course_list:
 				lms_course_doc = frappe.get_doc("LMS Course",i.name)
