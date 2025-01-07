@@ -1434,10 +1434,16 @@ def delete_confirm_leave_allocate():
 def fix_attandece():
 	holiday_list = [
 		
+		
 		{
-			'new' : 'Madhya Pradesh Holiday List 2025',
-			'old' : 'Madhya Pradesh Holiday List'
-		},	
+			'new' : 'Haryana Holiday List 2025',
+			'old' : 'Haryana Holiday List'
+		},
+		{
+			'new' : 'Punjab Holiday List 2025',
+			'old' : 'Punjab Holiday List'
+		},
+		
 	]
 	employee_list =[]
 	for i in holiday_list:
