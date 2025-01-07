@@ -1439,11 +1439,10 @@ def fix_attandece():
 			'old' : 'Madhya Pradesh Holiday List'
 		},	
 	]
-	
-	
+	x = ['0039','0040','0043','0054','0061','0075']
 	employee_list =[]
 	for i in holiday_list:
-		emp_list = frappe.get_all("Employee",filters={'holiday_list':i.get('new'), 'status':['!=','Inactive'], 'branch':'0038'})
+		emp_list = frappe.get_all("Employee",filters={'holiday_list':i.get('new'), 'status':['!=','Inactive'], 'branch':['in',x]})
 		for emp in emp_list:
 			delete_attendance(emp.name)
 			emp_checkin_fix(emp.name)
