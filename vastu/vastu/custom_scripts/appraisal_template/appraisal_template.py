@@ -8,8 +8,6 @@ def validate(doc,method):
     for i in doc.goals:
         weightage = 0
         for j in doc.rating_criteria:
-            print("..........11..........",i.key_result_area)
-            print("............2222........",j.custom_kra_)
             if i.key_result_area == j.custom_kra_:
                 weightage += j.per_weightage
         if weightage != 100:

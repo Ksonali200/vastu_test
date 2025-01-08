@@ -1138,7 +1138,6 @@ def delete_previous_hrmanager_permission():
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
 def delete_previous_exitmanager_permission():
-	print("333333")
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
@@ -1152,41 +1151,49 @@ def delete_previous_exitmanager_permission():
 
 
 @frappe.whitelist()
-def delete_lms_enrollmenr():
+def delete_lms_enrollment():
 	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND tle.course = 'KYC & AML (Old)'; """ , as_dict=1)
-	x = 1
 	for i in emp_doc:
-		x+=1
 		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
 		if employee_user_permission_exists:
-			print("............1..............")
 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
 
 		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
 		if employee_course_permission:
-			print(".............2.............")
 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
 
 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
-	print(".......employee.........",x)
+
 
 @frappe.whitelist()
 def delete_course():
 	emp_course_progress = frappe.get_all("LMS Course Progress", filters={'course':'KYC & AML (Old)'})
-	print("...................",len(emp_course_progress))
 	for i in emp_course_progress:
-		print("...............2")
 		course = frappe.get_doc("LMS Course Progress",i.name)
 		frappe.delete_doc("LMS Course Progress", i.name, ignore_permissions =True)
-		print("...............333")
+
+
+
 
 @frappe.whitelist()
 def delete_lms_certificate():
-	lms_certificate = frappe.db.sql(""" SELECT tle.name FROM `tabLMS Certificate` tle LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
+	lms_certificate = frappe.db.sql(""" SELECT tlc.name FROM `tabLMS Certificate` tlc LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
 	for i in lms_certificate:
 		lms_doc = frappe.get_doc("LMS Certificate",i.name)
-		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": emp_doc.name, "user": emp_doc.member})
+		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": lms_doc.name, "user": lms_doc.member})
+		if employee_user_permission_exists:
+			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
+
+		frappe.delete_doc("LMS Certificate", i.name, ignore_permissions =True)
+
+@frappe.whitelist()
+def deletelms_quiz_submission():
+	lms_submission = frappe.db.sql(""" SELECT tlqs.name FROM `tabLMS Quiz Submission` tlqs where tlqs.course = 'KYC & AML (Old)'; """ , as_dict=1)
+	for i in lms_submission:
+		frappe.delete_doc("LMS Quiz Submission", i.name, ignore_permissions =True)
+
+
 
 @frappe.whitelist()
 def leave_allocation_for_confirmaed_employee():
