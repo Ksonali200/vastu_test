@@ -16,13 +16,17 @@ class CustomAppraisalCycle(AppraisalCycle):
 
         filters = {
             "status": ['in', ["Active","Resigned"]],
-            "company": self.company,
+            # "company": self.company,
             # "date_of_joining": ['<=', flt_date]
         }
         if self.department:
             filters["department"] = self.department
-        if self.branch:
-            filters["branch"] = self.branch
+        if self.custom_branch:
+            branch_list =[]
+            for i in self.custom_branch:
+                branch_list.append(i.branch_name)
+
+            filters["branch"] = ["in",branch_list]
         if self.designation:
             filters["designation"] = self.designation
 
