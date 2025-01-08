@@ -244,7 +244,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.fix_attendance"
+after_migrate = "vastu.vastu.scheduler.delete_lms_enrollment"
 
 
 
