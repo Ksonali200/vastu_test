@@ -244,13 +244,13 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.fix_attandece"
+after_migrate = "vastu.vastu.scheduler.fix_attendance"
 
 
 
 
 # after_migrate = [   
-#                     "vastu.vastu.scheduler.fix_attandece",
+#                     "vastu.vastu.scheduler.fix_attendance",
 #                     "vastu.vastu.scheduler.disable_report",
 #                 ]
 
