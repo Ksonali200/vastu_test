@@ -1518,7 +1518,7 @@ def set_attendance_request(employee):
 
 
 # @frappe.whitelist()
-# def fix_attandece():
+# def fix_attendance():
 # 	holiday_list = [
 		
 		
