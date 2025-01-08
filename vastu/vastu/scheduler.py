@@ -1457,14 +1457,7 @@ def delete_confirm_leave_allocate():
 @frappe.whitelist()
 def fix_attendance():
 	holiday_list = [
-		{
-			'new' : 'Haryana Holiday List 2025',
-			'old' : 'Haryana Holiday List'
-		},
-		{
-			'new' : 'Punjab Holiday List 2025',
-			'old' : 'Punjab Holiday List'
-		},
+		
 		{
 			'new' : 'Delhi Holiday List 2025',
 			'old' : 'Delhi Holiday List'
@@ -1472,6 +1465,18 @@ def fix_attendance():
 		{
 			'new' : 'Karnataka Holiday List 2025',
 			'old' : 'Karnataka Holiday List'
+		},
+		{
+			'new' : 'Gujarat Holiday List 2025',
+			'old' : 'Gujarat Holiday List'
+		},
+		{
+			'new' : 'Telangana Holiday List 2025',
+			'old' : 'Telangana Holiday List'
+		},
+		{
+			'new' : 'Tamil Nadu Holiday List 2025',
+			'old' : 'Tamil Nadu Holiday List'
 		},
 	]
 	try:
