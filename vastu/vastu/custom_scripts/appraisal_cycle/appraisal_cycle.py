@@ -57,11 +57,11 @@ class CustomAppraisalCycle(AppraisalCycle):
 
         return employees
 
-    def get_appraisal_template_map(self):
-        designations = frappe.get_all("Designation", fields=["name", "appraisal_template","custom_abbreviates"])
-        appraisal_templates = frappe._dict()
+    # def get_appraisal_template_map(self):
+    #     designations = frappe.get_all("Designation", fields=["name", "appraisal_template","custom_abbreviates"])
+    #     appraisal_templates = frappe._dict()
 
-        for entry in designations:
-            abb = frappe.get_value("Abbreviates",entry.custom_abbreviates,'appraisal_template')
-            appraisal_templates[entry.name] = abb
-        return appraisal_templates
+    #     for entry in designations:
+    #         abb = frappe.get_value("Abbreviates",entry.custom_abbreviates,'appraisal_template')
+    #         appraisal_templates[entry.name] = abb
+    #     return appraisal_templates
