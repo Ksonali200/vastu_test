@@ -8,7 +8,9 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "abbreviates"
+  "abbreviates",
+  "column_break_k8d03",
+  "appraisal_template"
  ],
  "fields": [
   {
@@ -16,11 +18,21 @@
    "fieldtype": "Data",
    "label": "Abbreviates",
    "unique": 1
+  },
+  {
+   "fieldname": "appraisal_template",
+   "fieldtype": "Link",
+   "label": "Appraisal Template",
+   "options": "Appraisal Template"
+  },
+  {
+   "fieldname": "column_break_k8d03",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-02 11:08:21.265580",
+ "modified": "2025-01-09 10:52:50.986432",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Abbreviates",

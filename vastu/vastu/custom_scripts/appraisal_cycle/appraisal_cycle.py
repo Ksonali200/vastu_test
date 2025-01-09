@@ -21,17 +21,27 @@ class CustomAppraisalCycle(AppraisalCycle):
         }
         if self.department:
             filters["department"] = self.department
-        if self.custom_branch:
-            branch_list =[]
-            for i in self.custom_branch:
-                branch_list.append(i.branch_name)
-
-            filters["branch"] = ["in",branch_list]
+        if self.branch:
+            filters["branch"] = self.branch
         if self.designation:
             filters["designation"] = self.designation
 
         if self.custom_joining_date:
             filters["date_of_joining"] = ['<=', self.custom_joining_date ]
+
+        # if self.department:
+        #     filters["department"] = self.department
+        # if self.custom_branch:
+        #     branch_list =[]
+        #     for i in self.custom_branch:
+        #         branch_list.append(i.branch_name)
+
+        #     filters["branch"] = ["in",branch_list]
+        # if self.designation:
+        #     filters["designation"] = self.designation
+
+        # if self.custom_joining_date:
+        #     filters["date_of_joining"] = ['<=', self.custom_joining_date ]
 
         employees = frappe.db.get_all(
             "Employee",
@@ -46,3 +56,12 @@ class CustomAppraisalCycle(AppraisalCycle):
         )
 
         return employees
+
+    def get_appraisal_template_map(self):
+        designations = frappe.get_all("Designation", fields=["name", "appraisal_template","custom_abbreviates"])
+        appraisal_templates = frappe._dict()
+
+        for entry in designations:
+            abb = frappe.get_value("Abbreviates",entry.custom_abbreviates,'appraisal_template')
+            appraisal_templates[entry.name] = abb
+        return appraisal_templates
