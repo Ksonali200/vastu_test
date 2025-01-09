@@ -13,7 +13,7 @@
  "is_standard": 1,
  "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\nWe hope this message finds you well. On behalf of the entire team at Vastu, we are thrilled to officially announce your confirmation with our organization. Following our recent discussions and the formalities we&#39;ve completed, this email serves as confirmation of your employment in the role of Designation, effective from\nConfirmation Date.\n</p>\n\n<p>Regards,<br>\n Team HR</p>\n",
  "message_type": "Markdown",
- "modified": "2024-12-31 17:07:56.047521",
+ "modified": "2025-01-09 15:21:51.567660",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Confirmation of Employment - Employee Name",

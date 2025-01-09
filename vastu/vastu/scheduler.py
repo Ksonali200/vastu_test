@@ -1150,48 +1150,48 @@ def delete_previous_exitmanager_permission():
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)			
 
 
-@frappe.whitelist()
-def delete_lms_enrollment():
-	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND tle.course = 'KYC & AML (Old)'; """ , as_dict=1)
-	for i in emp_doc:
-		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
-		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
-		if employee_user_permission_exists:
-			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
+# @frappe.whitelist()
+# def delete_lms_enrollment():
+# 	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND tle.course = 'KYC & AML (Old)'; """ , as_dict=1)
+# 	for i in emp_doc:
+# 		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
+# 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
+# 		if employee_user_permission_exists:
+# 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
 
-		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
-		if employee_course_permission:
-			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
+# 		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
+# 		if employee_course_permission:
+# 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
 
-		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
-
-
-@frappe.whitelist()
-def delete_course():
-	emp_course_progress = frappe.get_all("LMS Course Progress", filters={'course':'KYC & AML (Old)'})
-	for i in emp_course_progress:
-		course = frappe.get_doc("LMS Course Progress",i.name)
-		frappe.delete_doc("LMS Course Progress", i.name, ignore_permissions =True)
+# 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
 
 
+# @frappe.whitelist()
+# def delete_course():
+# 	emp_course_progress = frappe.get_all("LMS Course Progress", filters={'course':'KYC & AML (Old)'})
+# 	for i in emp_course_progress:
+# 		course = frappe.get_doc("LMS Course Progress",i.name)
+# 		frappe.delete_doc("LMS Course Progress", i.name, ignore_permissions =True)
 
 
-@frappe.whitelist()
-def delete_lms_certificate():
-	lms_certificate = frappe.db.sql(""" SELECT tlc.name FROM `tabLMS Certificate` tlc LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
-	for i in lms_certificate:
-		lms_doc = frappe.get_doc("LMS Certificate",i.name)
-		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": lms_doc.name, "user": lms_doc.member})
-		if employee_user_permission_exists:
-			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
 
-		frappe.delete_doc("LMS Certificate", i.name, ignore_permissions =True)
 
-@frappe.whitelist()
-def deletelms_quiz_submission():
-	lms_submission = frappe.db.sql(""" SELECT tlqs.name FROM `tabLMS Quiz Submission` tlqs where tlqs.course = 'KYC & AML (Old)'; """ , as_dict=1)
-	for i in lms_submission:
-		frappe.delete_doc("LMS Quiz Submission", i.name, ignore_permissions =True)
+# @frappe.whitelist()
+# def delete_lms_certificate():
+# 	lms_certificate = frappe.db.sql(""" SELECT tlc.name FROM `tabLMS Certificate` tlc LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
+# 	for i in lms_certificate:
+# 		lms_doc = frappe.get_doc("LMS Certificate",i.name)
+# 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": lms_doc.name, "user": lms_doc.member})
+# 		if employee_user_permission_exists:
+# 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
+
+# 		frappe.delete_doc("LMS Certificate", i.name, ignore_permissions =True)
+
+# @frappe.whitelist()
+# def deletelms_quiz_submission():
+# 	lms_submission = frappe.db.sql(""" SELECT tlqs.name FROM `tabLMS Quiz Submission` tlqs where tlqs.course = 'KYC & AML (Old)'; """ , as_dict=1)
+# 	for i in lms_submission:
+# 		frappe.delete_doc("LMS Quiz Submission", i.name, ignore_permissions =True)
 
 
 
@@ -1462,22 +1462,22 @@ def fix_attendance():
 			'new' : 'Delhi Holiday List 2025',
 			'old' : 'Delhi Holiday List'
 		},
-		{
-			'new' : 'Karnataka Holiday List 2025',
-			'old' : 'Karnataka Holiday List'
-		},
-		{
-			'new' : 'Gujarat Holiday List 2025',
-			'old' : 'Gujarat Holiday List'
-		},
-		{
-			'new' : 'Telangana Holiday List 2025',
-			'old' : 'Telangana Holiday List'
-		},
-		{
-			'new' : 'Tamil Nadu Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
+		# {
+		# 	'new' : 'Karnataka Holiday List 2025',
+		# 	'old' : 'Karnataka Holiday List'
+		# },
+		# {
+		# 	'new' : 'Gujarat Holiday List 2025',
+		# 	'old' : 'Gujarat Holiday List'
+		# },
+		# {
+		# 	'new' : 'Telangana Holiday List 2025',
+		# 	'old' : 'Telangana Holiday List'
+		# },
+		# {
+		# 	'new' : 'Tamil Nadu Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
 	]
 	try:
 		for holiday in holiday_list:
@@ -1600,3 +1600,48 @@ def set_attendance_request(employee):
 # 	for i in emp_req:
 # 		emp_req_doc = frappe.get_doc("Attendance Request",i.name)
 # 		emp_req_doc.on_submit()
+
+
+@frappe.whitelist()
+def approve_backdated_leave_application():
+	leave_app = frappe.get_all("Leave Application",
+				filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Confirmed Employees'})
+	# print("................len.....",len(leave_app))
+	for i in leave_app:
+		leave_doc = frappe.get_doc("Leave Application",i.name)
+		leave_allocation_exists = frappe.db.exists("Leave Allocation", 
+				{'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+		if leave_allocation_exists:
+			leave_application_exists = frappe.db.exists("Leave Application", 
+				{'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
+			print("-----",leave_application_exists )
+			if not leave_application_exists:
+				leave_allocation_doc = frappe.get_doc("Leave Allocation",leave_allocation_exists)
+				#leave_allocation_doc.cancel()
+				print("............3..........")
+				#frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
+				print("....................yyyyy............")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@frappe.whitelist()
+def approve_backdated_leave_application():
+	leave_app = frappe.get_all("Leave Application",
+				filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Confirmed Employees'})
+	for i in leave_app:
+		leave_doc = frappe.get_doc("Leave Application",i.name)
+		leave_doc.db_set('status','Approved')
+		leave_doc.db_set('workflow_state','Submitted')
+		leave_doc.on_submit()
