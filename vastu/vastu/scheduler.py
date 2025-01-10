@@ -1597,7 +1597,6 @@ def approve_backdated_leave_application_1():
 				if leave_allocation_doc.docstatus == 1: 
 					leave_allocation_doc.cancel()
 				frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
-				print("--..............--")
 
 
 
@@ -1617,7 +1616,6 @@ def approve_backdated_leave_application_1():
 # 			leave_doc.db_set('status','Approved')
 # 			leave_doc.db_set('workflow_state','Submitted')
 # 			leave_doc.on_submit()
-# 			print("........3......")
 
 # @frappe.whitelist()
 # def approve_backdated_leave_application():
