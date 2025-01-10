@@ -1552,39 +1552,14 @@ def set_attendance_request(employee):
 
 
 
-@frappe.whitelist()
-def approve_backdated_leave_application():
-	leave_app = frappe.get_all("Leave Application", filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Confirmed Employees'})
-	for i in leave_app:
-		leave_doc = frappe.get_doc("Leave Application",i.name)
-		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':'2025-01-01','to_date':'2025-12-31'})
-		if leave_allocation_exists:
-			leave_application_list = frappe.get_all("Leave Application", filters = {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
-			allow_delete = 1
-			leave_allocation_doc = frappe.get_doc("Leave Allocation", leave_allocation_exists)
-			for i in leave_application_list:
-				leave_application_doc = frappe.get_doc("Leave Application",i.name)
-				leave_from_date =  datetime.strptime("2025-01-01", "%Y-%m-%d").date()
-				if leave_application_doc.from_date >= leave_from_date or leave_application_doc.to_date >= leave_from_date:
-					allow_delete = 0
-					continue
-			if allow_delete == 1:
-				if leave_allocation_doc.docstatus == 1: 
-					leave_allocation_doc.cancel()
-				frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
-
-
-
-
-
 # @frappe.whitelist()
-# def approve_backdated_leave_application_1():
-# 	leave_app = frappe.get_all("Leave Application", filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Employees on Probation'})
+# def approve_backdated_leave_application():
+# 	leave_app = frappe.get_all("Leave Application", filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Confirmed Employees'})
 # 	for i in leave_app:
 # 		leave_doc = frappe.get_doc("Leave Application",i.name)
-# 		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+# 		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':'2025-01-01','to_date':'2025-12-31'})
 # 		if leave_allocation_exists:
-# 			leave_application_list = frappe.get_all("Leave Application", filters = {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation'})
+# 			leave_application_list = frappe.get_all("Leave Application", filters = {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
 # 			allow_delete = 1
 # 			leave_allocation_doc = frappe.get_doc("Leave Allocation", leave_allocation_exists)
 # 			for i in leave_application_list:
@@ -1597,7 +1572,32 @@ def approve_backdated_leave_application():
 # 				if leave_allocation_doc.docstatus == 1: 
 # 					leave_allocation_doc.cancel()
 # 				frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
-# 				print("--..............--")
+
+
+
+
+
+@frappe.whitelist()
+def approve_backdated_leave_application_1():
+	leave_app = frappe.get_all("Leave Application", filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Employees on Probation'})
+	for i in leave_app:
+		leave_doc = frappe.get_doc("Leave Application",i.name)
+		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+		if leave_allocation_exists:
+			leave_application_list = frappe.get_all("Leave Application", filters = {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation'})
+			allow_delete = 1
+			leave_allocation_doc = frappe.get_doc("Leave Allocation", leave_allocation_exists)
+			for i in leave_application_list:
+				leave_application_doc = frappe.get_doc("Leave Application",i.name)
+				leave_from_date =  datetime.strptime("2025-01-01", "%Y-%m-%d").date()
+				if leave_application_doc.from_date >= leave_from_date or leave_application_doc.to_date >= leave_from_date:
+					allow_delete = 0
+					continue
+			if allow_delete == 1:
+				if leave_allocation_doc.docstatus == 1: 
+					leave_allocation_doc.cancel()
+				frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
+				print("--..............--")
 
 
 

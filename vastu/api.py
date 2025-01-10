@@ -435,25 +435,18 @@ def validate_lesson(course,lesson):
 
 @frappe.whitelist()
 def save_progress(lesson, course, status):
-    print("11111111111")
     membership = frappe.db.exists(
         "LMS Enrollment", {"member": frappe.session.user, "course": course}
     )
-    print("2222222")
     if not membership:
         return 0
 
     body = frappe.db.get_value("Course Lesson", lesson, "body")
-    print("333333")
     macros = find_macros(body)
-    print("44444444")
     quizzes = [value for name, value in macros if name == "Quiz"]
-    print("55555555")
 
     for quiz in quizzes:
-        print("6666666")
         passing_percentage = frappe.db.get_value("LMS Quiz", quiz, "passing_percentage")
-        print("77777777777")
         if not frappe.db.exists(
 
             "LMS Quiz Submission",
@@ -466,14 +459,11 @@ def save_progress(lesson, course, status):
             return 0
 
     filters = {"lesson": lesson, "owner": frappe.session.user, "course": course}
-    print("999999999")
     if frappe.db.exists("LMS Course Progress", filters):
-        print("..........................100000000000")
         doc = frappe.get_doc("LMS Course Progress", filters)
         doc.status = status
         doc.save(ignore_permissions=True)
     else:
-        print("..........12")
         frappe.get_doc(
             {
                 "doctype": "LMS Course Progress",
@@ -482,18 +472,12 @@ def save_progress(lesson, course, status):
                 "member": frappe.session.user,
             }
         ).save(ignore_permissions=True)
-        print("..........eeee..........6666666")
 
 
     progress = get_course_progress(course)
-    print("........................14",progress)
-
-    print(".............13")
 
     lesson_quiz = frappe.get_value("Course Lesson" , lesson , "quiz_id")
-    print(".....****....",lesson_quiz)
     if not lesson_quiz:
-        print(".........%")
         frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
 
     return progress
@@ -508,7 +492,6 @@ def save_progress(lesson, course, status):
 @frappe.whitelist()
 def save_current_lesson(course_name, lesson_name):
     """Saves the current lesson for a student/mentor."""
-    print("............11111111111111111111111111111111.............",course_name)
     name = frappe.get_value(
         doctype="LMS Enrollment",
         filters={"course": course_name, "member": frappe.session.user},
