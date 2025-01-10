@@ -250,7 +250,7 @@ scheduler_events = {
 
 
 after_migrate = [   
-                    "vastu.vastu.scheduler.approve_backdated_leave_application",
+                    "vastu.vastu.scheduler.approve_backdated_leave_application_1",
                     "vastu.vastu.scheduler.disable_report",
                 ]
 
