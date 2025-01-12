@@ -1482,6 +1482,10 @@ def fix_attendance():
 			'new' : 'Telangana Holiday List 2025',
 			'old' : 'Telangana Holiday List'
 		},
+		{
+			'new' : 'Chhattisgarh Holiday List 2025',
+			'old' : 'Chhattisgarh Holiday List'
+		},
 	]
 	# x = ['0158','0228','0117','0001','0156','0077','0114','0050','0064','0129','0076']
 	try:
