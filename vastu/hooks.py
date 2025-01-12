@@ -252,7 +252,8 @@ scheduler_events = {
 after_migrate = [   
                     "vastu.vastu.scheduler.fix_attendance",
                     "vastu.vastu.scheduler.disable_report",
-                    # "vastu.vastu.scheduler.delete_lms_enrollment",
+                    "vastu.vastu.scheduler.delete_course",
+                    "vastu.vastu.scheduler.delete_lms_enrollment",
                 ]
 
 # "vastu.vastu.scheduler.update_employee_user_permission",
