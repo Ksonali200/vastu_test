@@ -1152,7 +1152,7 @@ def delete_previous_exitmanager_permission():
 
 @frappe.whitelist()
 def delete_lms_enrollment():
-	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND tle.course = 'KYC & AML (Old)'; """ , as_dict=1)
+	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Resigned' AND te.user_id IS NOT NULL AND tle.course = 'KYC & AML (Old)'; """ , as_dict=1)
 	for i in emp_doc:
 		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
@@ -1454,9 +1454,17 @@ def delete_confirm_leave_allocate():
 def fix_attendance():
 	holiday_list = [
 		
+		# {
+		# 	'new' : 'Andhra Pradesh Holiday List 2025',
+		# 	'old' : 'Andhra Pradesh Holiday List'
+		# },
 		{
-			'new' : 'Andhra Pradesh Holiday List 2025',
-			'old' : 'Andhra Pradesh Holiday List'
+			'new' : 'Uttarakhand Holiday List 2025',
+			'old' : 'Uttarakhand Holiday List'
+		},
+		{
+			'new' : 'Gujarat Holiday List 2025',
+			'old' : 'Gujarat Holiday List'
 		},
 		# {
 		# 	'new' : 'Delhi Holiday List 2025',
@@ -1465,10 +1473,6 @@ def fix_attendance():
 		# {
 		# 	'new' : 'Karnataka Holiday List 2025',
 		# 	'old' : 'Karnataka Holiday List'
-		# },
-		# {
-		# 	'new' : 'Gujarat Holiday List 2025',
-		# 	'old' : 'Gujarat Holiday List'
 		# },
 		# {
 		# 	'new' : 'Telangana Holiday List 2025',
