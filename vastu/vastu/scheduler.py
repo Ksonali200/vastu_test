@@ -1454,6 +1454,10 @@ def delete_confirm_leave_allocate():
 def fix_attendance():
 	holiday_list = [
 		
+		{
+			'new' : 'Andhra Pradesh Holiday List 2025',
+			'old' : 'Andhra Pradesh Holiday List'
+		},
 		# {
 		# 	'new' : 'Delhi Holiday List 2025',
 		# 	'old' : 'Delhi Holiday List'
@@ -1478,14 +1482,14 @@ def fix_attendance():
 		# 	'new' : 'Uttar Pradesh Holiday List 2025',
 		# 	'old' : 'Uttar Pradesh Holiday List'
 		# },
-		{
-			'new' : 'Telangana Holiday List 2025',
-			'old' : 'Telangana Holiday List'
-		},
-		{
-			'new' : 'Chhattisgarh Holiday List 2025',
-			'old' : 'Chhattisgarh Holiday List'
-		},
+		# {
+		# 	'new' : 'Telangana Holiday List 2025',
+		# 	'old' : 'Telangana Holiday List'
+		# },
+		# {
+		# 	'new' : 'Chhattisgarh Holiday List 2025',
+		# 	'old' : 'Chhattisgarh Holiday List'
+		# },
 	]
 	# x = ['0158','0228','0117','0001','0156','0077','0114','0050','0064','0129','0076']
 	try:
