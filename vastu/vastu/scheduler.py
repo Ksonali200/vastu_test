@@ -1458,10 +1458,10 @@ def fix_attendance():
 		# 	'new' : 'Delhi Holiday List 2025',
 		# 	'old' : 'Delhi Holiday List'
 		# },
-		# {
-		# 	'new' : 'Karnataka Holiday List 2025',
-		# 	'old' : 'Karnataka Holiday List'
-		# },
+		{
+			'new' : 'Karnataka Holiday List 2025',
+			'old' : 'Karnataka Holiday List'
+		},
 		# {
 		# 	'new' : 'Gujarat Holiday List 2025',
 		# 	'old' : 'Gujarat Holiday List'
@@ -1470,10 +1470,10 @@ def fix_attendance():
 		# 	'new' : 'Telangana Holiday List 2025',
 		# 	'old' : 'Telangana Holiday List'
 		# },
-		{
-			'new' : 'Tamil Nadu Holiday List 2025',
-			'old' : 'Tamil Nadu Holiday List'
-		},
+		# {
+		# 	'new' : 'Tamil Nadu Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
 	]
 	try:
 		for holiday in holiday_list:
