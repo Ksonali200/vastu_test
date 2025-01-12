@@ -1494,19 +1494,22 @@ def fix_attendance():
 		# 	'new' : 'Chhattisgarh Holiday List 2025',
 		# 	'old' : 'Chhattisgarh Holiday List'
 		# },
+		# {
+		# 	'new' : 'Maharashtra Holiday List 2025',
+		# 	'old' : 'Maharashtra Holiday List'
+		# },
 		{
-			'new' : 'Maharashtra Holiday List 2025',
-			'old' : 'Maharashtra Holiday List'
+			'new' : 'Madhya Pradesh Holiday List 2025',
+			'old' : 'Madhya Pradesh Holiday List'
 		},
 	]
-	# x = ['0158','0228','0117','0001','0156','0077','0114','0050','0064','0129','0076']
-	# 'branch':['in',x]
+	x = ['0073','0003','0023','0033','0036','0038','0039','0040','0043','0054']
 	try:
 		for holiday in holiday_list:
 			# Get active employees linked to the new holiday list
 			emp_list = frappe.get_all(
 				"Employee", 
-				filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
+				filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive'],'branch':['in',x]},
 				pluck="name"
 			)
 
