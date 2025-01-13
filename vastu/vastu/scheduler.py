@@ -1503,6 +1503,7 @@ def fix_attendance():
 			'old' : 'Madhya Pradesh Holiday List'
 		},
 	]
+	# x =['0004','0027','0018','0172','0055','0062','0066','0069','0079','0081','0084','0096','0111','0177','0212','0116',]
 	# 'branch':['in',x]
 	try:
 		for holiday in holiday_list:
