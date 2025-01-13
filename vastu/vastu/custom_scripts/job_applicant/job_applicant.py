@@ -11,23 +11,24 @@ PHONE_NUMBER_PATTERN = re.compile(r"([0-9]){10,10}$")
 IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
 
 def validate(doc,method):
-    validate_fields(doc)
+	validate_fields(doc)
+	# check_if_job_applicant_exist(doc)
     # branch_doc = frappe.db.get_value("Job Opening", doc.job_title, "custom_zonal_branch_manager_name")
     # doc.custom_reporting_manager = branch_doc
 
 def validate_fields(doc):
-		for data_field in doc.meta.get_data_fields():
-			data = doc.get(data_field.fieldname)
-			data_field_options = data_field.get("options")
+	for data_field in doc.meta.get_data_fields():
+		data = doc.get(data_field.fieldname)
+		data_field_options = data_field.get("options")
 
-			if data_field_options == "PAN":
-				afs_validate_pan_number(data, throw=True)
+		if data_field_options == "PAN":
+			afs_validate_pan_number(data, throw=True)
 
-			if data_field_options == "Aadhar":
-				afs_validate_aadhar_number(data, throw=True)
+		if data_field_options == "Aadhar":
+			afs_validate_aadhar_number(data, throw=True)
 
-			if data_field_options == "Phone":
-				afs_validate_phone_mnumber(data, throw=True)		
+		if data_field_options == "Phone":
+			afs_validate_phone_mnumber(data, throw=True)		
 				
 
 					
@@ -73,6 +74,10 @@ def afs_validate_phone_mnumber(phone_number,throw=False):
 		)
 
 	return bool(match)
+
+# def check_if_job_applicant_exist(doc):
+# 	if frappe.db.exists("Job Applicant",{"custom_adhar_card_number": doc.namcustom_adhar_card_numbere}):
+# 		frappe.throw(".........rrrr")
 
 
 # @frappe.whitelist()
