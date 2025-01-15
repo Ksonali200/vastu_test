@@ -650,6 +650,61 @@ def employee_leave_policy_assignment():
 			pass
 
 
+
+@frappe.whitelist()
+def generate_backdated_attendance_in_batches_1():
+	batch_size = 200
+	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']})
+	for j in emp_list:
+		todays_date = datetime.now()
+		end_date = todays_date - timedelta(365)
+		# print(".....end_date.....",end_date)
+		get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' and employee = '{1}' order by time desc """.format(end_date.date(), j.name), as_dict =1)
+		total_employees = len(get_emp_checkin)
+		# batches = (total_employees + batch_size - 1) // batch_size
+		# print("........................................batches................................................",batches)
+		# yy = 1
+		# for batch in range(batches):
+		# 	# print("...................yy..................................",yy)
+		# 	# yy += 1
+		# 	batch_start = batch * batch_size
+		# 	batch_end = batch_start + batch_size
+		# 	emp = get_emp_checkin[batch_start:batch_end]
+		# 	print("...........emp..........",emp)
+		# 	print("...........emp(len)..........",len(emp))
+		xx = 1
+		for row in get_emp_checkin:
+			# print("......................xx..................................",xx)
+			xx += 1
+			date1 = (row.get('time')).date()
+			get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+			if get_attendance:
+				if get_attendance[0][3] == 'Absent':
+					frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+					frappe.db.commit()
+				elif get_attendance[0][3] == 'Present':
+					pass
+				else:
+					pass
+			else:
+				get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				if not frappe.db.exists("Attendance",{'attendance_date':str(date1), 'employee': row.get('employee')}):
+					attendance = frappe.new_doc('Attendance')
+					attendance.employee = row.get('employee')
+					attendance.employee_name = row.get('employee_name')
+					attendance.attendance_date = str(date1)
+					attendance.status = 'Present'
+					attendance.company = get_company
+					if get_shift:
+						attendance.shift = get_shift
+					attendance.save(ignore_permissions=True)
+					attendance.submit()
+					frappe.db.commit()
+				
+		# enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
+
+
 @frappe.whitelist()
 def generate_backdated_attendance_in_batches():
 	batch_size = 200
@@ -1494,69 +1549,60 @@ def fix_attendance():
 		# 	'new' : 'Chhattisgarh Holiday List 2025',
 		# 	'old' : 'Chhattisgarh Holiday List'
 		# },
-		# {
-		# 	'new' : 'Maharashtra Holiday List 2025',
-		# 	'old' : 'Maharashtra Holiday List'
-		# },
 		{
-			'new' : 'Madhya Pradesh Holiday List 2025',
-			'old' : 'Madhya Pradesh Holiday List'
+			'new' : 'Maharashtra Holiday List 2025',
+			'old' : 'Maharashtra Holiday List'
 		},
+		# {
+		# 	'new' : 'Madhya Pradesh Holiday List 2025',
+		# 	'old' : 'Madhya Pradesh Holiday List'
+		# },
 	]
 	# x =['0004','0027','0018','0172','0055','0062','0066','0069','0079','0081','0084','0096','0111','0177','0212','0116',]
 	# 'branch':['in',x]
 	try:
 		for holiday in holiday_list:
-			# Get active employees linked to the new holiday list
 			emp_list = frappe.get_all(
 				"Employee", 
-				filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
+				# filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
+				filters={'name':'05360'},
 				pluck="name"
 			)
 
-			# Process employees in batches of 10
 			batch_size = 10
 			for i in range(0, len(emp_list), batch_size):
 				batch = emp_list[i:i + batch_size]
 
-				# Process each employee in the batch
 				for emp_name in batch:
 					delete_attendance(emp_name)
 					emp_checkin_fix(emp_name)
 					frappe.db.set_value("Employee", emp_name, "holiday_list", holiday.get('old'))
 
-				# Commit after processing each batch
 				frappe.db.commit()
 
-		# Process auto attendance after updating all batches
 		shift_doc = frappe.get_doc("Shift Type", 'Normal')
 		shift_doc.process_auto_attendance()
 
-		# Re-submit attendance requests for updated employees in batches
 		for i in range(0, len(emp_list), batch_size):
 			batch = emp_list[i:i + batch_size]
 			for emp_name in batch:
 				set_attendance_request(emp_name)
 
-		# Final commit after all processing is complete
 		frappe.db.commit()
 
 	except Exception as e:
 		frappe.error_log("Migration Error", e)
-		# Rollback transaction in case of errors
 		frappe.db.rollback()
-		# frappe.throw(f"An error occurred: {str(e)}")
 
 
 @frappe.whitelist()
 def delete_attendance(employee):
-	# Delete all attendance entries for the given employee
+	print("..........1...........")
 	frappe.db.sql("""DELETE FROM tabAttendance WHERE employee = %s""", (employee,))
 
 
 @frappe.whitelist()
 def emp_checkin_fix(employee):
-	# Reset attendance and skip_auto_attendance for all Employee Checkin entries
 	emp_checkins = frappe.get_all("Employee Checkin", filters={'employee': employee})
 	for checkin in emp_checkins:
 		frappe.db.set_value("Employee Checkin", checkin.name, "attendance", None)
@@ -1564,17 +1610,89 @@ def emp_checkin_fix(employee):
 
 
 @frappe.whitelist()
-def set_attendance_request(employee):
-	# Re-submit approved attendance requests
+def set_attendance_request():
+	print(".........")
 	approved_requests = frappe.get_all(
 		"Attendance Request", 
-		filters={'employee': employee, 'workflow_state': 'Approved'}
+		filters={'employee': '07620', 'workflow_state':['in','Submitted','Approved']}
 	)
 	for req in approved_requests:
 		req_doc = frappe.get_doc("Attendance Request", req.name)
 		req_doc.on_submit()
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@frappe.whitelist()
+def emp_chekin_set_shift():
+	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'],'name':'03338'})
+	print("............",len(emp_list))
+	for j in emp_list:
+		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name })
+		print(".........emp_chekin_list.............",len(emp_chekin_list))
+		n = 1
+		for i in emp_chekin_list:
+			emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+			emp_chekin_doc.shift = 'Normal'
+			# emp_chekin_doc.shift_end = None
+			# emp_chekin_doc.shift_start = None
+			# emp_chekin_doc.shift_actual_end = None
+			# emp_chekin_doc.shift_actual_start = None
+			emp_chekin_doc.save()
+			frappe.db.commit()
+			print("...........................",n)
+			print("...........................",i.name)
+			n+=1
 
 
 

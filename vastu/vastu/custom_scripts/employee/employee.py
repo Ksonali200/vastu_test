@@ -27,7 +27,7 @@ class CustomEmployee(Employee):
 
 		self.employee = self.name
 		self.set_employee_name()
-		# self.validate_fields()
+		self.validate_fields()
 		self.validate_date()
 		self.validate_email()
 		self.validate_status()
@@ -103,43 +103,43 @@ class CustomEmployee(Employee):
 			pass
 			# frappe.throw("Employee cannot reports to himself")
 		 	
-	# def validate_fields(self):
-	# 	for data_field in self.meta.get_data_fields():
-	# 		data = self.get(data_field.fieldname)
-	# 		data_field_options = data_field.get("options")
+	def validate_fields(self):
+		for data_field in self.meta.get_data_fields():
+			data = self.get(data_field.fieldname)
+			data_field_options = data_field.get("options")
 
-	# 		if data_field_options == "PAN":
-	# 			self.afs_validate_pan_number(data, throw=True)
+			if data_field_options == "PAN":
+				self.afs_validate_pan_number(data, throw=True)
 
-	# 		if data_field_options == "Aadhar":
-	# 			self.afs_validate_aadhar_number(data, throw=True)
+			if data_field_options == "Aadhar":
+				self.afs_validate_aadhar_number(data, throw=True)
 
 
-	# def afs_validate_pan_number(self ,pan_number, throw=False):
-	# 	if not pan_number:
-	# 		return False
+	def afs_validate_pan_number(self ,pan_number, throw=False):
+		if not pan_number:
+			return False
 
-	# 	pan = pan_number.strip()
-	# 	match = PAN_NUMBER_PATTERN.match(pan_number)
-	# 	if not match and throw:
-	# 		frappe.throw(
-	# 			frappe._("{0} is not a valid PAN Number").format(pan_number), frappe.InvalidPhoneNumberError
-	# 		)
+		pan = pan_number.strip()
+		match = PAN_NUMBER_PATTERN.match(pan_number)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid PAN Number").format(pan_number), frappe.InvalidPhoneNumberError
+			)
 
-	# 	return bool(match)
+		return bool(match)
 
-	# def afs_validate_aadhar_number(self,aadhar_number, throw=False):
-	# 	if not aadhar_number:
-	# 		return False
+	def afs_validate_aadhar_number(self,aadhar_number, throw=False):
+		if not aadhar_number:
+			return False
 
-	# 	aadhar_number = aadhar_number.strip()
-	# 	match = AADHAR_NUMBER_PATTERN.match(aadhar_number)
-	# 	if not match and throw:
-	# 		frappe.throw(
-	# 			frappe._("{0} is not a valid Aadhar Number").format(aadhar_number), frappe.InvalidPhoneNumberError
-	# 		)
+		aadhar_number = aadhar_number.strip()
+		match = AADHAR_NUMBER_PATTERN.match(aadhar_number)
+		if not match and throw:
+			frappe.throw(
+				frappe._("{0} is not a valid Aadhar Number").format(aadhar_number), frappe.InvalidPhoneNumberError
+			)
 
-	# 	return bool(match)
+		return bool(match)
 
 
 	def inactive_employees_lwd_blank(self):
