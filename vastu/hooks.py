@@ -244,17 +244,17 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.fix_attendance"
+after_migrate = "vastu.vastu.scheduler.generate_backdated_attendance_in_batches_1"
 
 
 
 
-after_migrate = [   
-                    # "vastu.vastu.scheduler.fix_attendance",
-                    "vastu.vastu.scheduler.disable_report",
-                    # "vastu.vastu.scheduler.delete_course",
-                    # "vastu.vastu.scheduler.delete_lms_enrollment",
-                ]
+# after_migrate = [   
+#                     # "vastu.vastu.scheduler.fix_attendance",
+#                     "vastu.vastu.scheduler.disable_report",
+#                     # "vastu.vastu.scheduler.delete_course",
+#                     # "vastu.vastu.scheduler.delete_lms_enrollment",
+#                 ]
 
 # "vastu.vastu.scheduler.update_employee_user_permission",
 # "vastu.vastu.scheduler.update_branch_user_permission", 
@@ -369,6 +369,10 @@ doc_events = {
 
     "Task": {
         "on_update" :"vastu.vastu.custom_scripts.task.task.validate_status"
+    },
+    
+    "Employee Checkin":{
+        "after_insert":"vastu.vastu.custom_scripts.employee_checkin.employee_checkin.after_insert"
     },
 
         
