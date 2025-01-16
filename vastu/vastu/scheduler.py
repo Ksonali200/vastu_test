@@ -1671,6 +1671,7 @@ def set_attendance_request():
 			for req in approved_requests:
 				req_doc = frappe.get_doc("Attendance Request", req.name)
 				req_doc.on_submit()
+				print("........Successfully........")
 
 
 
