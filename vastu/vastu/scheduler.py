@@ -1663,14 +1663,12 @@ def emp_checkin_fix(employee):
 
 @frappe.whitelist()
 def set_attendance_request():
-	print(".......2.......")
 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
 	for j in emp_list:
 		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
 		for req in approved_requests:
 			req_doc = frappe.get_doc("Attendance Request", req.name)
 			req_doc.on_submit()
-			print("......1......")
 
 
 
