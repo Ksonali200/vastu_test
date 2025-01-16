@@ -1610,6 +1610,14 @@ def delete_confirm_leave_allocate():
 # 		# 	'old' : 'Madhya Pradesh Holiday List'
 # 		# },
 # 	]
+
+	# x = ['11312','11323','11304','11330','11329','11022','V3608','10039','V1346','10572','07577'
+	# 	'11263','10392','10394','07808','V3614','11156','11087','10943','11196','07646','10471',
+	# 	'11193','06092','10670','09472','08843','07920','00231','V3214','10655','V2671','V2678',
+	# 	'V1681','10863','02272','03887','02458','10003','10003','11191','07384','10110','07339',
+	# 	'10804','10999','11068','11070','11212','07361',V2482]
+	
+
 # 	# x =['0004','0027','0018','0172','0055','0062','0066','0069','0079','0081','0084','0096','0111','0177','0212','0116',]
 # 	# 'branch':['in',x]
 # 	try:
@@ -1665,13 +1673,11 @@ def emp_checkin_fix(employee):
 def set_attendance_request():
 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
 	for j in emp_list:
-		x = ['09184','07620']
-		if j.name not in x:
-			approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
-			for req in approved_requests:
-				req_doc = frappe.get_doc("Attendance Request", req.name)
-				req_doc.on_submit()
-				print("........Successfully........")
+		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
+		for req in approved_requests:
+			req_doc = frappe.get_doc("Attendance Request", req.name)
+			req_doc.on_submit()
+			print("........Successfully........")
 
 
 
