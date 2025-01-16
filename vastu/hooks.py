@@ -244,7 +244,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.generate_backdated_attendance_in_batches_1"
+# after_migrate = "vastu.vastu.scheduler.generate_backdated_attendance_in_batches_1"
 
 
 
