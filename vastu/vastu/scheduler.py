@@ -1638,7 +1638,7 @@ def fix_attendance():
 		for i in range(0, len(emp_list), batch_size):
 			batch = emp_list[i:i + batch_size]
 			for emp_name in batch:
-				set_attendance_request(emp_name)
+				# set_attendance_request(emp_name)
 
 		frappe.db.commit()
 
@@ -1663,15 +1663,14 @@ def emp_checkin_fix(employee):
 
 @frappe.whitelist()
 def set_attendance_request():
-	print(".........")
-	approved_requests = frappe.get_all(
-		"Attendance Request", 
-		filters={'employee': '07620', 'workflow_state':['in','Submitted','Approved']}
-	)
-	for req in approved_requests:
-		req_doc = frappe.get_doc("Attendance Request", req.name)
-		req_doc.on_submit()
-
+	print(".......2.......")
+	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
+	for j in emp_list:
+		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
+		for req in approved_requests:
+			req_doc = frappe.get_doc("Attendance Request", req.name)
+			req_doc.on_submit()
+			print("......1......")
 
 
 
