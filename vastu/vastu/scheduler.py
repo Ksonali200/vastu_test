@@ -1557,94 +1557,94 @@ def delete_confirm_leave_allocate():
 		
 
 
-@frappe.whitelist()
-def fix_attendance():
-	holiday_list = [
+# @frappe.whitelist()
+# def fix_attendance():
+# 	holiday_list = [
 		
-		# {
-		# 	'new' : 'Andhra Pradesh Holiday List 2025',
-		# 	'old' : 'Andhra Pradesh Holiday List'
-		# },
-		# {
-		# 	'new' : 'Uttarakhand Holiday List 2025',
-		# 	'old' : 'Uttarakhand Holiday List'
-		# },
-		# {
-		# 	'new' : 'Gujarat Holiday List 2025',
-		# 	'old' : 'Gujarat Holiday List'
-		# },
-		# {
-		# 	'new' : 'Delhi Holiday List 2025',
-		# 	'old' : 'Delhi Holiday List'
-		# },
-		# {
-		# 	'new' : 'Karnataka Holiday List 2025',
-		# 	'old' : 'Karnataka Holiday List'
-		# },
-		# {
-		# 	'new' : 'Telangana Holiday List 2025',
-		# 	'old' : 'Telangana Holiday List'
-		# },
-		# {
-		# 	'new' : 'Tamil Nadu Holiday List 2025',
-		# 	'old' : 'Tamil Nadu Holiday List'
-		# },
-		# {
-		# 	'new' : 'Uttar Pradesh Holiday List 2025',
-		# 	'old' : 'Uttar Pradesh Holiday List'
-		# },
-		# {
-		# 	'new' : 'Telangana Holiday List 2025',
-		# 	'old' : 'Telangana Holiday List'
-		# },
-		# {
-		# 	'new' : 'Chhattisgarh Holiday List 2025',
-		# 	'old' : 'Chhattisgarh Holiday List'
-		# },
-		{
-			'new' : 'Maharashtra Holiday List 2025',
-			'old' : 'Maharashtra Holiday List'
-		},
-		# {
-		# 	'new' : 'Madhya Pradesh Holiday List 2025',
-		# 	'old' : 'Madhya Pradesh Holiday List'
-		# },
-	]
-	# x =['0004','0027','0018','0172','0055','0062','0066','0069','0079','0081','0084','0096','0111','0177','0212','0116',]
-	# 'branch':['in',x]
-	try:
-		for holiday in holiday_list:
-			emp_list = frappe.get_all(
-				"Employee", 
-				# filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
-				filters={'name':'05360'},
-				pluck="name"
-			)
+# 		# {
+# 		# 	'new' : 'Andhra Pradesh Holiday List 2025',
+# 		# 	'old' : 'Andhra Pradesh Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Uttarakhand Holiday List 2025',
+# 		# 	'old' : 'Uttarakhand Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Gujarat Holiday List 2025',
+# 		# 	'old' : 'Gujarat Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Delhi Holiday List 2025',
+# 		# 	'old' : 'Delhi Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Karnataka Holiday List 2025',
+# 		# 	'old' : 'Karnataka Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Telangana Holiday List 2025',
+# 		# 	'old' : 'Telangana Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Tamil Nadu Holiday List 2025',
+# 		# 	'old' : 'Tamil Nadu Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Uttar Pradesh Holiday List 2025',
+# 		# 	'old' : 'Uttar Pradesh Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Telangana Holiday List 2025',
+# 		# 	'old' : 'Telangana Holiday List'
+# 		# },
+# 		# {
+# 		# 	'new' : 'Chhattisgarh Holiday List 2025',
+# 		# 	'old' : 'Chhattisgarh Holiday List'
+# 		# },
+# 		{
+# 			'new' : 'Maharashtra Holiday List 2025',
+# 			'old' : 'Maharashtra Holiday List'
+# 		},
+# 		# {
+# 		# 	'new' : 'Madhya Pradesh Holiday List 2025',
+# 		# 	'old' : 'Madhya Pradesh Holiday List'
+# 		# },
+# 	]
+# 	# x =['0004','0027','0018','0172','0055','0062','0066','0069','0079','0081','0084','0096','0111','0177','0212','0116',]
+# 	# 'branch':['in',x]
+# 	try:
+# 		for holiday in holiday_list:
+# 			emp_list = frappe.get_all(
+# 				"Employee", 
+# 				# filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
+# 				filters={'name':'05360'},
+# 				pluck="name"
+# 			)
 
-			batch_size = 10
-			for i in range(0, len(emp_list), batch_size):
-				batch = emp_list[i:i + batch_size]
+# 			batch_size = 10
+# 			for i in range(0, len(emp_list), batch_size):
+# 				batch = emp_list[i:i + batch_size]
 
-				for emp_name in batch:
-					delete_attendance(emp_name)
-					emp_checkin_fix(emp_name)
-					frappe.db.set_value("Employee", emp_name, "holiday_list", holiday.get('old'))
+# 				for emp_name in batch:
+# 					delete_attendance(emp_name)
+# 					emp_checkin_fix(emp_name)
+# 					frappe.db.set_value("Employee", emp_name, "holiday_list", holiday.get('old'))
 
-				frappe.db.commit()
+# 				frappe.db.commit()
 
-		shift_doc = frappe.get_doc("Shift Type", 'Normal')
-		shift_doc.process_auto_attendance()
+# 		shift_doc = frappe.get_doc("Shift Type", 'Normal')
+# 		shift_doc.process_auto_attendance()
 
-		for i in range(0, len(emp_list), batch_size):
-			batch = emp_list[i:i + batch_size]
-			for emp_name in batch:
-				# set_attendance_request(emp_name)
+# 		for i in range(0, len(emp_list), batch_size):
+# 			batch = emp_list[i:i + batch_size]
+# 			for emp_name in batch:
+# 				# set_attendance_request(emp_name)
 
-		frappe.db.commit()
+# 		frappe.db.commit()
 
-	except Exception as e:
-		frappe.error_log("Migration Error", e)
-		frappe.db.rollback()
+# 	except Exception as e:
+# 		frappe.error_log("Migration Error", e)
+# 		frappe.db.rollback()
 
 
 @frappe.whitelist()
@@ -1665,10 +1665,12 @@ def emp_checkin_fix(employee):
 def set_attendance_request():
 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
 	for j in emp_list:
-		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
-		for req in approved_requests:
-			req_doc = frappe.get_doc("Attendance Request", req.name)
-			req_doc.on_submit()
+		x = ['09184','07620']
+		if j.name not in x:
+			approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
+			for req in approved_requests:
+				req_doc = frappe.get_doc("Attendance Request", req.name)
+				req_doc.on_submit()
 
 
 
