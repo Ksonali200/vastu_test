@@ -1815,3 +1815,8 @@ def backdate_attendance():
 				# emp_checkin = frappe.get_all("")
 		# frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
 		# print("......2")
+
+
+
+
+		
