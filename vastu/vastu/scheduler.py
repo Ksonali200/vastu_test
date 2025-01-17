@@ -651,108 +651,56 @@ def employee_leave_policy_assignment():
 
 
 
-# @frappe.whitelist()
-# def generate_backdated_attendance_in_batches_1():
-# 	batch_size = 200
-# 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']}, fields=["name", "employee_name", "default_shift", "company"])
-# 	employee_names = [emp["name"] for emp in emp_list]
-# 	todays_date = datetime.now()
-# 	end_date = todays_date - timedelta(365)
-# 	checkin_data = frappe.db.sql("""
-# 		SELECT employee, time 
-# 		FROM `tabEmployee Checkin`
-# 		WHERE time >= %s AND employee IN %s 
-# 		ORDER BY time DESC
-# 	""", (end_date.date(), tuple(employee_names)), as_dict=True)
-# 	checkins_by_employee = {}
-# 	for checkin in checkin_data:
-# 		checkins_by_employee.setdefault(checkin["employee"], []).append(checkin)
-
-# 	count = 0
-# 	for emp in emp_list:
-# 		count += 1
-# 		print("...........count..............",count)
-# 		employee_checkins = checkins_by_employee.get(emp["name"], [])
-# 		for checkin in employee_checkins:
-# 			date1 = checkin["time"].date()
-# 			attendance = frappe.db.sql("""
-# 				SELECT name, status 
-# 				FROM tabAttendance 
-# 				WHERE attendance_date = %s AND employee = %s AND status = 'Absent'
-# 			""", (date1, emp["name"]), as_dict=True)
-# 			if attendance:
-# 				frappe.db.set_value("Attendance", attendance[0]["name"], "status", "Present")
-# 			else:
-# 				if not frappe.db.exists("Attendance",{'attendance_date':str(date1), 'employee': emp["name"]}):
-# 					attendance = frappe.new_doc('Attendance')
-# 					attendance.employee = emp["name"]
-# 					attendance.employee_name = emp["employee_name"]
-# 					attendance.attendance_date = str(date1)
-# 					attendance.status = 'Present'
-# 					attendance.company = emp["company"]
-# 					attendance.shift = emp["default_shift"] or None
-# 					attendance.save(ignore_permissions=True)
-# 					attendance.submit()
-
-# 					# new_attendance = {
-# 					# 		"doctype": "Attendance",
-# 					# 		"employee": emp["name"],
-# 					# 		"employee_name": emp["employee_name"],
-# 					# 		"attendance_date": date1,
-# 					# 		"status": "Present",
-# 					# 		"company": emp["company"],
-# 					# 		"shift": emp["default_shift"] or None,
-# 					# 	}
-# 					# frappe.get_doc(new_attendance).insert(ignore_permissions=True)
-# 			frappe.db.commit()
-	
-
-	# for j in emp_list:
-	# 	todays_date = datetime.now()
-	# 	end_date = todays_date - timedelta(365)
-	# 	# print(".....end_date.....",end_date)
-	# 	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' and employee = '{1}' order by time desc """.format(end_date.date(), j.name), as_dict =1)
-	# 	total_employees = len(get_emp_checkin)
-	# 	# batches = (total_employees + batch_size - 1) // batch_size
-	# 	# print("........................................batches................................................",batches)
-	# 	# yy = 1
-	# 	# for batch in range(batches):
-	# 	# 	# print("...................yy..................................",yy)
-	# 	# 	# yy += 1
-	# 	# 	batch_start = batch * batch_size
-	# 	# 	batch_end = batch_start + batch_size
-	# 	# 	emp = get_emp_checkin[batch_start:batch_end]
-	# 	# 	print("...........emp..........",emp)
-	# 	# 	print("...........emp(len)..........",len(emp))
-	# 	xx = 1
-	# 	for row in get_emp_checkin:
-	# 		# print("......................xx..................................",xx)
-	# 		xx += 1
-	# 		date1 = (row.get('time')).date()
-	# 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
-	# 		if get_attendance:
-	# 			if get_attendance[0][3] == 'Absent':
-	# 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
-	# 				frappe.db.commit()
-	# 			elif get_attendance[0][3] == 'Present':
-	# 				pass
-	# 			else:
-	# 				pass
-	# 		else:
-	# 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-	# 			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-	# 			if not frappe.db.exists("Attendance",{'attendance_date':str(date1), 'employee': row.get('employee')}):
-	# 				attendance = frappe.new_doc('Attendance')
-	# 				attendance.employee = row.get('employee')
-	# 				attendance.employee_name = row.get('employee_name')
-	# 				attendance.attendance_date = str(date1)
-	# 				attendance.status = 'Present'
-	# 				attendance.company = get_company
-	# 				if get_shift:
-	# 					attendance.shift = get_shift
-	# 				attendance.save(ignore_permissions=True)
-	# 				attendance.submit()
-	# 				frappe.db.commit()
+@frappe.whitelist()
+def generate_backdated_attendance_in_batches_1():
+	batch_size = 200
+	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']}, fields=["name", "employee_name", "default_shift", "company"])
+	for j in emp_list:
+		todays_date = datetime.now()
+		end_date = todays_date - timedelta(365)
+		# print(".....end_date.....",end_date)
+		get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' and employee = '{1}' order by time desc """.format(end_date.date(), j.name), as_dict =1)
+		total_employees = len(get_emp_checkin)
+		# batches = (total_employees + batch_size - 1) // batch_size
+		# print("........................................batches................................................",batches)
+		# yy = 1
+		# for batch in range(batches):
+		# 	# print("...................yy..................................",yy)
+		# 	# yy += 1
+		# 	batch_start = batch * batch_size
+		# 	batch_end = batch_start + batch_size
+		# 	emp = get_emp_checkin[batch_start:batch_end]
+		# 	print("...........emp..........",emp)
+		# 	print("...........emp(len)..........",len(emp))
+		xx = 1
+		for row in get_emp_checkin:
+			# print("......................xx..................................",xx)
+			xx += 1
+			date1 = (row.get('time')).date()
+			get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+			if get_attendance:
+				if get_attendance[0][3] == 'Absent':
+					frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+					frappe.db.commit()
+				elif get_attendance[0][3] == 'Present':
+					pass
+				else:
+					pass
+			else:
+				get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				if not frappe.db.exists("Attendance",{'attendance_date':str(date1), 'employee': row.get('employee')}):
+					attendance = frappe.new_doc('Attendance')
+					attendance.employee = row.get('employee')
+					attendance.employee_name = row.get('employee_name')
+					attendance.attendance_date = str(date1)
+					attendance.status = 'Present'
+					attendance.company = get_company
+					if get_shift:
+						attendance.shift = get_shift
+					attendance.save(ignore_permissions=True)
+					attendance.submit()
+					frappe.db.commit()
 				
 		# enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
 
@@ -1273,32 +1221,32 @@ def delete_previous_exitmanager_permission():
 # 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
 
 
-@frappe.whitelist()
-def delete_course():
-	emp_course_progress = frappe.get_all("LMS Course Progress", filters={'course':'KYC & AML (Old)'})
-	for i in emp_course_progress:
-		course = frappe.get_doc("LMS Course Progress",i.name)
-		frappe.delete_doc("LMS Course Progress", i.name, ignore_permissions =True)
+# @frappe.whitelist()
+# def delete_course():
+# 	emp_course_progress = frappe.get_all("LMS Course Progress", filters={'course':'KYC & AML (Old)'})
+# 	for i in emp_course_progress:
+# 		course = frappe.get_doc("LMS Course Progress",i.name)
+# 		frappe.delete_doc("LMS Course Progress", i.name, ignore_permissions =True)
 
 
 
 
-@frappe.whitelist()
-def delete_lms_certificate():
-	lms_certificate = frappe.db.sql(""" SELECT tlc.name FROM `tabLMS Certificate` tlc LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
-	for i in lms_certificate:
-		lms_doc = frappe.get_doc("LMS Certificate",i.name)
-		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": lms_doc.name, "user": lms_doc.member})
-		if employee_user_permission_exists:
-			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
+# @frappe.whitelist()
+# def delete_lms_certificate():
+# 	lms_certificate = frappe.db.sql(""" SELECT tlc.name FROM `tabLMS Certificate` tlc LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
+# 	for i in lms_certificate:
+# 		lms_doc = frappe.get_doc("LMS Certificate",i.name)
+# 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": lms_doc.name, "user": lms_doc.member})
+# 		if employee_user_permission_exists:
+# 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
 
-		frappe.delete_doc("LMS Certificate", i.name, ignore_permissions =True)
+# 		frappe.delete_doc("LMS Certificate", i.name, ignore_permissions =True)
 
-@frappe.whitelist()
-def deletelms_quiz_submission():
-	lms_submission = frappe.db.sql(""" SELECT tlqs.name FROM `tabLMS Quiz Submission` tlqs where tlqs.course = 'KYC & AML (Old)'; """ , as_dict=1)
-	for i in lms_submission:
-		frappe.delete_doc("LMS Quiz Submission", i.name, ignore_permissions =True)
+# @frappe.whitelist()
+# def deletelms_quiz_submission():
+# 	lms_submission = frappe.db.sql(""" SELECT tlqs.name FROM `tabLMS Quiz Submission` tlqs where tlqs.course = 'KYC & AML (Old)'; """ , as_dict=1)
+# 	for i in lms_submission:
+# 		frappe.delete_doc("LMS Quiz Submission", i.name, ignore_permissions =True)
 
 
 
@@ -1557,75 +1505,72 @@ def delete_confirm_leave_allocate():
 		
 
 
+
+	# holiday_list = [
+		
+		# {
+		# 	'new' : 'Andhra Pradesh Holiday List 2025',
+		# 	'old' : 'Andhra Pradesh Holiday List'
+		# },
+		# {
+		# 	'new' : 'Uttarakhand Holiday List 2025',
+		# 	'old' : 'Uttarakhand Holiday List'
+		# },
+		# {
+		# 	'new' : 'Gujarat Holiday List 2025',
+		# 	'old' : 'Gujarat Holiday List'
+		# },
+		# {
+		# 	'new' : 'Delhi Holiday List 2025',
+		# 	'old' : 'Delhi Holiday List'
+		# },
+		# {
+		# 	'new' : 'Karnataka Holiday List 2025',
+		# 	'old' : 'Karnataka Holiday List'
+		# },
+		# {
+		# 	'new' : 'Telangana Holiday List 2025',
+		# 	'old' : 'Telangana Holiday List'
+		# },
+		# {
+		# 	'new' : 'Tamil Nadu Holiday List 2025',
+		# 	'old' : 'Tamil Nadu Holiday List'
+		# },
+		# {
+		# 	'new' : 'Uttar Pradesh Holiday List 2025',
+		# 	'old' : 'Uttar Pradesh Holiday List'
+		# },
+		# {
+		# 	'new' : 'Telangana Holiday List 2025',
+		# 	'old' : 'Telangana Holiday List'
+		# },
+		# {
+		# 	'new' : 'Chhattisgarh Holiday List 2025',
+		# 	'old' : 'Chhattisgarh Holiday List'
+		# },
+		# {
+		# 	'new' : 'Maharashtra Holiday List 2025',
+		# 	'old' : 'Maharashtra Holiday List'
+		# },
+		# {
+		# 	'new' : 'Madhya Pradesh Holiday List 2025',
+		# 	'old' : 'Madhya Pradesh Holiday List'
+		# },
+	# ]
 # @frappe.whitelist()
 # def fix_attendance():
 # 	holiday_list = [
-		
-# 		# {
-# 		# 	'new' : 'Andhra Pradesh Holiday List 2025',
-# 		# 	'old' : 'Andhra Pradesh Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Uttarakhand Holiday List 2025',
-# 		# 	'old' : 'Uttarakhand Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Gujarat Holiday List 2025',
-# 		# 	'old' : 'Gujarat Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Delhi Holiday List 2025',
-# 		# 	'old' : 'Delhi Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Karnataka Holiday List 2025',
-# 		# 	'old' : 'Karnataka Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Telangana Holiday List 2025',
-# 		# 	'old' : 'Telangana Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Tamil Nadu Holiday List 2025',
-# 		# 	'old' : 'Tamil Nadu Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Uttar Pradesh Holiday List 2025',
-# 		# 	'old' : 'Uttar Pradesh Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Telangana Holiday List 2025',
-# 		# 	'old' : 'Telangana Holiday List'
-# 		# },
-# 		# {
-# 		# 	'new' : 'Chhattisgarh Holiday List 2025',
-# 		# 	'old' : 'Chhattisgarh Holiday List'
-# 		# },
 # 		{
-# 			'new' : 'Maharashtra Holiday List 2025',
-# 			'old' : 'Maharashtra Holiday List'
+# 			'new': 'Rajasthan Holiday List 2025',
+# 			'old': 'Rajasthan Holiday List'
 # 		},
-# 		# {
-# 		# 	'new' : 'Madhya Pradesh Holiday List 2025',
-# 		# 	'old' : 'Madhya Pradesh Holiday List'
-# 		# },
 # 	]
-
-	# x = ['11312','11323','11304','11330','11329','11022','V3608','10039','V1346','10572','07577'
-	# 	'11263','10392','10394','07808','V3614','11156','11087','10943','11196','07646','10471',
-	# 	'11193','06092','10670','09472','08843','07920','00231','V3214','10655','V2671','V2678',
-	# 	'V1681','10863','02272','03887','02458','10003','10003','11191','07384','10110','07339',
-	# 	'10804','10999','11068','11070','11212','07361',V2482]
-	
-
-# 	# x =['0004','0027','0018','0172','0055','0062','0066','0069','0079','0081','0084','0096','0111','0177','0212','0116',]
-# 	# 'branch':['in',x]
 # 	try:
+# 		x = ['11304','11330']
 # 		for holiday in holiday_list:
 # 			emp_list = frappe.get_all(
 # 				"Employee", 
-# 				# filters={'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
-# 				filters={'name':'05360'},
+# 				filters={'name':['in',x] ,'holiday_list': holiday.get('new'), 'status': ['!=', 'Inactive']},
 # 				pluck="name"
 # 			)
 
@@ -1636,7 +1581,7 @@ def delete_confirm_leave_allocate():
 # 				for emp_name in batch:
 # 					delete_attendance(emp_name)
 # 					emp_checkin_fix(emp_name)
-# 					frappe.db.set_value("Employee", emp_name, "holiday_list", holiday.get('old'))
+# 					frappe.db.set_value("Employee", emp_name, "holiday_list", holiday.get('new'))
 
 # 				frappe.db.commit()
 
@@ -1646,44 +1591,54 @@ def delete_confirm_leave_allocate():
 # 		for i in range(0, len(emp_list), batch_size):
 # 			batch = emp_list[i:i + batch_size]
 # 			for emp_name in batch:
-# 				# set_attendance_request(emp_name)
+# 				set_attendance_request(emp_name)
 
 # 		frappe.db.commit()
 
 # 	except Exception as e:
-# 		frappe.error_log("Migration Error", e)
 # 		frappe.db.rollback()
+# 		frappe.throw(f"An error occurred: {str(e)}")
 
 
-@frappe.whitelist()
-def delete_attendance(employee):
-	print("..........1...........")
-	frappe.db.sql("""DELETE FROM tabAttendance WHERE employee = %s""", (employee,))
+# @frappe.whitelist()
+# def delete_attendance(employee):
+# 	print("........1....")
+# 	frappe.db.sql("""DELETE FROM tabAttendance WHERE employee = %s""", (employee,))
 
 
-@frappe.whitelist()
-def emp_checkin_fix(employee):
-	emp_checkins = frappe.get_all("Employee Checkin", filters={'employee': employee})
-	for checkin in emp_checkins:
-		frappe.db.set_value("Employee Checkin", checkin.name, "attendance", None)
-		frappe.db.set_value("Employee Checkin", checkin.name, "skip_auto_attendance", 0)
+# @frappe.whitelist()
+# def emp_checkin_fix(employee):
+# 	print("......2......")
+# 	emp_checkins = frappe.get_all("Employee Checkin", filters={'employee': employee})
+# 	for checkin in emp_checkins:
+# 		frappe.db.set_value("Employee Checkin", checkin.name, "attendance", None)
+# 		frappe.db.set_value("Employee Checkin", checkin.name, "skip_auto_attendance", 0)
 
 
-@frappe.whitelist()
-def set_attendance_request():
-	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
-	for j in emp_list:
-		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
-		for req in approved_requests:
-			req_doc = frappe.get_doc("Attendance Request", req.name)
-			req_doc.on_submit()
-			print("........Successfully........")
+# @frappe.whitelist()
+# def set_attendance_request():
+# 	print("......3.......")
+# 	approved_requests = frappe.get_all("Attendance Request", filters={'employee': '11304', 'workflow_state': 'Approved'})
+# 	for req in approved_requests:
+# 		req_doc = frappe.get_doc("Attendance Request", req.name)
+# 		req_doc.on_submit()
+
+
+# @frappe.whitelist()
+# def set_attendance_request():
+# 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
+# 	for j in emp_list:
+# 		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
+# 		for req in approved_requests:
+# 			req_doc = frappe.get_doc("Attendance Request", req.name)
+# 			req_doc.on_submit()
+# 			print("........Successfully........")
 
 
 
 @frappe.whitelist()
 def emp_chekin_set_shift():
-	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'],'name':'03338'})
+	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'],'name':'11304'})
 	print("............",len(emp_list))
 	for j in emp_list:
 		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name })
@@ -1792,13 +1747,14 @@ def emp_chekin_set_shift():
 
 
 @frappe.whitelist()
-def backdate_attendance(start_date,end_date,holiday_list,old_holiday_list):
-	# start_date = datetime(2024, 11, 1)
-	# end_date = datetime(2024, 12, 31)
+def backdate_attendance():
+	start_date = datetime(2025, 1, 1)
+	end_date = datetime(2025, 1, 31)
 	date_range = [(start_date + timedelta(days=i)).date() for i in range((end_date - start_date).days + 1)]
-	# holiday_list = "Maharashtra Holiday List 2025"
-	# old_holiday_list = "Maharashtra Holiday List"
-	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'status': ['!=', 'Inactive'], 'holiday_list': holiday_list, 'date_of_joining': ['<=', start_date]})
+	holiday_list = "Rajasthan Holiday List 2025"
+	old_holiday_list = "Rajasthan Holiday List"
+	x = ['11304','11330']
+	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'name':['in', x]})
 	for emp in emp_list:
 		attendance_dates = frappe.get_all(
 			"Attendance",
@@ -1832,7 +1788,6 @@ def backdate_attendance(start_date,end_date,holiday_list,old_holiday_list):
 					frappe.db.commit()
 
 
-
 		absent_attendance = frappe.get_all(
 			"Attendance",
 			filters={
@@ -1844,3 +1799,19 @@ def backdate_attendance(start_date,end_date,holiday_list,old_holiday_list):
 			if frappe.db.exists("Employee Checkin", {"employee": emp["employee"], "time": ["between", [f"{att.attendance_date} 00:00:00", f"{att.attendance_date} 23:59:59"]]}):
 				frappe.db.set_value("Attendance", att.name, "status", "Present")
 				frappe.db.commit()			
+
+		
+
+# @frappe.whitelist()
+# def delete_cancelled_leavea_aaplication():
+# 	leave_app = frappe.get_all("Leave Application",filters={'workflow_state':'Cancelled'})
+# 	for i in leave_app:
+# 		attendance_list = frappe.get_all("Attendance",filters={'leave_application':i.name,})
+# 		if attendance_list:
+# 			for j in attendance_list:
+# 				frappe.delete_doc("Attendance", j.name, ignore_permissions =True)
+# 				print("...............33.......")
+				
+				# emp_checkin = frappe.get_all("")
+		# frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
+		# print("......2")
