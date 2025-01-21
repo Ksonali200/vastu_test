@@ -1605,6 +1605,7 @@ def fix_attendance():
 def delete_attendance(employee):
 	print("........1....")
 	frappe.db.sql("""DELETE FROM tabAttendance WHERE employee = %s""", (employee,))
+	frappe.db.commit()
 
 
 @frappe.whitelist()
@@ -1614,6 +1615,7 @@ def emp_checkin_fix(employee):
 	for checkin in emp_checkins:
 		frappe.db.set_value("Employee Checkin", checkin.name, "attendance", None)
 		frappe.db.set_value("Employee Checkin", checkin.name, "skip_auto_attendance", 0)
+	frappe.db.commit()	
 
 
 @frappe.whitelist()
@@ -1625,15 +1627,7 @@ def set_attendance_request(employee):
 		req_doc.on_submit()
 
 
-# @frappe.whitelist()
-# def set_attendance_request():
-# 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
-# 	for j in emp_list:
-# 		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j.name ,'workflow_state':['in','Submitted','Approved'], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
-# 		for req in approved_requests:
-# 			req_doc = frappe.get_doc("Attendance Request", req.name)
-# 			req_doc.on_submit()
-# 			print("........Successfully........")
+
 
 
 
@@ -1749,59 +1743,59 @@ def emp_chekin_set_shift():
 
 
 
-@frappe.whitelist()
-def backdate_attendance():
-	start_date = datetime(2024, 12, 1)
-	end_date = datetime(2024, 12, 31)
-	date_range = [(start_date + timedelta(days=i)).date() for i in range((end_date - start_date).days + 1)]
-	holiday_list = "Madhya Pradesh Holiday List 2025"
-	old_holiday_list = "Madhya Pradesh Holiday List"
-	x = ['03898']
-	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'name':['in', x]})
-	for emp in emp_list:
-		attendance_dates = frappe.get_all(
-			"Attendance",
-			filters={
-				"employee": emp['employee'],
-				"attendance_date": ["between", [start_date, end_date]]
-			},
-			fields=["attendance_date"]
-		)
-		marked_dates = {att["attendance_date"] for att in attendance_dates}
-		missing_dates = [date for date in date_range if date not in marked_dates]
-		holidays = frappe.get_all("Holiday", {'parent': old_holiday_list, "holiday_date":["between", [start_date, end_date]]}, ['holiday_date'])
-		holiday_dates = {holiday["holiday_date"] for holiday in holidays}
-		leaves = frappe.get_all("Leave Application", {'employee': emp['employee'], "from_date":["between", [start_date, end_date]], "status": "Approved"}, ['from_date', 'to_date'])
-		leave_dates = {(leave["from_date"], leave["to_date"]) for leave in leaves}
-		for date in missing_dates:
-			if date not in holiday_dates and (date, date) not in leave_dates:
-				emp_checkin = frappe.get_all("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]},limit=1)
-				if emp_checkin:
-				# if frappe.db.exists("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]}):
-					attendance = frappe.new_doc("Attendance")
-					attendance.employee = emp['employee']
-					attendance.employee_name = emp['employee_name']
-					attendance.attendance_date = str(date)
-					attendance.status = "Present"
-					attendance.company = emp.get('company')
-					attendance.save(ignore_permissions=True)
-					attendance.submit()
-					frappe.db.commit()	
-					frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
-					frappe.db.commit()
+# @frappe.whitelist()
+# def backdate_attendance():
+# 	start_date = datetime(2024, 5, 30)
+# 	end_date = datetime(2025, 1, 17)
+# 	date_range = [(start_date + timedelta(days=i)).date() for i in range((end_date - start_date).days + 1)]
+# 	holiday_list = "Madhya Pradesh Holiday List 2025"
+# 	old_holiday_list = "Madhya Pradesh Holiday List"
+# 	# x = ['09428']
+# 	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'name':'09428'})
+# 	for emp in emp_list:
+# 		attendance_dates = frappe.get_all(
+# 			"Attendance",
+# 			filters={
+# 				"employee": emp['employee'],
+# 				"attendance_date": ["between", [start_date, end_date]]
+# 			},
+# 			fields=["attendance_date"]
+# 		)
+# 		marked_dates = {att["attendance_date"] for att in attendance_dates}
+# 		missing_dates = [date for date in date_range if date not in marked_dates]
+# 		holidays = frappe.get_all("Holiday", {'parent': old_holiday_list, "holiday_date":["between", [start_date, end_date]]}, ['holiday_date'])
+# 		holiday_dates = {holiday["holiday_date"] for holiday in holidays}
+# 		leaves = frappe.get_all("Leave Application", {'employee': emp['employee'], "from_date":["between", [start_date, end_date]], "status": "Approved"}, ['from_date', 'to_date'])
+# 		leave_dates = {(leave["from_date"], leave["to_date"]) for leave in leaves}
+# 		for date in missing_dates:
+# 			if date not in holiday_dates and (date, date) not in leave_dates:
+# 				emp_checkin = frappe.get_all("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]},limit=1)
+# 				if emp_checkin:
+# 				# if frappe.db.exists("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]}):
+# 					attendance = frappe.new_doc("Attendance")
+# 					attendance.employee = emp['employee']
+# 					attendance.employee_name = emp['employee_name']
+# 					attendance.attendance_date = str(date)
+# 					attendance.status = "Present"
+# 					attendance.company = emp.get('company')
+# 					attendance.save(ignore_permissions=True)
+# 					attendance.submit()
+# 					frappe.db.commit()	
+# 					frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
+# 					frappe.db.commit()
 
 
-		absent_attendance = frappe.get_all(
-			"Attendance",
-			filters={
-				"employee": emp["employee"],
-				"status": "Absent",
-				"attendance_date": ["between", [start_date, end_date]]
-			})
-		for att in absent_attendance:
-			if frappe.db.exists("Employee Checkin", {"employee": emp["employee"], "time": ["between", [f"{att.attendance_date} 00:00:00", f"{att.attendance_date} 23:59:59"]]}):
-				frappe.db.set_value("Attendance", att.name, "status", "Present")
-				frappe.db.commit()			
+# 		absent_attendance = frappe.get_all(
+# 			"Attendance",
+# 			filters={
+# 				"employee": emp["employee"],
+# 				"status": "Absent",
+# 				"attendance_date": ["between", [start_date, end_date]]
+# 			})
+# 		for att in absent_attendance:
+# 			if frappe.db.exists("Employee Checkin", {"employee": emp["employee"], "time": ["between", [f"{att.attendance_date} 00:00:00", f"{att.attendance_date} 23:59:59"]]}):
+# 				frappe.db.set_value("Attendance", att.name, "status", "Present")
+# 				frappe.db.commit()			
 
 		
 
@@ -1822,3 +1816,88 @@ def backdate_attendance():
 
 
 
+@frappe.whitelist()
+def backdate_attendance():
+	start_date = datetime(2024, 10, 1)
+	end_date = datetime(2025, 1, 17)
+	date_range = [(start_date + timedelta(days=i)).date() for i in range((end_date - start_date).days + 1)]
+	holiday_list = "Rajasthan Holiday List 2025"
+	old_holiday_list = "Rajasthan Holiday List"
+	# x = ['10826', '07781', '07645']
+	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'holiday_list': ["in", [old_holiday_list, holiday_list]], 'status': ['!=', 'Inactive']})
+	print("----------------", len(emp_list))
+	xx = 1
+	for emp in emp_list:
+		print("---", xx , "---", emp['employee'])
+		xx += 1
+		delete_attendance(emp['employee'])
+		emp_checkin_fix(emp['employee'])
+		attendance_dates = frappe.get_all(
+			"Attendance",
+			filters={
+				"employee": emp['employee'],
+				"attendance_date": ["between", [start_date, end_date]]
+			},
+			fields=["attendance_date"]
+		)
+		marked_dates = {att["attendance_date"] for att in attendance_dates}
+		missing_dates = [date for date in date_range if date not in marked_dates]
+		holidays = frappe.get_all("Holiday", {'parent': ["in",[old_holiday_list, holiday_list] ] , "holiday_date":["between", [start_date, end_date]]}, ['holiday_date'])
+		holiday_dates = {holiday["holiday_date"] for holiday in holidays}
+		leaves = frappe.get_all("Leave Application", {'employee': emp['employee'], "from_date":["between", [start_date, end_date]], "status": "Approved"}, ['from_date', 'to_date'])
+		leave_dates = {(leave["from_date"], leave["to_date"]) for leave in leaves}
+		emp_doc = frappe.get_doc("Employee", emp['employee'])
+		for date in missing_dates:
+			if date not in holiday_dates and (date, date) not in leave_dates and date >= emp_doc.date_of_joining:
+				emp_checkin = frappe.get_all("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]},limit=1)
+				if emp_checkin:
+				# if frappe.db.exists("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]}):
+					attendance = frappe.new_doc("Attendance")
+					attendance.employee = emp['employee']
+					attendance.employee_name = emp['employee_name']
+					attendance.attendance_date = str(date)
+					attendance.status = "Present"
+					attendance.company = emp.get('company')
+					attendance.save(ignore_permissions=True)
+					attendance.submit()
+					frappe.db.commit()  
+					frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
+					frappe.db.commit()
+				else:
+					attendance = frappe.new_doc("Attendance")
+					attendance.employee = emp['employee']
+					attendance.employee_name = emp['employee_name']
+					attendance.attendance_date = str(date)
+					attendance.status = "Absent"
+					attendance.company = emp.get('company')
+					attendance.save(ignore_permissions=True)
+					attendance.submit()
+					frappe.db.commit()  
+					# frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
+					# frappe.db.commit()
+		# absent_attendance = frappe.get_all(
+		# 	"Attendance",
+		# 	filters={
+		# 		"employee": emp["employee"],
+		# 		"status": "Absent",
+		# 		"attendance_date": ["between", [start_date, end_date]]
+		# 	})
+		# for att in absent_attendance:
+		# 	if frappe.db.exists("Employee Checkin", {"employee": emp["employee"], "time": ["between", [f"{att.attendance_date} 00:00:00", f"{att.attendance_date} 23:59:59"]]}):
+		# 		frappe.db.set_value("Attendance", att.name, "status", "Present")
+		# 		frappe.db.commit()
+
+
+@frappe.whitelist()
+def set_attendance_request():
+	holiday_list = "Rajasthan Holiday List 2025"
+	old_holiday_list = "Rajasthan Holiday List"
+	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'holiday_list': ["in", [old_holiday_list, holiday_list]], 'status': ['!=', 'Inactive']})
+	print(".........",len(emp_list))
+	for j in emp_list:
+		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j['employee'],'workflow_state':['in',['Submitted','Approved']], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
+		print(".........",approved_requests)
+		for req in approved_requests:
+			req_doc = frappe.get_doc("Attendance Request", req.name)
+			req_doc.on_submit()
+			print("........Successfully........")
