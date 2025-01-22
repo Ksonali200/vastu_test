@@ -27,6 +27,7 @@ import datetime
 from dateutil.relativedelta import relativedelta
 from lms.lms.md import find_macros
 from lms.lms.utils import get_course_progress
+from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -716,3 +717,5 @@ def get_employee_data(user):
         emp_doc = frappe.get_doc("Employee",emp_list[0].name)
         if not emp_doc.emergency_phone_number:
             return 1, emp_doc
+
+
