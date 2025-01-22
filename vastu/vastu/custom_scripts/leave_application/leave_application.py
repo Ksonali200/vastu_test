@@ -1,10 +1,24 @@
 import frappe
+import datetime
 # from datetime import date
-from datetime import datetime
-from datetime import datetime
+# from datetime import datetime
 from hrms.hr.doctype.leave_application.leave_application import LeaveApplication
-from datetime import datetime,timedelta
-
+from datetime import timedelta
+from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
+from erpnext.buying.doctype.supplier_scorecard.supplier_scorecard import daterange
+import json
+from frappe.utils import (
+	add_days,
+	cint,
+	cstr,
+	date_diff,
+	flt,
+	formatdate,
+	get_fullname,
+	get_link_to_form,
+	getdate,
+	nowdate,
+)
 
 class CustomLeaveApplication(LeaveApplication):
 
@@ -33,9 +47,94 @@ class CustomLeaveApplication(LeaveApplication):
         #     except frappe.OutgoingEmailError:
         #         pass
 
+    def validate_attendance(self):
+        attendance = frappe.db.sql(
+            """select name from `tabAttendance` where employee = %s and (attendance_date between %s and %s)
+                    and status = 'Present' and docstatus = 1""",
+            (self.employee, self.from_date, self.to_date),
+        )
+
+        # if attendance:
+        #     frappe.throw(
+        #         _("Attendance for employee {0} is already marked for this day").format(self.employee),
+        #         AttendanceAlreadyMarkedError,
+        #     )
+
+    def get_holiday_date_list(self):
+        print("...........22,,,.....")
+        x_holiday_list =  []
+        data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': self.employee}, fields=["*"])
+        for i in data:
+            chg_data = i.get("data")
+            chg_data = json.loads(chg_data)
+            if 'changed' in chg_data:
+                x_data = chg_data.get("changed")
+                if x_data:
+                    for x in x_data:
+                        for xx in x:
+                            if "holiday_list" == xx:
+                                x_holiday_list.append(x)
+        
+        x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
+        if len(x_holiday_list)== 0:
+            holiday_list = get_holiday_list_for_employee(self.employee)
+            x_holiday_list.append(holiday_list)
+
+        # if not holiday_list:
+        # 	return []
+
+        filters = {"parent": ['in', x_holiday_list], "holiday_date": ("between", [self.from_date, self.to_date])}
+
+        # if only_non_weekly:
+        filters["weekly_off"] = False
+
+        holidays = frappe.get_all(
+            "Holiday", fields=["description", "holiday_date"], filters=filters, order_by="holiday_date"
+        )
+        return [cstr(h.holiday_date) for h in holidays]
+
+
+    def update_attendance(self):
+        print(".......1......")
+        try:
+            if self.status != "Approved":
+                return
+
+            holiday_dates = []
+            if not frappe.db.get_value("Leave Type", self.leave_type, "include_holiday"):
+                # holiday_dates = get_holiday_dates_for_employee(self.employee, self.from_date, self.to_date)
+                holiday_dates = self.get_holiday_date_list()
+            print("............holiday_dates................",holiday_dates)
+            for dt in daterange(getdate(self.from_date), getdate(self.to_date)):
+                date = dt.strftime("%Y-%m-%d")
+                attendance_name = frappe.db.exists(
+                    "Attendance", dict(employee=self.employee, attendance_date=date, docstatus=("!=", 2))
+                )
+
+                # don't mark attendance for holidays
+                # if leave type does not include holidays within leaves as leaves
+                if date in holiday_dates:
+                    if attendance_name:
+                        # cancel and delete existing attendance for holidays
+                        attendance = frappe.get_doc("Attendance", attendance_name)
+                        attendance.flags.ignore_permissions = True
+                        if attendance.docstatus == 1:
+                            attendance.cancel()
+                        frappe.delete_doc("Attendance", attendance_name, force=1)
+                    continue
+
+                self.create_or_update_attendance(attendance_name, date)
+        except Exception as e:
+            print(e)
+
+
+
+
+
+
+
 
 def validate(doc, method):
-    print(".................workflow_state...........",doc.workflow_state)
     validate_floating_leaves(doc)
 
     if doc.workflow_state == "Submitted":
@@ -70,44 +169,41 @@ def validate(doc, method):
     #         frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
 
 
-    #Nagative Leave Balance
+    #.........................Nagative Leave Balance............................
+    # total_days_leave =[]
+    # leave_app_list = frappe.get_all("Leave Application", filters={'status':"Approved" , 'employee': doc.employee, 'name': ["!=", doc.name] })
+    # for i in leave_app_list:
+    #     leave_app_doc = frappe.get_doc("Leave Application" , i.name)
+    #     total_days_leave.append(leave_app_doc.total_leave_days)
+    # Sum = sum(total_days_leave)
 
-   
-
-    total_days_leave =[]
+    # leave_type = frappe.get_doc("Leave Type" , doc.leave_type)
+    # max_leave_allocate = leave_type.max_leaves_allowed
     
-    leave_app_list = frappe.get_all("Leave Application", filters={'status':"Approved" , 'employee': doc.employee, 'name': ["!=", doc.name] })
-    for i in leave_app_list:
-        leave_app_doc = frappe.get_doc("Leave Application" , i.name)
-        total_days_leave.append(leave_app_doc.total_leave_days)
-    Sum = sum(total_days_leave)
+    # if doc.leave_type == "Privilege Leave for Confirmed Employees" and leave_type.allow_negative == 1:
+    #     if leave_type.is_carry_forward == 1:
+    #         today_date = datetime.today()
 
-    leave_type = frappe.get_doc("Leave Type" , doc.leave_type)
-    max_leave_allocate = leave_type.max_leaves_allowed
-    
-    if doc.leave_type == "Privilege Leave for Confirmed Employees" and leave_type.allow_negative == 1:
-        if leave_type.is_carry_forward == 1:
-            today_date = datetime.today()
+    #         first_date_of_year = datetime(today_date.year, 1, 1)
 
-            first_date_of_year = datetime(today_date.year, 1, 1)
+    #         last_date_of_year = datetime(today_date.year, 12, 31)
 
-            last_date_of_year = datetime(today_date.year, 12, 31)
+    #         leave_allocation = frappe.get_all("Leave Allocation", filters={'employee': doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', "from_date": ["between",[first_date_of_year, last_date_of_year]], "to_date": ["between",[first_date_of_year, last_date_of_year]]})
+    #         unused_leave = 0
+    #         for i in leave_allocation:
+    #             leave_allocation_doc = frappe.get_doc("Leave Allocation", i.name)
+    #             unused_leave += leave_allocation_doc.unused_leaves
+    #         if max_leave_allocate + unused_leave < Sum + doc.total_leave_days:
+    #             frappe.throw("Not Sufficient Leave Balance")
+    #     else:    
+    #         if max_leave_allocate < Sum + doc.total_leave_days:
+    #             frappe.throw("Not Sufficient Leave Balance")
 
-            leave_allocation = frappe.get_all("Leave Allocation", filters={'employee': doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', "from_date": ["between",[first_date_of_year, last_date_of_year]], "to_date": ["between",[first_date_of_year, last_date_of_year]]})
-            unused_leave = 0
-            for i in leave_allocation:
-                leave_allocation_doc = frappe.get_doc("Leave Allocation", i.name)
-                unused_leave += leave_allocation_doc.unused_leaves
-            if max_leave_allocate + unused_leave < Sum + doc.total_leave_days:
-                frappe.throw("Not Sufficient Leave Balance")
-        else:    
-            if max_leave_allocate < Sum + doc.total_leave_days:
-                frappe.throw("Not Sufficient Leave Balance")
-    
+# Floating Leaves    
 def validate_floating_leaves(doc):
     if doc.leave_type == "Floating Leaves":
-        from_dates = datetime.strptime(doc.from_date, "%Y-%m-%d").date()
-        to_dates = datetime.strptime(doc.to_date, "%Y-%m-%d").date()
+        from_dates = datetime.datetime.strptime(doc.from_date, "%Y-%m-%d").date()
+        to_dates = datetime.datetime.strptime(doc.to_date, "%Y-%m-%d").date()
         dates =[]
         for i in doc.custom_floating_leaves:
             if i.date == from_dates and i.date == to_dates:
@@ -139,11 +235,39 @@ def fetch_floating_leaves(leave_type):
     return leave_doc
                
                 
-             
-                       
-   
+@frappe.whitelist()
+def get_holidays(employee, from_date, to_date, holiday_list=None):
+    print(">>>>>>>>>>>>>>>>>>>>>>>>>>lllllllllllllll")
+    """get holidays between two dates for the given employee"""
+    if not holiday_list:
+        holiday_list = get_holiday_list_for_employee(employee)
 
+    x_holiday_list =  []
+    data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': employee}, fields=["*"])
+    for i in data:
+        chg_data = i.get("data")
+        chg_data = json.loads(chg_data)
+        if 'changed' in chg_data:
+            x_data = chg_data.get("changed")
+            if x_data:
+                for x in x_data:
+                    for xx in x:
+                        if "holiday_list" == xx:
+                            x_holiday_list.append(x)
+    
+    x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
+    if len(x_holiday_list)== 0:
+        holiday_list = get_holiday_list_for_employee(employee)
+        x_holiday_list.append(holiday_list)
 
+    holidays = frappe.db.sql(
+        """select count(distinct holiday_date) from `tabHoliday` h1, `tabHoliday List` h2
+        where h1.parent = h2.name and h1.holiday_date between %s and %s
+        and h2.name in %s""",
+        (from_date, to_date, tuple(x_holiday_list)),
+    )[0][0]
+
+    return holidays
     
     
     

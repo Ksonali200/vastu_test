@@ -720,7 +720,6 @@ def generate_backdated_attendance_in_batches():
 		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
 
 
-
 @frappe.whitelist()
 def employee_backdated_attendance(employees=None):
 	for row in employees:
@@ -859,6 +858,12 @@ def get_employee_updates():
 # 			frappe.db.commit()
 
 
+@frappe.whitelist()
+def update_enrollment():
+	x = frappe.get_all("LMS Enrollment",filters={"custom_end_date": ["is", "set"],'progress':["<=", 99]})
+	for i in x:
+		xx = frappe.get_doc("LMS Enrollment",i.name)
+		xx.db_set("custom_end_date",None)
 
 @frappe.whitelist()
 def update_holidaylist():

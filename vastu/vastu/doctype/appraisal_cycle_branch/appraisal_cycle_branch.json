@@ -12,6 +12,7 @@
   {
    "fieldname": "branch_name",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Branch Name",
    "options": "Branch"
   }
@@ -19,7 +20,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2025-01-08 14:51:10.088369",
+ "modified": "2025-01-21 22:02:31.179050",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Appraisal Cycle Branch",
