@@ -1908,22 +1908,22 @@ def set_attendance_request():
 			print("........Successfully........")
 
 
-@frappe.whitelist()
-def deduction_total_leave_days_for_holiday_and_weekoff_days():
-	print("........222222..................................")
-	from vastu.vastu.custom_scripts.leave_application.leave_application import custom_get_number_of_leave_days
+# @frappe.whitelist()
+# def deduction_total_leave_days_for_holiday_and_weekoff_days():
+# 	print("........222222..................................")
+# 	from vastu.vastu.custom_scripts.leave_application.leave_application import custom_get_number_of_leave_days
 
-	leave_application = frappe.get_all("Leave Application", filters={'workflow_state': ['in',['Pending With L1','Pending With L2']]})
-	for i in leave_application:
-		leave_application_doc = frappe.get_doc("Leave Application",i.name)
-		if leave_application_doc.from_date and leave_application_doc.to_date:
-			x = custom_get_number_of_leave_days(
-				leave_application_doc.employee,
-				leave_application_doc.leave_type,
-				leave_application_doc.from_date,
-				leave_application_doc.to_date,
-				leave_application_doc.half_day,
-				leave_application_doc.half_day_date,
-			)
-			leave_application_doc.db_set('total_leave_days',x, update_modified=False)
-			frappe.db.commit()
+# 	leave_application = frappe.get_all("Leave Application", filters={'workflow_state': ['in',['Pending With L1','Pending With L2']]})
+# 	for i in leave_application:
+# 		leave_application_doc = frappe.get_doc("Leave Application",i.name)
+# 		if leave_application_doc.from_date and leave_application_doc.to_date:
+# 			x = custom_get_number_of_leave_days(
+# 				leave_application_doc.employee,
+# 				leave_application_doc.leave_type,
+# 				leave_application_doc.from_date,
+# 				leave_application_doc.to_date,
+# 				leave_application_doc.half_day,
+# 				leave_application_doc.half_day_date,
+# 			)
+# 			leave_application_doc.db_set('total_leave_days',x, update_modified=False)
+# 			frappe.db.commit()

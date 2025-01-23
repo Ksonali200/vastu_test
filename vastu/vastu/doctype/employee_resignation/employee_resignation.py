@@ -100,10 +100,10 @@ class EmployeeResignation(Document):
 
 			# ...............................Validation for Approving Date ......................
 
-			# resignation_date = datetime.strptime(self.resignation_date, "%Y-%m-%d").date()
-			# approved_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
-			# if resignation_date > approved_date:
-			# 	frappe.throw("Approved Relieving Date <b>({0})</b> Can Not Less Than Resignation Date <b>({1})</b>".format(self.approved_relieving_date, self.resignation_date))
+			resignation_date = datetime.strptime(self.resignation_date, "%Y-%m-%d").date()
+			approved_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+			if resignation_date > approved_date:
+				frappe.throw("Approved Relieving Date <b>({0})</b> Can Not Less Than Resignation Date <b>({1})</b>".format(self.approved_relieving_date, self.resignation_date))
 
 
 
