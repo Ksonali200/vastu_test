@@ -244,22 +244,22 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.backdate_attendance"
+after_migrate = "vastu.vastu.scheduler.deduction_total_leave_days_for_holiday_and_weekoff_days"
 
 
 
 
 # after_migrate = [   
-#                     # "vastu.vastu.scheduler.fix_attendance",
+#                     "vastu.vastu.scheduler.update_employee_user_permission",
+#                     "vastu.vastu.scheduler.update_branch_user_permission", 
 #                     "vastu.vastu.scheduler.disable_report",
-#                     # "vastu.vastu.scheduler.delete_course",
-#                     # "vastu.vastu.scheduler.delete_lms_enrollment",
 #                 ]
 
-# "vastu.vastu.scheduler.update_employee_user_permission",
-# "vastu.vastu.scheduler.update_branch_user_permission", 
-# "vastu.vastu.scheduler.update_holidaylist",
 
+                    # "vastu.vastu.scheduler.update_holidaylist",
+# "vastu.vastu.scheduler.fix_attendance",
+# "vastu.vastu.scheduler.delete_course",
+# "vastu.vastu.scheduler.delete_lms_enrollment",
 
                 
 
@@ -400,7 +400,7 @@ doctype_js = {
     "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
     "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-    "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
+    # "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
     #.................
     "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",

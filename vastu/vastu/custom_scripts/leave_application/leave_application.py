@@ -19,9 +19,8 @@ from frappe.utils import (
 	getdate,
 	nowdate,
 )
-
 class CustomLeaveApplication(LeaveApplication):
-
+    
     def notify(self, args): 
         pass
         # args = frappe._dict(args)
