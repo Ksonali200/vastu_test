@@ -38,8 +38,43 @@ class EmployeeResignation(Document):
 		if self.workflow_state == 'Pending With HR':
 			self.hr = 1		
 
-		print("........1111111......",self.workflow_state)
 		if self.workflow_state in ['Pending With L1','Pending With L2','Pending With HR','Submitted']:
+			if frappe.session.user == self.l1_manager:
+				if self.workflow_state == 'Pending With L2':
+					if not self.resignation_type:
+						frappe.throw("Value missing for Employee Resignation : Resignation Type")
+						
+					if not self.reason_of_separation:
+						frappe.throw("Value missing for Employee Resignation : Reason of Separation")
+
+					if not self.future_hire:
+						frappe.throw("Value missing for Employee Resignation : Future Hire")
+
+					if not self.approved_relieving_date:
+						frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
+
+					if not self.waive_off:
+						frappe.throw("Value missing for Employee Resignation : Notice Period Waive off")			
+
+
+			if frappe.session.user == self.l2_manager:
+				if self.workflow_state == 'Pending With HR':
+					if not self.resignation_type:
+						frappe.throw("Value missing for Employee Resignation : Resignation Type")
+
+					if not self.reason_of_separation:
+						frappe.throw("Value missing for Employee Resignation : Reason of Separation")
+
+					if not self.future_hire:
+						frappe.throw("Value missing for Employee Resignation : Future Hire")
+
+					if not self.approved_relieving_date:
+						frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")
+
+					if not self.waive_off:
+						frappe.throw("Value missing for Employee Resignation : Notice Period Waive off")							
+
+
 			if type(self.expected_relieving_date) != str:
 				expected_relieving_date = self.expected_relieving_date
 			else:
@@ -63,11 +98,15 @@ class EmployeeResignation(Document):
 				else :
 					self.recover_days = 0
 
-				
+			# ...............................Validation for Approving Date ......................
 
-		# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+			# resignation_date = datetime.strptime(self.resignation_date, "%Y-%m-%d").date()
+			# approved_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+			# if resignation_date > approved_date:
+			# 	frappe.throw("Approved Relieving Date <b>({0})</b> Can Not Less Than Resignation Date <b>({1})</b>".format(self.approved_relieving_date, self.resignation_date))
 
-       
+
+
 		emp_doc =frappe.get_doc("Employee", self.employee) 
 		emp_doc.db_set("status", "Resigned")
 		emp_doc.db_set("resignation_letter_date", self.resignation_date)
@@ -96,43 +135,7 @@ class EmployeeResignation(Document):
 			emp_docs.db_set("status", "Active")	
 		frappe.db.commit()
 
-
-		if frappe.session.user == self.l1_manager:
-			if self.workflow_state == 'Pending With L2':
-				if not self.resignation_type:
-					frappe.throw("Value missing for Employee Resignation : Resignation Type")
-					
-				if not self.reason_of_separation:
-					frappe.throw("Value missing for Employee Resignation : Reason of Separation")
-
-				if not self.future_hire:
-					frappe.throw("Value missing for Employee Resignation : Future Hire")
-
-				if not self.approved_relieving_date:
-					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")			
-
-				if not self.waive_off:
-					frappe.throw("Value missing for Employee Resignation : Notice Period Waive off")			
-
-		if frappe.session.user == self.l2_manager:
-			if self.workflow_state == 'Pending With HR':
-				if not self.resignation_type:
-					frappe.throw("Value missing for Employee Resignation : Resignation Type")
-
-				if not self.reason_of_separation:
-					frappe.throw("Value missing for Employee Resignation : Reason of Separation")
-
-				if not self.future_hire:
-					frappe.throw("Value missing for Employee Resignation : Future Hire")
-
-				if not self.approved_relieving_date:
-					frappe.throw("Value missing for Employee Resignation : Approved Relieving Date")
-
-				if not self.waive_off:
-					frappe.throw("Value missing for Employee Resignation : Notice Period Waive off")							
-
-		
-
+	
 	def on_cancel(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Cancelled":
