@@ -19,6 +19,8 @@ from frappe.utils import (
 	getdate,
 	nowdate,
 )
+from hrms.hr.doctype.leave_application.leave_application import is_lwp
+from hrms.hr.doctype.leave_application.leave_application import get_leave_balance_on
 class CustomLeaveApplication(LeaveApplication):
 
     def validate_balance_leaves(self):
@@ -56,6 +58,7 @@ class CustomLeaveApplication(LeaveApplication):
                 ):
                     self.show_insufficient_balance_message(leave_balance_for_consumption)
 
+                    
     def notify(self, args): 
         pass
         # args = frappe._dict(args)
@@ -318,7 +321,7 @@ def get_holidays(employee, from_date, to_date, holiday_list=None):
                     for xx in x:
                         if "holiday_list" == xx:
                             x_holiday_list.append(x)
-    
+    print(".....................22222........................")
     x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
     if len(x_holiday_list)== 0:
         holiday_list = get_holiday_list_for_employee(employee)
@@ -330,7 +333,7 @@ def get_holidays(employee, from_date, to_date, holiday_list=None):
         and h2.name in %s""",
         (from_date, to_date, tuple(x_holiday_list)),
     )[0][0]
-
+    print(".................",holidays)
     return holidays
     
     
