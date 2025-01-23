@@ -244,7 +244,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.backdate_attendance"
+after_migrate = "vastu.vastu.scheduler.deduction_total_leave_days_for_holiday_and_weekoff_days"
 
 
 

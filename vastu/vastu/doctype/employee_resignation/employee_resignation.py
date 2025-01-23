@@ -98,11 +98,15 @@ class EmployeeResignation(Document):
 				else :
 					self.recover_days = 0
 
-				
+			# ...............................Validation for Approving Date ......................
 
-		# total_days = relativedelta.relativedelta(approved_relieving_date,expected_relieving_date)
+			# resignation_date = datetime.strptime(self.resignation_date, "%Y-%m-%d").date()
+			# approved_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
+			# if resignation_date > approved_date:
+			# 	frappe.throw("Approved Relieving Date <b>({0})</b> Can Not Less Than Resignation Date <b>({1})</b>".format(self.approved_relieving_date, self.resignation_date))
 
-       
+
+
 		emp_doc =frappe.get_doc("Employee", self.employee) 
 		emp_doc.db_set("status", "Resigned")
 		emp_doc.db_set("resignation_letter_date", self.resignation_date)
@@ -131,8 +135,7 @@ class EmployeeResignation(Document):
 			emp_docs.db_set("status", "Active")	
 		frappe.db.commit()
 
-
-		
+	
 	def on_cancel(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Cancelled":
