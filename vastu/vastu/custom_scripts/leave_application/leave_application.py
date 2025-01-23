@@ -20,7 +20,42 @@ from frappe.utils import (
 	nowdate,
 )
 class CustomLeaveApplication(LeaveApplication):
-    
+
+    def validate_balance_leaves(self):
+        if self.from_date and self.to_date:
+            self.total_leave_days = custom_get_number_of_leave_days(
+                self.employee,
+                self.leave_type,
+                self.from_date,
+                self.to_date,
+                self.half_day,
+                self.half_day_date,
+            )
+
+            if self.total_leave_days <= 0:
+                frappe.throw(
+                    _(
+                        "The day(s) on which you are applying for leave are holidays. You need not apply for leave."
+                    )
+                )
+
+            if not is_lwp(self.leave_type):
+                leave_balance = get_leave_balance_on(
+                    self.employee,
+                    self.leave_type,
+                    self.from_date,
+                    self.to_date,
+                    consider_all_leaves_in_the_allocation_period=True,
+                    for_consumption=True,
+                )
+                self.leave_balance = leave_balance.get("leave_balance")
+                leave_balance_for_consumption = leave_balance.get("leave_balance_for_consumption")
+
+                if self.status != "Rejected" and (
+                    leave_balance_for_consumption < self.total_leave_days or not leave_balance_for_consumption
+                ):
+                    self.show_insufficient_balance_message(leave_balance_for_consumption)
+
     def notify(self, args): 
         pass
         # args = frappe._dict(args)
@@ -233,7 +268,37 @@ def fetch_floating_leaves(leave_type):
     leave_doc = frappe.get_doc('Leave Type', leave_type)
     return leave_doc
                
-                
+@frappe.whitelist()
+def custom_get_number_of_leave_days(
+    employee: str,
+    leave_type: str,
+    from_date: datetime.date,
+    to_date: datetime.date,
+    half_day: int | str | None = None,
+    half_day_date: datetime.date | str | None = None,
+    holiday_list: str | None = None,
+) -> float:
+    """Returns number of leave days between 2 dates after considering half day and holidays
+    (Based on the include_holiday setting in Leave Type)"""
+    number_of_days = 0
+    if cint(half_day) == 1:
+        if getdate(from_date) == getdate(to_date):
+            number_of_days = 0.5
+        elif half_day_date and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date):
+            number_of_days = date_diff(to_date, from_date) + 0.5
+        else:
+            number_of_days = date_diff(to_date, from_date) + 1
+    else:
+        number_of_days = date_diff(to_date, from_date) + 1
+
+    if not frappe.db.get_value("Leave Type", leave_type, "include_holiday"):
+        number_of_days = flt(number_of_days) - flt(
+            get_holidays(employee, from_date, to_date, holiday_list=holiday_list)
+        )
+    return number_of_days
+
+
+
 @frappe.whitelist()
 def get_holidays(employee, from_date, to_date, holiday_list=None):
     print(">>>>>>>>>>>>>>>>>>>>>>>>>>lllllllllllllll")
