@@ -98,7 +98,6 @@ class CustomLeaveApplication(LeaveApplication):
         #     )
 
     def get_holiday_date_list(self):
-        print("...........22,,,.....")
         x_holiday_list =  []
         data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': self.employee}, fields=["*"])
         for i in data:
@@ -132,7 +131,6 @@ class CustomLeaveApplication(LeaveApplication):
 
 
     def update_attendance(self):
-        print(".......1......")
         try:
             if self.status != "Approved":
                 return
@@ -141,7 +139,6 @@ class CustomLeaveApplication(LeaveApplication):
             if not frappe.db.get_value("Leave Type", self.leave_type, "include_holiday"):
                 # holiday_dates = get_holiday_dates_for_employee(self.employee, self.from_date, self.to_date)
                 holiday_dates = self.get_holiday_date_list()
-            print("............holiday_dates................",holiday_dates)
             for dt in daterange(getdate(self.from_date), getdate(self.to_date)):
                 date = dt.strftime("%Y-%m-%d")
                 attendance_name = frappe.db.exists(
@@ -255,7 +252,7 @@ def after_insert(doc, method):
     if doc.leave_type in ["Wellness Leave","Floating Leaves"]:
         doc.db_set('workflow_state' , "Submitted")
         doc.db_set('status' , "Approved")
-        doc.on_submit()
+        doc.submit()
         
     emp_doc = frappe.get_doc("Employee", doc.employee)
     if emp_doc.hr_manager == frappe.session.user and doc.custom_user_id != doc.custom_hr_manager:
