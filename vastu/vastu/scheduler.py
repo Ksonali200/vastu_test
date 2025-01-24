@@ -926,6 +926,10 @@ def update_resignation_docstatus():
 
 @frappe.whitelist()
 def update_branch_user_permission():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_update_branch_user_permission",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_update_branch_user_permission():
 	update_branch_userid_permission()
 	update_branch_l1manager_permission()
 	update_branch_l2manager_permission()
@@ -1042,12 +1046,14 @@ def update_branch_exitmanager_permission():
 							hide_descendants=0,
 						)).insert(ignore_permissions=ignore_permissions)
 
-# @frappe.whitelist()
-# def x_update_user_permission(): 
-# 	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
+
 
 @frappe.whitelist()
 def update_employee_user_permission():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_update_employee_user_permission",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_update_employee_user_permission():
 	update_l1manager_user_permission()
 	update_l2manager_user_permission()
 	update_hrmanager_user_permission()
@@ -1337,7 +1343,6 @@ def leave_allocation_for_onprobation_employee():
 	first_day_next_month = next_month.replace(day=1)
 
 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
-	print("...........",len(emp_list))
 	x = 1
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
@@ -1350,8 +1355,69 @@ def leave_allocation_for_onprobation_employee():
 		new_leave_allocation.to_date = last_day_next_year
 		new_leave_allocation.save()
 		new_leave_allocation.submit()
-		print("........",x)
 
+
+@frappe.whitelist()
+def leave_allocation_for_floating_leave_joiningdate():
+
+	current_date = datetime.now().date()
+
+	#using current date of month fetch first day of date & last day of date
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+	# # using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active'})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+
+		new_leave_allocation = frappe.new_doc("Leave Allocation")
+		new_leave_allocation.employee = emp_doc.name
+		new_leave_allocation.leave_type = "Floating Leaves"
+		new_leave_allocation.new_leaves_allocated = 2
+		new_leave_allocation.from_date = emp_doc.date_of_joining
+		new_leave_allocation.to_date = last_day_of_current_year
+		new_leave_allocation.save()
+		new_leave_allocation.submit()
+
+
+
+@frappe.whitelist()
+def leave_allocation_for_floating_leave():
+	current_date = datetime.now().date()
+
+	#using current date of month fetch first day of date & last day of date
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+	# using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	emp_list = frappe.get_all("Employee",filters={'status':'Active'})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		floating_leave_allocation_exists = frappe.db.exists("Leave Allocation", 
+				{'employee':emp_doc.employee, 'leave_type':'Floating Leaves', 'from_date':['between',(first_day_of_current_year,last_day_of_current_year)] })
+		if not floating_leave_allocation_exists:
+			from_date = None
+			if emp_doc.date_of_joining >= first_day:
+				from_date = emp_doc.date_of_joining
+			else:
+				from_date = first_day
+
+			new_leave_allocation = frappe.new_doc("Leave Allocation")
+			new_leave_allocation.employee = emp_doc.name
+			new_leave_allocation.leave_type = "Floating Leaves"
+			new_leave_allocation.new_leaves_allocated = 2
+			new_leave_allocation.from_date = from_date
+			new_leave_allocation.to_date = last_day_of_current_year
+			new_leave_allocation.save()
+			new_leave_allocation.submit()
 
 
 
@@ -1489,8 +1555,8 @@ def delete_confirm_leave_allocate():
 			# leave_app = frappe.get_all("Leave Application", filters={"employee":leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
 			# if len(leave_app) >0:
 			# 	leave_apps.append(leave_app)
-	# print("..............confirm..................",confirm)
-	# print("..............leave_apps..................",leave_apps)
+
+
 
 
 # @frappe.whitelist()

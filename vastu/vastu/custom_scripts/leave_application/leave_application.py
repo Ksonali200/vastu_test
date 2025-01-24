@@ -252,7 +252,6 @@ def validate_floating_leaves(doc):
 
 
 def after_insert(doc, method):
-    # if doc.leave_type == "Wellness Leave":
     if doc.leave_type in ["Wellness Leave","Floating Leaves"]:
         doc.db_set('workflow_state' , "Submitted")
         doc.db_set('status' , "Approved")
