@@ -42,6 +42,7 @@ class EmployeeConfirmation(Document):
 				content = "Employee confirmation status updated to <b> confirmed </b>"
 				emp_doc.confirmation_status = 'Confirmed'
 				emp_doc.custom_probation_period  = 0
+				emp_doc.notice_number_of_days  = 90
 				emp_doc.save()
 				add_comment("Employee",emp_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 				frappe.db.commit()
