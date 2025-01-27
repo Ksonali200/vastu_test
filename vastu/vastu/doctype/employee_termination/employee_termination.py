@@ -7,7 +7,7 @@ from frappe.model.mapper import get_mapped_doc
 from frappe.model.naming import make_autoname
 
 class EmployeeTermination(Document):
-	def validate(self):
+	def on_submit(self):
 		emp_doc = frappe.get_doc("Employee", self.employee)
 		emp_doc.db_set("status","Inactive")
 		if emp_doc.user_id:

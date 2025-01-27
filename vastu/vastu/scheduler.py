@@ -1870,20 +1870,48 @@ def emp_chekin_set_shift():
 
 		
 
-# @frappe.whitelist()
-# def delete_cancelled_leavea_aaplication():
-# 	leave_app = frappe.get_all("Leave Application",filters={'workflow_state':'Cancelled'})
-# 	for i in leave_app:
-# 		attendance_list = frappe.get_all("Attendance",filters={'leave_application':i.name,})
-# 		if attendance_list:
-# 			for j in attendance_list:
-# 				frappe.delete_doc("Attendance", j.name, ignore_permissions =True)
-# 				print("...............33.......")
-				
-				# emp_checkin = frappe.get_all("")
-		# frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
-		# print("......2")
+@frappe.whitelist()
+def delete_cancelled_leavea_aaplication():
+	leave_app = frappe.get_all("Leave Application",filters={'docstatus': 2, 'amended_from':['is','not set']})
+	for i in leave_app:
+		if not frappe.db.exists("Leave Application",{'amended_from':i.name}):
+			attendance_list = frappe.get_all("Attendance",filters={'leave_application':i.name,})
+			if attendance_list:
+				att = []
+				for j in attendance_list:
+					att.append(j.name)
+				emp_checkin = frappe.get_all("Employee Checkin", filters={'attendance':['in',att]})
+				if emp_checkin:
+					pass
+				else:
+					frappe.delete_doc("Attendance", j.name, ignore_permissions =True)	
 
+					delete_doc("Leave Application", i.name, ignore_permissions =True)
+			else:
+				frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
+
+
+
+
+
+		# if not frappe.db.exists("Leave Application",{'amended_from':i.name}):
+		# 	print(".................",i.name)
+		# 	attendance_list = frappe.get_all("Attendance",filters={'leave_application':i.name,})
+		# 	print("................attendance_list...................",attendance_list)
+		# 	if attendance_list:
+		# 		for j in attendance_list:
+		# 			emp_checkin = frappe.get_all("Employee Checkin", filters={'attendance':j.name})
+		# 			print(",,,,,,,,,emp_checkin,,,,,,,,,",emp_checkin)
+		# 			if not emp_checkin:
+		# 				frappe.delete_doc("Attendance", j.name, ignore_permissions =True)
+		# 				print("...............attendance.............")
+
+		# 		frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
+		# 		print("...........succssefullyy..............")
+		# 	else:
+		# 		frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
+		# 		print("...........succssefullyy..............")
+				
 
 
 
