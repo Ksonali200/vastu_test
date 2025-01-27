@@ -13,12 +13,13 @@ from frappe.model.rename_doc import rename_doc
 class EmployeeAbsconding(Document):
 
 	def validate(self):
-		emp_doc = frappe.get_doc("Employee", self.employee)
-		emp_doc.db_set("status","Inactive")
-		if emp_doc.user_id:
-			user_doc = frappe.get_doc("User", emp_doc.user_id)
-			user_doc.db_set("enabled", 0)
-		frappe.db.commit()
+		if self.workflow_state == 'Submitted':
+			emp_doc = frappe.get_doc("Employee", self.employee)
+			emp_doc.db_set("status","Inactive")
+			if emp_doc.user_id:
+				user_doc = frappe.get_doc("User", emp_doc.user_id)
+				user_doc.db_set("enabled", 0)
+			frappe.db.commit()
 
 	def after_insert(self):
 		self.first_warning = nowdate()
