@@ -1886,7 +1886,7 @@ def delete_cancelled_leavea_aaplication():
 				else:
 					frappe.delete_doc("Attendance", j.name, ignore_permissions =True)	
 
-					delete_doc("Leave Application", i.name, ignore_permissions =True)
+					frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
 			else:
 				frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
 
