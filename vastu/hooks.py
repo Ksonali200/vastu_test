@@ -244,7 +244,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.delete_cancelled_leavea_aaplication"
+after_migrate = "vastu.vastu.scheduler.delete_sent_and_error_email_queue"
 
 
 
