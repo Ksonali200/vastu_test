@@ -1884,7 +1884,8 @@ def delete_cancelled_leavea_aaplication():
 				if emp_checkin:
 					pass
 				else:
-					frappe.delete_doc("Attendance", j.name, ignore_permissions =True)	
+					for n in att:
+						frappe.delete_doc("Attendance", n, ignore_permissions =True)	
 
 					frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
 			else:
