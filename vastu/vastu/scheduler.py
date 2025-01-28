@@ -2026,7 +2026,7 @@ def set_attendance_request():
 
 @frappe.whitelist()
 def delete_sent_and_error_email_queue():
-	email_queues = frappe.get_all('Email Queue', filters={'status': ['in', ['Sent', 'Error']]}, fields=['name'])
+	email_queues = frappe.get_all('Email Queue', filters={'status': 'Error'}, fields=['name'])
 	for email in email_queues:
 		frappe.delete_doc('Email Queue', email['name'], force=True)
 		print(".........")
