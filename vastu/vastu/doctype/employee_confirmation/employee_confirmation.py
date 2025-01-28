@@ -144,12 +144,11 @@ class EmployeeConfirmation(Document):
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 				x += leavea_app_docs.total_leaves_allocated
 				frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
-				# print(".............................................2..................................")
-				# leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': j.name})
-				# print("...................leave_ledger_entry..................................",leave_ledger_entry)
+
+				# leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': j.name, 'is_carry_forward': 0})
 				# for i in leave_ledger_entry:
-				# 	print(".......................",i.name)
-				# 	i.db_set('is_expired',1)
+				# 	leave_ledger_doc = frappe.get_doc("Leave Ledger Entry",i.name)
+				# 	leave_ledger_doc.db_set('is_expired',1)
 
 
 		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1})
