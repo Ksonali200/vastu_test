@@ -29,28 +29,6 @@ def get_vastu_settings():
 
 
 
-# @frappe.whitelist()
-# def send_email_for_last_working_days():
-# 	todays_date = date.today()
-# 	print("........",todays_date)
-
-# 	employee_list = []
-# 	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date = '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
-# 	print(".....11!!!!!!!!!!........",emp)
-# 	if emp:
-# 		for i in emp:
-# 			print("...................222...........",i)
-# 			emp_doc = frappe.get_doc("Employee", i.get('name'))
-# 			employee_list.append(emp_doc.email_id)
-
-# 	frappe.sendmail(recipients=email,
-# 					sender = '  ',
-# 					subject= subject,
-# 					message= msg,
-# 					attachments=x,
-# 					now=True)	
-
-
 @frappe.whitelist()
 def disable_report():
 	x = frappe.get_doc("Report","Employee Details")
@@ -1520,7 +1498,7 @@ def employee_backdated_attendance_via_vs(employees=None):
 		date1 = (row.get('time')).date()
 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' """.format(date1, row.get('employee')), as_list=1)
 		if get_attendance:
-			if get_attendance[0][3] == 'Absent':
+			if get_attendance[0][3] != 'Present':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
 				frappe.db.commit()
 			elif get_attendance[0][3] == 'Present':
@@ -1528,7 +1506,19 @@ def employee_backdated_attendance_via_vs(employees=None):
 			else:
 				pass
 		else:
-			pass
+			get_company = frappe.get_value('Employee', {'name':get_attendance[0][1]}, 'company')
+			get_shift = frappe.get_value('Employee', {'name':get_attendance[0][1]}, 'default_shift')
+			attendance = frappe.new_doc('Attendance')
+			attendance.employee = get_attendance[0][1]
+			attendance.employee_name = get_attendance[0][2]
+			attendance.attendance_date = str(date1)
+			attendance.status = 'Present'
+			attendance.company = get_company
+			if get_shift:
+				attendance.shift = get_shift
+			attendance.save(ignore_permissions=True)
+			attendance.submit()
+			frappe.db.commit()
 
 
 # @frappe.whitelist()
