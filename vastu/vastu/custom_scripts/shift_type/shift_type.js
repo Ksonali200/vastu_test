@@ -3,7 +3,6 @@
 
 frappe.ui.form.on('Shift Type', {
 	custom_custom_mark_attendance: function(frm) {
-		console.log('**************')
 		if (!frm.doc.enable_auto_attendance) {
 			frm.scroll_to_field('enable_auto_attendance');
 			frappe.throw(__('Please Enable Auto Attendance and complete the setup first.'));
