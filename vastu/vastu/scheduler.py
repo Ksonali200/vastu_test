@@ -1496,7 +1496,7 @@ def update_attendance_via_vs(attendance_date):
 def employee_backdated_attendance_via_vs(employees=None):
 	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' """.format(date1, row.get('employee')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' and docstatus = 1 """.format(date1, row.get('employee')), as_list=1)
 		if get_attendance:
 			if get_attendance[0][3] != 'Present':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
