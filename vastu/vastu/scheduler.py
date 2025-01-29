@@ -1503,7 +1503,9 @@ def employee_backdated_attendance_via_vs(employees=None):
 				frappe.db.commit()
 			elif get_attendance[0][3] == 'Present':
 				pass
-			else:
+			elif get_attendance[0][3] == 'On Leave':
+				pass
+			elif get_attendance[0][3] == 'Work from Home':
 				pass
 		else:
 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
