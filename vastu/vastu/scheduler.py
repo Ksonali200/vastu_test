@@ -1480,7 +1480,7 @@ def leave_allocation_for_floating_leave():
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
-	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where log_type in ('IN', 'OUT') and date(time) >= '{0}' - INTERVAL 7 DAY order by time desc""".format(attendance_date), as_dict=1)	
+	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where log_type in ('IN', 'OUT') and date(time) >= '{0}' - INTERVAL 1 DAY order by time desc""".format(attendance_date), as_dict=1)	
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
@@ -1506,11 +1506,11 @@ def employee_backdated_attendance_via_vs(employees=None):
 			else:
 				pass
 		else:
-			get_company = frappe.get_value('Employee', {'name':get_attendance[0][1]}, 'company')
-			get_shift = frappe.get_value('Employee', {'name':get_attendance[0][1]}, 'default_shift')
+			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
 			attendance = frappe.new_doc('Attendance')
-			attendance.employee = get_attendance[0][1]
-			attendance.employee_name = get_attendance[0][2]
+			attendance.employee = row.get('employee')
+			attendance.employee_name = row.get('employee_name')
 			attendance.attendance_date = str(date1)
 			attendance.status = 'Present'
 			attendance.company = get_company
