@@ -732,7 +732,7 @@ def employee_backdated_attendance(employees=None):
 		date1 = (row.get('time')).date()
 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
 		if get_attendance:
-			if get_attendance[0][3] == 'Absent':
+			if get_attendance[0][3] != 'Present':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
 				frappe.db.commit()
 			elif get_attendance[0][3] == 'Present':
