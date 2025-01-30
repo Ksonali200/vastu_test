@@ -1439,7 +1439,7 @@ def leave_allocation_for_floating_leave():
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
-	get_emp_checkin = frappe.db.sql("""SELECT distinct(date(time))  FROM `tabEmployee Checkin`  WHERE date(time) >= DATE_SUB('{0}', INTERVAL 7 DAY)  AND date(time) < '{0}' ORDER BY time DESC""".format(attendance_date), as_dict=1)	
+	get_emp_checkin = frappe.db.sql("""SELECT name, time, employee, employee_name  FROM `tabEmployee Checkin`  WHERE date(time) >= DATE_SUB('{0}', INTERVAL 7 DAY)  AND date(time) < '{0}' ORDER BY time DESC""".format(attendance_date), as_dict=1)	
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
