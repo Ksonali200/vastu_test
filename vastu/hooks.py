@@ -244,7 +244,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.delete_sent_and_error_email_queue"
+after_migrate = "vastu.vastu.scheduler.update_enrollment_for_set_end"
 
 
 
@@ -397,7 +397,7 @@ doctype_js = {
     "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
     "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-    # "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
+    "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
     #.................
     "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
@@ -491,12 +491,16 @@ scheduler_events = {
         "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
-        "30 20 * * *":["vastu.vastu.scheduler.update_enrollment"],
         # "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
         #.............
         # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee"],
         #............
     },
+
+    "hourly": [
+		"vastu.vastu.scheduler.update_enrollment",
+	],
+
     "daily": [
         "vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
     ],
