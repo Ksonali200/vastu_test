@@ -897,6 +897,20 @@ def update_enrollment_for_set_end():
 					formatted_timestamp = course_progress_doc.creation.strftime("%Y-%m-%d %H:%M:%S")
 					lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
 
+		# else:
+		# 	course_lesson_list = frappe.get_all("Course Lesson", filters={'course':lms_enroll_doc.course})
+		# 	x = len(course_lesson_list)
+
+		# 	course_progress_list = frappe.get_all("LMS Course Progress",filters={'member':lms_enroll_doc.member ,'course':lms_enroll_doc.course},order_by="creation asc")
+		# 	y = len(course_progress_list)
+
+		# 	if x == y and y > 0:
+		# 		course_progress_doc = frappe.get_doc("LMS Course Progress",course_progress_list[-1].name)
+		# 		# Format it to exclude microseconds
+		# 		formatted_timestamp = course_progress_doc.creation.strftime("%Y-%m-%d %H:%M:%S")
+		# 		# lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
+
+		# 		print("..........",len(course_lesson_list))
 
 
 @frappe.whitelist()
@@ -949,6 +963,31 @@ def update_employee_status():
 			frappe.db.commit()
 	else:
 		pass
+
+
+
+
+@frappe.whitelist()
+def create_attendance_for_leave_application():
+	frappe.enqueue(method="vastu.vastu.scheduler.attendance_create_for_submit_leave_application",queue='long', timeout=6000 ,is_async=True)
+
+
+@frappe.whitelist()
+def attendance_create_for_submit_leave_application():
+	# using current date of month fetch current year of first day of date & last day of date
+	current_date = datetime.now().date()
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	leave_app_list = frappe.get_all("Leave Application", filters={'workflow_state':'Submitted', 'docstatus':0 ,'from_date':['between',(first_day_of_current_year, last_day_of_current_year)]})
+	for i in leave_app_list:
+		leave_app_doc = frappe.get_doc("Leave Application",i.name)
+		leave_app_doc.db_set("docstatus",1)
+		leave_app_doc.on_submit()
+
+	
+
 
 @frappe.whitelist()
 def update_resignation_docstatus():
@@ -2091,4 +2130,5 @@ def set_attendance_request():
 # 		frappe.delete_doc('Email Queue', email['name'], force=True)
 # 		print(".........")
 # 	frappe.db.commit()
+
 

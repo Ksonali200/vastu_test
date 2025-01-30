@@ -122,7 +122,7 @@ class CustomLeaveApplication(LeaveApplication):
         filters = {"parent": ['in', x_holiday_list], "holiday_date": ("between", [self.from_date, self.to_date])}
 
         # if only_non_weekly:
-        filters["weekly_off"] = False
+        # filters["weekly_off"] = False
 
         holidays = frappe.get_all(
             "Holiday", fields=["description", "holiday_date"], filters=filters, order_by="holiday_date"
@@ -139,6 +139,7 @@ class CustomLeaveApplication(LeaveApplication):
             if not frappe.db.get_value("Leave Type", self.leave_type, "include_holiday"):
                 # holiday_dates = get_holiday_dates_for_employee(self.employee, self.from_date, self.to_date)
                 holiday_dates = self.get_holiday_date_list()
+
             for dt in daterange(getdate(self.from_date), getdate(self.to_date)):
                 date = dt.strftime("%Y-%m-%d")
                 attendance_name = frappe.db.exists(

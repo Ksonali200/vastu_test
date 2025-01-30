@@ -491,6 +491,8 @@ scheduler_events = {
         "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
+        
+        "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
         # "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
         #.............
         # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee"],
