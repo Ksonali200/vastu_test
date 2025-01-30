@@ -1467,19 +1467,22 @@ def employee_backdated_attendance_via_vs(employees=None):
 			elif get_attendance[0][3] == 'Work from Home':
 				pass
 		else:
-			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-			attendance = frappe.new_doc('Attendance')
-			attendance.employee = row.get('employee')
-			attendance.employee_name = row.get('employee_name')
-			attendance.attendance_date = str(date1)
-			attendance.status = 'Present'
-			attendance.company = get_company
-			if get_shift:
-				attendance.shift = get_shift
-			attendance.save(ignore_permissions=True)
-			attendance.submit()
-			frappe.db.commit()
+			try:
+				get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				attendance = frappe.new_doc('Attendance')
+				attendance.employee = row.get('employee')
+				attendance.employee_name = row.get('employee_name')
+				attendance.attendance_date = str(date1)
+				attendance.status = 'Present'
+				attendance.company = get_company
+				if get_shift:
+					attendance.shift = get_shift
+				attendance.save(ignore_permissions=True)
+				attendance.submit()
+				frappe.db.commit()
+			except Exception as e:
+				frappe.log_error("Error", e)
 
 
 # @frappe.whitelist()
