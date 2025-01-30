@@ -866,10 +866,38 @@ def get_employee_updates():
 
 @frappe.whitelist()
 def update_enrollment():
+	update_enrollment_for_end()
+	update_enrollment_for_pr()
+	
+@frappe.whitelist()
+def update_enrollment_for_end():
 	x = frappe.get_all("LMS Enrollment",filters={"custom_end_date": ["is", "set"],'progress':["<=", 99]})
 	for i in x:
 		xx = frappe.get_doc("LMS Enrollment",i.name)
 		xx.db_set("custom_end_date",None)
+
+@frappe.whitelist()
+def update_enrollment_for_pr():
+	x = frappe.get_all("LMS Enrollment",filters={"progress":[">", 100]})
+	for i in x:
+		xx = frappe.get_doc("LMS Enrollment",i.name)
+		xx.db_set("progress",100)
+
+@frappe.whitelist()
+def update_enrollment_for_set_end():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'progress':["=", 100], "custom_end_date": ["is", "not set"]})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		if lms_enroll_doc.current_lesson:
+			course_progress_list = frappe.get_all("LMS Course Progress",filters={'member':lms_enroll_doc.member ,'lesson':lms_enroll_doc.current_lesson})
+			if course_progress_list:
+				for j in course_progress_list:
+					course_progress_doc = frappe.get_doc("LMS Course Progress",j.name)
+					# Format it to exclude microseconds
+					formatted_timestamp = course_progress_doc.creation.strftime("%Y-%m-%d %H:%M:%S")
+					lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
+
+
 
 @frappe.whitelist()
 def update_holidaylist():
