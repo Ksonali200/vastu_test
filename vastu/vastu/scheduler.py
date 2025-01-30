@@ -1406,81 +1406,10 @@ def leave_allocation_for_floating_leave():
 
 
 
-
-
-
-
-# @frappe.whitelist()
-# def change_leave_allocation_enddate():
-# 	emp_list = ['06888','V2185','V2174','V2173','V2167','V2074','V2040','V1385','07906']
-# 	for i in emp_list:
-# 		print("......1.......",i)
-# 		leave_allocation = frappe.get_all("Leave Allocation", filters= {'employee': i, 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1,'from_date':'2024-01-01'})
-# 		print("..............leave_allocation................",leave_allocation)
-# 		for j in leave_allocation:
-# 			frappe.db.set_value("Leave Allocation", j.name, "to_date", '2024-12-02')
-# 			frappe.db.commit()	
-
-
-
-# @frappe.whitelist()
-# def delete_attendance():
-# 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]], "holiday_list" : 'Maharashtra Holiday List'})
-# 	for i in emp_list:
-# 		emp_doc = frappe.get_doc("Employee", i.name)
-# 		attendance_list = frappe.get_all("Attendance", filters={"Employee":emp_doc.name, "attendance_date" : '2024-11-20'})
-# 		for j in attendance_list:
-# 			attendance_doc = frappe.get_doc("Attendance",j.name)
-# 			if attendance_doc.docstatus == 1:
-# 				attendance_doc.cancel()
-# 			frappe.delete_doc("Attendance", attendance_doc.name, ignore_permissions =True)
-
-
-# @frappe.whitelist()
-# def set_recover_days():
-# 	# resignation_list = frappe.get_all("Employee Resignation", filters={"waive_off": ["is", "set"], "holiday_list" : 'Maharashtra Holiday List'})
-# 	resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where waive_off = 'No' and waive_off is not NULL """, as_dict=1)
-# 	print(".........11.........",resignation_list)
-# 	print(".........22..........",len(resignation_list))
-# 	for i in resignation_list:
-# 		res_doc = frappe.get_doc("Employee Resignation", i.get('name'))
-# 		print(".......3.....",res_doc.name)
-
-# 		if type(res_doc.expected_relieving_date) != str:
-# 			expected_relieving_date = res_doc.expected_relieving_date
-# 		else:
-# 			expected_relieving_date = datetime.strptime(res_doc.expected_relieving_date, "%Y-%m-%d").date()
-
-# 		if type(res_doc.approved_relieving_date) != str:
-# 			approved_relieving_date = res_doc.approved_relieving_date
-# 		else:		
-# 			approved_relieving_date = datetime.strptime(res_doc.approved_relieving_date, "%Y-%m-%d").date()
-
-# 		total_days = approved_relieving_date - expected_relieving_date
-# 		# print(".....44.....",type(total_days))
-# 		print(".....444.....",total_days)
-
-# 		res_doc.db_set("recover_days", abs(total_days.days))
-# 		print(".........55")
-
-# @frappe.whitelist()
-# def user_password():
-# 	user = frappe.get_all("User",filters={'enabled': 1})
-# 	for i in user:
-# 		# users = frappe.get_doc("User",i.name)
-# 		frappe.db.set_value("User", i.name, "new_password", 'admin@1234')
-# 		frappe.db.commit()
-# 		print("............................Successfully...................................")
-
-		
-
-
-
-
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
-	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where log_type in ('IN', 'OUT') and date(time) >= '{0}' - INTERVAL 1 DAY order by time desc""".format(attendance_date), as_dict=1)	
+	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where log_type in ('IN', 'OUT') and date(time) >= '{0}' - INTERVAL 7 DAY order by time desc""".format(attendance_date), as_dict=1)	
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
