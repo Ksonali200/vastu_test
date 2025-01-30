@@ -708,14 +708,16 @@ def generate_backdated_attendance_in_batches():
 def employee_backdated_attendance(employees=None):
 	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' and employee = '{2}' """.format(date1, row.get('employee_name'), row.get('employee')), as_list=1)
 		if get_attendance:
-			if get_attendance[0][3] != 'Present':
+			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
 				frappe.db.commit()
 			elif get_attendance[0][3] == 'Present':
 				pass
-			else:
+			elif get_attendance[0][3] == 'On Leave':
+				pass
+			elif get_attendance[0][3] == 'Work from Home':
 				pass
 		else:
 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
@@ -1409,7 +1411,7 @@ def leave_allocation_for_floating_leave():
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
-	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where log_type in ('IN', 'OUT') and date(time) >= '{0}' - INTERVAL 7 DAY order by time desc""".format(attendance_date), as_dict=1)	
+	get_emp_checkin = frappe.db.sql("""SELECT name,time, employee, employee_name from `tabEmployee Checkin` where log_type in ('IN', 'OUT') and date(time) >= '{0}' - INTERVAL 2 DAY order by time desc""".format(attendance_date), as_dict=1, debug=1)	
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
@@ -1425,7 +1427,7 @@ def update_attendance_via_vs(attendance_date):
 def employee_backdated_attendance_via_vs(employees=None):
 	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' and docstatus = 1 """.format(date1, row.get('employee')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' and employee_name = '{2}' and docstatus = 1 """.format(date1, row.get('employee'), row.get('employee_name')), as_list=1)
 		if get_attendance:
 			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
