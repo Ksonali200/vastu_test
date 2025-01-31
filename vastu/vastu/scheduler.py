@@ -846,16 +846,9 @@ def get_employee_updates():
 
 @frappe.whitelist()
 def update_enrollment():
-	update_enrollment_for_end()
 	update_enrollment_for_pr()
 	update_enrollment_for_set_end()
 	
-@frappe.whitelist()
-def update_enrollment_for_end():
-	x = frappe.get_all("LMS Enrollment",filters={"custom_end_date": ["is", "set"],'progress':["<=", 99]})
-	for i in x:
-		xx = frappe.get_doc("LMS Enrollment",i.name)
-		xx.db_set("custom_end_date",None)
 
 @frappe.whitelist()
 def update_enrollment_for_pr():
@@ -892,6 +885,13 @@ def update_enrollment_for_set_end():
 		# 		# lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
 
 		# 		print("..........",len(course_lesson_list))
+
+# @frappe.whitelist()
+# def update_enrollment_for_end():
+# 	x = frappe.get_all("LMS Enrollment",filters={"custom_end_date": ["is", "set"],'progress':["<=", 99]})
+# 	for i in x:
+# 		xx = frappe.get_doc("LMS Enrollment",i.name)
+# 		xx.db_set("custom_end_date",None)
 
 
 @frappe.whitelist()

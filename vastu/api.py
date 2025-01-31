@@ -480,7 +480,6 @@ def save_progress(lesson, course, status):
     lesson_quiz = frappe.get_value("Course Lesson" , lesson , "quiz_id")
     if not lesson_quiz:
         frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
-    print("....................progress.............................",progress)
     return progress
 
 
