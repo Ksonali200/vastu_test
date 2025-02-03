@@ -2133,3 +2133,28 @@ def set_attendance_request():
 # 	frappe.db.commit()
 
 
+@frappe.whitelist()
+def test():
+	# Set Progress 100 and End date for which has created LMS submission(completed Assessment)
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':'Safety First - Cultivating a Secure Work Environment','progress': 94.444})
+	print("........",len(lms_enroll_list))
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		lms_submission_list = frappe.get_all("LMS Quiz Submission",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member},order_by="creation asc")
+		if len(lms_submission_list)> 0:
+			lms_submission = frappe.get_doc("LMS Quiz Submission", lms_submission_list[0].name)
+			lms_enroll_doc.db_set("progress",100)
+			lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
+			print("........lms_submission_list.....",lms_enroll_doc.name)
+
+
+# Set Progress 100 for which has PDF link
+@frappe.whitelist()
+def test_1():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':'kyc-aml','progress':0})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		lms_progress_list = frappe.get_all("LMS Course Progress",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member})
+		if len(lms_progress_list)> 0:
+			lms_enroll_doc.db_set("progress",50)
+			print("........1111.....")

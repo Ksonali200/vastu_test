@@ -16,6 +16,7 @@ class EmployeeAbsconding(Document):
 		if self.workflow_state == 'Submitted':
 			emp_doc = frappe.get_doc("Employee", self.employee)
 			emp_doc.db_set("status","Inactive")
+			emp_doc.db_set("relieving_date",self.absconding_date)
 			if emp_doc.user_id:
 				user_doc = frappe.get_doc("User", emp_doc.user_id)
 				user_doc.db_set("enabled", 0)
