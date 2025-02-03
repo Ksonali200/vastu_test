@@ -2158,3 +2158,15 @@ def test_1():
 		if len(lms_progress_list)> 0:
 			lms_enroll_doc.db_set("progress",50)
 			print("........1111.....")
+
+# x = ['Prevention of Sexual Harassment NBFC (Telugu)',
+# 		'Prevention of Sexual Harassment NBFC (Hindi)',
+# 		'Prevention of Sexual Harassment NBFC (Tamil)',
+# 		'Prevention of Sexual Harassment NBFC (English)',
+# 		'Prevention of Sexual Harassment NBFC (Kannada)',
+# 		'Prevention of Sexual Harassment VHFC (Kannada)',
+# 		'Prevention of Sexual Harassment VHFC (Telugu)',
+# 		'Prevention of Sexual Harassment VHFC (Tamil)',
+# 		'Prevention of Sexual Harassment VHFC (Hindi)',
+# 		'Prevention of Sexual Harassment VHFC (ENG)',
+# 		]
