@@ -1,26 +1,44 @@
 import frappe
 from frappe.utils import now, today
+from frappe.utils import (
+	add_months,
+	cint,
+	cstr,
+	flt,
+	fmt_money,
+	format_date,
+	get_datetime,
+	getdate,
+	validate_phone_number,
+	ceil,
+)
 from lms.lms.utils import get_course_progress
+from lms.lms.utils import get_lessons
+
+
+def get_course_progress(course, member=None):
+    """Returns the course progress of the session user"""
+    lesson_count = get_lessons(course, get_details=False)
+    if not lesson_count:
+        return 0
+        
+
+    quiz_lesson_count = frappe.get_all("Course Lesson",filters={'course':course,'quiz_id':['is','set']})
+    lesson_count =  lesson_count + len(quiz_lesson_count)
+
+    completed_lessons = frappe.db.count(
+        "LMS Course Progress",
+        {"course": course, "owner": member or frappe.session.user, "status": "Complete"},
+    )
+    precision = cint(frappe.db.get_default("float_precision")) or 3
+
+    return flt(((completed_lessons / lesson_count) * 100), precision)
+
 
 def after_insert(doc, method):
     lms_ennroll_list = frappe.get_all("LMS Enrollment", filters={'course': doc.course, 'member': doc.member})
-    print("..............1.............")
     for i in lms_ennroll_list:
-        print("............2..................")
         lms_ennroll_doc = frappe.get_doc("LMS Enrollment", i.name)
-        print("............3..................")
         get_progres = get_course_progress(doc.course)
-        print("..............4......................")
 
-        # lms_quiz_submission_list = frappe.get_all("LMS Quiz Submission", filters={'member': doc.member , 'course': doc.course})
-        # print("..............11........",lms_quiz_submission_list)
-        # for j in lms_quiz_submission_list:
-        #     lms_quiz_submission_doc = frappe.get_doc("LMS Quiz Submission" , j.name)
-        #     print(".........------------=============================......",lms_quiz_submission_doc)
-
-        if get_progres == 100:
-            print("............5..............",get_progres)
-            lms_ennroll_doc.db_set('custom_end_date', now())
-            print("...........6.......................",lms_ennroll_doc.custom_end_date)
-            frappe.db.commit()
-            print("...................7.................")
+       

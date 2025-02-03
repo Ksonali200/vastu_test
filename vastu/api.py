@@ -26,7 +26,8 @@ from frappe.core.doctype.user.user import *
 import datetime
 from dateutil.relativedelta import relativedelta
 from lms.lms.md import find_macros
-from lms.lms.utils import get_course_progress
+# from lms.lms.utils import get_course_progress
+from vastu.vastu.custom_scripts.lms_course_progress.lms_course_progress import get_course_progress
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
@@ -477,9 +478,8 @@ def save_progress(lesson, course, status):
 
     progress = get_course_progress(course)
 
-    lesson_quiz = frappe.get_value("Course Lesson" , lesson , "quiz_id")
-    if not lesson_quiz:
-        frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
+    frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
+
     return progress
 
 
