@@ -968,6 +968,20 @@ def attendance_create_for_submit_leave_application():
 		leave_app_doc.on_submit()
 
 	
+@frappe.whitelist()
+def attendance_create_for_submit_attendance_request():
+	# att_request_list = frappe.get_all("Attendance Request", filters={'workflow_state':['in','Submitted','Approved']})
+	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
+	for i in emp_list:
+		att_request_list = frappe.get_all("Attendance Request", filters={'employee':i.name,'workflow_state':'Submitted'})
+		for req in att_request_list:
+			req_doc = frappe.get_doc("Attendance Request", req.name)
+			# req_doc.db_set("docstatus",1)
+			attendance_list = frappe.db.exists("Attendance", {'employee':req_doc.employee, 'attendance_request':req_doc.name})
+			if not attendance_list:
+				req_doc.on_submit()
+				print(".........req_doc........",req_doc.name)
+
 
 
 @frappe.whitelist()

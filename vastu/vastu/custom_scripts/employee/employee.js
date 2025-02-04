@@ -179,11 +179,11 @@ frappe.ui.form.on("Employee",{
 			frm.set_df_property("custom_number_of_children", "hidden", 1);
 		}
 	},
-	resignation_letter_date:function(frm){
-		if(frm.doc.resignation_letter_date){
-			frm.set_value('confirmation_status', 'Resigned')
-		}
-	},
+	// resignation_letter_date:function(frm){
+	// 	if(frm.doc.resignation_letter_date){
+	// 		frm.set_value('confirmation_status', 'Resigned')
+	// 	}
+	// },
 	setup:function(frm){
 		frm.fields_dict['department'].get_query = function(doc, cdt, cdn) { 
             return {

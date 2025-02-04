@@ -168,18 +168,21 @@ class CustomEmployee(Employee):
 			if docs:
 				resignation = frappe.get_doc("Employee Resignation", docs)
 				resignation.db_set("l1_manager", self.l1_manager)
+				resignation.db_set("l1_manager_name", self.reports_to_name)
 
 		if self.l2_manager:
 			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
 			if docs:
 				resignation = frappe.get_doc("Employee Resignation", docs)
 				resignation.db_set("l2_manager", self.l2_manager)
+				resignation.db_set("l2_manager_name", self.l2_manager_name)
 
 		if self.hr_manager:
 			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
 			if docs:
 				resignation = frappe.get_doc("Employee Resignation", docs)
 				resignation.db_set("hr_manager", self.hr_manager)				
+				resignation.db_set("hr_manager_name", self.hr_manager_name)				
 				
 
 	def create_holiday_user_permission(self):
