@@ -1,5 +1,7 @@
 import frappe
 from frappe.utils import now, today
+from frappe.utils import add_years, nowdate
+from lms.lms.utils import is_certified
 
 ignore_permissions= True
 
@@ -20,54 +22,43 @@ def after_insert(doc, methods):
 
 
 
+@frappe.whitelist()
+def create_certificate(course):
+	certificate = is_certified(course)
 
+	if certificate:
+		return certificate
 
-# @frappe.whitelist()
-# def get_permission_query_conditions(user):
-# 	print('**************************************')
-# 	if not user:
-# 		user = frappe.session.user
+	else:
+		expires_after_yrs = int(frappe.db.get_value("LMS Course", course, "expiry"))
+		expiry_date = None
+		if expires_after_yrs:
+			expiry_date = add_years(nowdate(), expires_after_yrs)
 
-# 	user_roles = frappe.get_roles(user)
+		default_certificate_template = frappe.db.get_value(
+			"Property Setter",
+			{
+				"doc_type": "LMS Certificate",
+				"property": "default_print_format",
+			},
+			"value",
+		)
+		lms_quiz_submission = frappe.get_all("LMS Quiz Submission", filters={'course':course, 'member':frappe.session.user})
+		for i in lms_quiz_submission:
+			lms_quiz_submission_doc = frappe.get_doc("LMS Quiz Submission",i.name)
+			if lms_quiz_submission_doc.custom_result == 'Pass':
+				certificate = frappe.get_doc(
+					{
+						"doctype": "LMS Certificate",
+						"member": frappe.session.user,
+						"course": course,
+						"issue_date": nowdate(),
+						"expiry_date": expiry_date,
+						"template": default_certificate_template,
+					}
+				)
+				certificate.save(ignore_permissions=True)
+				return certificate
+			else:
+				frappe.throw("You are Fail in <b>{0}</b>".format(course))	
 
-# 	conditions = False
-# 	if user != 'Administrator':
-# 		print('********************')
-# 		if 'LMS Student' in user_roles and 'Moderator' not in user_roles and 'LMS Admin' not in user_roles:
-# 			get_lms = frappe.db.sql("""SELECT name from `tabLMS Certificate` where member = '{0}' """.format(user), as_dict=1, debug=1)
-# 			if get_lms:
-# 				lms_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_lms) + ")"
-# 				if get_lms:
-# 					if len(lms_list) >= 1:
-# 						print('222222222222222')
-# 						conditions = '`tabLMS Certificate`.name in {0}'.format(lms_list)
-# 					else:
-# 						print('333333333333333')
-# 						conditions = '`tabLMS Certificate`.name = "00000" '
-# 				else:
-# 					conditions = '`tabLMS Certificate`.name = "00000" '
-
-# 				return conditions
-# 			else:
-# 				print('44444444444444')
-# 				conditions = ' `tabLMS Certificate`.name = "00000" '
-# 				return conditions
-# 		elif 'LMS Admin' in user_roles:
-# 			get_lms = frappe.db.sql("""SELECT name from `tabLMS Certificate` """.format(user), as_dict=1, debug=1)
-# 			if get_lms:
-# 				lms_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_lms) + ")"
-# 				if get_lms:
-# 					if len(lms_list) >= 1:
-# 						print('222222222222222')
-# 						conditions = '`tabLMS Certificate`.name in {0}'.format(lms_list)
-# 					else:
-# 						print('333333333333333')
-# 						conditions = '`tabLMS Certificate`.name = "00000" '
-# 				else:
-# 					conditions = '`tabLMS Certificate`.name = "00000" '
-
-# 				return conditions
-# 			else:
-# 				print('44444444444444')
-# 				conditions = ' `tabLMS Certificate`.name = "00000" '
-# 				return conditions

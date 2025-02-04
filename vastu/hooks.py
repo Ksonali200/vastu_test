@@ -492,6 +492,7 @@ scheduler_events = {
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
         "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
+        "*/10 * * * *":["vastu.vastu.scheduler.update_enrollment"],
 
         #........................
         # "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
@@ -499,10 +500,9 @@ scheduler_events = {
         # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee"],
         #............
     },
-
-    "hourly": [
-		"vastu.vastu.scheduler.update_enrollment",
-	],
+    # "hourly": [
+	# 	"vastu.vastu.scheduler.update_enrollment",
+	# ],
 
     "daily": [
         "vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
@@ -515,6 +515,7 @@ override_whitelisted_methods = {
     "hrms.hr.doctype.leave_application.leave_application.get_holidays": "vastu.vastu.custom_scripts.leave_application.leave_application.get_holidays",
     "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson",
     "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress",
+    "lms.lms.doctype.lms_certificate.lms_certificate.create_certificate" : "vastu.vastu.custom_scripts.lms_certificate.lms_certificate.create_certificate",
 } 
 
 
