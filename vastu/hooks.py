@@ -1,4 +1,4 @@
-import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
+# import vastu.vastu.custom_scripts.appraisal_template.appraisal_template
 #........
 # import vastu.vastu.custom_scripts.holiday_list.holiday_list
 import vastu.vastu.custom_scripts.attendance_request.attendance_request
@@ -141,12 +141,13 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Shift Type" : "vastu.vastu.custom_scripts.shift_type.shift_type.CustomShiftType",
 
+    #........
     # "Attendance Request": "vastu.vastu.custom_scripts.attendance_request.attendance_request.CustomAttendanceRequest",
    
     #..........
-    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
-    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
-    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    # "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
+    # "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }   #............
 
 
@@ -340,9 +341,9 @@ doc_events = {
     },
 
     # ...........
-    "Appraisal Template": {
-        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    },
+    # "Appraisal Template": {
+    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    # },
     # .........
 
     # "Leave Type": {
@@ -396,10 +397,10 @@ doctype_js = {
     "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
 
     #.................
-    "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
-    "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
+    # "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
+    # "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-    "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
+    # "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
     #.................
     "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
@@ -496,9 +497,9 @@ scheduler_events = {
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
         "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],
+        "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
 
         #........................
-        # "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
         #.............
         # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee"],
         #............
@@ -519,8 +520,4 @@ override_whitelisted_methods = {
     "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson",
     "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress",
     "lms.lms.doctype.lms_certificate.lms_certificate.create_certificate" : "vastu.vastu.custom_scripts.lms_certificate.lms_certificate.create_certificate",
-} 
-
-
-
-
+}
