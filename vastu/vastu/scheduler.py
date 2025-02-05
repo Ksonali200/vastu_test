@@ -2076,14 +2076,18 @@ def set_attendance_request():
 @frappe.whitelist()
 def test():
 	# Set Progress 100 and End date for which has created LMS submission(completed Assessment)
-	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':'Safety First - Cultivating a Secure Work Environment','progress': 94.444})
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':['in',['Induction HFC - Credit & Risk','The Power of Concise Communication']],'custom_end_date':['is','not set']})
+	x = 0
 	for i in lms_enroll_list:
 		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
 		lms_submission_list = frappe.get_all("LMS Quiz Submission",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member},order_by="creation asc")
 		if len(lms_submission_list)> 0:
 			lms_submission = frappe.get_doc("LMS Quiz Submission", lms_submission_list[0].name)
-			lms_enroll_doc.db_set("progress",100)
-			lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
+			print(".......",lms_enroll_doc.name)
+			x +=1
+			# lms_enroll_doc.db_set("progress",100)
+			# lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
+	print(".....x.......",x)		
 
 
 # Set Progress 100 for which has PDF link
