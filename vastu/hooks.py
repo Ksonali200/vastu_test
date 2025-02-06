@@ -140,9 +140,7 @@ override_doctype_class = {
     "Employee": "vastu.vastu.custom_scripts.employee.employee.CustomEmployee",
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Shift Type" : "vastu.vastu.custom_scripts.shift_type.shift_type.CustomShiftType",
-
-    #........
-    # "Attendance Request": "vastu.vastu.custom_scripts.attendance_request.attendance_request.CustomAttendanceRequest",
+    "Attendance Request": "vastu.vastu.custom_scripts.attendance_request.attendance_request.CustomAttendanceRequest",
    
     #..........
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
@@ -496,17 +494,14 @@ scheduler_events = {
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
         "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
+        "30 21 * * *":["vastu.vastu.scheduler.create_attendance_for_attendance_request"],
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],
         "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
+        "0 3 * * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_joining_date"],
 
-        #........................
-        #.............
-        # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee"],
-        #............
+        #.......................
+        # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_everymonth"],
     },
-    # "hourly": [
-	# 	"vastu.vastu.scheduler.update_enrollment",
-	# ],
 
     "daily": [
         "vastu.vastu.custom_scripts.email_queue.email_queue.delete_sent_and_error_email_queue"
