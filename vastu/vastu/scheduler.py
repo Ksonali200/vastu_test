@@ -799,50 +799,6 @@ def get_employee_updates():
 # 			pass
 
 
-# @frappe.whitelist()
-# def generate_backdated_attendance_in_batches():
-# 	batch_size = 200
-# 	todays_date = datetime.now()
-# 	end_date = todays_date - timedelta(5)
-# 	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
-# 	total_employees = len(get_emp_checkin)
-# 	batches = (total_employees + batch_size - 1) // batch_size
-# 	for batch in range(batches):
-# 		batch_start = batch * batch_size
-# 		batch_end = batch_start + batch_size
-# 		emp = get_emp_checkin[batch_start:batch_end]
-# 		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
-
-
-
-# @frappe.whitelist()
-# def employee_backdated_attendance(employees=None):
-# 	for row in employees:
-# 		date1 = (row.get('time')).date()
-# 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
-# 		if get_attendance:
-# 			if get_attendance[0][3] == 'Absent':
-# 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
-# 				frappe.db.commit()
-# 			elif get_attendance[0][3] == 'Present':
-# 				pass
-# 			else:
-# 				pass
-# 		else:
-# 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-# 			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-# 			attendance = frappe.new_doc('Attendance')
-# 			attendance.employee = row.get('employee')
-# 			attendance.employee_name = row.get('employee_name')
-# 			attendance.attendance_date = str(date1)
-# 			attendance.status = 'Present'
-# 			attendance.company = get_company
-# 			if get_shift:
-# 				attendance.shift = get_shift
-# 			attendance.save(ignore_permissions=True)
-# 			attendance.submit()
-# 			frappe.db.commit()
-
 
 @frappe.whitelist()
 def update_enrollment():
@@ -950,11 +906,11 @@ def update_employee_status():
 
 @frappe.whitelist()
 def create_attendance_for_leave_application():
-	frappe.enqueue(method="vastu.vastu.scheduler.attendance_create_for_submit_leave_application",queue='long', timeout=6000 ,is_async=True)
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_leave_application",queue='long', timeout=6000 ,is_async=True)
 
 
 @frappe.whitelist()
-def attendance_create_for_submit_leave_application():
+def enqueue_create_attendance_for_leave_application():
 	# using current date of month fetch current year of first day of date & last day of date
 	current_date = datetime.now().date()
 	current_year = current_date.year
@@ -967,20 +923,27 @@ def attendance_create_for_submit_leave_application():
 		leave_app_doc.db_set("docstatus",1)
 		leave_app_doc.on_submit()
 
-	
+
 @frappe.whitelist()
-def attendance_create_for_submit_attendance_request():
-	# att_request_list = frappe.get_all("Attendance Request", filters={'workflow_state':['in','Submitted','Approved']})
+def create_attendance_for_attendance_request():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request",queue='long', timeout=6000 ,is_async=True)
+
+@frappe.whitelist()
+def enqueue_create_attendance_for_attendance_request():
+	# using current date of month fetch current year of first day of date & last day of date
+	current_date = datetime.now().date()
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
 	for i in emp_list:
-		att_request_list = frappe.get_all("Attendance Request", filters={'employee':i.name,'workflow_state':'Submitted'})
+		att_request_list = frappe.get_all("Attendance Request", filters={'employee':i.name,'workflow_state':['in',['Approved','Submitted']],'from_date':['between',(first_day_of_current_year,last_day_of_current_year)]})
 		for req in att_request_list:
 			req_doc = frappe.get_doc("Attendance Request", req.name)
-			# req_doc.db_set("docstatus",1)
 			attendance_list = frappe.db.exists("Attendance", {'employee':req_doc.employee, 'attendance_request':req_doc.name})
 			if not attendance_list:
 				req_doc.on_submit()
-				print(".........req_doc........",req_doc.name)
 
 
 
@@ -1284,50 +1247,6 @@ def delete_previous_exitmanager_permission():
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)			
 
 
-# @frappe.whitelist()
-# def delete_lms_enrollment():
-# 	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Inactive' AND te.user_id IS NOT NULL AND tle.course = 'KYC & AML (Old)'; """ , as_dict=1)
-# 	for i in emp_doc:
-# 		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
-# 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
-# 		if employee_user_permission_exists:
-# 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
-
-# 		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
-# 		if employee_course_permission:
-# 			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
-
-# 		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
-
-
-# @frappe.whitelist()
-# def delete_course():
-# 	emp_course_progress = frappe.get_all("LMS Course Progress", filters={'course':'KYC & AML (Old)'})
-# 	for i in emp_course_progress:
-# 		course = frappe.get_doc("LMS Course Progress",i.name)
-# 		frappe.delete_doc("LMS Course Progress", i.name, ignore_permissions =True)
-
-
-
-
-# @frappe.whitelist()
-# def delete_lms_certificate():
-# 	lms_certificate = frappe.db.sql(""" SELECT tlc.name FROM `tabLMS Certificate` tlc LEFT JOIN `tabEmployee` te ON te.user_id = tlc.member AND te.user_id IS NOT NULL AND tlc.course = 'KYC & AML (Old)'; """ , as_dict=1)
-# 	for i in lms_certificate:
-# 		lms_doc = frappe.get_doc("LMS Certificate",i.name)
-# 		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Certificate", "for_value": lms_doc.name, "user": lms_doc.member})
-# 		if employee_user_permission_exists:
-# 			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
-
-# 		frappe.delete_doc("LMS Certificate", i.name, ignore_permissions =True)
-
-# @frappe.whitelist()
-# def deletelms_quiz_submission():
-# 	lms_submission = frappe.db.sql(""" SELECT tlqs.name FROM `tabLMS Quiz Submission` tlqs where tlqs.course = 'KYC & AML (Old)'; """ , as_dict=1)
-# 	for i in lms_submission:
-# 		frappe.delete_doc("LMS Quiz Submission", i.name, ignore_permissions =True)
-
-
 
 @frappe.whitelist()
 def leave_allocation_for_confirmaed_employee():
@@ -1374,8 +1293,6 @@ def leave_allocation_for_confirmaed_employee():
 			leavea_app_doc = frappe.get_doc("Leave Application" , i.name)
 			total_leave_days += leavea_app_doc.total_leave_days
 
-		
-
 		xx = x-total_leave_days
 		ppp = xx+2.5
 
@@ -1390,43 +1307,88 @@ def leave_allocation_for_confirmaed_employee():
 
 
 @frappe.whitelist()
-def leave_allocation_for_onprobation_employee():
+def leave_allocation_for_onprobation_employee_joining_date():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_leave_allocation_for_onprobation_employee():
 	#Testing Scheduler
 	vastu_setting = frappe.get_single("Vastu Settings")
 	vastu_setting.db_set("leave_allocation", frappe.utils.now())
 
 	current_date = datetime.now().date()
-
 	#using current date of month fetch first day of date & last day of date
 	first_day = current_date.replace(day=1)
 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
 	
-	# using current date of month fetch next year of first day of date & last day of date
-	next_year = current_date.year + 1
-	first_day_next_year = date(next_year, 1, 1)
-	last_day_next_year = date(next_year, 12, 31)
+	# # using current date of month fetch next year of first day of date & last day of date
+	# next_year = current_date.year + 1
+	# first_day_next_year = date(next_year, 1, 1)
+	# last_day_next_year = date(next_year, 12, 31)
+
+	# using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
 
 	# using current date fetch next month of first day
 	next_month = current_date.replace(day=28) + timedelta(days=4)  
 	first_day_next_month = next_month.replace(day=1)
 
 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
-	x = 1
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
-		x += 1
 		new_leave_allocation = frappe.new_doc("Leave Allocation")
 		new_leave_allocation.employee = emp_doc.name
 		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
 		new_leave_allocation.new_leaves_allocated = 1
 		new_leave_allocation.from_date = first_day_next_month
-		new_leave_allocation.to_date = last_day_next_year
+		new_leave_allocation.to_date = last_day_of_current_year
 		new_leave_allocation.save()
 		new_leave_allocation.submit()
+
+@frappe.whitelist()
+def leave_allocation_for_onprobation_employee_everymonth():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
+
+
+@frappe.whitelist()
+def enqueue_leave_allocation_for_onprobation_employee_everymonth():
+	current_date = datetime.now().date()
+	#using current date of month fetch first day of date & last day of date
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+	# using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation'})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		probation_leave_allocation_exists = frappe.db.exists("Leave Allocation", 
+				{'employee':emp_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation', 'from_date':['between',(first_day,last_day)]})
+		if not probation_leave_allocation_exists:
+			new_leave_allocation = frappe.new_doc("Leave Allocation")
+			new_leave_allocation.employee = emp_doc.name
+			new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+			new_leave_allocation.new_leaves_allocated = 1
+			new_leave_allocation.from_date = first_day
+			new_leave_allocation.to_date = last_day_of_current_year
+			new_leave_allocation.save()
+			new_leave_allocation.submit()
+
+
+
 
 
 @frappe.whitelist()
 def leave_allocation_for_floating_leave_joiningdate():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_floating_leave_joiningdate",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_leave_allocation_for_floating_leave_joiningdate():
 
 	current_date = datetime.now().date()
 
@@ -1488,8 +1450,6 @@ def leave_allocation_for_floating_leave():
 			new_leave_allocation.submit()
 
 
-
-
 @frappe.whitelist()
 def update_attendance_via_vs(attendance_date):
 	batch_size = 200
@@ -1539,15 +1499,6 @@ def employee_backdated_attendance_via_vs(employees=None):
 				frappe.log_error("Error", e)
 
 
-# @frappe.whitelist()
-# def update_floating_leaves_type():
-# 	today = date.today()
-# 	first_date_of_year = date(today.year, 1, 1)
-# 	last_date_of_year = date(today.year, 12, 31)
-# 	floating_holidays = frappe.get_all("Floating Holidays", filters={'date': ["between",  (first_date_of_year, last_date_of_year)]}, fields=['*'])
-# 	print("....................",len(floating_holidays))
-# 	print("....................",floating_holidays)
-
 
 @frappe.whitelist()
 def delete_confirm_leave_allocate():
@@ -1569,26 +1520,6 @@ def delete_confirm_leave_allocate():
 			# leave_app = frappe.get_all("Leave Application", filters={"employee":leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
 			# if len(leave_app) >0:
 			# 	leave_apps.append(leave_app)
-
-
-
-
-# @frappe.whitelist()
-# def create_confirm_leave_allocates():
-# 	emp_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted', 'confirmation_status':'Confirmed' })
-# 	x = 1
-# 	for i in emp_list:
-# 		emp_conf = frappe.get_doc("Employee Confirmation", i.name)
-# 		if emp_conf.employee not in ['05226','07998','08087','08104','08037','07972','07993','V2426','07872','07880','07842','07870','07940','07909','07899','V2425','V2433']:
-# 			emp_conf.confirmed_leave_allocate()
-# 			print("..............sucssefully..........",x)
-# 			x += 1
-
-		
-		
-# 		# if emp_conf.employee not in ['08081','07981','07998','08087','08104','08037','07972','07993','V2426','07872','V2414','07880','07842','07870','07940','07909','07899','05226''V2425','V2433','V2421']:
-		
-
 
 
 	# holiday_list = [
@@ -1933,29 +1864,6 @@ def delete_cancelled_leavea_aaplication():
 
 
 
-
-
-		# if not frappe.db.exists("Leave Application",{'amended_from':i.name}):
-		# 	print(".................",i.name)
-		# 	attendance_list = frappe.get_all("Attendance",filters={'leave_application':i.name,})
-		# 	print("................attendance_list...................",attendance_list)
-		# 	if attendance_list:
-		# 		for j in attendance_list:
-		# 			emp_checkin = frappe.get_all("Employee Checkin", filters={'attendance':j.name})
-		# 			print(",,,,,,,,,emp_checkin,,,,,,,,,",emp_checkin)
-		# 			if not emp_checkin:
-		# 				frappe.delete_doc("Attendance", j.name, ignore_permissions =True)
-		# 				print("...............attendance.............")
-
-		# 		frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
-		# 		print("...........succssefullyy..............")
-		# 	else:
-		# 		frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
-		# 		print("...........succssefullyy..............")
-				
-
-
-
 @frappe.whitelist()
 def backdate_attendance():
 	start_date = datetime(2024, 10, 1)
@@ -2064,15 +1972,6 @@ def set_attendance_request():
 # 			frappe.db.commit()
 
 
-# @frappe.whitelist()
-# def delete_sent_and_error_email_queue():
-# 	email_queues = frappe.get_all('Email Queue', filters={'status': 'Error'}, fields=['name'])
-# 	for email in email_queues:
-# 		frappe.delete_doc('Email Queue', email['name'], force=True)
-# 		print(".........")
-# 	frappe.db.commit()
-
-
 @frappe.whitelist()
 def test():
 	# Set Progress 100 and End date for which has created LMS submission(completed Assessment)
@@ -2099,3 +1998,15 @@ def test_1():
 		lms_progress_list = frappe.get_all("LMS Course Progress",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member})
 		if len(lms_progress_list)> 0:
 			lms_enroll_doc.db_set("progress",50)
+
+
+
+# @frappe.whitelist()
+# def tetsting_for_member_type_lms_enrollments():
+# 	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'member_type':'Staff'})
+# 	for i in lms_enroll_list:
+# 		lms_enroll_doc = frappe.get_doc("LMS Enrollment", i.name)
+# 		x = lms_enroll_doc.member_type
+# 		lms_enroll_doc.db_set("custom_member_type_1",x)
+# 		lms_enroll_doc.validate()
+# 		print(".........",x)

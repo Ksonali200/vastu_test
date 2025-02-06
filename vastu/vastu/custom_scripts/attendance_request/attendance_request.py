@@ -8,6 +8,7 @@ from hrms.hr.doctype.attendance_request.attendance_request import AttendanceRequ
 from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 from frappe.utils import add_days, date_diff, format_date, get_link_to_form, getdate
+from frappe import _
 import json
 from frappe.utils import (
     add_days,
@@ -25,9 +26,6 @@ from frappe.utils import (
 class CustomAttendanceRequest(AttendanceRequest):
 
     def should_mark_attendance(self, attendance_date: str) -> bool:
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
         # Check if attendance_date is a holiday
         x_holiday_list =  []
         data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': self.employee}, fields=["*"])
@@ -68,17 +66,14 @@ class CustomAttendanceRequest(AttendanceRequest):
                 )
             )
             return False
-        # attendance_dates = attendance_date.strftime("%Y-%m-%d")
-        # print("............attendance_date...............",attendance_dates)
-        # print("............type...............",type(attendance_dates))
-        if attendance_date in x:
-            print("................x...........",x)
+        attendance_dates = attendance_date.strftime("%Y-%m-%d")
+        if attendance_dates in x:
             frappe.msgprint(
                 _("Attendance not submitted for {0} as it is a Holiday.").format(
                     frappe.bold(format_date(attendance_date))
                 )
             )
-            return False		
+            return False
 
         # Check if employee is on leave
         if self.has_leave_record(attendance_date):
