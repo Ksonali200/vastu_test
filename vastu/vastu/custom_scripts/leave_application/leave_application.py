@@ -234,9 +234,9 @@ def validate(doc, method):
     #         if max_leave_allocate < Sum + doc.total_leave_days:
     #             frappe.throw("Not Sufficient Leave Balance")
 
-# Floating Leaves    
+# Floating Holiday  
 def validate_floating_leaves(doc):
-    if doc.leave_type == "Floating Leaves":
+    if doc.leave_type == "Floating Holiday":
         from_dates = datetime.datetime.strptime(doc.from_date, "%Y-%m-%d").date()
         to_dates = datetime.datetime.strptime(doc.to_date, "%Y-%m-%d").date()
         dates =[]
@@ -244,13 +244,13 @@ def validate_floating_leaves(doc):
             if i.date == from_dates and i.date == to_dates:
                 dates.append(i.date)
         if len(dates) == 0:
-            frappe.throw("You are not Eligible to select {0} for <b>Floating Leaves</b>".format(from_dates))    
+            frappe.throw("You are not Eligible to select {0} for <b>Floating Holiday</b>".format(from_dates))    
 
 
 
 
 def after_insert(doc, method):
-    if doc.leave_type in ["Wellness Leave","Floating Leaves"]:
+    if doc.leave_type in ["Wellness Leave","Floating Holiday"]:
         doc.db_set('workflow_state' , "Submitted")
         doc.db_set('status' , "Approved")
         doc.submit()
@@ -301,7 +301,6 @@ def custom_get_number_of_leave_days(
 
 @frappe.whitelist()
 def get_holidays(employee, from_date, to_date, holiday_list=None):
-    print(">>>>>>>>>>>>>>>>>>>>>>>>>>lllllllllllllll")
     """get holidays between two dates for the given employee"""
     if not holiday_list:
         holiday_list = get_holiday_list_for_employee(employee)
@@ -318,7 +317,6 @@ def get_holidays(employee, from_date, to_date, holiday_list=None):
                     for xx in x:
                         if "holiday_list" == xx:
                             x_holiday_list.append(x)
-    print(".....................22222........................")
     x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
     if len(x_holiday_list)== 0:
         holiday_list = get_holiday_list_for_employee(employee)
@@ -330,7 +328,6 @@ def get_holidays(employee, from_date, to_date, holiday_list=None):
         and h2.name in %s""",
         (from_date, to_date, tuple(x_holiday_list)),
     )[0][0]
-    print(".................",holidays)
     return holidays
     
     
