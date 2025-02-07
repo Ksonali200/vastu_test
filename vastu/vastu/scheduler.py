@@ -924,9 +924,9 @@ def enqueue_create_attendance_for_leave_application():
 		leave_app_doc.on_submit()
 
 
-# @frappe.whitelist()
-# def create_attendance_for_attendance_request():
-# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request",queue='long', timeout=6000 ,is_async=True)
+@frappe.whitelist()
+def create_attendance_for_attendance_request():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request",queue='long', timeout=6000 ,is_async=True)
 
 @frappe.whitelist()
 def enqueue_create_attendance_for_attendance_request():
@@ -1406,7 +1406,7 @@ def enqueue_leave_allocation_for_floating_leave_joiningdate():
 
 		new_leave_allocation = frappe.new_doc("Leave Allocation")
 		new_leave_allocation.employee = emp_doc.name
-		new_leave_allocation.leave_type = "Floating Leaves"
+		new_leave_allocation.leave_type = "Floating Holiday"
 		new_leave_allocation.new_leaves_allocated = 2
 		new_leave_allocation.from_date = emp_doc.date_of_joining
 		new_leave_allocation.to_date = last_day_of_current_year
@@ -1432,7 +1432,7 @@ def leave_allocation_for_floating_leave():
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
 		floating_leave_allocation_exists = frappe.db.exists("Leave Allocation", 
-				{'employee':emp_doc.employee, 'leave_type':'Floating Leaves', 'from_date':['between',(first_day_of_current_year,last_day_of_current_year)] })
+				{'employee':emp_doc.employee, 'leave_type':'Floating Holiday', 'from_date':['between',(first_day_of_current_year,last_day_of_current_year)] })
 		if not floating_leave_allocation_exists:
 			from_date = None
 			if emp_doc.date_of_joining >= first_day:
@@ -1442,7 +1442,7 @@ def leave_allocation_for_floating_leave():
 
 			new_leave_allocation = frappe.new_doc("Leave Allocation")
 			new_leave_allocation.employee = emp_doc.name
-			new_leave_allocation.leave_type = "Floating Leaves"
+			new_leave_allocation.leave_type = "Floating Holiday"
 			new_leave_allocation.new_leaves_allocated = 2
 			new_leave_allocation.from_date = from_date
 			new_leave_allocation.to_date = last_day_of_current_year

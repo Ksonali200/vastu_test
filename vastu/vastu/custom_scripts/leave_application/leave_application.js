@@ -30,7 +30,7 @@ frappe.ui.form.on('Leave Application', {
 });	
 
 frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
-	if(frm.doc.leave_type =='Floating Leaves' || frm.doc.leave_type =='Wellness Leave'){
+	if(frm.doc.leave_type =='Floating Holiday' || frm.doc.leave_type =='Wellness Leave'){
 		frm.set_df_property("status","read_only",1)
 	}
 	else{

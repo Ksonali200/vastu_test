@@ -245,7 +245,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request"
+# after_migrate = "vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request"
 
 
 
@@ -408,10 +408,10 @@ doctype_js = {
 
 
 fixtures = [
-    # {"dt":"Workflow State"},
-    # {"dt":"Workflow Action Master"},
-    # {"dt":"Workflow"},
-    {"dt": "Print Format", "filters": {"module": "Vastu"}},
+    {"dt":"Workflow State"},
+    {"dt":"Workflow Action Master"},
+    {"dt":"Workflow"},
+    # {"dt": "Print Format", "filters": {"module": "Vastu"}},
     
 #   {"dt":"Role", 
 #       "filters":
@@ -494,7 +494,7 @@ scheduler_events = {
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
         "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
-        "30 21 * * *":["vastu.vastu.scheduler.create_attendance_for_attendance_request"],
+        # "30 21 * * *":["vastu.vastu.scheduler.create_attendance_for_attendance_request"],
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],
         "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
         # "0 3 * * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_joining_date"],
