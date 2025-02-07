@@ -1306,50 +1306,50 @@ def leave_allocation_for_confirmaed_employee():
 		new_leave_allocation.submit()
 
 
-@frappe.whitelist()
-def leave_allocation_for_onprobation_employee_joining_date():
-	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
+# @frappe.whitelist()
+# def leave_allocation_for_onprobation_employee_joining_date():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
 
-@frappe.whitelist()
-def enqueue_leave_allocation_for_onprobation_employee():
-	#Testing Scheduler
-	vastu_setting = frappe.get_single("Vastu Settings")
-	vastu_setting.db_set("leave_allocation", frappe.utils.now())
+# @frappe.whitelist()
+# def enqueue_leave_allocation_for_onprobation_employee():
+# 	#Testing Scheduler
+# 	vastu_setting = frappe.get_single("Vastu Settings")
+# 	vastu_setting.db_set("leave_allocation", frappe.utils.now())
 
-	current_date = datetime.now().date()
-	#using current date of month fetch first day of date & last day of date
-	first_day = current_date.replace(day=1)
-	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+# 	current_date = datetime.now().date()
+# 	#using current date of month fetch first day of date & last day of date
+# 	first_day = current_date.replace(day=1)
+# 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
 	
-	# # using current date of month fetch next year of first day of date & last day of date
-	# next_year = current_date.year + 1
-	# first_day_next_year = date(next_year, 1, 1)
-	# last_day_next_year = date(next_year, 12, 31)
+# 	# # using current date of month fetch next year of first day of date & last day of date
+# 	# next_year = current_date.year + 1
+# 	# first_day_next_year = date(next_year, 1, 1)
+# 	# last_day_next_year = date(next_year, 12, 31)
 
-	# using current date of month fetch current year of first day of date & last day of date
-	current_year = current_date.year
-	first_day_of_current_year = date(current_year, 1, 1)
-	last_day_of_current_year = date(current_year, 12, 31)
+# 	# using current date of month fetch current year of first day of date & last day of date
+# 	current_year = current_date.year
+# 	first_day_of_current_year = date(current_year, 1, 1)
+# 	last_day_of_current_year = date(current_year, 12, 31)
 
-	# using current date fetch next month of first day
-	next_month = current_date.replace(day=28) + timedelta(days=4)  
-	first_day_next_month = next_month.replace(day=1)
+# 	# using current date fetch next month of first day
+# 	next_month = current_date.replace(day=28) + timedelta(days=4)  
+# 	first_day_next_month = next_month.replace(day=1)
 
-	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
-	for i in emp_list:
-		emp_doc = frappe.get_doc("Employee",i.name)
-		new_leave_allocation = frappe.new_doc("Leave Allocation")
-		new_leave_allocation.employee = emp_doc.name
-		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
-		new_leave_allocation.new_leaves_allocated = 1
-		new_leave_allocation.from_date = first_day_next_month
-		new_leave_allocation.to_date = last_day_of_current_year
-		new_leave_allocation.save()
-		new_leave_allocation.submit()
+# 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee",i.name)
+# 		new_leave_allocation = frappe.new_doc("Leave Allocation")
+# 		new_leave_allocation.employee = emp_doc.name
+# 		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+# 		new_leave_allocation.new_leaves_allocated = 1
+# 		new_leave_allocation.from_date = first_day_next_month
+# 		new_leave_allocation.to_date = last_day_of_current_year
+# 		new_leave_allocation.save()
+# 		new_leave_allocation.submit()
 
-@frappe.whitelist()
-def leave_allocation_for_onprobation_employee_everymonth():
-	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
+# @frappe.whitelist()
+# def leave_allocation_for_onprobation_employee_everymonth():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
 
 
 @frappe.whitelist()
