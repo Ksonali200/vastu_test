@@ -1347,9 +1347,9 @@ def enqueue_leave_allocation_for_onprobation_employee():
 		new_leave_allocation.save()
 		new_leave_allocation.submit()
 
-@frappe.whitelist()
-def leave_allocation_for_onprobation_employee_everymonth():
-	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
+# @frappe.whitelist()
+# def leave_allocation_for_onprobation_employee_everymonth():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
 
 
 @frappe.whitelist()
@@ -1364,7 +1364,7 @@ def enqueue_leave_allocation_for_onprobation_employee_everymonth():
 	first_day_of_current_year = date(current_year, 1, 1)
 	last_day_of_current_year = date(current_year, 12, 31)
 
-	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation'})
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-01-31')]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
 		probation_leave_allocation_exists = frappe.db.exists("Leave Allocation", 

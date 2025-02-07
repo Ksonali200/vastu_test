@@ -245,7 +245,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.update_enrollment_for_set_end"
+after_migrate = "vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth"
 
 
 
