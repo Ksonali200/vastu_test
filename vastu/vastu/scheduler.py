@@ -924,9 +924,9 @@ def enqueue_create_attendance_for_leave_application():
 		leave_app_doc.on_submit()
 
 
-@frappe.whitelist()
-def create_attendance_for_attendance_request():
-	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request",queue='long', timeout=6000 ,is_async=True)
+# @frappe.whitelist()
+# def create_attendance_for_attendance_request():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request",queue='long', timeout=6000 ,is_async=True)
 
 @frappe.whitelist()
 def enqueue_create_attendance_for_attendance_request():
@@ -938,7 +938,7 @@ def enqueue_create_attendance_for_attendance_request():
 
 	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
 	for i in emp_list:
-		att_request_list = frappe.get_all("Attendance Request", filters={'employee':i.name,'workflow_state':['in',['Approved','Submitted']],'from_date':['between',(first_day_of_current_year,last_day_of_current_year)]})
+		att_request_list = frappe.get_all("Attendance Request", filters={'employee':i.name,'workflow_state':'Approved' , 'from_date':['between',(first_day_of_current_year,last_day_of_current_year)]})
 		for req in att_request_list:
 			req_doc = frappe.get_doc("Attendance Request", req.name)
 			attendance_list = frappe.db.exists("Attendance", {'employee':req_doc.employee, 'attendance_request':req_doc.name})
@@ -1347,9 +1347,9 @@ def enqueue_leave_allocation_for_onprobation_employee():
 		new_leave_allocation.save()
 		new_leave_allocation.submit()
 
-# @frappe.whitelist()
-# def leave_allocation_for_onprobation_employee_everymonth():
-# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
+@frappe.whitelist()
+def leave_allocation_for_onprobation_employee_everymonth():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
 
 
 @frappe.whitelist()

@@ -245,7 +245,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth"
+after_migrate = "vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request"
 
 
 
@@ -497,7 +497,7 @@ scheduler_events = {
         "30 21 * * *":["vastu.vastu.scheduler.create_attendance_for_attendance_request"],
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],
         "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
-        "0 3 * * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_joining_date"],
+        # "0 3 * * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_joining_date"],
 
         #.......................
         # "0 1 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_everymonth"],
