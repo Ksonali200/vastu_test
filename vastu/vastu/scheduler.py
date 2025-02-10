@@ -1306,50 +1306,57 @@ def leave_allocation_for_confirmaed_employee():
 		new_leave_allocation.submit()
 
 
-# @frappe.whitelist()
-# def leave_allocation_for_onprobation_employee_joining_date():
-# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
+@frappe.whitelist()
+def leave_allocation_for_onprobation_employee_joining_date():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
 
-# @frappe.whitelist()
-# def enqueue_leave_allocation_for_onprobation_employee():
-# 	#Testing Scheduler
-# 	vastu_setting = frappe.get_single("Vastu Settings")
-# 	vastu_setting.db_set("leave_allocation", frappe.utils.now())
+@frappe.whitelist()
+def enqueue_leave_allocation_for_onprobation_employee():
+	#Testing Scheduler
+	vastu_setting = frappe.get_single("Vastu Settings")
+	vastu_setting.db_set("leave_allocation", frappe.utils.now())
 
-# 	current_date = datetime.now().date()
-# 	#using current date of month fetch first day of date & last day of date
-# 	first_day = current_date.replace(day=1)
-# 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+	current_date = datetime.now().date()
+	#using current date of month fetch first day of date & last day of date
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
 	
-# 	# # using current date of month fetch next year of first day of date & last day of date
-# 	# next_year = current_date.year + 1
-# 	# first_day_next_year = date(next_year, 1, 1)
-# 	# last_day_next_year = date(next_year, 12, 31)
+	# using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
 
-# 	# using current date of month fetch current year of first day of date & last day of date
-# 	current_year = current_date.year
-# 	first_day_of_current_year = date(current_year, 1, 1)
-# 	last_day_of_current_year = date(current_year, 12, 31)
+	# using current date fetch next month of first day
+	next_month = current_date.replace(day=28) + timedelta(days=4)  
+	first_day_next_month = next_month.replace(day=1)
 
-# 	# using current date fetch next month of first day
-# 	next_month = current_date.replace(day=28) + timedelta(days=4)  
-# 	first_day_next_month = next_month.replace(day=1)
+	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		new_leave_allocation = frappe.new_doc("Leave Allocation")
+		new_leave_allocation.employee = emp_doc.name
+		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+		new_leave_allocation.new_leaves_allocated = 1
+		new_leave_allocation.from_date = first_day_next_month
+		new_leave_allocation.to_date = last_day_of_current_year
+		new_leave_allocation.save()
+		new_leave_allocation.submit()
 
-# 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
-# 	for i in emp_list:
-# 		emp_doc = frappe.get_doc("Employee",i.name)
-# 		new_leave_allocation = frappe.new_doc("Leave Allocation")
-# 		new_leave_allocation.employee = emp_doc.name
-# 		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
-# 		new_leave_allocation.new_leaves_allocated = 1
-# 		new_leave_allocation.from_date = first_day_next_month
-# 		new_leave_allocation.to_date = last_day_of_current_year
-# 		new_leave_allocation.save()
-# 		new_leave_allocation.submit()
+@frappe.whitelist()
+def expired_passed_leave_allocation():
+	leave_allocation = frappe.get_all("Leave Allocation",filters={'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':['between',('2025-01-01','2025-12-31')]})
+	for i in leave_allocation:
+		leave_allocation_doc = frappe.get_doc("Leave Allocation",i.name)
+		leave_allocation_probation = frappe.db.exists("Leave Allocation", {'employee':leave_allocation_doc.employee,'leave_type':'Privilege Leave for Employees on Probation', 'from_date':['between',('2025-01-01','2025-12-31')]})
+		if leave_allocation_probation:
+			leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': leave_allocation_probation, 'is_carry_forward': 0})
+			for i in leave_ledger_entry:
+				leave_ledger_doc = frappe.get_doc("Leave Ledger Entry",i.name)
+				leave_ledger_doc.db_set('is_expired',1)
+				print("......submit...........")
 
-# @frappe.whitelist()
-# def leave_allocation_for_onprobation_employee_everymonth():
-# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
+	# print(".......",len(leave_allocation)
+
 
 
 @frappe.whitelist()
@@ -1367,8 +1374,7 @@ def enqueue_leave_allocation_for_onprobation_employee_everymonth():
 	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-01-31')]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
-		probation_leave_allocation_exists = frappe.db.exists("Leave Allocation", 
-				{'employee':emp_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation', 'from_date':['between',(first_day,last_day)]})
+		probation_leave_allocation_exists = frappe.db.exists("Leave Allocation",{'employee':emp_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation'})
 		if not probation_leave_allocation_exists:
 			new_leave_allocation = frappe.new_doc("Leave Allocation")
 			new_leave_allocation.employee = emp_doc.name
@@ -1670,31 +1676,29 @@ def emp_chekin_set_shift():
 
 
 
-# @frappe.whitelist()
-# def emp_chekin_set_shift():
-# 	# x = ['VF994']
-# 	# x = ['VF994']
-# 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'], 'employee':'09885'})
-# 	print("............",len(emp_list))
-# 	n = 1
-# 	for j in emp_list:
-# 		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift':['is','not set']})
-# 		# print(".........emp_chekin_list.............",len(emp_chekin_list))
-# 		for i in emp_chekin_list:
-# 			try:
-# 				emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
-# 				if not emp_chekin_doc.shift:
-# 					emp_chekin_doc.shift = 'Normal'
-# 					emp_chekin_doc.save()
-# 					frappe.db.commit()
-# 					print("...........................",n)
-# 					print("...........................",i.name)
-# 					n+=1
-# 			except Exception as e:
-# 				print("...........................",n)
-# 				print("...........................",i.name)
-# 				n+=1
-# 				pass
+@frappe.whitelist()
+def emp_chekin_set_shift():
+	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']})
+	n = 1
+	for j in emp_list:
+		print(".............employee..............",j.name)
+		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift_actual_start':['is','not set']})
+		for i in emp_chekin_list:
+			try:
+				emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+				if not emp_chekin_doc.shift_actual_start:
+					emp_chekin_doc.shift = 'Normal'
+					emp_chekin_doc.save()
+					frappe.db.commit()
+					print("..............1.............",n)
+					print("...............1............",i.name)
+					n+=1
+			except Exception as e:
+				print(".............2..............",n)
+				print("..............2.............",i.name)
+				n+=1
+				print("..........e........",e)
+				pass
 
 
 
@@ -1976,17 +1980,13 @@ def set_attendance_request():
 def test():
 	# Set Progress 100 and End date for which has created LMS submission(completed Assessment)
 	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':['in',['Induction HFC - Credit & Risk','The Power of Concise Communication']],'custom_end_date':['is','not set']})
-	x = 0
 	for i in lms_enroll_list:
 		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
 		lms_submission_list = frappe.get_all("LMS Quiz Submission",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member},order_by="creation asc")
 		if len(lms_submission_list)> 0:
 			lms_submission = frappe.get_doc("LMS Quiz Submission", lms_submission_list[0].name)
-			print(".......",lms_enroll_doc.name)
-			x +=1
-			# lms_enroll_doc.db_set("progress",100)
-			# lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
-	print(".....x.......",x)		
+			lms_enroll_doc.db_set("progress",100)
+			lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
 
 
 # Set Progress 100 for which has PDF link
