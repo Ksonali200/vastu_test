@@ -1654,11 +1654,8 @@ def set_attendance_request(employee):
 def emp_chekin_set_shift():
 	x = ['09885']
 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'],'branch':['in',x]})
-	print("............",len(emp_list))
 	for j in emp_list:
 		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name })
-		print(".........emp_chekin_list.............",len(emp_chekin_list))
-		n = 1
 		for i in emp_chekin_list:
 			emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
 			if not emp_chekin_doc.shift:
@@ -1679,27 +1676,42 @@ def emp_chekin_set_shift():
 @frappe.whitelist()
 def emp_chekin_set_shift():
 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']})
-	n = 1
 	for j in emp_list:
-		print(".............employee..............",j.name)
-		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift_actual_start':['is','not set']})
+		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift':['is','not set']})
 		for i in emp_chekin_list:
 			try:
 				emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
-				if not emp_chekin_doc.shift_actual_start:
+				if not emp_chekin_doc.shift:
 					emp_chekin_doc.shift = 'Normal'
 					emp_chekin_doc.save()
 					frappe.db.commit()
-					print("..............1.............",n)
-					print("...............1............",i.name)
-					n+=1
 			except Exception as e:
-				print(".............2..............",n)
-				print("..............2.............",i.name)
-				n+=1
-				print("..........e........",e)
 				pass
 
+
+# @frappe.whitelist()
+# def emp_chekin_set_shift():
+# 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']})
+# 	n = 1
+# 	for j in emp_list:
+# 		print(".............employee..............",j.name)
+# 		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift_actual_start':['is','not set']})
+# 		for i in emp_chekin_list:
+# 			try:
+# 				emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+# 				if not emp_chekin_doc.shift_actual_start:
+# 					emp_chekin_doc.shift = 'Normal'
+# 					emp_chekin_doc.save()
+# 					frappe.db.commit()
+# 					print("..............1.............",n)
+# 					print("...............1............",i.name)
+# 					n+=1
+# 			except Exception as e:
+# 				print(".............2..............",n)
+# 				print("..............2.............",i.name)
+# 				n+=1
+# 				print("..........e........",e)
+# 				pass
 
 
 # @frappe.whitelist()
@@ -2001,12 +2013,22 @@ def test_1():
 
 
 
-# @frappe.whitelist()
-# def tetsting_for_member_type_lms_enrollments():
-# 	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'member_type':'Staff'})
-# 	for i in lms_enroll_list:
-# 		lms_enroll_doc = frappe.get_doc("LMS Enrollment", i.name)
-# 		x = lms_enroll_doc.member_type
-# 		lms_enroll_doc.db_set("custom_member_type_1",x)
-# 		lms_enroll_doc.validate()
-# 		print(".........",x)
+@frappe.whitelist()
+def tetsting_for_member_type_lms_enrollments():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'member_type':'Staff'})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment", i.name)
+		x = lms_enroll_doc.member_type
+		lms_enroll_doc.db_set("custom_member_type_1",x)
+		lms_enroll_doc.validate()
+		print(".........",x)
+
+
+	# lms_submission_list = frappe.get_all("LMS Quiz Submission",filters={'quiz':'workplacesafety','course':['is','not set']})
+	# for i in lms_submission_list:
+	# 	lms_submission = frappe.get_doc("LMS Quiz Submission", i.name)
+	# 	lms_submission.db_set("course",'Safety First - Cultivating a Secure Work Environment')
+
+
+
+
