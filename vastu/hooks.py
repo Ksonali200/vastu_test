@@ -245,7 +245,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth"
+after_migrate = "vastu.vastu.scheduler.emp_chekin_set_shift"
 
 
 
