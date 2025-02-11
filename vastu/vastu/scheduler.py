@@ -1677,16 +1677,39 @@ def emp_chekin_set_shift():
 def emp_chekin_set_shift():
 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']})
 	for j in emp_list:
-		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift':['is','not set']})
+		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift_actual_start':['is','not set']})
 		for i in emp_chekin_list:
 			try:
 				emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
-				if not emp_chekin_doc.shift:
+				if not emp_chekin_doc.shift_actual_start:
 					emp_chekin_doc.shift = 'Normal'
 					emp_chekin_doc.save()
 					frappe.db.commit()
 			except Exception as e:
 				pass
+
+@frappe.whitelist()
+def emp_chekin_set_shift_inactive_employee():
+	emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': 'V2924','shift':['is','not set']})
+	for i in emp_chekin_list:
+		emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+		formatted_timestamp = emp_chekin_doc.time.strftime("%Y-%m-%d")
+		attendance_request = frappe.new_doc("Attendance")
+		attendance_request.employee = 'V2924'
+		attendance_request.company = 'Vastu Finserve India Private Limited'
+		attendance_request.status = 'Present'
+		attendance_request.attendance_date = formatted_timestamp
+		attendance_request.shift = 'Normal'
+		attendance_request.save()
+		print("...........S......")
+
+
+
+		# print("..........1.......",formatted_timestamp)
+		# print(".........2........",type(emp_chekin_doc.time))
+
+		
+
 
 
 # @frappe.whitelist()

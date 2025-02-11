@@ -259,7 +259,6 @@ scheduler_events = {
 # "vastu.vastu.scheduler.update_branch_user_permission", 
 
 
-                
 
 
 
