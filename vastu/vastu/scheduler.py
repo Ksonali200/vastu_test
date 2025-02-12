@@ -1671,7 +1671,7 @@ def set_attendance_request(employee):
 
 @frappe.whitelist()
 def set_attendance_marked_for_exesiting_records():
-	get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2024-01-01' AND '2024-08-31'""",as_dict=1)
+	get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2024-01-01' AND '2024-07-31'""",as_dict=1)
 	for i in get_emp_checkins:
 		emp_checkin = frappe.get_doc("Employee Checkin",i.name)
 		formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
