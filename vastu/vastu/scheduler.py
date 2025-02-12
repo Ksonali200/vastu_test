@@ -1669,6 +1669,35 @@ def set_attendance_request(employee):
 # 				print("...........................",i.name)
 # 				n+=1
 
+@frappe.whitelist()
+def set_attendance_marked_for_exesiting_records():
+	get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2024-01-01' AND '2024-08-31'""",as_dict=1)
+	for i in get_emp_checkins:
+		emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+		formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+		attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+		if attendance_exists:
+			emp_checkin.db_set('attendance',attendance_exists)
+			emp_checkin.db_set('skip_auto_attendance',1)
+			frappe.db.commit()
+
+# @frappe.whitelist()
+# def set_attendance_marked_for_exesiting_records():
+# 	get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2024-07-01' AND '2024-07-31'""",as_dict=1)
+# 	print(".......",len(get_emp_checkins))
+# 	n = 0
+# 	for i in get_emp_checkins:
+# 		print("......n.....",n)
+# 		n += 1
+# 		emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+# 		formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+# 		attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+# 		if attendance_exists:
+# 			emp_checkin.db_set('attendance',attendance_exists)
+# 			emp_checkin.db_set('skip_auto_attendance',1)
+# 			frappe.db.commit()
+# 			print("............success............")
+
 
 @frappe.whitelist()
 def emp_chekin_set_shift():
