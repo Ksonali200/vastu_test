@@ -1649,43 +1649,67 @@ def set_attendance_request(employee):
 
 
 
+# @frappe.whitelist()
+# def emp_chekin_set_shift():
+# 	x = ['09885']
+# 	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'],'branch':['in',x]})
+# 	for j in emp_list:
+# 		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name })
+# 		for i in emp_chekin_list:
+# 			emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+# 			if not emp_chekin_doc.shift:
+# 				emp_chekin_doc.shift = 'Normal'
+# 				# emp_chekin_doc.shift_end = None
+# 				# emp_chekin_doc.shift_start = None
+# 				# emp_chekin_doc.shift_actual_end = None
+# 				# emp_chekin_doc.shift_actual_start = None
+# 				emp_chekin_doc.save()
+# 				frappe.db.commit()
+# 				print("...........................",n)
+# 				print("...........................",i.name)
+# 				n+=1
+
+
 @frappe.whitelist()
 def emp_chekin_set_shift():
-	x = ['09885']
-	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive'],'branch':['in',x]})
-	for j in emp_list:
-		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name })
-		for i in emp_chekin_list:
+
+	from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+	from frappe.utils import cint, get_datetime
+	from frappe import _
+	
+	emp_chekin_list = frappe.get_all("Employee Checkin", filters={'shift_actual_start':['is','not set']})
+	for i in emp_chekin_list:
+		try:
 			emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
-			if not emp_chekin_doc.shift:
-				emp_chekin_doc.shift = 'Normal'
-				# emp_chekin_doc.shift_end = None
-				# emp_chekin_doc.shift_start = None
-				# emp_chekin_doc.shift_actual_end = None
-				# emp_chekin_doc.shift_actual_start = None
-				emp_chekin_doc.save()
+			
+			if not (
+				shift_actual_timings := get_actual_start_end_datetime_of_shift(
+					emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+				)
+			):
+				emp_chekin_doc.shift = None
+				return
+
+			if (
+				shift_actual_timings.shift_type.determine_check_in_and_check_out
+				== "Strictly based on Log Type in Employee Checkin"
+				and not emp_chekin_doc.log_type
+				and not emp_chekin_doc.skip_auto_attendance
+			):
+				frappe.throw(
+					_("Log Type is required for check-ins falling in the shift: {0}.").format(
+						shift_actual_timings.shift_type.name
+					)
+				)
+			if not emp_chekin_doc.attendance:
+				emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+				emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+				emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+				emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+				emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
 				frappe.db.commit()
-				print("...........................",n)
-				print("...........................",i.name)
-				n+=1
-
-
-
-
-@frappe.whitelist()
-def emp_chekin_set_shift():
-	emp_list = frappe.get_all("Employee", filters={'status': ['!=', 'Inactive']})
-	for j in emp_list:
-		emp_chekin_list = frappe.get_all("Employee Checkin", filters={'employee': j.name ,'shift_actual_start':['is','not set']})
-		for i in emp_chekin_list:
-			try:
-				emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
-				if not emp_chekin_doc.shift_actual_start:
-					emp_chekin_doc.shift = 'Normal'
-					emp_chekin_doc.save()
-					frappe.db.commit()
-			except Exception as e:
-				pass
+		except Exception as e:
+			pass
 
 
 # @frappe.whitelist()
@@ -2051,7 +2075,3 @@ def tetsting_for_member_type_lms_enrollments():
 	# for i in lms_submission_list:
 	# 	lms_submission = frappe.get_doc("LMS Quiz Submission", i.name)
 	# 	lms_submission.db_set("course",'Safety First - Cultivating a Secure Work Environment')
-
-
-
-

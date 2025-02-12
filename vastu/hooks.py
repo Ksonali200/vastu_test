@@ -141,6 +141,7 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Shift Type" : "vastu.vastu.custom_scripts.shift_type.shift_type.CustomShiftType",
     "Attendance Request": "vastu.vastu.custom_scripts.attendance_request.attendance_request.CustomAttendanceRequest",
+
    
     #..........
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
@@ -245,7 +246,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.emp_chekin_set_shift"
+# after_migrate = "vastu.vastu.scheduler.emp_chekin_set_shift"
 
 
 
