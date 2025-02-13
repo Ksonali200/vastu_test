@@ -2,6 +2,7 @@ import frappe
 from datetime import datetime
 
 # from vastu.vastu.attendance_update import set_attendance_marked_for_exesiting_records 
+# from vastu.vastu.attendance_update import emp_chekin_set_shift 
 
 @frappe.whitelist()
 def set_attendance_marked_for_exesiting_records():
@@ -198,4 +199,297 @@ def update_attendance_32():
             emp_checkin.db_set('attendance',attendance_exists)
             emp_checkin.db_set('skip_auto_attendance',1)
             frappe.db.commit()
+
+
+def emp_chekin_shift():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={'shift':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+@frappe.whitelist()
+def emp_chekin_set_shift():
+    frappe.enqueue(method="vastu.vastu.attendance_update.emp_chekin_1" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.emp_chekin_2" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.emp_chekin_3" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.emp_chekin_4" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.emp_chekin_5" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.emp_chekin_6" , queue='long',timeout=30000)
+
+
+def emp_chekin_1():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={"time":["between",['2024-01-01', '2024-09-01']],'shift_actual_start':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+def emp_chekin_2():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={"time":["between",['2024-09-01', '2024-10-15']],'shift_actual_start':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+def emp_chekin_3():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={"time":["between",['2024-10-15', '2024-11-15']],'shift_actual_start':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+def emp_chekin_4():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={"time":["between",['2024-11-15', '2024-12-15']],'shift_actual_start':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+def emp_chekin_5():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={"time":["between",['2024-12-15', '2025-01-15']],'shift_actual_start':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+def emp_chekin_6():
+    from hrms.hr.doctype.shift_assignment.shift_assignment import (get_actual_start_end_datetime_of_shift,)
+    from frappe.utils import cint, get_datetime
+    from frappe import _
+    
+    emp_chekin_list = frappe.get_all("Employee Checkin", filters={"time":["between",['2025-01-15', '2025-02-15']],'shift_actual_start':['is','not set']})
+    for i in emp_chekin_list:
+        try:
+            emp_chekin_doc = frappe.get_doc("Employee Checkin", i.name)
+            
+            if not (
+                shift_actual_timings := get_actual_start_end_datetime_of_shift(
+                    emp_chekin_doc.employee, get_datetime(emp_chekin_doc.time), True
+                )
+            ):
+                emp_chekin_doc.shift = None
+                return
+
+            if (
+                shift_actual_timings.shift_type.determine_check_in_and_check_out
+                == "Strictly based on Log Type in Employee Checkin"
+                and not emp_chekin_doc.log_type
+                and not emp_chekin_doc.skip_auto_attendance
+            ):
+                frappe.throw(
+                    _("Log Type is required for check-ins falling in the shift: {0}.").format(
+                        shift_actual_timings.shift_type.name
+                    )
+                )
+            if not emp_chekin_doc.attendance:
+                emp_chekin_doc.db_set('shift',shift_actual_timings.shift_type.name)
+                emp_chekin_doc.db_set('shift_actual_start',shift_actual_timings.actual_start)
+                emp_chekin_doc.db_set('shift_actual_end',shift_actual_timings.actual_end)
+                emp_chekin_doc.db_set('shift_start',shift_actual_timings.start_datetime)
+                emp_chekin_doc.db_set('shift_end',shift_actual_timings.end_datetime)
+                frappe.db.commit()
+        except Exception as e:
+            pass
+
+
+
 
