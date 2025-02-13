@@ -1356,9 +1356,9 @@ def expired_passed_leave_allocation():
 
 
 
-# @frappe.whitelist()
-# def leave_allocation_for_onprobation_employee_everymonth():
-# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
+@frappe.whitelist()
+def leave_allocation_for_onprobation_employee_everymonth():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
 
 @frappe.whitelist()
 def enqueue_leave_allocation_for_onprobation_employee_everymonth():
@@ -1377,11 +1377,7 @@ def enqueue_leave_allocation_for_onprobation_employee_everymonth():
 	first_day_of_current_year = date(current_year, 1, 1)
 	last_day_of_current_year = date(current_year, 12, 31)
 
-	# using current date fetch next month of first day
-	next_month = current_date.replace(day=28) + timedelta(days=4)  
-	first_day_next_month = next_month.replace(day=1)
-
-	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-01-31')]})
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',(first_day_last_month, last_day_last_month)]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
 		probation_leave_allocation_exists = frappe.db.exists("Leave Allocation",{'employee':emp_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation'})
