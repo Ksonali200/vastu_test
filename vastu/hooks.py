@@ -517,3 +517,7 @@ override_whitelisted_methods = {
     "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress",
     "lms.lms.doctype.lms_certificate.lms_certificate.create_certificate" : "vastu.vastu.custom_scripts.lms_certificate.lms_certificate.create_certificate",
 }
+
+
+
+
