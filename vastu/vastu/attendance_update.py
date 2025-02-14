@@ -16,7 +16,19 @@ def set_attendance_marked_for_exesiting_records():
     frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_23" , queue='long',timeout=30000)
     frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_24" , queue='long',timeout=30000)
 
-
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_25" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_26" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_27" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_28" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_29" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_30" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_31" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_32" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_33" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_34" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_35" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_36" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_37" , queue='long',timeout=30000)
 
 
 
@@ -109,8 +121,155 @@ def update_attendance_24():
             frappe.db.commit()
 
 
+def update_attendance_25():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-01' AND '2025-02-02' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+def update_attendance_26():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-03' AND '2025-02-04' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+def update_attendance_27():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-04' AND '2025-02-05' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+def update_attendance_28():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-05' AND '2025-02-06' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+def update_attendance_29():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-06' AND '2025-02-07' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+def update_attendance_30():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-07' AND '2025-02-08' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+def update_attendance_31():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-08' AND '2025-02-09' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
 
 
+def update_attendance_32():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-09' AND '2025-02-10' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+
+def update_attendance_33():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-10' AND '2025-02-11' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+
+def update_attendance_34():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-11' AND '2025-02-12' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+
+def update_attendance_35():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-12' AND '2025-02-13' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
+
+
+
+def update_attendance_36():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-13' AND '2025-02-14' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()           
+
+
+def update_attendance_37():
+    get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-14' AND '2025-02-15' """,as_dict=1)
+    for i in get_emp_checkins:
+        emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+        formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+        attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+        if attendance_exists:
+            emp_checkin.db_set('attendance',attendance_exists)
+            emp_checkin.db_set('skip_auto_attendance',1)
+            frappe.db.commit()
 
 
 
@@ -414,105 +573,6 @@ def update_attendance_24():
     # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_30" , queue='long',timeout=30000)
     # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_31" , queue='long',timeout=30000)
     # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_32" , queue='long',timeout=30000)
-
-
-
-
-# def update_attendance_25():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-01' AND '2025-02-02' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_26():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-03' AND '2025-02-04' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_27():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-04' AND '2025-02-05' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_28():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-05' AND '2025-02-06' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_29():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-06' AND '2025-02-07' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_30():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-07' AND '2025-02-08' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_31():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-08' AND '2025-02-09' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-# def update_attendance_32():
-#     get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2025-02-09' AND '2025-02-10' """,as_dict=1)
-#     for i in get_emp_checkins:
-#         emp_checkin = frappe.get_doc("Employee Checkin",i.name)
-#         formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
-#         attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
-#         if attendance_exists:
-#             emp_checkin.db_set('attendance',attendance_exists)
-#             emp_checkin.db_set('skip_auto_attendance',1)
-#             frappe.db.commit()
-
-
-
-
-
-
-
-
 
 
 
