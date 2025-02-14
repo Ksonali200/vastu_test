@@ -1771,3 +1771,75 @@ def test_1():
 # 		lms_enroll_doc.validate()
 # 		print(".........",x)
 
+
+@frappe.whitelist()
+def update_employee_manager_details():
+	emp_list = frappe.get_all("Employee",filters={'status':['!=','Inactive']})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		leave_app = frappe.db.exists('Leave Application', {'employee':emp_doc.employee})
+		if leave_app:
+			leave_application = frappe.get_doc("Leave Application",leave_app)
+			leave_application.db_set("custom_l1_manager",emp_doc.l1_manager)
+			leave_application.db_set("custom_l1_manager_name",emp_doc.reports_to_name)
+			leave_application.db_set("custom_l2_manager",emp_doc.l2_manager)
+			leave_application.db_set("custom_l1_manager_name",emp_doc.l2_manager_name)
+			leave_application.db_set("custom_hr_manager",emp_doc.hr_manager)
+			leave_application.db_set("custom_hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+		emp_resign = frappe.db.exists('Employee Resignation', {'employee':emp_doc.employee})
+		if emp_resign:
+			emp_resignation = frappe.get_doc("Employee Resignation",emp_resign)
+			emp_resignation.db_set("l1_manager",emp_doc.l1_manager)
+			emp_resignation.db_set("l1_manager_name",emp_doc.reports_to_name)
+			emp_resignation.db_set("l2_manager",emp_doc.l2_manager)
+			emp_resignation.db_set("l2_manager_name",emp_doc.l2_manager_name)
+			emp_resignation.db_set("hr_manager",emp_doc.hr_manager)
+			emp_resignation.db_set("hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+		emp_confim = frappe.db.exists('Employee Confirmation', {'employee':emp_doc.employee})
+		if emp_confim:
+			emp_confimation = frappe.get_doc("Employee Confirmation",emp_confim)
+			emp_confimation.db_set("l1_manager",emp_doc.l1_manager)
+			emp_confimation.db_set("l1_manager_name",emp_doc.reports_to_name)
+			emp_confimation.db_set("l2_manager",emp_doc.l2_manager)
+			emp_confimation.db_set("l2_manager_name",emp_doc.l2_manager_name)
+			emp_confimation.db_set("hr_manager",emp_doc.hr_manager)
+			emp_confimation.db_set("hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+
+		emp_recod_upt = frappe.db.exists('Employee Record Update', {'employee':emp_doc.employee})
+		if emp_recod_upt:
+			emp_record_update = frappe.get_doc("Employee Record Update",emp_recod_upt)
+			emp_record_update.db_set("l1_manager",emp_doc.l1_manager)
+			emp_record_update.db_set("l1_manager_name",emp_doc.reports_to_name)
+			emp_record_update.db_set("hr_manager",emp_doc.hr_manager)
+			emp_record_update.db_set("hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+
+		att_reqst = frappe.db.exists('Attendance Request', {'employee':emp_doc.employee})
+		if att_reqst:
+			att_request = frappe.get_doc("Attendance Request",att_reqst)
+			att_request.db_set("custom_l1_manager",emp_doc.l1_manager)
+			att_request.db_set("custom_l1_mnager_name",emp_doc.reports_to_name)
+			att_request.db_set("custom_l2_manager",emp_doc.l2_manager)
+			att_request.db_set("custom_l2_mnager_name",emp_doc.l2_manager_name)
+			frappe.db.commit()
+
+		emp_abscon = frappe.db.exists('Employee Absconding', {'employee':emp_doc.employee})
+		if emp_abscon:
+			emp_absconding = frappe.get_doc("Employee Absconding",emp_abscon)
+			emp_absconding.db_set("custom_l1_manager",emp_doc.l1_manager)
+			emp_absconding.db_set("custom_l1_manager_name",emp_doc.reports_to_name)
+			emp_absconding.db_set("custom_l2_manager",emp_doc.l2_manager)
+			emp_absconding.db_set("custom_l2_manager_name",emp_doc.l2_manager_name)
+			emp_absconding.db_set("custom_hr_manager",emp_doc.hr_manager)
+			emp_absconding.db_set("custom_hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+								
+
