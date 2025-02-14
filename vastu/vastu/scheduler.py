@@ -27,13 +27,6 @@ def get_vastu_settings():
 	else:
 		return False
 
-
-
-@frappe.whitelist()
-def disable_report():
-	x = frappe.get_doc("Report","Employee Details")
-	x.db_set("disable_prepared_report",1)
-
 	
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
@@ -629,65 +622,6 @@ def employee_leave_policy_assignment():
 
 
 
-@frappe.whitelist()
-def generate_backdated_attendance_in_batches_1():
-	batch_size = 200
-	emp_list = frappe.get_all("Employee", filters={'holiday_list':'Gujarat Holiday List 2025','status': ['!=', 'Inactive']}, fields=["name", "employee_name", "default_shift", "company"])
-	print(".............emp_list............",len(emp_list))
-	for j in emp_list:
-		todays_date = datetime.now()
-		end_date = todays_date - timedelta(45)
-		print(".....end_date.....",end_date)
-		get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' and employee = '{1}' order by time desc """.format(end_date.date(), j.name), as_dict =1)
-		total_employees = len(get_emp_checkin)
-		# batches = (total_employees + batch_size - 1) // batch_size
-		# print("........................................batches................................................",batches)
-		# yy = 1
-		# for batch in range(batches):
-		# 	# print("...................yy..................................",yy)
-		# 	# yy += 1
-		# 	batch_start = batch * batch_size
-		# 	batch_end = batch_start + batch_size
-		# 	emp = get_emp_checkin[batch_start:batch_end]
-		# 	print("...........emp..........",emp)
-		# 	print("...........emp(len)..........",len(emp))
-		xx = 1
-		for row in get_emp_checkin:
-			print("......................xx..................................",xx)
-			xx += 1
-			date1 = (row.get('time')).date()
-			get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
-			print("...............get_attendance............",get_attendance)
-			if get_attendance:
-				print("...............1................")
-				if get_attendance[0][3] == 'Absent':
-					frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
-					frappe.db.commit()
-				elif get_attendance[0][3] == 'Present':
-					print(".............2..............")
-					pass
-				else:
-					pass
-			else:
-				print("..............3................")
-				get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-				if not frappe.db.exists("Attendance",{'attendance_date':str(date1), 'employee': row.get('employee')}):
-					attendance = frappe.new_doc('Attendance')
-					attendance.employee = row.get('employee')
-					attendance.employee_name = row.get('employee_name')
-					attendance.attendance_date = str(date1)
-					attendance.status = 'Present'
-					attendance.company = get_company
-					if get_shift:
-						attendance.shift = get_shift
-					attendance.save(ignore_permissions=True)
-					attendance.submit()
-					frappe.db.commit()
-					print(".................4...........")
-				
-		# enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
-
 
 @frappe.whitelist()
 def generate_backdated_attendance_in_batches():
@@ -827,27 +761,6 @@ def update_enrollment_for_set_end():
 					formatted_timestamp = course_progress_doc.creation.strftime("%Y-%m-%d %H:%M:%S")
 					lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
 
-		# else:
-		# 	course_lesson_list = frappe.get_all("Course Lesson", filters={'course':lms_enroll_doc.course})
-		# 	x = len(course_lesson_list)
-
-		# 	course_progress_list = frappe.get_all("LMS Course Progress",filters={'member':lms_enroll_doc.member ,'course':lms_enroll_doc.course},order_by="creation asc")
-		# 	y = len(course_progress_list)
-
-		# 	if x == y and y > 0:
-		# 		course_progress_doc = frappe.get_doc("LMS Course Progress",course_progress_list[-1].name)
-		# 		# Format it to exclude microseconds
-		# 		formatted_timestamp = course_progress_doc.creation.strftime("%Y-%m-%d %H:%M:%S")
-		# 		# lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
-
-		# 		print("..........",len(course_lesson_list))
-
-# @frappe.whitelist()
-# def update_enrollment_for_end():
-# 	x = frappe.get_all("LMS Enrollment",filters={"custom_end_date": ["is", "set"],'progress':["<=", 99]})
-# 	for i in x:
-# 		xx = frappe.get_doc("LMS Enrollment",i.name)
-# 		xx.db_set("custom_end_date",None)
 
 
 @frappe.whitelist()
