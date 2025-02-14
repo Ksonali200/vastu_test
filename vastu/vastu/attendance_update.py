@@ -2,14 +2,15 @@ import frappe
 from datetime import datetime
 
 # from vastu.vastu.attendance_update import set_attendance_marked_for_exesiting_records 
+# from vastu.vastu.attendance_update import update_attendance_1 
 # from vastu.vastu.attendance_update import emp_chekin_set_shift 
 
 @frappe.whitelist()
 def set_attendance_marked_for_exesiting_records():
-    frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_1" , queue='long',timeout=30000)
-    frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_2" , queue='long',timeout=30000)
-    frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_3" , queue='long',timeout=30000)
-    frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_4" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_1" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_2" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_3" , queue='long',timeout=30000)
+    frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_4" , queue='long',timeout=30000)
     
 
 
@@ -86,18 +87,18 @@ def update_attendance_4():
     
     
     
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_5" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_6" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_7" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_8" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_9" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_10" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_11" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_12" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_13" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_14" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_15" , queue='long',timeout=30000)
-    # frappe.enqueue(method="vastu.vastu.attendnce_update.update_attendance_16" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_5" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_6" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_7" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_8" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_9" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_10" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_11" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_12" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_13" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_14" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_15" , queue='long',timeout=30000)
+    # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_16" , queue='long',timeout=30000)
     
     # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_17" , queue='long',timeout=30000)
     # frappe.enqueue(method="vastu.vastu.attendance_update.update_attendance_18" , queue='long',timeout=30000)
