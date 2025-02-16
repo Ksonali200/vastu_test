@@ -58,7 +58,7 @@ def send_pre_incubation_offer_email(emp_get_doc , y):
 				"message": frappe.render_template("templates/email/employee_confirmation_daily_reminder.html", {"doc": emp_get_doc, "datediff" : y}),
 				"now": True,
 			}
-		enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
+		frappe.enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
 	except Exception as e:
 		frappe.log_error(e)
 
@@ -411,7 +411,7 @@ def calculate_age_of_employee():
 		batch_start = batch * batch_size
 		batch_end = batch_start + batch_size
 		emp = get_emp_data[batch_start:batch_end]
-		enqueue(method="vastu.vastu.scheduler.calculate_age_of_employee_in_batches",get_emp_data=emp,queue='long',timeout=6000)
+		frappe.enqueue(method="vastu.vastu.scheduler.calculate_age_of_employee_in_batches",get_emp_data=emp,queue='long',timeout=6000)
 
 
 
@@ -628,45 +628,52 @@ def generate_backdated_attendance_in_batches():
 	batch_size = 200
 	todays_date = datetime.now()
 	end_date = todays_date - timedelta(3)
-	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
+	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time , name from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
 		batch_start = batch * batch_size
 		batch_end = batch_start + batch_size
 		emp = get_emp_checkin[batch_start:batch_end]
-		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=12000)
+		frappe.enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=12000)
 
 
 @frappe.whitelist()
 def employee_backdated_attendance(employees=None):
 	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' and employee = '{2}' """.format(date1, row.get('employee_name'), row.get('employee')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee, employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' """.format(date1, row.get('employee')), as_list=1)
 		if get_attendance:
 			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'skip_auto_attendance',1)
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'attendance',get_attendance[0][0])
 				frappe.db.commit()
 			elif get_attendance[0][3] == 'Present':
-				pass
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'skip_auto_attendance',1)
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'attendance',get_attendance[0][0])
+				frappe.db.commit()
 			elif get_attendance[0][3] == 'On Leave':
 				pass
 			elif get_attendance[0][3] == 'Work from Home':
 				pass
 		else:
 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-			attendance = frappe.new_doc('Attendance')
-			attendance.employee = row.get('employee')
-			attendance.employee_name = row.get('employee_name')
-			attendance.attendance_date = str(date1)
-			attendance.status = 'Present'
-			attendance.company = get_company
-			if get_shift:
-				attendance.shift = get_shift
-			attendance.save(ignore_permissions=True)
-			attendance.submit()
-			frappe.db.commit()
+			get_emp_status = frappe.get_value('Employee', {'name':row.get('employee')}, 'status')
+			if get_emp_status != 'Inactive':
+				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				attendance = frappe.new_doc('Attendance')
+				attendance.employee = row.get('employee')
+				attendance.attendance_date = str(date1)
+				attendance.status = 'Present'
+				attendance.company = get_company
+				if get_shift:
+					attendance.shift = get_shift
+				attendance.save(ignore_permissions=True)
+				attendance.submit()
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'skip_auto_attendance',1)
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'attendance',attendance.name)
+				frappe.db.commit()
 
 
 
@@ -1385,9 +1392,7 @@ def update_attendance_via_vs(attendance_date):
 		batch_start = batch * batch_size
 		batch_end = batch_start + batch_size
 		emp = get_emp_checkin[batch_start:batch_end]
-		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance_via_vs",employees=emp,queue='long',timeout=6000)
-
-
+		frappe.enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance_via_vs",employees=emp,queue='long',timeout=6000)
 
 
 @frappe.whitelist()

@@ -353,7 +353,7 @@ def get_attendance_map(filters: Filters) -> dict:
 	# # Convert the filtered data to a string and truncate if needed
 	# full_data = str(filtered_data)[:5000]  # Limit to the first 5000 characters
 	# frappe.log_error(title="Attendance List for Employee 06278", message=full_data)
-
+	# print("..........................................",attendance_list)
 	for d in attendance_list:
 		# print(d)
 		if d.status == "On Leave":
@@ -371,14 +371,12 @@ def get_attendance_map(filters: Filters) -> dict:
 				d_status = "Sabbatical"	
 			else:
 				d_status = "On Leave"
-			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status})
+			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status,'shift':'Normal'})
 			continue
 
-		if d.shift is None:
-			d.shift = ""
-
-
+		d.shift = "Normal"
 		attendance_map.setdefault(d.employee, {}).setdefault(d.shift, {})
+
 		if d.status == "On Leave":
 			if d.leave_type == "Leave Without Pay":
 				d_status = "Leave Without Pay"
@@ -397,13 +395,14 @@ def get_attendance_map(filters: Filters) -> dict:
 		else:
 			d_status = d.status
 
+		d.shift = "Normal"
 		attendance_map[d.employee][d.shift][d.day_of_month] = d_status
 
 	# leave is applicable for the entire day so all shifts should show the leave entry
 	for employee, leave_days in leave_map.items():
 		# no attendance records exist except leaves
 		if employee not in attendance_map:
-			attendance_map.setdefault(employee, {}).setdefault(None, {})
+			attendance_map.setdefault(employee, {}).setdefault(d.shift, {})
 
 		for day in leave_days:
 			for shift in attendance_map[employee].keys():
