@@ -1776,6 +1776,12 @@ def test_1():
 # 		lms_enroll_doc.validate()
 # 		print(".........",x)
 
+# @frappe.whitelist()
+# def set_shift_att():
+# 	att_list = frappe.get_all("Attendance",filters={'shift':['is','not set']})
+# 	for i in att_list:
+# 		frappe.db.set_value("Attendance", i.name, "shift", 'Normal')
+# 		frappe.db.commit()
 
 @frappe.whitelist()
 def update_employee_manager_details():
