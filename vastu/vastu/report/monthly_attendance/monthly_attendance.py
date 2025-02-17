@@ -595,8 +595,8 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 						if "holiday_list" == xx:
 							x_holiday_list.append(x)
 		x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
-		# if len(x_holiday_list)== 0:
-		# 	x_holiday_list.append(frappe.get_value('Employee',employee , 'holiday_list'))
+		if len(x_holiday_list)== 0:
+			x_holiday_list.append(frappe.get_value('Employee',employee , 'holiday_list'))
 
 		holidays = []
 		for xx in x_holiday_list:
