@@ -253,7 +253,8 @@ def after_insert(doc, method):
     if doc.leave_type in ["Wellness Leave","Floating Holiday"]:
         doc.db_set('workflow_state' , "Submitted")
         doc.db_set('status' , "Approved")
-        doc.submit()
+        doc.on_submit()
+        doc.db_set('docstatus', 1)
         
     emp_doc = frappe.get_doc("Employee", doc.employee)
     if emp_doc.hr_manager == frappe.session.user and doc.custom_user_id != doc.custom_hr_manager:
