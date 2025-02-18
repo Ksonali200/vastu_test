@@ -26,6 +26,7 @@ status_map = {
 	"Sick Leave": "SL",
 	"Wellness Leave":"WL",
 	"Sabbatical" : "SB",
+	"Floating Holiday" : "FH",
 }
 
 day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -368,7 +369,9 @@ def get_attendance_map(filters: Filters) -> dict:
 			elif d.leave_type == "Wellness Leave":
 				d_status = "Wellness Leave"
 			elif d.leave_type == "Sabbatical":
-				d_status = "Sabbatical"	
+				d_status = "Sabbatical"
+			elif d.leave_type == "Floating Holiday":
+				d_status = "Floating Holiday"			
 			else:
 				d_status = "On Leave"
 			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status,'shift':'Normal'})
@@ -389,7 +392,9 @@ def get_attendance_map(filters: Filters) -> dict:
 			elif d.leave_type == "Wellness Leave":
 				d_status = "Wellness Leave"
 			elif d.leave_type == "Sabbatical":
-				d_status = "Sabbatical"	
+				d_status = "Sabbatical"
+			elif d.leave_type == "Floating Holiday":
+				d_status = "Floating Holiday"		
 			else:
 				d_status = "On Leave"
 		else:
