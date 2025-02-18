@@ -85,6 +85,7 @@ frappe.ui.form.on('Employee Record Update', {
 				}
 			});
 		})
+		// .addClass("btn btn-primary");	
 	}
 });
 
