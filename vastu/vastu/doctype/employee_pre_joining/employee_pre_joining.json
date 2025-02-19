@@ -783,7 +783,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:33:20.553099",
+ "modified": "2025-02-19 11:33:08.017062",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
@@ -842,5 +842,7 @@
  "search_fields": "employee_name",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

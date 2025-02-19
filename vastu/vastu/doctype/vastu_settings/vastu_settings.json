@@ -237,7 +237,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-02-18 15:34:27.896118",
+ "modified": "2025-02-19 11:32:12.808283",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
@@ -256,5 +256,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

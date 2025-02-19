@@ -32,7 +32,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:34:35.607448",
+ "modified": "2025-02-19 11:31:44.811791",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Abbreviates",
@@ -64,5 +64,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

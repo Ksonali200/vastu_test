@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:28:17.733578",
+ "modified": "2025-02-19 11:36:45.956777",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Type of Disability",
@@ -42,5 +42,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

@@ -31,7 +31,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:34:18.440075",
+ "modified": "2025-02-19 11:32:18.210981",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Floating Holidays",
@@ -53,5 +53,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }
