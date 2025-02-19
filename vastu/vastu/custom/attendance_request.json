@@ -483,7 +483,7 @@
    "_comments": null,
    "_liked_by": null,
    "_user_tags": null,
-   "creation": "2025-02-18 15:37:02.639758",
+   "creation": "2025-02-19 11:22:33.019823",
    "default_value": null,
    "doc_type": "Attendance Request",
    "docstatus": 0,
@@ -491,15 +491,15 @@
    "field_name": null,
    "idx": 0,
    "is_system_generated": 0,
-   "modified": "2025-02-18 15:37:02.639758",
+   "modified": "2025-02-19 11:22:33.019823",
    "modified_by": "Administrator",
    "module": null,
-   "name": "Attendance Request-main-track_changes",
+   "name": "Attendance Request-main-track_views",
    "owner": "Administrator",
-   "property": "track_changes",
+   "property": "track_views",
    "property_type": "Check",
    "row_name": null,
-   "value": "0"
+   "value": "1"
   },
   {
    "_assign": null,

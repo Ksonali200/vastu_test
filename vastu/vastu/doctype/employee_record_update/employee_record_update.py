@@ -196,7 +196,7 @@ def get_employee_fields_label(employee):
 				'first_name':1,'middle_name': 1,'last_name': 1,'date_of_birth': 1,'gender': 0,'marital_status': 0,
 				'marriage_date': 1,'personal_email': 0,'cell_number':0,'pan_number': 1,'aadhar_number': 1,
 				'name_as_per_aadhar': 1,'is_disabled': 1,'blood_group': 1,'current_address': 1,'permanent_address': 1,
-				'person_to_be_contacted': 0,'custom_mother_tongue': 0 ,'emergency_phone_number':1 ,'relation':1 ,
+				'person_to_be_contacted': 0,'custom_mother_tongue': 0 ,'emergency_phone_number':0 ,'relation':1 ,
 				'custom_is_whatsapp_no':1, 'bank_name':0,'bank_ac_no':1,'ifsc_code':0
 			}			
 		else:
@@ -215,6 +215,9 @@ def get_employee_fields_label(employee):
 				if df.fieldtype in fieldtype:
 					if df.fieldname not in not_allowed_field:
 						attach = atachment_mandatory_fields.get(df.fieldname)
+						# if df.fieldname == 'is_disabled':
+						# 	fields.append({"value": df.fieldname, "label":'Disabled',"attachment":attach})
+						# else:	
 						fields.append({"value": df.fieldname, "label": df.label,"attachment":attach})
 		return fields
 	

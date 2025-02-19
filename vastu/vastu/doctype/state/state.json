@@ -48,7 +48,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:29:13.291601",
+ "modified": "2025-02-19 11:35:56.866666",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "State",
@@ -80,5 +80,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

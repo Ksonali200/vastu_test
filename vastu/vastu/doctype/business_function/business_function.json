@@ -71,7 +71,7 @@
  "index_web_pages_for_search": 1,
  "is_tree": 1,
  "links": [],
- "modified": "2025-02-18 15:28:08.997631",
+ "modified": "2025-02-19 11:36:52.503768",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Business Function",
@@ -94,5 +94,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

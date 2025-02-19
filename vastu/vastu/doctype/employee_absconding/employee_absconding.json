@@ -247,7 +247,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-02-18 15:33:36.602101",
+ "modified": "2025-02-19 11:32:54.035434",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Absconding",
@@ -294,5 +294,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "employee_name"
+ "title_field": "employee_name",
+ "track_changes": 1,
+ "track_views": 1
 }

@@ -70,7 +70,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:32:09.260113",
+ "modified": "2025-02-19 11:34:08.659141",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Career Page",
@@ -105,5 +105,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

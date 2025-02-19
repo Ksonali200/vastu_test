@@ -48,7 +48,7 @@
  ],
  "icon": "icon-legal",
  "links": [],
- "modified": "2025-02-18 15:28:54.979287",
+ "modified": "2025-02-19 11:36:18.126624",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Termination Terms",
@@ -106,5 +106,7 @@
  "show_name_in_global_search": 1,
  "sort_field": "modified",
  "sort_order": "ASC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

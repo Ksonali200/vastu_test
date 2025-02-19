@@ -270,7 +270,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2025-02-18 15:34:45.619544",
+ "modified": "2025-02-19 11:31:38.074082",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
@@ -355,5 +355,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "employee_name"
+ "title_field": "employee_name",
+ "track_changes": 1,
+ "track_views": 1
 }

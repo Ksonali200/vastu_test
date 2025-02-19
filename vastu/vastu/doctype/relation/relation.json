@@ -27,7 +27,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-18 15:31:58.191897",
+ "modified": "2025-02-19 11:34:16.510028",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Relation",
@@ -49,5 +49,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }
