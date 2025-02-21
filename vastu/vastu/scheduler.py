@@ -1795,10 +1795,10 @@ def test_1():
 
 # @frappe.whitelist()
 # def del_leave_ledger_wellness():
-# 	leave_app_list = frappe.get_all("Leave Application",filters={'employee':'09358','leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
+# 	leave_app_list = frappe.get_all("Leave Application",filters={'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
 # 	for i in leave_app_list:
 # 		leave_doc = frappe.get_doc("Leave Application",i.name)
-# 		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry', {'transaction_name': leave_doc.name, 'is_carry_forward': 0})
+# 		leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': leave_doc.name, 'is_carry_forward': 0})
 # 		print("...........",leave_ledger_entry)
 	
 @frappe.whitelist()
