@@ -1793,6 +1793,14 @@ def test_1():
 # 		frappe.db.set_value("Attendance", i.name, "shift", 'Normal')
 # 		frappe.db.commit()
 
+# @frappe.whitelist()
+# def del_leave_ledger_wellness():
+# 	leave_app_list = frappe.get_all("Leave Application",filters={'employee':'09358','leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
+# 	for i in leave_app_list:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry', {'transaction_name': leave_doc.name, 'is_carry_forward': 0})
+# 		print("...........",leave_ledger_entry)
+	
 @frappe.whitelist()
 def update_employee_manager_details():
 	emp_list = frappe.get_all("Employee",filters={'status':['!=','Inactive']})
