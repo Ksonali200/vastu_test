@@ -92,6 +92,7 @@ var show_dialog = function(frm, table, field_labels) {
 
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
 			{fieldname: "field_html", fieldtype: "HTML"},
+			// {fieldname: "app_link", fieldtype: "Data", label:__('Links')},
 			{fieldname: "marriage_date", fieldtype: "Date", label:__('Marrige Date'),hidden:true},
 			{fieldname: "seb1", fieldtype: "Section Break"},
 			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
@@ -269,6 +270,7 @@ var add_to_details = function(frm, d, table) {
 			require_attachment :data.require_attachment,
 			add_attachment :data.attachment,
 			marriage_date :data.marriage_date,
+			// app_link :data.app_link,
 		});
 		frm.refresh_field(table);
 		frm.fields_dict[table].grid.wrapper.find(".grid-add-row").hide();
@@ -279,6 +281,7 @@ var add_to_details = function(frm, d, table) {
 		d.set_value('require_attachment',0);
 		d.set_value('attachment',"");
 		d.set_value('marriage_date',"");
+		// d.set_value('app_link',"");
 		
 		frappe.show_alert({message:__("Added to details"),indicator:'green'});
 		d.data = {};
