@@ -237,8 +237,15 @@ def validate(doc, method):
 # Floating Holiday  
 def validate_floating_leaves(doc):
     if doc.leave_type == "Floating Holiday":
-        from_dates = datetime.datetime.strptime(doc.from_date, "%Y-%m-%d").date()
-        to_dates = datetime.datetime.strptime(doc.to_date, "%Y-%m-%d").date()
+        if type(doc.from_date) != str:
+            from_dates = doc.from_date
+        else:
+            from_dates = datetime.datetime.strptime(doc.from_date, "%Y-%m-%d").date()
+        
+        if type(doc.to_date) != str:
+            to_dates = doc.to_date
+        else:
+            to_dates = datetime.datetime.strptime(doc.to_date, "%Y-%m-%d").date()
         dates =[]
         for i in doc.custom_floating_leaves:
             if i.date == from_dates and i.date == to_dates:
@@ -247,10 +254,8 @@ def validate_floating_leaves(doc):
             frappe.throw("You are not Eligible to select {0} for <b>Floating Holiday</b>".format(from_dates))    
 
 
-
-
 def after_insert(doc, method):
-    if doc.leave_type in ["Wellness Leave","Floating Holiday"]:
+    if doc.leave_type in ["Wellness Leave"]:
         doc.db_set('workflow_state' , "Submitted")
         doc.db_set('status' , "Approved")
         doc.on_submit()

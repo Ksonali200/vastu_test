@@ -745,7 +745,6 @@ def get_employee_updates():
 def update_enrollment():
 	update_enrollment_for_pr()
 	update_enrollment_for_set_end()
-	update_enrollment_from_quizsubmission()
 	
 
 @frappe.whitelist()
