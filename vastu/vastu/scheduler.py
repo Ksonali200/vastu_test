@@ -1793,13 +1793,23 @@ def test_1():
 # 		frappe.db.set_value("Attendance", i.name, "shift", 'Normal')
 # 		frappe.db.commit()
 
-# @frappe.whitelist()
-# def del_leave_ledger_wellness():
-# 	leave_app_list = frappe.get_all("Leave Application",filters={'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
-# 	for i in leave_app_list:
-# 		leave_doc = frappe.get_doc("Leave Application",i.name)
-# 		leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': leave_doc.name, 'is_carry_forward': 0})
-# 		print("...........",leave_ledger_entry)
+@frappe.whitelist()
+def del_leave_ledger_wellness():
+	x = ['VF793','01345','09358','v1223','09194','V3366']
+	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
+	for i in leave_app_list:
+		leave_doc = frappe.get_doc("Leave Application",i.name)
+		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_expired': 1})
+		print(".........",leave_ledger_entry)
+		# if leave_ledger_entry:
+		# 	ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
+		# 	ledge.cancel()
+		# 	frappe.delete_doc("Leave Allocation", ledge.name, ignore_permissions =True)
+		# # 	ledge.db_set('is_expired',1)
+		# 	print(".....1......",ledge)
+
+		# for i in leave_ledger_entry:
+		# 	print("...................",i.name)
 	
 @frappe.whitelist()
 def update_employee_manager_details():
