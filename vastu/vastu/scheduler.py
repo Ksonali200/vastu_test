@@ -780,6 +780,30 @@ def update_enrollment_from_quizsubmission():
 			lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
 
 
+
+@frappe.whitelist()
+def recover_progress_for_not_quiz_submission():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course': 'Induction NBFC - Collections','progress': 100})
+	n = 0
+	for i in lms_enroll_list:
+		n += 1
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		if not frappe.db.exists("LMS Quiz Submission", {'member': lms_enroll_doc.member,'course':lms_enroll_doc.course}):
+			lms_enroll_doc.db_set('progress',88.889)
+			lms_enroll_doc.db_set('custom_end_date',None)
+			frappe.db.commit()
+			print("......rrrrrr...",lms_enroll_doc)
+	print("........",n)
+
+
+
+
+
+
+
+
+
+
 @frappe.whitelist()
 def update_holidaylist():
 	emp_list = frappe.get_all("Employee", filters={"holiday_list" :["is", "not set"] ,"status": ["in",["Active", "Resigned"]]})
@@ -1795,21 +1819,16 @@ def test_1():
 
 @frappe.whitelist()
 def del_leave_ledger_wellness():
-	x = ['VF793','01345','09358','v1223','09194','V3366']
+	x = ['05837','03235','V1602','VF293','11108','10894','07545','04272','10262','06948','09014','06278','05338','V1896','05680','V3412','10801','V3289','03137','06845','08038','03577',]
 	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
 	for i in leave_app_list:
 		leave_doc = frappe.get_doc("Leave Application",i.name)
-		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_expired': 1})
-		print(".........",leave_ledger_entry)
-		# if leave_ledger_entry:
-		# 	ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
-		# 	ledge.cancel()
-		# 	frappe.delete_doc("Leave Allocation", ledge.name, ignore_permissions =True)
-		# # 	ledge.db_set('is_expired',1)
-		# 	print(".....1......",ledge)
-
-		# for i in leave_ledger_entry:
-		# 	print("...................",i.name)
+		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_carry_forward': 1})
+		if leave_ledger_entry:
+			ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
+			ledge.db_set('is_expired',1)
+			ledge.cancel()
+			
 	
 @frappe.whitelist()
 def update_employee_manager_details():
