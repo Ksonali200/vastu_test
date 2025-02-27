@@ -44,10 +44,11 @@ doctype_list_js = {
     "Attendance" : "vastu/custom_scripts/attendance/attendance_list.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application_list.js",
 
-    # "Employee Transfer" : "vastu/custom_scripts/employee_transfer/employee_transfer_list.js",
+    "Employee Transfer" : "vastu/custom_scripts/employee_transfer/employee_transfer_list.js",
+    "Job Requisition" : "vastu/custom_scripts/job_requisition/job_requisition_list.js",
     # "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant_list.js",
-    # "Attendance Request":"vastu/custom_scripts/attendance_request/attendance_request_list.js",
-    # "Appraisal":"vastu/custom_scripts/appraisal/appraisal_list.js",
+    "Attendance Request":"vastu/custom_scripts/attendance_request/attendance_request_list.js",
+    "Appraisal":"vastu/custom_scripts/appraisal/appraisal_list.js",
 }
 
 
