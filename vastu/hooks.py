@@ -247,7 +247,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.set_absconding_date"
+after_migrate = "vastu.vastu.scheduler.set_absconding_dates"
 
 
 
