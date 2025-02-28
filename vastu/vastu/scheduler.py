@@ -1912,6 +1912,32 @@ def update_employee_manager_details():
 
 								
 
+@frappe.whitelist()
+def create_attendance_inactive_empployee():
+	emp_chekin = frappe.get_all("Employee Checkin", filters={'employee':'V3271','time':["between", ('2025-01-16', '2025-02-15')]})
+	for i in emp_chekin:
+		emp_chekin_doc = frappe.get_doc("Employee Checkin",i.name)
+		if frappe.db.exists("Attendance",{'employee':emp_chekin_doc.employee,'attendance_date':emp_chekin_doc.time}):
+			pass
+		else:
+			emp_doc = frappe.get_doc("Employee",emp_chekin_doc.employee)
+			user_doc = frappe.get_doc("User",emp_doc.user_id)
+			user_doc.db_set("enabled", 1)
+			emp_doc.db_set("status",'Active')
+			frappe.db.commit()
+
+			attendance = frappe.new_doc("Attendance")
+			attendance.employee = emp_chekin_doc.employee
+			attendance.attendance_date = emp_chekin_doc.time
+			attendance.status = "Present"
+			attendance.save()
+			attendance.submit()
+			emp_chekin_doc.db_set("attendance",attendance.name)
+			frappe.db.commit()
+			print(".............noooo......")
+
+
+
 
 
 
