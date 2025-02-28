@@ -1740,6 +1740,17 @@ def backdate_attendance():
 
 
 @frappe.whitelist()
+def set_absconding_dates():
+	absconding_list = frappe.get_all("Employee Absconding",filters={'workflow_state':'Sent 2nd Warning','first_warning':['is','not set']})
+	for i in absconding_list:
+		absconding_doc = frappe.get_doc("Employee Absconding",i.name)
+		formatted_timestamp = absconding_doc.creation.strftime("%Y-%m-%d")
+		future_date = absconding_doc.first_warning + timedelta(days=3)
+		absconding_doc.db_set('first_warning',formatted_timestamp)
+		absconding_doc.db_set('second_warning',future_date)
+		frappe.db.commit()
+
+@frappe.whitelist()
 def set_attendance_request():
 	holiday_list = "Rajasthan Holiday List 2025"
 	old_holiday_list = "Rajasthan Holiday List"
@@ -1902,15 +1913,5 @@ def update_employee_manager_details():
 								
 
 
-@frappe.whitelist()
-def set_absconding_date():
-	absconding_list = frappe.get_all("Employee Absconding",filters={'workflow_state':'Sent 2nd Warning','first_warning':['is','not set']})
-	for i in absconding_list:
-		absconding_doc = frappe.get_doc("Employee Absconding",i.name)
-		formatted_timestamp = absconding_doc.creation.strftime("%Y-%m-%d")
-		future_date = absconding_doc.first_warning + timedelta(days=3)
-		absconding_doc.db_set('first_warning',formatted_timestamp)
-		absconding_doc.db_set('second_warning',future_date)
-		frappe.db.commit()
 
 
