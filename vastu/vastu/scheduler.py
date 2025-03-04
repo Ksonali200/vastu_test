@@ -908,6 +908,19 @@ def update_resignation_docstatus():
 		frappe.db.set_value("Employee Resignation", i.name, "docstatus", 1)
 		frappe.db.commit()
 		
+@frappe.whitelist()
+def resignation_user_disable_for_passed_dated():
+	today_date = today()
+	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L1" and expected_relieving_date < '{0}' """.format(today_date), as_dict=1)
+	for i in emp_resignation_list:
+		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
+		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
+		emp_doc.db_set("status","Inactive")
+		emp_user = frappe.get_doc("User",emp_doc.user_id)
+		emp_user.db_set("enabled",0)
+		emp_resignation_doc.db_set('workflow_state','Left')
+		frappe.db.commit()
+
 
 @frappe.whitelist()
 def update_branch_user_permission():
@@ -1914,30 +1927,38 @@ def update_employee_manager_details():
 
 @frappe.whitelist()
 def create_attendance_inactive_empployee():
-	emp_chekin = frappe.get_all("Employee Checkin", filters={'employee':'V3271','time':["between", ('2025-01-16', '2025-02-15')]})
+	emp_list = frappe.get_all("Employee",filters={'status':'Inactive','resignation_letter_date':["between", ('2025-01-16', '2025-02-15')]})
+	for j in emp_list:
+		frappe.enqueue('vastu.vastu.scheduler.create_attendance',employee = j.name)
+
+
+
+def create_attendance(employee):
+	emp_chekin = frappe.get_all("Employee Checkin", filters={'employee':employee,'time':["between", ('2025-01-16', '2025-02-15')]})
+	x =[]
+	emp_doc = frappe.get_doc("Employee",employee)
+	user_doc = frappe.get_doc("User",emp_doc.user_id)
+	user_doc.db_set("enabled", 1)
+	emp_doc.db_set("status",'Active')
+	frappe.db.commit()
 	for i in emp_chekin:
 		emp_chekin_doc = frappe.get_doc("Employee Checkin",i.name)
-		if frappe.db.exists("Attendance",{'employee':emp_chekin_doc.employee,'attendance_date':emp_chekin_doc.time}):
-			pass
-		else:
-			emp_doc = frappe.get_doc("Employee",emp_chekin_doc.employee)
-			user_doc = frappe.get_doc("User",emp_doc.user_id)
-			user_doc.db_set("enabled", 1)
-			emp_doc.db_set("status",'Active')
-			frappe.db.commit()
+		if emp_chekin_doc.time.date() not in x:
+			if frappe.db.exists("Attendance",{'employee':emp_chekin_doc.employee,'attendance_date':emp_chekin_doc.time.date()}):
+				pass
+			else:
+				attendance = frappe.new_doc("Attendance")
+				attendance.employee = emp_chekin_doc.employee
+				attendance.attendance_date = emp_chekin_doc.time
+				attendance.status = "Present"
+				attendance.save()
+				attendance.submit()
+				emp_chekin_doc.db_set("attendance",attendance.name)
+				frappe.db.commit()
+				x.append(emp_chekin_doc.time.date())
+				print(".............noooo......")
 
-			attendance = frappe.new_doc("Attendance")
-			attendance.employee = emp_chekin_doc.employee
-			attendance.attendance_date = emp_chekin_doc.time
-			attendance.status = "Present"
-			attendance.save()
-			attendance.submit()
-			emp_chekin_doc.db_set("attendance",attendance.name)
-			frappe.db.commit()
-			print(".............noooo......")
-
-
-
-
-
-
+	emp_doc.db_set("status",'Inactive')
+	user_doc.db_set("enabled", 0)
+	frappe.db.commit()
+	print("...........yesss..........")

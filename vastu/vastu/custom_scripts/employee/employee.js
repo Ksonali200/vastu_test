@@ -138,6 +138,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+	
 	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
