@@ -273,12 +273,23 @@ cur_frm.add_fetch("employee", "personal_email", "personal_email");
 
 
 cur_frm.fields_dict["employee"].get_query = function (doc) {
-	return {
-		filters: {
-			status: "Active"
-			// status: ["in", ["Active"]],
-		},
-	};
+	if (frappe.user.has_role('HR Manager')){
+		return {
+			filters: {
+				status: "Active"
+			},
+		};
+	}
+	else{
+		return {
+			filters: {
+				status: "Active",
+				user_id:frappe.session.user
+
+			},
+		};
+	}
+	
 };
 
 

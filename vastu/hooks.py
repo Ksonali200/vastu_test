@@ -409,9 +409,9 @@ doctype_js = {
 
 
 fixtures = [
-    {"dt":"Workflow State"},
-    {"dt":"Workflow Action Master"},
-    {"dt":"Workflow"},
+    # {"dt":"Workflow State"},
+    # {"dt":"Workflow Action Master"},
+    # {"dt":"Workflow"},
     {"dt": "Print Format", "filters": {"module": "Vastu"}},
     
 #   {"dt":"Role", 
@@ -450,7 +450,7 @@ fixtures = [
 #     },
      
 
-    # {"dt": "Property Setter", "filters": {"module": "Vastu"}},
+    {"dt": "Property Setter", "filters": {"module": "Vastu"}},
 
     
 #     {"dt":"Workspace","filters":
@@ -494,6 +494,7 @@ scheduler_events = {
         "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
+        # "0 17 * * *":["vastu.vastu.scheduler.resignation_user_disable_for_passed_dated"],
         "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
         # "30 21 * * *":["vastu.vastu.scheduler.create_attendance_for_attendance_request"],
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],

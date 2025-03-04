@@ -54,6 +54,7 @@ class CustomEmployee(Employee):
 				user.save(ignore_permissions=True)
 				remove_user_permission("Employee", self.name, existing_user_id)
         
+		# Create LMS Enrollment if New USer
 		if self.user_id:
 			user = frappe.get_doc("User",self.user_id)
 			user.append('roles',{
@@ -72,6 +73,7 @@ class CustomEmployee(Employee):
 					lms_enroll_new.member = user.email
 					lms_enroll_new.save(ignore_permissions=True)
 
+		# Set Approver Manager
 		if self.l1_manager:
 			self.leave_approver = self.l1_manager
 			employee_doc = frappe.get_doc("Employee",{'user_id':self.l1_manager},"name")
@@ -161,47 +163,48 @@ class CustomEmployee(Employee):
 	# 	if self.status == 'Inactive' and relievings_date != todays_date:
 	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
 
-	def update_employee_resignation(self):
-		ignore_permissions= True
-		if self.l1_manager:
-			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
-			if docs:
-				resignation = frappe.get_doc("Employee Resignation", docs)
-				resignation.db_set("l1_manager", self.l1_manager)
-				resignation.db_set("l1_manager_name", self.reports_to_name)
 
-		if self.l2_manager:
-			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
-			if docs:
-				resignation = frappe.get_doc("Employee Resignation", docs)
-				resignation.db_set("l2_manager", self.l2_manager)
-				resignation.db_set("l2_manager_name", self.l2_manager_name)
+	# def update_employee_resignation(self):
+	# 	ignore_permissions= True
+	# 	if self.l1_manager:
+	# 		docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
+	# 		if docs:
+	# 			resignation = frappe.get_doc("Employee Resignation", docs)
+	# 			resignation.db_set("l1_manager", self.l1_manager)
+	# 			resignation.db_set("l1_manager_name", self.reports_to_name)
 
-		if self.hr_manager:
-			docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
-			if docs:
-				resignation = frappe.get_doc("Employee Resignation", docs)
-				resignation.db_set("hr_manager", self.hr_manager)				
-				resignation.db_set("hr_manager_name", self.hr_manager_name)				
+	# 	if self.l2_manager:
+	# 		docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
+	# 		if docs:
+	# 			resignation = frappe.get_doc("Employee Resignation", docs)
+	# 			resignation.db_set("l2_manager", self.l2_manager)
+	# 			resignation.db_set("l2_manager_name", self.l2_manager_name)
+
+	# 	if self.hr_manager:
+	# 		docs = frappe.db.exists("Employee Resignation", {'employee': self.name})
+	# 		if docs:
+	# 			resignation = frappe.get_doc("Employee Resignation", docs)
+	# 			resignation.db_set("hr_manager", self.hr_manager)				
+	# 			resignation.db_set("hr_manager_name", self.hr_manager_name)				
 				
 
-	def create_holiday_user_permission(self):
-		ignore_permissions= True
-		if self.user_id:
-			if self.holiday_list:
-				holiday_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Holiday List", "for_value": self.holiday_list, "user": self.user_id})
-				if not holiday_user_permission_exists:
-					doc = frappe.get_doc(
-						dict(
-							doctype="User Permission",
-							user = self.user_id,
-							allow="Holiday List",
-							for_value= self.holiday_list,
-							is_default=0,
-							applicable_for=None,
-							apply_to_all_doctypes=1,
-							hide_descendants=0,
-						)).insert(ignore_permissions=ignore_permissions)
+	# def create_holiday_user_permission(self):
+	# 	ignore_permissions= True
+	# 	if self.user_id:
+	# 		if self.holiday_list:
+	# 			holiday_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Holiday List", "for_value": self.holiday_list, "user": self.user_id})
+	# 			if not holiday_user_permission_exists:
+	# 				doc = frappe.get_doc(
+	# 					dict(
+	# 						doctype="User Permission",
+	# 						user = self.user_id,
+	# 						allow="Holiday List",
+	# 						for_value= self.holiday_list,
+	# 						is_default=0,
+	# 						applicable_for=None,
+	# 						apply_to_all_doctypes=1,
+	# 						hide_descendants=0,
+	# 					)).insert(ignore_permissions=ignore_permissions)
 
 	def create_userid_branch_permission(self):
 		ignore_permissions= True
