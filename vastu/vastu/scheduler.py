@@ -918,7 +918,7 @@ def resignation_user_disable_for_passed_dated():
 		emp_doc.db_set("status","Inactive")
 		emp_user = frappe.get_doc("User",emp_doc.user_id)
 		emp_user.db_set("enabled",0)
-		emp_resignation_doc.db_set('workflow_state','Left')
+		emp_resignation_doc.db_set('workflow_state','Submited(via System)')
 		frappe.db.commit()
 
 

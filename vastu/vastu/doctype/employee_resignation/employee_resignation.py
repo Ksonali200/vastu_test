@@ -208,7 +208,7 @@ class EmployeeResignation(Document):
 				employee_doc.save()
 				# frappe.db.commit()
 				boarding_begins_on = add_days(self.approved_relieving_date, -30)
-				create_employee_separation(self.name,boarding_begins_on)
+				# create_employee_separation(self.name,boarding_begins_on)
 		except Exception as e:
 			raise e
     
@@ -300,13 +300,12 @@ def create_employee_separation(employee , boarding_begins_on=None):
 	emp_resignation =frappe.get_doc("Employee Resignation", employee)
 	if employee:
 		employee_doc = frappe.get_doc("Employee",emp_resignation.employee)
-		employee_separation_template = frappe.db.get_value("Employee Separation Template",{
-			"company":employee_doc.get('company'),"designation":employee_doc.get('designation'),
+		employee_separation_template = frappe.db.get_value("Employee Separation Template",{"company":employee_doc.get('company'),"designation":employee_doc.get('designation'),
 			"department":employee_doc.get('department')},"name")
 
 
 		employee_separation = frappe.new_doc("Employee Separation")
-		employee_separation.employee = employee_doc
+		employee_separation.employee = employee_doc.name
 		employee_separation.employee_name = employee_doc.get('employee_name')
 		employee_separation.department = employee_doc.get('department')
 		employee_separation.designation = employee_doc.get('designation')

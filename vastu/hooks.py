@@ -122,7 +122,7 @@ doctype_list_js = {
 # Permissions evaluated in scripted ways
 
 permission_query_conditions = {
-    "Job Applicant": "vastu.vastu.custom_scripts.job_applicant.job_applicant.get_permission_query_conditions",
+    # "Job Applicant": "vastu.vastu.custom_scripts.job_applicant.job_applicant.get_permission_query_conditions",
     # "LMS Enrollment":"vastu.vastu.custom_scripts.lms_enrollment.lms_enrollment.get_permission_query_conditions",
     # "LMS Certificate":"vastu.vastu.custom_scripts.lms_certificate.lms_certificate.get_permission_query_conditions"
 }
@@ -494,7 +494,7 @@ scheduler_events = {
         "0 2 * * *":["vastu.vastu.scheduler.update_employee_user_permission"],
         "0 1 * * *":["vastu.vastu.scheduler.delete_previous_user_permission"],
         "0 4 * * *":["vastu.vastu.scheduler.update_resignation_docstatus"],
-        # "0 17 * * *":["vastu.vastu.scheduler.resignation_user_disable_for_passed_dated"],
+        "0 17 * * *":["vastu.vastu.scheduler.resignation_user_disable_for_passed_dated"],
         "30 20 * * *":["vastu.vastu.scheduler.create_attendance_for_leave_application"],
         # "30 21 * * *":["vastu.vastu.scheduler.create_attendance_for_attendance_request"],
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],
