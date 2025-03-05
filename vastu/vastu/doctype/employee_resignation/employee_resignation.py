@@ -305,7 +305,7 @@ def create_employee_separation(employee , boarding_begins_on=None):
 
 
 		employee_separation = frappe.new_doc("Employee Separation")
-		employee_separation.employee = employee_doc.name
+		employee_separation.employee = employee_doc
 		employee_separation.employee_name = employee_doc.get('employee_name')
 		employee_separation.department = employee_doc.get('department')
 		employee_separation.designation = employee_doc.get('designation')
