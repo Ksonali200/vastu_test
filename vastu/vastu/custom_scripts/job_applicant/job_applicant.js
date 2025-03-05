@@ -31,6 +31,25 @@ frappe.ui.form.on("Job Applicant", {
 			});
 
 		}
+
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_hr_manager_details",
+			args: {'custom_branchcost_center':frm.doc.custom_branchcost_center, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_zonal_branch_manager', r.message[0])
+					frm.set_value('custom_zonal_branch_manager_name', r.message[1])
+					frm.set_value('custom_zonal_branch_manager_id', r.message[2])
+
+					frm.refresh_field('custom_zonal_branch_manager')
+					frm.refresh_field('custom_zonal_branch_manager_name')
+					frm.refresh_field('custom_zonal_branch_manager_id')
+				}
+			},
+		});
+
+
 		if (frappe.user.has_role('HR Manager')){
 			frm.set_df_property("custom_age_years", "read_only", 0)
 			frm.set_df_property("custom_no_of_job_changes", "read_only", 0)
@@ -47,6 +66,9 @@ frappe.ui.form.on("Job Applicant", {
 		}
 
 		if (frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('System Manager')){
+			frm.set_df_property("custom_cxo", "hidden", 1)
+			frm.set_df_property("custom_cfo_full_name", "hidden", 1)
+			frm.set_df_property("custom_comments_by_cxo", "hidden", 1)
 			frm.set_df_property("custom_comments_by_hr", "read_only", 1)
 			frm.set_df_property("custom_comments_by_functional_head", "read_only", 1)
 			frm.set_df_property("custom_comments_by_cxo", "read_only", 1)
@@ -58,6 +80,26 @@ frappe.ui.form.on("Job Applicant", {
 		}
 		
 	},
+
+	custom_branchcost_center:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_hr_manager_details",
+			args: {'custom_branchcost_center':frm.doc.custom_branchcost_center, 
+			},
+			callback: function (r) {
+				if(r.message){
+					frm.set_value('custom_zonal_branch_manager', r.message[0])
+					frm.set_value('custom_zonal_branch_manager_name', r.message[1])
+					frm.set_value('custom_zonal_branch_manager_id', r.message[2])
+
+					frm.refresh_field('custom_zonal_branch_manager')
+					frm.refresh_field('custom_zonal_branch_manager_name')
+					frm.refresh_field('custom_zonal_branch_manager_id')
+				}
+			},
+		});
+	},
+	
 	custom_date_of_birth:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.calculate_age_of_employee",
@@ -96,19 +138,19 @@ frappe.ui.form.on("Job Applicant", {
 			},
 		});
 	},
-	custom_assessment_test: function(frm) {
-		window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
-	},
+	// custom_assessment_test: function(frm) {
+	// 	window.location.href = "https://pulse.vastucorp.com/hiring-assessment";
+	// },
 	setup:function(frm){
 		if(frm.doc.custom_designation_abbreviates == 'SM' || frm.doc.custom_designation_abbreviates == 'OFCR' || frm.doc.custom_designation_abbreviates == 'FOS'){
-			frm.set_df_property("custom_assessment_test", "hidden", 0);
-			frm.set_value("custom_is_assessment", 'Yes')
+			// frm.set_df_property("custom_assessment_test", "hidden", 0);
+			// frm.set_value("custom_is_assessment", 'Yes')
 			frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
 			frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
 		}
 		else{
-			frm.set_df_property("custom_assessment_test", "hidden", 1);
-			frm.set_value("custom_is_assessment", 'No')
+			// frm.set_df_property("custom_assessment_test", "hidden", 1);
+			// frm.set_value("custom_is_assessment", 'No')
 			frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
 			frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
 		}
@@ -146,19 +188,20 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 
-		if(!frm.is_new()){
-			set_assessment_test_button(frm)
-			frappe.call({
-				method: "vastu.vastu.custom_scripts.employee.employee.set_owner_name",
-				args: {'owner':frm.doc.owner, 
-				},
-				callback: function (r) {
-					if(r.message){
-						frm.set_value('custom_owner_name', r.message)
-					}
-				},
-			});
-		}
+		// if(!frm.is_new()){
+		// 	set_assessment_test_button(frm)
+		// 	frappe.call({
+		// 		method: "vastu.vastu.custom_scripts.employee.employee.set_owner_name",
+		// 		args: {'owner':frm.doc.owner, 
+		// 		},
+		// 		callback: function (r) {
+		// 			if(r.message){
+		// 				frm.set_value('custom_owner_name', r.message)
+		// 			}
+		// 		},
+		// 	});
+		// }
+
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
@@ -172,34 +215,34 @@ frappe.ui.form.on("Job Applicant", {
 				if(frappe.user.has_role('Functional Head')){
 					frm.set_df_property("custom_cxo", "hidden", 1)
 				}
-				if(frm.doc.designation){
-					set_assessment_test_button(frm)
-				}
+				// if(frm.doc.designation){
+				// 	set_assessment_test_button(frm)
+				// }
 			}
-			else{
-				frm.set_df_property("custom_assessment_test", "hidden", 1);	
-			}
+			// else{
+			// 	frm.set_df_property("custom_assessment_test", "hidden", 1);	
+			// }
 		}
 	},
-	after_save(frm){
-		set_assessment_test_button(frm)
-	},
+	// after_save(frm){
+	// 	set_assessment_test_button(frm)
+	// },
 	designation:function(frm){
 		if(!frm.doc.__islocal){
 			if(frm.doc.designation){
 				if(frm.doc.custom_designation_abbreviates == 'SM' || frm.doc.custom_designation_abbreviates == 'OFCR' || frm.doc.custom_designation_abbreviates == 'FOS'){
-					frm.set_df_property("custom_assessment_test", "hidden", 0);
-					frm.set_value("custom_is_assessment", 'Yes')
+					// frm.set_df_property("custom_assessment_test", "hidden", 0);
+					// frm.set_value("custom_is_assessment", 'Yes')
 					frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
 					frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
 				}
 				else{
-					frm.set_df_property("custom_assessment_test", "hidden", 1);
-					frm.set_value("custom_is_assessment", 'No')
+					// frm.set_df_property("custom_assessment_test", "hidden", 1);
+					// frm.set_value("custom_is_assessment", 'No')
 					frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 1 : 0);
 					frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 1 : 0);
 				}
-				set_assessment_test_button(frm)
+				// set_assessment_test_button(frm)
 			}
 		}
 	},
@@ -233,11 +276,11 @@ frappe.ui.form.on("Job Applicant", {
 				
 		set_fieldwise_permissions(frm)
 		
-		if(!frm.is_new()){
-			if(frm.doc.designation){
-				set_assessment_test_button(frm)
-			}
-		}
+		// if(!frm.is_new()){
+		// 	if(frm.doc.designation){
+		// 		set_assessment_test_button(frm)
+		// 	}
+		// }
 		if(frm.doc.custom_test_result == 'Fail'){
 			frm.set_df_property("custom_allow_to_rejoin_test", "hidden", 0)	
 		}
@@ -267,27 +310,27 @@ frappe.ui.form.on("Job Applicant", {
 
 
 
-function set_assessment_test_button(frm){
-	frappe.call({
-		method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_assessment_test_button_as_per_abbreviation",
-		args:{"designation":frm.doc.designation,"job_applicant":frm.doc.email_id},
-		callback: function(r) {
-			if(r.message){
-				frm.set_df_property("custom_assessment_test", "hidden", 0);
-				frm.set_value("custom_is_assessment", 'Yes')
-				frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
-				frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
-			}
-			else{
-				frm.set_df_property("custom_assessment_test", "hidden", 1);	
-				frm.set_value("custom_is_assessment", 'No')
-				frm.set_df_property("custom_test_result", "reqd",0);
-				frm.set_df_property("custom_test", "reqd",0);
-				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);*/
-			}
-		}
-	});
-}
+// function set_assessment_test_button(frm){
+// 	frappe.call({
+// 		method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_assessment_test_button_as_per_abbreviation",
+// 		args:{"designation":frm.doc.designation,"job_applicant":frm.doc.email_id},
+// 		callback: function(r) {
+// 			if(r.message){
+// 				frm.set_df_property("custom_assessment_test", "hidden", 0);
+// 				frm.set_value("custom_is_assessment", 'Yes')
+// 				frm.set_df_property("custom_test_result", "reqd", frm.doc.custom_test_result ? 0 : 1);
+// 				frm.set_df_property("custom_test", "reqd", frm.doc.custom_test ? 0 : 1);
+// 			}
+// 			else{
+// 				frm.set_df_property("custom_assessment_test", "hidden", 1);	
+// 				frm.set_value("custom_is_assessment", 'No')
+// 				frm.set_df_property("custom_test_result", "reqd",0);
+// 				frm.set_df_property("custom_test", "reqd",0);
+// 				/*frm.set_df_property("custom_assessment_test", "reqd", frm.doc.custom_assessment_test ? 1 : 0);*/
+// 			}
+// 		}
+// 	});
+// }
 
 
 function set_fieldwise_permissions(frm){

@@ -125,43 +125,81 @@ def on_update(doc,method=None):
 def filter_for_employee_transfer(doctype, txt, searchfield, start, page_len, filters):
     user = frappe.session.user
     if user == "Administrator":
-        sql_query = """
-                        SELECT name, employee_name FROM tabEmployee te WHERE te.status = "Active" and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
-                    """
+        sql_query = frappe.db.sql("""
+                        SELECT 
+                            name, employee_name 
+                        FROM tabEmployee te 
+                        WHERE te.status = "Active" 
+                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+                    """)
     else:
-        if "L1 Manager" in frappe.get_roles(user):
-            sql_query = """
+        if "HR Manager" in frappe.get_roles(user):
+            sql_query = frappe.db.sql(""" 
+                        SELECT 
+                            name, employee_name 
+                        FROM tabEmployee te 
+                        WHERE te.status = "Active" 
+                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended') 
+                            and te.hr_manager = '{user}' and te.employee_name like %(txt)s or te.name like %(txt)s
+                            LIMIT %(start)s, %(page_len)s
+                """.format(**{
+                    'key': searchfield,
+                    'mcond': get_match_cond(doctype),
+                    'user': user,
+                }), {
+                        'txt': "%{}%".format(txt),
+                        '_txt': txt.replace("%", ""),
+                        'start': start,
+                        'page_len': page_len
+                            })
+
+        elif "L2 Manager" in frappe.get_roles(user):
+            sql_query = frappe.db.sql("""
+                        SELECT 
+                            name, employee_name 
+                        FROM tabEmployee te 
+                        WHERE te.status = "Active" 
+                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
+                            and te.l2_manager = '{user}' and te.employee_name like %(txt)s or te.name like %(txt)s
+                            LIMIT %(start)s, %(page_len)s
+                    """.format(**{
+                    'key': searchfield,
+                    'mcond': get_match_cond(doctype),
+                    'user': user,
+                }), {
+                        'txt': "%{}%".format(txt),
+                        '_txt': txt.replace("%", ""),
+                        'start': start,
+                        'page_len': page_len
+                            })
+
+        elif "L1 Manager" in frappe.get_roles(user):
+            sql_query = frappe.db.sql("""
                         SELECT 
                             name, employee_name 
                             FROM tabEmployee te 
                             WHERE te.status = "Active" 
                                 and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
-                                and te.l1_manager = '{0}'
-                    """.format(user)
-        elif "L2 Manager" in frappe.get_roles(user):
-             sql_query = """
-                        SELECT 
-                            name, employee_name 
-                        FROM tabEmployee te 
-                        WHERE te.status = "Active" 
-                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
-                            and te.l2_manager = '{0}'
-                    """.format(user)
-        elif "HR Manager" in frappe.get_roles(user):
-             sql_query = """
-                        SELECT 
-                            name, employee_name 
-                        FROM tabEmployee te 
-                        WHERE te.status = "Active" 
-                            and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
-                            and te.hr_manager = '{0}'
-                    """.format(user)
+                                and te.l1_manager = '{user}' and te.employee_name like %(txt)s or te.name like %(txt)s
+                                LIMIT %(start)s, %(page_len)s
+                    """.format(**{
+                    'key': searchfield,
+                    'mcond': get_match_cond(doctype),
+                    'user': user,
+                }), {
+                        'txt': "%{}%".format(txt),
+                        '_txt': txt.replace("%", ""),
+                        'start': start,
+                        'page_len': page_len
+                            })
+        
+       
         else:
-            sql_query = """ 
+            sql_query =frappe.db.sql(""" 
                 SELECT name, employee_name FROM tabEmployee te WHERE te.status = "Active" and te.confirmation_status in ('On Probation', 'Confirmed','Probation extended')
-            """
+            """)
 
-    return frappe.db.sql(sql_query)
+    return sql_query
 
 
 @frappe.whitelist()

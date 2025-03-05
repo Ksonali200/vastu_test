@@ -11,8 +11,11 @@ PHONE_NUMBER_PATTERN = re.compile(r"([0-9]){10,10}$")
 IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
 
 def validate(doc,method):
+	print("...........1.........")
 	validate_fields(doc)
-	# check_if_job_applicant_exist(doc)
+	print("............2.......")
+	if doc.is_new():
+		check_if_job_applicant_exist(doc)
     # branch_doc = frappe.db.get_value("Job Opening", doc.job_title, "custom_zonal_branch_manager_name")
     # doc.custom_reporting_manager = branch_doc
 
@@ -75,9 +78,12 @@ def afs_validate_phone_mnumber(phone_number,throw=False):
 
 	return bool(match)
 
-# def check_if_job_applicant_exist(doc):
-# 	if frappe.db.exists("Job Applicant",{"custom_adhar_card_number": doc.namcustom_adhar_card_numbere}):
-# 		frappe.throw(".........rrrr")
+
+def check_if_job_applicant_exist(doc):
+	job_applicant = frappe.db.exists("Job Applicant",{"custom_adhar_card_number": doc.custom_adhar_card_number})
+	if job_applicant:
+		job_applicant_doc = frappe.get_doc("Job Applicant",job_applicant)
+		frappe.throw("Aadhar Card Number Already existes for <b>{0}</b> Candidated".format(job_applicant_doc.applicant_name))
 
 
 # @frappe.whitelist()
@@ -175,11 +181,22 @@ def get_permission_query_conditions(user):
 
 
 
+# @frappe.whitelist()
+# def set_assessment_test_button_as_per_abbreviation(designation, job_applicant):
+# 	get_abbreviation = frappe.get_value("Designation",{'name':designation}, 'custom_abbreviates')
+# 	if get_abbreviation in ['SM','OFCR','FOS']:
+# 		return 'yes'
+
 @frappe.whitelist()
-def set_assessment_test_button_as_per_abbreviation(designation, job_applicant):
-	get_abbreviation = frappe.get_value("Designation",{'name':designation}, 'custom_abbreviates')
-	if get_abbreviation in ['SM','OFCR','FOS']:
-		return 'yes'
+def set_hr_manager_details(custom_branchcost_center):
+	print(".......")
+	branch_doc = frappe.get_doc("Branch",custom_branchcost_center)
+	x = []
+	for i in branch_doc.custom_entity_manager:
+		x.append(i.manager)
+		x.append(i.manager_name)
+		x.append(i.company_email)
+	return x	
 
 
 @frappe.whitelist()
