@@ -32,24 +32,7 @@ frappe.ui.form.on("Job Applicant", {
 
 		}
 
-		// frappe.call({
-		// 	method: "vastu.vastu.custom_scripts.job_applicant.job_applicant.set_hr_manager_details",
-		// 	args: {'custom_branchcost_center':frm.doc.custom_branchcost_center, 
-		// 	},
-		// 	callback: function (r) {
-		// 		if(r.message){
-		// 			frm.set_value('custom_zonal_branch_manager', r.message[0])
-		// 			frm.set_value('custom_zonal_branch_manager_name', r.message[1])
-		// 			frm.set_value('custom_zonal_branch_manager_id', r.message[2])
-
-		// 			frm.refresh_field('custom_zonal_branch_manager')
-		// 			frm.refresh_field('custom_zonal_branch_manager_name')
-		// 			frm.refresh_field('custom_zonal_branch_manager_id')
-		// 		}
-		// 	},
-		// });
-
-
+		
 		if (frappe.user.has_role('HR Manager')){
 			frm.set_df_property("custom_age_years", "read_only", 0)
 			frm.set_df_property("custom_no_of_job_changes", "read_only", 0)
