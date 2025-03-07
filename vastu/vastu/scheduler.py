@@ -911,7 +911,7 @@ def update_resignation_docstatus():
 @frappe.whitelist()
 def resignation_user_disable_for_passed_dated():
 	frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l1",queue='long',timeout=3000,is_async=True)
-	# frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l2",queue='long',timeout=3000,is_async=True)
+	frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l2",queue='long',timeout=3000,is_async=True)
 	
 
 @frappe.whitelist()
@@ -1975,9 +1975,7 @@ def create_attendance(employee):
 				emp_chekin_doc.db_set("attendance",attendance.name)
 				frappe.db.commit()
 				x.append(emp_chekin_doc.time.date())
-				print(".............noooo......")
 
 	emp_doc.db_set("status",'Inactive')
 	user_doc.db_set("enabled", 0)
 	frappe.db.commit()
-	print("...........yesss..........")
