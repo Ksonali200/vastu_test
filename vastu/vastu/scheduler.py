@@ -1860,17 +1860,17 @@ def test_1():
 # 		frappe.db.set_value("Attendance", i.name, "shift", 'Normal')
 # 		frappe.db.commit()
 
-@frappe.whitelist()
-def del_leave_ledger_wellness():
-	x = ['05837','03235','V1602','VF293','11108','10894','07545','04272','10262','06948','09014','06278','05338','V1896','05680','V3412','10801','V3289','03137','06845','08038','03577',]
-	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
-	for i in leave_app_list:
-		leave_doc = frappe.get_doc("Leave Application",i.name)
-		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_carry_forward': 1})
-		if leave_ledger_entry:
-			ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
-			ledge.db_set('is_expired',1)
-			ledge.cancel()
+# @frappe.whitelist()
+# def del_leave_ledger_wellness():
+# 	x = ['05837','03235','V1602','VF293','11108','10894','07545','04272','10262','06948','09014','06278','05338','V1896','05680','V3412','10801','V3289','03137','06845','08038','03577',]
+# 	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
+# 	for i in leave_app_list:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_carry_forward': 1})
+# 		if leave_ledger_entry:
+# 			ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
+# 			ledge.db_set('is_expired',1)
+# 			ledge.cancel()
 			
 	
 @frappe.whitelist()

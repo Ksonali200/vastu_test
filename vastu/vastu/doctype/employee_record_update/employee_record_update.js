@@ -89,7 +89,7 @@ var show_dialog = function(frm, table, field_labels) {
 
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
 			{fieldname: "field_html", fieldtype: "HTML"},
-			// {fieldname: "app_link", fieldtype: "HTML", label:__('Links'),options: '<a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank"><b>Upload e-Aadhar Card Copy – Click Here</b></a>'},
+			// {fieldname: "app_link", fieldtype: "HTML", label:__('Links'),options: '<a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank"><b>Upload e-Aadhar Card Copy – Click Here</b></a>',hidden:true},
 			{fieldname: "marriage_date", fieldtype: "Date", label:__('Marrige Date'),hidden:true},
 			{fieldname: "seb1", fieldtype: "Section Break"},
 			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
@@ -164,7 +164,6 @@ var show_dialog = function(frm, table, field_labels) {
 var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 	frappe.run_serially([
 		() => {
-			console.log("fieldname...................................", fieldname);
 			d.data.new = null;
 			if(d.data.fieldname == "l1_manager" || d.data.fieldname == "l2_manager" || d.data.fieldname == "hr_manager"){
 				var dynamic_field = frappe.ui.form.make_control({
@@ -197,6 +196,14 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 				});
 			}
 			else{
+
+				// if(d.data.fieldname == "name_as_per_aadhar"){
+				// 	d.set_df_property("app_link","hidden",false);
+
+				// } else 
+				// 	{d.set_df_property("app_link","hidden",true);
+				// }
+
 				var dynamic_field = frappe.ui.form.make_control({
 					df: {
 						"fieldtype": fieldtype,
@@ -204,7 +211,6 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 						"options": options || '',
 						change: function () {
 							let value = dynamic_field.get_value();
-							console.log("...............value..222222................",value)
 							if (value === "Married") {
 								d.set_df_property("marriage_date","hidden",false);
 								// d.set_value('require_attachment', 1);
@@ -260,7 +266,7 @@ var add_to_details = function(frm, d, table) {
 			require_attachment :data.require_attachment,
 			add_attachment :data.attachment,
 			marriage_date :data.marriage_date,
-			app_link :data.app_link,
+			// app_link :data.app_link,
 		});
 		frm.refresh_field(table);
 		frm.fields_dict[table].grid.wrapper.find(".grid-add-row").hide();
@@ -271,7 +277,7 @@ var add_to_details = function(frm, d, table) {
 		d.set_value('require_attachment',0);
 		d.set_value('attachment',"");
 		d.set_value('marriage_date',"");
-		d.set_value('app_link',"");
+		// d.set_value('app_link',"");
 		
 		frappe.show_alert({message:__("Added to details"),indicator:'green'});
 		d.data = {};
