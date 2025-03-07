@@ -89,7 +89,7 @@ var show_dialog = function(frm, table, field_labels) {
 
 			{fieldname: "current", fieldtype: "Data", label:__('Current'), read_only: true},
 			{fieldname: "field_html", fieldtype: "HTML"},
-			{fieldname: "app_link", fieldtype: "HTML", label:__('Links'),options: '<a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank">Click here to visit Example</a>'},
+			// {fieldname: "app_link", fieldtype: "HTML", label:__('Links'),options: '<a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank"><b>Upload e-Aadhar Card Copy – Click Here</b></a>'},
 			{fieldname: "marriage_date", fieldtype: "Date", label:__('Marrige Date'),hidden:true},
 			{fieldname: "seb1", fieldtype: "Section Break"},
 			{fieldname: "require_attachment", fieldtype: "Check",read_only: true,label: __('Required Attachment')},
@@ -164,7 +164,7 @@ var show_dialog = function(frm, table, field_labels) {
 var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 	frappe.run_serially([
 		() => {
-			console.log("fieldname", fieldname);
+			console.log("fieldname...................................", fieldname);
 			d.data.new = null;
 			if(d.data.fieldname == "l1_manager" || d.data.fieldname == "l2_manager" || d.data.fieldname == "hr_manager"){
 				var dynamic_field = frappe.ui.form.make_control({
@@ -174,19 +174,10 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 						"options": options || '',
 						change: function () {
 							let value = d.get_value(fieldname);
-	
 							if (value === "Married") {
-								d.set_df_property(
-									"marriage_date",
-									"hidden",
-									false
-								);
+								d.set_df_property("marriage_date","hidden",false);
 							} else {
-								d.set_df_property(
-									"marriage_date",
-									"hidden",
-									true
-								);
+								d.set_df_property("marriage_date","hidden",true);
 							}
 						},	
 						
@@ -213,6 +204,7 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 						"options": options || '',
 						change: function () {
 							let value = dynamic_field.get_value();
+							console.log("...............value..222222................",value)
 							if (value === "Married") {
 								d.set_df_property("marriage_date","hidden",false);
 								// d.set_value('require_attachment', 1);
@@ -221,6 +213,7 @@ var render_dynamic_field = function(d, fieldtype, options, fieldname) {
 								{d.set_df_property("marriage_date","hidden",true);
 								// d.set_value('require_attachment', 0);
 							}
+							
 						},
 					},
 					

@@ -501,6 +501,7 @@ scheduler_events = {
         "*/15 * * * *":["vastu.vastu.scheduler.update_enrollment_from_quizsubmission"],
         "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
         "0 3 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_everymonth"],
+        "*/30 * * * *":["vastu.vastu.scheduler.create_attendance_inactive_empployee"],
     },
 
     "daily": [
