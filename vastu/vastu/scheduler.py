@@ -1270,7 +1270,8 @@ def leave_allocation_for_confirmaed_employee():
 			for j in leave_allocation:
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 				x += leavea_app_docs.total_leaves_allocated
-				frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
+				if current_date.year == leavea_app_docs.to_date.year:
+					frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
 
 		leave_application = frappe.get_all("Leave Application", filters={'employee':i.name , 'leave_type': 'Privilege Leave for Employees on Probation'})
 
