@@ -1270,7 +1270,8 @@ def leave_allocation_for_confirmaed_employee():
 			for j in leave_allocation:
 				leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 				x += leavea_app_docs.total_leaves_allocated
-				frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
+				if current_date.year == leavea_app_docs.to_date.year:
+					frappe.db.set_value("Leave Allocation", j.name, "to_date", last_day)
 
 		leave_application = frappe.get_all("Leave Application", filters={'employee':i.name , 'leave_type': 'Privilege Leave for Employees on Probation'})
 
@@ -1292,53 +1293,55 @@ def leave_allocation_for_confirmaed_employee():
 		new_leave_allocation.submit()
 
 
-@frappe.whitelist()
-def leave_allocation_for_onprobation_employee_joining_date():
-	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
+# @frappe.whitelist()
+# def leave_allocation_for_onprobation_employee_joining_date():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
 
-@frappe.whitelist()
-def enqueue_leave_allocation_for_onprobation_employee():
-	#Testing Scheduler
-	vastu_setting = frappe.get_single("Vastu Settings")
-	vastu_setting.db_set("leave_allocation", frappe.utils.now())
+# @frappe.whitelist()
+# def enqueue_leave_allocation_for_onprobation_employee():
+# 	#Testing Scheduler
+# 	vastu_setting = frappe.get_single("Vastu Settings")
+# 	vastu_setting.db_set("leave_allocation", frappe.utils.now())
 
-	current_date = datetime.now().date()
-	#using current date of month fetch first day of date & last day of date
-	first_day = current_date.replace(day=1)
-	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+# 	current_date = datetime.now().date()
+# 	#using current date of month fetch first day of date & last day of date
+# 	first_day = current_date.replace(day=1)
+# 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
 	
-	# using current date of month fetch current year of first day of date & last day of date
-	current_year = current_date.year
-	first_day_of_current_year = date(current_year, 1, 1)
-	last_day_of_current_year = date(current_year, 12, 31)
+# 	# using current date of month fetch current year of first day of date & last day of date
+# 	current_year = current_date.year
+# 	first_day_of_current_year = date(current_year, 1, 1)
+# 	last_day_of_current_year = date(current_year, 12, 31)
 
-	# using current date fetch next month of first day
-	next_month = current_date.replace(day=28) + timedelta(days=4)  
-	first_day_next_month = next_month.replace(day=1)
+# 	# using current date fetch next month of first day
+# 	next_month = current_date.replace(day=28) + timedelta(days=4)  
+# 	first_day_next_month = next_month.replace(day=1)
 
-	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
-	for i in emp_list:
-		emp_doc = frappe.get_doc("Employee",i.name)
-		new_leave_allocation = frappe.new_doc("Leave Allocation")
-		new_leave_allocation.employee = emp_doc.name
-		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
-		new_leave_allocation.new_leaves_allocated = 1
-		new_leave_allocation.from_date = first_day_next_month
-		new_leave_allocation.to_date = last_day_of_current_year
-		new_leave_allocation.save()
-		new_leave_allocation.submit()
+# 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee",i.name)
+# 		new_leave_allocation = frappe.new_doc("Leave Allocation")
+# 		new_leave_allocation.employee = emp_doc.name
+# 		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+# 		new_leave_allocation.new_leaves_allocated = 1
+# 		new_leave_allocation.from_date = first_day_next_month
+# 		new_leave_allocation.to_date = last_day_of_current_year
+# 		new_leave_allocation.save()
+# 		new_leave_allocation.submit()
 
-@frappe.whitelist()
-def expired_passed_leave_allocation():
-	leave_allocation = frappe.get_all("Leave Allocation",filters={'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':['between',('2025-01-01','2025-12-31')]})
-	for i in leave_allocation:
-		leave_allocation_doc = frappe.get_doc("Leave Allocation",i.name)
-		leave_allocation_probation = frappe.db.exists("Leave Allocation", {'employee':leave_allocation_doc.employee,'leave_type':'Privilege Leave for Employees on Probation', 'from_date':['between',('2025-01-01','2025-12-31')]})
-		if leave_allocation_probation:
-			leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': leave_allocation_probation, 'is_carry_forward': 0})
-			for i in leave_ledger_entry:
-				leave_ledger_doc = frappe.get_doc("Leave Ledger Entry",i.name)
-				leave_ledger_doc.db_set('is_expired',1)
+
+
+# @frappe.whitelist()
+# def expired_passed_leave_allocation():
+# 	leave_allocation = frappe.get_all("Leave Allocation",filters={'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':['between',('2025-01-01','2025-12-31')]})
+# 	for i in leave_allocation:
+# 		leave_allocation_doc = frappe.get_doc("Leave Allocation",i.name)
+# 		leave_allocation_probation = frappe.db.exists("Leave Allocation", {'employee':leave_allocation_doc.employee,'leave_type':'Privilege Leave for Employees on Probation', 'from_date':['between',('2025-01-01','2025-12-31')]})
+# 		if leave_allocation_probation:
+# 			leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': leave_allocation_probation, 'is_carry_forward': 0})
+# 			for i in leave_ledger_entry:
+# 				leave_ledger_doc = frappe.get_doc("Leave Ledger Entry",i.name)
+# 				leave_ledger_doc.db_set('is_expired',1)
 
 
 
@@ -1377,7 +1380,95 @@ def enqueue_leave_allocation_for_onprobation_employee_everymonth():
 			new_leave_allocation.save()
 			new_leave_allocation.submit()
 
+@frappe.whitelist()
+def create_leave_policy_assignment():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_leave_policy_assignment",queue='long',timeout=30000,is_async=True)
 
+@frappe.whitelist()
+def enqueue_create_leave_policy_assignment():
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-02-28')]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		leave_allocation = frappe.db.exists("Leave Allocation",{'employee':emp_doc.name,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+		if leave_allocation:
+			pass
+		else:
+			leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':emp_doc.name,'leave_policy':'HR-LPOL-2024-00002','leave_period':'HR-LPR-2024-00003'})
+			if not leave_policy_assignment:
+				leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+				leave_policy_assign.employee = emp_doc.name
+				leave_policy_assign.leave_policy = 'HR-LPOL-2024-00002'
+				leave_policy_assign.carry_forward = 1
+				leave_policy_assign.assignment_based_on = 'Leave Period'
+				leave_policy_assign.leave_period = 'HR-LPR-2024-00003'
+				leave_policy_assign.effective_from = '2025-01-01'
+				leave_policy_assign.effective_to = '2025-12-31'
+				leave_policy_assign.save()
+				leave_policy_assign.submit()
+
+
+
+# @frappe.whitelist()
+# def create_leave_policy_assignment():
+# 	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-02-28')]})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee",i.name)
+# 		leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':emp_doc.name,'leave_policy':'HR-LPOL-2024-00002','leave_period':'HR-LPR-2024-00003'})
+# 		if leave_policy_assignment:
+# 			print("..................1.........")
+# 			leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':emp_doc.name,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+# 			if leave_allocaion:
+# 				print("...............2.........")
+# 				leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+# 				leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assignment)
+# 				leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00001')
+# 				leave_allocaion_doc.db_set("carry_forward",1)
+# 				frappe.db.commit()
+# 				print("............sucessfully............")
+
+# 		else:
+# 			print("................3............")
+# 			leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+# 			leave_policy_assign.employee = emp_doc.name
+# 			leave_policy_assign.leave_policy = 'HR-LPOL-2024-00002'
+# 			leave_policy_assign.carry_forward = 1
+# 			leave_policy_assign.assignment_based_on = 'Leave Period'
+# 			leave_policy_assign.leave_period = 'HR-LPR-2024-00003'
+# 			leave_policy_assign.effective_from = '2025-01-01'
+# 			leave_policy_assign.effective_to = '2025-12-31'
+# 			leave_policy_assign.save()
+# 			leave_policy_assign.submit()
+# 			leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':emp_doc.name,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+# 			if leave_allocaion:
+# 				print(".................4.........")
+# 				leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+# 				leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assign.name)
+# 				leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00001')
+# 				leave_allocaion_doc.db_set("carry_forward",1)
+# 				frappe.db.commit()
+# 				print("............sucessfully..........sucessfully.......")
+
+
+# ..................................   delete_leave_allocation_for_not_leave_policy_assignment..........................................
+@frappe.whitelist()
+def delete_leave_allocation_for_not_leave_policy_assignment():
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-02-28')]})
+	x = []
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		leave_allocation = frappe.db.exists("Leave Allocation",{'employee':emp_doc.name,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+		if leave_allocation:
+			leave_allocation_doc = frappe.get_doc("Leave Allocation",leave_allocation)
+			leave_application = frappe.db.exists("Leave Application",{'employee':leave_allocation_doc.employee,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+			if leave_application:
+				temp ={
+					'emap':leave_allocation_doc.employee,
+					'leave_app':leave_application
+				}
+				x.append(temp)
+			else:
+				leave_allocation_doc.cancel()
+				frappe.delete_doc("Leave Allocation", leave_allocation_doc.name, ignore_permissions =True)
 
 
 
@@ -1860,17 +1951,17 @@ def test_1():
 # 		frappe.db.set_value("Attendance", i.name, "shift", 'Normal')
 # 		frappe.db.commit()
 
-@frappe.whitelist()
-def del_leave_ledger_wellness():
-	x = ['05837','03235','V1602','VF293','11108','10894','07545','04272','10262','06948','09014','06278','05338','V1896','05680','V3412','10801','V3289','03137','06845','08038','03577',]
-	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
-	for i in leave_app_list:
-		leave_doc = frappe.get_doc("Leave Application",i.name)
-		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_carry_forward': 1})
-		if leave_ledger_entry:
-			ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
-			ledge.db_set('is_expired',1)
-			ledge.cancel()
+# @frappe.whitelist()
+# def del_leave_ledger_wellness():
+# 	x = ['05837','03235','V1602','VF293','11108','10894','07545','04272','10262','06948','09014','06278','05338','V1896','05680','V3412','10801','V3289','03137','06845','08038','03577',]
+# 	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
+# 	for i in leave_app_list:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_carry_forward': 1})
+# 		if leave_ledger_entry:
+# 			ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
+# 			ledge.db_set('is_expired',1)
+# 			ledge.cancel()
 			
 	
 @frappe.whitelist()

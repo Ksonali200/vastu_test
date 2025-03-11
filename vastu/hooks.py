@@ -142,7 +142,7 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Shift Type" : "vastu.vastu.custom_scripts.shift_type.shift_type.CustomShiftType",
     "Attendance Request": "vastu.vastu.custom_scripts.attendance_request.attendance_request.CustomAttendanceRequest",
-
+    "Leave Policy Assignment": "vastu.vastu.custom_scripts.leave_policy_assignment.leave_policy_assignment.CustomLeavePolicyAssignment",
    
     #..........
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
@@ -247,7 +247,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.set_absconding_dates"
+after_migrate = "vastu.vastu.scheduler.delete_leave_allocation_for_not_leave_policy_assignment"
 
 
 
@@ -500,8 +500,8 @@ scheduler_events = {
         "*/30 * * * *":["vastu.vastu.scheduler.update_enrollment"],
         "*/15 * * * *":["vastu.vastu.scheduler.update_enrollment_from_quizsubmission"],
         "30 23 * * *":["vastu.vastu.scheduler.leave_allocation_for_floating_leave_joiningdate"],
-        "0 3 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_everymonth"],
-        "*/30 * * * *":["vastu.vastu.scheduler.create_attendance_inactive_empployee"],
+        # "0 3 1 * *":["vastu.vastu.scheduler.leave_allocation_for_onprobation_employee_everymonth"],
+        "0 3 1 * *":["vastu.vastu.scheduler.create_leave_policy_assignment"],
     },
 
     "daily": [
