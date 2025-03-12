@@ -2119,6 +2119,7 @@ def create_leave_policy_assignment_for_confirmed():
 
 from hrms.hr.utils import get_earned_leaves, get_leave_allocations, get_monthly_earned_leave,create_additional_leave_ledger_entry
 from frappe import _
+from datetime import datetime
 from frappe.utils import (
 	add_days,
 	cstr,
@@ -2133,7 +2134,6 @@ from frappe.utils import (
 	getdate,
 	nowdate,
 )
-
 def allocate_earned_leaves():
 	"""Allocate earned leaves to Employees"""
 	e_leave_types = get_earned_leaves()
