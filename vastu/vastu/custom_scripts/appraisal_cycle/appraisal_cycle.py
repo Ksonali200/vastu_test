@@ -65,43 +65,43 @@ class CustomAppraisalCycle(AppraisalCycle):
         return employees
 
 
-    # @frappe.whitelist()
-    # def set_employees(self):
-    #     """Pull employees in appraisee list based on selected filters"""
-    #     employees = self.get_employees_for_appraisal()
+    @frappe.whitelist()
+    def set_employees(self):
+        """Pull employees in appraisee list based on selected filters"""
+        employees = self.get_employees_for_appraisal()
         
-    #     appraisal_templates = self.get_appraisal_template_map()
+        appraisal_templates = self.get_appraisal_template_map()
 
-    #     if employees:
-    #         self.set("appraisees", [])
-    #         template_missing = False
+        if employees:
+            self.set("appraisees", [])
+            template_missing = False
 
-    #         for data in employees:
-    #             # if not appraisal_templates.get(data.designation):
-    #             #     template_missing = True
-    #             emp_tem_list = frappe.get_all("Appraisal Template",filters={'custom_department':data.department, 'custom_company':data.company, 'custom_abbreviates':data.abbreviates})
-    #             emp_tem = emp_tem_list[0].name if len(emp_tem_list) > 0 else ''
+            for data in employees:
+                # if not appraisal_templates.get(data.designation):
+                #     template_missing = True
+                emp_tem_list = frappe.get_all("Appraisal Template",filters={'custom_department':data.department, 'custom_company':data.company, 'custom_abbreviates':data.abbreviates})
+                emp_tem = emp_tem_list[0].name if len(emp_tem_list) > 0 else ''
 
-    #             self.append(
-    #                 "appraisees",
-    #                 {
-    #                     "employee": data.name,
-    #                     "employee_name": data.employee_name,
-    #                     "branch": data.branch,
-    #                     "designation": data.designation,
-    #                     "department": data.department,
-    #                     # "appraisal_template": appraisal_templates.get(data.designation),
-    #                     "appraisal_template": emp_tem,
-    #                 },
-    #             )
+                self.append(
+                    "appraisees",
+                    {
+                        "employee": data.name,
+                        "employee_name": data.employee_name,
+                        "branch": data.branch,
+                        "designation": data.designation,
+                        "department": data.department,
+                        # "appraisal_template": appraisal_templates.get(data.designation),
+                        "appraisal_template": emp_tem,
+                    },
+                )
 
-    #         if template_missing:
-    #             self.show_missing_template_message()
-    #     else:
-    #         self.set("appraisees", [])
-    #         frappe.msgprint(_("No employees found for the selected criteria"))
+            if template_missing:
+                self.show_missing_template_message()        
+        else:
+            self.set("appraisees", [])
+            frappe.msgprint(_("No employees found for the selected criteria"))
 
-    #     return self
+        return self
 
     
 

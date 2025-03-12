@@ -1237,19 +1237,22 @@ def delete_previous_exitmanager_permission():
 @frappe.whitelist()
 def leave_allocation_for_confirmaed_employee():
 	current_date = datetime.now()
+
+	#using current date fetch First day of the current month & Last day of the current month
 	first_day = current_date.replace(day=1)
 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
 
-	# first_day_next_month
-	if current_date.month == 12:
-		next_month = 1
+	#using current date fetch First day of the Next month
+	if next_month == 1:
 		year = current_date.year + 1
 	else:
 		next_month = current_date.month + 1
 		year = current_date.year
 
 	first_day_next_month = datetime(year, next_month, 1)
-	# last_day_next_month
+	print(".....................",first_day_next_month)
+
+	#using current date fetch Last day of the Next month
 	if next_month == 12:  
 		month_after_next = 1
 		year_after_next = year + 1
@@ -1258,8 +1261,10 @@ def leave_allocation_for_confirmaed_employee():
 		year_after_next = year
 
 	first_day_after_next_month = datetime(year_after_next, month_after_next, 1)
+	print("................................",first_day_after_next_month)
 
 	last_day_next_month = first_day_after_next_month - timedelta(days=1)
+	print("................last_day_next_month................",last_day_next_month)
 
 	emp_list = frappe.get_all("Employee", filters={"status": 'Active', "final_confirmation_date": ["is", "set"], 'final_confirmation_date': ["between",  (first_day, last_day)]})
 	for i in emp_list:
@@ -2070,3 +2075,196 @@ def create_attendance(employee):
 	emp_doc.db_set("status",'Inactive')
 	user_doc.db_set("enabled", 0)
 	frappe.db.commit()
+
+
+def create_leave_policy_assignment_for_confirmed():
+	x = ['07838', '07758', '07613', '08451', '07022', '08366', '07092', '08015', '08648', '08593', '08547', '07288', '07385', '08485', '07713',
+	 '08671', '08423', '08363', '08533', '06708', '07324', '06961', '06231', '05787', '08539', '08364', '03902', '08484', '07653', '08514', '08675',
+	  '08554', '08573', '06778', '08373', '08540', '05709', '06891', '08678', '07858', '08443', '05986', '08609', '07574', '08516', '06005', '08160', 
+	  '08501', '08652', '07916', '08161', '08437', '08686', '06073', '07038', '05143', '07247', '08541', '08461', '08333', '06271', '08548', '08518',
+	   '08653', '07702', '08632', '07990', '05320', '08604', '08463', '08454', '08237', '06321', '06969', '08726', '07862', '07239', '07016', '08245', 
+	   '08059', '08596', '08425', '08701', '10998', '07122', '08091', '07518', '08697', '08552', '07567', '07305', '08329', '07786', '08462', '08314', 
+	   '07174', '08330', '07386', '08782', '07151', '08808', '06691', '07900', '06072', '08592', '08745', '07868', '08349', '06912', '07320', '07647', 
+	   '07633', '06317', '08284', '07285', '05978', '07434', '08660', '07670', '08738', '08381', '06699', '08401', '08187', '08006', '08493', '07671', 
+	   '08421', '07424', '06431', '06723', '08762', '08500', '04664', '08631', '05428', '07641', '08088', '08125', '08520', '07227', '07645', '08022', 
+	   '06634', '06740', '08354', '07420', '08465', '08494', '08775', '08026', '07153', '07435', '06320', '08007', '07405', '07578', '07529', '07030', 
+	   '08569', '07021', '08295', '07648', '08455', '08077', '08522', 'V1285', 'V1702', 'V2316', 'V2642', 'V2486', 'V2528', 'V2493', 'V2110', 'V2623', 
+	   'V2550', 'V2491', 'V2518', 'V2589', 'V2524', 'V2191', 'V2558', 'V2548', 'V2546', 'V2431', 'V2406', 'V3754', 'V2513', 'V2495', 'V2580', 'V2222',
+	    'V2541', 'V2268', 'V2515', 'V2397', 'V2029', 'V2085', 'V2563', 'V2453', 'V2490', 'V2077', 'V2368', 'V2502', 'V2164', 'V2339', 'V2345', 'V2503',
+		'V2357', 'V2127', 'V2520', 'V2510', 'V2388', 'V2555', 'V2256', 'V2435', 'V2634', 'V1902', 'V2075', 'V2464', 'V1882', 'V2443', 'V1940', 'V2606', 
+		'V2186', 'V1899', 'V2135', 'V2276', 'V2501', 'V1801', 'V2572', 'V2060', 'V1959', 'V1917', 'V2441', 'V2587', 'V2604', 'V1919', 'V2442', 'V1784', 
+		'V2559', 'V1883', 'V2277']
+	
+	for i in x:
+		leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':i,'leave_policy':'HR-LPOL-2024-00001','leave_period':'HR-LPR-2024-00003'})
+		if not leave_policy_assignment:
+			leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+			leave_policy_assign.employee = i
+			leave_policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+			leave_policy_assign.carry_forward = 1
+			leave_policy_assign.assignment_based_on = 'Leave Period'
+			leave_policy_assign.leave_period = 'HR-LPR-2024-00003'
+			leave_policy_assign.effective_from = '2025-01-01'
+			leave_policy_assign.effective_to = '2025-12-31'
+			leave_policy_assign.save()
+			leave_policy_assign.submit()
+			leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':i,'leave_type':'Privilege Leave for Confirmed Employees','from_date':['between',('2025-01-01','2025-12-31')]})
+			if leave_allocaion:
+				leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+				leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assign.name)
+				leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00001')
+				leave_allocaion_doc.db_set("carry_forward",1)
+				frappe.db.commit()
+
+# frappe.whitelist()
+# def set_effectivdate():
+# 	x = ['07838', '07758', '07613', '08451', '07022', '08366', '07092', '08015', '08648', '08593', '08547', '07288', '07385', '08485', '07713',
+# 		'08671', '08423', '08363', '08533', '06708', '07324', '06961', '06231', '05787', '08539', '08364', '03902', '08484', '07653', '08514', '08675',
+# 		'08554', '08573', '06778', '08373', '08540', '05709', '06891', '08678', '07858', '08443', '05986', '08609', '07574', '08516', '06005', '08160', 
+# 		'08501', '08652', '07916', '08161', '08437', '08686', '06073', '07038', '05143', '07247', '08541', '08461', '08333', '06271', '08548', '08518',
+# 		'08653', '07702', '08632', '07990', '05320', '08604', '08463', '08454', '08237', '06321', '06969', '08726', '07862', '07239', '07016', '08245', 
+# 		'08059', '08596', '08425', '08701', '10998', '07122', '08091', '07518', '08697', '08552', '07567', '07305', '08329', '07786', '08462', '08314', 
+# 		'07174', '08330', '07386', '08782', '07151', '08808', '06691', '07900', '06072', '08592', '08745', '07868', '08349', '06912', '07320', '07647', 
+# 		'07633', '06317', '08284', '07285', '05978', '07434', '08660', '07670', '08738', '08381', '06699', '08401', '08187', '08006', '08493', '07671', 
+# 		'08421', '07424', '06431', '06723', '08762', '08500', '04664', '08631', '05428', '07641', '08088', '08125', '08520', '07227', '07645', '08022', 
+# 		'06634', '06740', '08354', '07420', '08465', '08494', '08775', '08026', '07153', '07435', '06320', '08007', '07405', '07578', '07529', '07030', 
+# 		'08569', '07021', '08295', '07648', '08455', '08077', '08522', 'V1285', 'V1702', 'V2316', 'V2642', 'V2486', 'V2528', 'V2493', 'V2110', 'V2623', 
+# 		'V2550', 'V2491', 'V2518', 'V2589', 'V2524', 'V2191', 'V2558', 'V2548', 'V2546', 'V2431', 'V2406', 'V3754', 'V2513', 'V2495', 'V2580', 'V2222',
+# 		'V2541', 'V2268', 'V2515', 'V2397', 'V2029', 'V2085', 'V2563', 'V2453', 'V2490', 'V2077', 'V2368', 'V2502', 'V2164', 'V2339', 'V2345', 'V2503',
+# 		'V2357', 'V2127', 'V2520', 'V2510', 'V2388', 'V2555', 'V2256', 'V2435', 'V2634', 'V1902', 'V2075', 'V2464', 'V1882', 'V2443', 'V1940', 'V2606', 
+# 		'V2186', 'V1899', 'V2135', 'V2276', 'V2501', 'V1801', 'V2572', 'V2060', 'V1959', 'V1917', 'V2441', 'V2587', 'V2604', 'V1919', 'V2442', 'V1784', 
+# 		'V2559', 'V1883', 'V2277']
+# 	for i in x:
+# 		leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':i,'leave_policy':'HR-LPOL-2024-00001','leave_period':'HR-LPR-2024-00003'})
+# 		if leave_policy_assignment:
+# 			leave_policy_assign = frappe.get_doc("Leave Policy Assignment",leave_policy_assignment)
+
+# 			emp_doc = frappe.get_value("Employee",leave_policy_assign.employee,'final_confirmation_date')
+# 			leave_policy_assign.db_set('effective_from',emp_doc)
+# 			print("..................")
+
+
+
+from hrms.hr.utils import get_earned_leaves, get_leave_allocations, get_monthly_earned_leave,create_additional_leave_ledger_entry
+from frappe import _
+from frappe.utils import (
+	add_days,
+	cstr,
+	flt,
+	format_datetime,
+	formatdate,
+	get_datetime,
+	get_first_day,
+	get_last_day,
+	get_link_to_form,
+	get_number_format_info,
+	getdate,
+	nowdate,
+)
+
+def allocate_earned_leaves():
+	"""Allocate earned leaves to Employees"""
+	e_leave_types = get_earned_leaves()
+	today = frappe.flags.current_date or getdate()
+
+	for e_leave_type in e_leave_types:
+		leave_allocations = get_leave_allocations(today, e_leave_type.name)
+		for allocation in leave_allocations:
+			if not allocation.leave_policy_assignment and not allocation.leave_policy:
+				continue
+
+			leave_policy = (
+				allocation.leave_policy
+				if allocation.leave_policy
+				else frappe.db.get_value(
+					"Leave Policy Assignment", allocation.leave_policy_assignment, ["leave_policy"]
+				)
+			)
+			annual_allocation = frappe.db.get_value(
+				"Leave Policy Detail",
+				filters={"parent": leave_policy, "leave_type": e_leave_type.name},
+				fieldname=["annual_allocation"],
+			)
+			date_of_joining = frappe.db.get_value("Employee", allocation.employee, "date_of_joining")
+
+			from_date = allocation.from_date
+
+			if e_leave_type.allocate_on_day == "Date of Joining":
+				from_date = date_of_joining
+
+			# if check_effective_date(
+			# 	from_date, today, e_leave_type.earned_leave_frequency, e_leave_type.allocate_on_day
+			# ):
+				
+			update_previous_leave_allocation(allocation, annual_allocation, e_leave_type, date_of_joining)
+
+
+def update_previous_leave_allocation(allocation, annual_allocation, e_leave_type, date_of_joining):
+
+	x = ['07838', '07758', '07613', '08451', '07022', '08366', '07092', '08015', '08648', '08593', '08547', '07288', '07385', '08485', '07713',
+		'08671', '08423', '08363', '08533', '06708', '07324', '06961', '06231', '05787', '08539', '08364', '03902', '08484', '07653', '08514', '08675',
+		'08554', '08573', '06778', '08373', '08540', '05709', '06891', '08678', '07858', '08443', '05986', '08609', '07574', '08516', '06005', '08160', 
+		'08501', '08652', '07916', '08161', '08437', '08686', '06073', '07038', '05143', '07247', '08541', '08461', '08333', '06271', '08548', '08518',
+		'08653', '07702', '08632', '07990', '05320', '08604', '08463', '08454', '08237', '06321', '06969', '08726', '07862', '07239', '07016', '08245', 
+		'08059', '08596', '08425', '08701', '10998', '07122', '08091', '07518', '08697', '08552', '07567', '07305', '08329', '07786', '08462', '08314', 
+		'07174', '08330', '07386', '08782', '07151', '08808', '06691', '07900', '06072', '08592', '08745', '07868', '08349', '06912', '07320', '07647', 
+		'07633', '06317', '08284', '07285', '05978', '07434', '08660', '07670', '08738', '08381', '06699', '08401', '08187', '08006', '08493', '07671', 
+		'08421', '07424', '06431', '06723', '08762', '08500', '04664', '08631', '05428', '07641', '08088', '08125', '08520', '07227', '07645', '08022', 
+		'06634', '06740', '08354', '07420', '08465', '08494', '08775', '08026', '07153', '07435', '06320', '08007', '07405', '07578', '07529', '07030', 
+		'08569', '07021', '08295', '07648', '08455', '08077', '08522', 'V1285', 'V1702', 'V2316', 'V2642', 'V2486', 'V2528', 'V2493', 'V2110', 'V2623', 
+		'V2550', 'V2491', 'V2518', 'V2589', 'V2524', 'V2191', 'V2558', 'V2548', 'V2546', 'V2431', 'V2406', 'V3754', 'V2513', 'V2495', 'V2580', 'V2222',
+		'V2541', 'V2268', 'V2515', 'V2397', 'V2029', 'V2085', 'V2563', 'V2453', 'V2490', 'V2077', 'V2368', 'V2502', 'V2164', 'V2339', 'V2345', 'V2503',
+		'V2357', 'V2127', 'V2520', 'V2510', 'V2388', 'V2555', 'V2256', 'V2435', 'V2634', 'V1902', 'V2075', 'V2464', 'V1882', 'V2443', 'V1940', 'V2606', 
+		'V2186', 'V1899', 'V2135', 'V2276', 'V2501', 'V1801', 'V2572', 'V2060', 'V1959', 'V1917', 'V2441', 'V2587', 'V2604', 'V1919', 'V2442', 'V1784', 
+		'V2559', 'V1883', 'V2277']
+	allocation = frappe.get_doc("Leave Allocation", allocation.name)
+	if allocation.leave_type == 'Privilege Leave for Confirmed Employees' and allocation.employee in x:
+		annual_allocation = flt(annual_allocation, allocation.precision("total_leaves_allocated"))
+
+		# earned_leaves = get_monthly_earned_leave(
+		# 	date_of_joining,
+		# 	annual_allocation,
+		# 	e_leave_type.earned_leave_frequency,
+		# 	e_leave_type.rounding,
+		# )
+		create_date = allocation.creation
+			
+		# Check conditions and return the corresponding leave allocation
+		if create_date < datetime(2025, 1, 1):
+			earned_leaves = 7.5
+		elif datetime(2024, 12, 31) < create_date < datetime(2025, 2, 1):
+			earned_leaves = 5
+		elif datetime(2025, 1, 31) < create_date < datetime(2025, 3, 1):
+			earned_leaves = 2.5
+		elif create_date > datetime(2025, 2, 28):
+			earned_leaves = 0
+			
+		new_allocation = flt(allocation.total_leaves_allocated) + flt(earned_leaves)
+		# new_allocation = 1 + flt(earned_leaves)
+		new_allocation_without_cf = flt(
+			flt(allocation.get_existing_leave_count()) + flt(earned_leaves),
+			allocation.precision("total_leaves_allocated"),
+		)
+
+		if new_allocation > e_leave_type.max_leaves_allowed and e_leave_type.max_leaves_allowed > 0:
+			new_allocation = e_leave_type.max_leaves_allowed
+
+		if (
+			new_allocation != allocation.total_leaves_allocated
+			# annual allocation as per policy should not be exceeded
+			and new_allocation_without_cf <= annual_allocation
+		):
+			today_date = frappe.flags.current_date or getdate()
+
+			allocation.db_set("total_leaves_allocated", new_allocation, update_modified=True)
+
+			create_additional_leave_ledger_entry(allocation, earned_leaves, today_date)
+
+			if e_leave_type.allocate_on_day:
+				text = _(
+					"Allocated {0} leave(s) via scheduler on {1} based on the 'Allocate on Day' option set to {2}"
+				).format(
+					frappe.bold(earned_leaves), frappe.bold(formatdate(today_date)), e_leave_type.allocate_on_day
+				)
+
+			allocation.add_comment(comment_type="Info", text=text)
