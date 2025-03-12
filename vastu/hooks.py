@@ -248,7 +248,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-# after_migrate = "vastu.vastu.scheduler.delete_leave_allocation_for_not_leave_policy_assignment"
+after_migrate = "vastu.vastu.scheduler.create_leave_policy_assignment_for_confirmed"
 
 
 
