@@ -142,13 +142,12 @@ override_doctype_class = {
     "Leave Application": "vastu.vastu.custom_scripts.leave_application.leave_application.CustomLeaveApplication",
     "Shift Type" : "vastu.vastu.custom_scripts.shift_type.shift_type.CustomShiftType",
     "Attendance Request": "vastu.vastu.custom_scripts.attendance_request.attendance_request.CustomAttendanceRequest",
-    "Attendance": "vastu.vastu.custom_scripts.attendance.attendance.CustomAttendance",
     "Leave Policy Assignment": "vastu.vastu.custom_scripts.leave_policy_assignment.leave_policy_assignment.CustomLeavePolicyAssignment",
    
     #..........
-    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
-    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
-    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    # "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
+    # "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }   #............
 
 
@@ -248,7 +247,7 @@ scheduler_events = {
 #   "vastu.auth.validate"
 # ]
 
-after_migrate = "vastu.vastu.scheduler.create_leave_policy_assignment_for_confirmed"
+# after_migrate = "vastu.vastu.scheduler.create_leave_policy_assignment_for_confirmed"
 
 
 
@@ -339,9 +338,9 @@ doc_events = {
     },
 
     # ...........
-    "Appraisal Template": {
-        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    },
+    # "Appraisal Template": {
+    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    # },
     # .........
 
     # "Leave Type": {
@@ -395,10 +394,10 @@ doctype_js = {
     "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
 
     #.................
-    "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
-    "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
+    # "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
+    # "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-    "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
+    # "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
     #.................
 
 

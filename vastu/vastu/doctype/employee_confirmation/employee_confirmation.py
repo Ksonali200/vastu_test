@@ -128,7 +128,6 @@ class EmployeeConfirmation(Document):
 			raise e
 
 
-
 	def confirmed_leave_allocate(self):
 		emp_doc = frappe.get_doc("Employee",self.employee)
 		emp_doc.final_confirmation_date = self.final_confirmation_date
@@ -170,6 +169,20 @@ class EmployeeConfirmation(Document):
 		day_next_year = date(next_year, 1, 1)
 		last_day_next_year = date(next_year, 12, 31)
 
+		leave_period_Doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
+
+		leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+		leave_policy_assign.employee = emp_doc.name
+		leave_policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+		leave_policy_assign.carry_forward = 1
+		leave_policy_assign.assignment_based_on = 'Leave Period'
+		leave_policy_assign.leave_period = leave_period_Doc.name
+		leave_policy_assign.effective_from = leave_period_Doc.from_date
+		leave_policy_assign.effective_to = leave_period_Doc.to_date
+		leave_policy_assign.save()
+		leave_policy_assign.submit()
+
+
 		leave_allocat = frappe.new_doc("Leave Allocation")
 		leave_allocat.employee = self.employee
 		leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
@@ -180,6 +193,7 @@ class EmployeeConfirmation(Document):
 			leave_allocat.from_date = self.final_confirmation_date
 			leave_allocat.to_date = convert_end_date
 		leave_allocat.new_leaves_allocated = leave_used
+		leave_allocat.leave_policy_assignment = leave_policy_assign.name
+		leave_allocat.carry_forward = 1
 		leave_allocat.save()
 		leave_allocat.submit()
-	

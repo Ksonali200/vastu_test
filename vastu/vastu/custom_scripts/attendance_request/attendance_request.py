@@ -8,6 +8,7 @@ from hrms.hr.doctype.attendance_request.attendance_request import AttendanceRequ
 from erpnext.setup.doctype.employee.employee import is_holiday
 from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 from frappe.utils import add_days, date_diff, format_date, get_link_to_form, getdate
+from hrms.hr.utils import validate_active_employee, validate_dates
 from frappe import _
 import json
 from frappe.utils import (
@@ -26,7 +27,6 @@ from frappe.utils import (
 class CustomAttendanceRequest(AttendanceRequest):
 
     def validate(self):
-        print("..............attendance request.................")
         # validate_active_employee(self.employee)
         validate_dates(self, self.from_date, self.to_date, False)
         self.validate_half_day()
