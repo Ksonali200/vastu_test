@@ -315,12 +315,15 @@ def employee_updation(data=None):
             data = json.loads(frappe.request.data)
     
             site_url = frappe.utils.get_url()
-
             url = f"{site_url}/api/method/login"
-            
+            frappe.log_error("api 1",url)
+
             response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+            frappe.log_error("api 2",response)
 
             if response.status_code == 200:
+                frappe.log_error("api 3",response.status_code)
+
                 get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation >= (now() - interval 4 HOUR)""", as_dict=1)
                 get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 4 HOUR) """, as_dict =1)
 
@@ -341,14 +344,21 @@ def employee_updation(data=None):
                             else:
                                 row.update({'Action':'Update'})
                     get_emp.append(get_new_emp)
+                    frappe.log_error("api 4",get_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_emp}
+
                 elif len(get_new_emp) != 0 and len(get_emp) == 0:
+                    frappe.log_error("api 5",get_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_new_emp}
+
                 else:
+                    frappe.log_error("api 5",get_emp)
                     return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
             else:
+                frappe.log_error("api 6",get_emp)
                 return {'status_code':500, 'message':'Invalid login credentials'}
         else:
+            frappe.log_error("api 7",get_emp)
             return {'status_code':400, "success":False, 'message':'This is POST API'}
     except Exception as e:
         frappe.log_error("Error while getting employee updates", e)
