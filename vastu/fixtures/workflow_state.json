@@ -619,14 +619,5 @@
   "name": "Submited(via System)",
   "style": "",
   "workflow_state_name": "Submited(via System)"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow State",
-  "icon": "",
-  "modified": "2025-03-06 15:19:16.147084",
-  "name": "Submited (Via System)",
-  "style": "",
-  "workflow_state_name": "Submited (Via System)"
  }
 ]
