@@ -54,7 +54,7 @@ class CustomLeavePolicyAssignment(LeavePolicyAssignment):
         first_day_next_month = next_month_first_date(date_of_joining)
 
         new_leaves_allocated = self.get_new_leaves(annual_allocation, leave_details, date_of_joining)
-        if leave_details.name != "Privilege Leave for Confirmed Employees":
+        if leave_details.name not in ["Privilege Leave for Confirmed Employees", "Privilege Leave for Employees on Probation"]:
 
             allocation = frappe.get_doc(
                 dict(

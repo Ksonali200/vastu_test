@@ -1,6 +1,6 @@
 import frappe
 
-from  hrms.hr.utils import validate_active_employee
+# from  hrms.hr.utils import validate_active_employee
 from frappe.model.document import Document
 import hrms
 
@@ -27,7 +27,9 @@ from frappe.utils import (
 class CustomAttendanceRequest(AttendanceRequest):
 
     def validate(self):
+        frappe.log_error("........1.........","........2...........")
         # validate_active_employee(self.employee)
+        frappe.log_error("........3.........","........4...........")
         validate_dates(self, self.from_date, self.to_date, False)
         self.validate_half_day()
         self.validate_request_overlap()
@@ -120,15 +122,16 @@ def validate(doc,method):
 
 
 
-# def custom_validate_active_employee(employee, method=None):
-#     if isinstance(employee, dict | Document):
-#         employee = employee.get("employee")
+def custom_validate_active_employee(employee, method=None):
+    print("..........................................2...")
+    if isinstance(employee, dict | Document):
+        employee = employee.get("employee")
 
-#     # if employee and frappe.db.get_value("Employee", employee, "status") == "Inactive":
-#     # 	frappe.throw(
-#     # 		_("Transactions cannot be created for an Inactive Employee {0}.").format(
-#     # 			get_link_to_form("Employee", employee)
-#     # 		),
-#     # 		InactiveEmployeeStatusError,
-#     # 	)
-# hrms.hr.utils.validate_active_employee = custom_validate_active_employee
+    # if employee and frappe.db.get_value("Employee", employee, "status") == "Inactive":
+    # 	frappe.throw(
+    # 		_("Transactions cannot be created for an Inactive Employee {0}.").format(
+    # 			get_link_to_form("Employee", employee)
+    # 		),
+    # 		InactiveEmployeeStatusError,
+    # 	)
+hrms.hr.utils.validate_active_employee = custom_validate_active_employee
