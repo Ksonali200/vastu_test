@@ -21,6 +21,7 @@ class EmployeeResignation(Document):
 				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
+		# self.validate_user_status()
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -141,9 +142,20 @@ class EmployeeResignation(Document):
 			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
 			frappe.db.set_value("Employee", self.employee, "relieving_date", None)
 			emp_docs.db_set("status", "Active")	
+			user_doc = frappe.get_doc("User",emp_docs.user_id)
+			if user_doc.enabled == 0:
+				user_doc.db_set("enabled", 1)	
+
 		frappe.db.commit()
 
 	
+	def validate_user_status(self):
+		user = frappe.session.user
+		emp_status = frappe.get_value("Employee",{'user_id':user},'status')
+		if emp_status == 'Resigned':
+			# print("...............",self.workflow_state)
+			frappe.throw("...........")
+
 	def on_cancel(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Cancelled":
