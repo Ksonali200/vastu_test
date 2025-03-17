@@ -313,13 +313,15 @@ def employee_updation(data=None):
     try:
         if frappe.request.method == "POST":
             data = json.loads(frappe.request.data)
-    
+            print(data)
+            print(type(data))
+            frappe.log_error("..........data.......",data)
             site_url = frappe.utils.get_url()
             url = f"{site_url}/api/method/login"
             frappe.log_error("api 1",url)
 
-            frappe.error_log(".........1.1........",data.get("username"))
-            frappe.error_log(".........1.2........",data.get("password"))
+            frappe.log_error(".........1.1........",data.get("username"))
+            frappe.log_error(".........1.2........",data.get("password"))
             response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
             frappe.log_error("api 2",response)
 
@@ -363,7 +365,7 @@ def employee_updation(data=None):
             frappe.log_error("api 7",'get_emp')
             return {'status_code':400, "success":False, 'message':'This is POST API'}
     except Exception as e:
-        frappe.log_error("Error while getting employee updates", e)
+        frappe.log_error("Error while getting employee updates", frappe.get_traceback(e))
 
 
 
