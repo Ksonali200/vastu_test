@@ -14,6 +14,7 @@ class EmployeeAbsconding(Document):
 
 	def validate(self):
 		if self.workflow_state == 'Submitted':
+			self.first_warning = nowdate()
 			emp_doc = frappe.get_doc("Employee", self.employee)
 			emp_doc.db_set("status","Inactive")
 			emp_doc.db_set("relieving_date",self.absconding_date)
@@ -22,8 +23,9 @@ class EmployeeAbsconding(Document):
 				user_doc.db_set("enabled", 0)
 			frappe.db.commit()
 
+
 	def after_insert(self):
-		self.first_warning = nowdate()
+		# self.first_warning = nowdate()
 		self.second_warning = add_days(nowdate(),3)
 		self.db_set("warning_1_absconding_name", self.name)
 		frappe.db.commit()

@@ -43,3 +43,18 @@ frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
 	});
 
 })
+
+
+// frappe.ui.form.on('Leave Application', {
+// 	onload_post_render: function(frm){
+// 		console.log(">>>>>>>>>>>>>>>>")
+// 		setTimeout(function(){
+// 			console.log("........................")
+// 			$(".d-flex").css({'visibility':'hidden'});
+// 			$(".row-index").css({'pointer-events':'none'});
+// 			$(".btn-open-row").css({'pointer-events':'none'});
+// 			$(".btn-open-row").css({'cursor':'none'});
+// 			console.log("-----------------")
+// 		})
+// 		},
+// });

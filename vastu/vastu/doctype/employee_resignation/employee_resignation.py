@@ -21,7 +21,7 @@ class EmployeeResignation(Document):
 				frappe.throw("Employee Resignation already Created for <b>{0}-{1}</b>".format(self.employee_name, self.employee))
 
 	def validate(self):
-		# self.validate_user_status()
+		self.validate_user_status()
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -153,8 +153,7 @@ class EmployeeResignation(Document):
 		user = frappe.session.user
 		emp_status = frappe.get_value("Employee",{'user_id':user},'status')
 		if emp_status == 'Resigned':
-			# print("...............",self.workflow_state)
-			frappe.throw("...........")
+			frappe.throw("You can not Approve Due to on Resigned")
 
 	def on_cancel(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
