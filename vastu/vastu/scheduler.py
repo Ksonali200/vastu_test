@@ -921,7 +921,7 @@ def resignation_user_disable_for_l1():
 	for i in emp_resignation_list:
 		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
 		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
-		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
+		# emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
 		emp_doc.db_set("status","Inactive")
 		emp_user = frappe.get_doc("User",emp_doc.user_id)
 		emp_user.db_set("enabled",0)
@@ -935,7 +935,7 @@ def resignation_user_disable_for_l2():
 	for i in emp_resignation_list:
 		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
 		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
-		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
+		emp_doc.db_set("relieving_date",emp_resignation_doc.approved_relieving_date)
 		emp_doc.db_set("status","Inactive")
 		emp_user = frappe.get_doc("User",emp_doc.user_id)
 		emp_user.db_set("enabled",0)
