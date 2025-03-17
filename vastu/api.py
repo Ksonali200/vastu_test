@@ -318,6 +318,8 @@ def employee_updation(data=None):
             url = f"{site_url}/api/method/login"
             frappe.log_error("api 1",url)
 
+            frappe.error_log(".........1.1........",data.get("username"))
+            frappe.error_log(".........1.2........",data.get("password"))
             response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
             frappe.log_error("api 2",response)
 
@@ -355,10 +357,10 @@ def employee_updation(data=None):
                     frappe.log_error("api 5",get_emp)
                     return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
             else:
-                frappe.log_error("api 6",get_emp)
+                frappe.log_error("api 6",'get_emp')
                 return {'status_code':500, 'message':'Invalid login credentials'}
         else:
-            frappe.log_error("api 7",get_emp)
+            frappe.log_error("api 7",'get_emp')
             return {'status_code':400, "success":False, 'message':'This is POST API'}
     except Exception as e:
         frappe.log_error("Error while getting employee updates", e)
