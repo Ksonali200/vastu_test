@@ -151,9 +151,10 @@ class EmployeeResignation(Document):
 	
 	def validate_user_status(self):
 		user = frappe.session.user
-		emp_status = frappe.get_value("Employee",{'user_id':user},'status')
-		if emp_status == 'Resigned':
-			frappe.throw("You can not Approve Due to on Resigned")
+		if self.workflow_state in ['Pending With L1','Pending With L2']:
+			emp_status = frappe.get_value("Employee",{'user_id':user},'status')
+			if emp_status == 'Resigned':
+				frappe.throw("You can not Approve Due to on Resigned")
 
 	def on_cancel(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
