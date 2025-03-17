@@ -313,8 +313,6 @@ def employee_updation(data=None):
     try:
         if frappe.request.method == "POST":
             data = json.loads(frappe.request.data)
-            print(data)
-            print(type(data))
             frappe.log_error("..........data.......",data)
             site_url = frappe.utils.get_url()
             url = f"{site_url}/api/method/login"
