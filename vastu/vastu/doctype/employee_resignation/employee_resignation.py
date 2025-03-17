@@ -151,7 +151,7 @@ class EmployeeResignation(Document):
 	
 	def validate_user_status(self):
 		user = frappe.session.user
-		if self.workflow_state in ['Pending With L1','Pending With L2']:
+		if self.workflow_state in ['Pending With L1','Pending With L2'] and user != self.user_id:
 			emp_status = frappe.get_value("Employee",{'user_id':user},'status')
 			if emp_status == 'Resigned':
 				frappe.throw("You can not Approve Due to on Resigned")
