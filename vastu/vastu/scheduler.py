@@ -924,7 +924,7 @@ def resignation_user_disable_for_l1():
 		emp_doc.db_set("status","Inactive")
 		emp_user = frappe.get_doc("User",emp_doc.user_id)
 		emp_user.db_set("enabled",0)
-		emp_resignation_doc.db_set('workflow_state','Submited (Via System)')
+		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
 		frappe.db.commit()
 
 @frappe.whitelist()
@@ -937,7 +937,7 @@ def resignation_user_disable_for_l2():
 		emp_doc.db_set("status","Inactive")
 		emp_user = frappe.get_doc("User",emp_doc.user_id)
 		emp_user.db_set("enabled",0)
-		emp_resignation_doc.db_set('workflow_state','Submited (Via System)')
+		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
 		frappe.db.commit()
 
 
@@ -2393,9 +2393,7 @@ def update_previous_leave_allocation_1(allocation, annual_allocation, e_leave_ty
 			leave_ledger_doc= frappe.get_doc("Leave Ledger Entry", leave_ledger_list[0].name)
 			earned_leaves = earned_leaves - leave_ledger_doc.leaves
 		new_allocation = flt(allocation.total_leaves_allocated) + flt(earned_leaves)
-		print("..........................................allocation.date_joining...........................................................",date_joining)
-		print("............................new_allocation.............................................",new_allocation)
-		print(".............allocation................................................",allocation.name)
+		
 		# new_allocation = 1 + flt(earned_leaves)
 		new_allocation_without_cf = flt(
 			flt(allocation.get_existing_leave_count()) + flt(earned_leaves),

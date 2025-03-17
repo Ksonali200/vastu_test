@@ -748,7 +748,7 @@
   "doctype": "Workflow",
   "document_type": "Employee Resignation",
   "is_active": 1,
-  "modified": "2025-03-13 14:44:27.378323",
+  "modified": "2025-03-17 10:35:44.226562",
   "name": "Employee Resignation",
   "override_status": 0,
   "send_email_alert": 0,
@@ -903,7 +903,7 @@
     "parent": "Employee Resignation",
     "parentfield": "states",
     "parenttype": "Workflow",
-    "state": "Submited(via System)",
+    "state": "Submitted (Via System)",
     "update_field": null,
     "update_value": null
    }
@@ -1138,7 +1138,7 @@
     "parent": "Employee Resignation",
     "parentfield": "transitions",
     "parenttype": "Workflow",
-    "state": "Submited(via System)"
+    "state": "Submitted (Via System)"
    }
   ],
   "workflow_name": "Employee Resignation",
