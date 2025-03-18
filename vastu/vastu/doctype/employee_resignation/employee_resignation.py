@@ -22,6 +22,7 @@ class EmployeeResignation(Document):
 
 	def validate(self):
 		self.validate_user_status()
+		self.validate_workflow_state_user_status()
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
@@ -154,17 +155,28 @@ class EmployeeResignation(Document):
 		if self.workflow_state in ['Pending With L1','Pending With L2','Pending With HR'] and user != self.user_id:
 			emp_status = frappe.get_value("Employee",{'user_id':user},'status')
 			if emp_status == 'Resigned':
-				frappe.throw("You can not <b>Approve</b> Due to on Resigned")
+				frappe.throw("You cannot <b>Approve</b> since your Status is Resigned")
 
 		if self.workflow_state == 'Rejected' and user != self.user_id:
 			emp_status = frappe.get_value("Employee",{'user_id':user},'status')
 			if emp_status == 'Resigned':
-				frappe.throw("You can not <b>Reject</b> Due to on Resigned")	
+				frappe.throw("You cannot <b>Reject</b> since your Status is Resigned")	
 				
 		if self.workflow_state == 'Retain' and user != self.user_id:
 			emp_status = frappe.get_value("Employee",{'user_id':user},'status')
 			if emp_status == 'Resigned':
-				frappe.throw("You can not <b>Retain</b> Due to on Resigned")			
+				frappe.throw("You cannot <b>Retain</b> since your Status is Resigned")			
+
+	def validate_workflow_state_user_status(self):
+		user = frappe.session.user
+		if self.hr_manager == user and self.workflow_state == 'Submitted (Via System)':
+			emp_doc = frappe.get_doc("Employee",self.employee)
+			emp_doc.db_set("status",'Resigned')
+			emp_doc.db_set("relieving_date", self.approved_relieving_date)
+			user_doc = frappe.get_doc("User",emp_doc.user_id)
+			user_doc.db_set("enabled", 1)
+			frappe.db.commit()
+
 
 	def on_cancel(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
