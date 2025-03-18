@@ -338,9 +338,9 @@ doc_events = {
     },
 
     # ...........
-    # "Appraisal Template": {
-    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    # },
+    "Appraisal Template": {
+        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    },
     # .........
 
     # "Leave Type": {
