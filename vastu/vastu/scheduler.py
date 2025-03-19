@@ -2290,12 +2290,15 @@ def update_previous_leave_allocation_1(allocation, annual_allocation, e_leave_ty
 @frappe.whitelist()
 def update_confimation_date():
 	emp_confim_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted'})
-	x = 1
-	y = 1
 	for i in emp_confim_list:
 		emp_confim_doc = frappe.get_doc("Employee Confirmation", i.name)
-		if emp_confim_doc.final_confirmation_date == emp_confim_doc.modified.date():
-			x += 1
-		else:
-			y += 1
-			print("......................",emp_confim_doc.employee)
+		expected_relieving_date = datetime.strptime('2025-01-01', "%Y-%m-%d").date()
+		x = emp_confim_doc.modified.date()
+		if emp_confim_doc.modified.date() > expected_relieving_date:
+			if emp_confim_doc.final_confirmation_date == emp_confim_doc.modified.date():
+				pass
+			else:
+				emp_confim_doc.db_set("final_confirmation_date",x)
+				emp_doc = frappe.get_doc("Employee",emp_confim_doc.employee)
+				emp_doc.db_set("final_confirmation_date",x)
+				frappe.db.commit()
