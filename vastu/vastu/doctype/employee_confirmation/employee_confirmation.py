@@ -3,7 +3,7 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import nowdate,getdate
+from frappe.utils import nowdate,getdate, today
 from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
 from frappe.model.naming import make_autoname
@@ -108,8 +108,12 @@ class EmployeeConfirmation(Document):
 
 
 	def on_submit(self):
-		self.confirmed_leave_allocate()
 		try:
+			today_date = today()
+			datetime_confimation = datetime.strptime(today_date, "%Y-%m-%d").date()
+			self.db_set("final_confirmation_date",  datetime_confimation)
+			self.confirmed_leave_allocate()
+
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
 				if self.confirmation_status == "Extend":
@@ -117,7 +121,7 @@ class EmployeeConfirmation(Document):
 					if vastu_settings:
 						final_confirmation_date = add_months(employee_doc.get('final_confirmation_date'),
 							vastu_settings.get('probation_extension'))
-						employee_doc.final_confirmation_date = final_confirmation_date
+						employee_doc.final_confirmation_date = today_date
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
 						employee_doc.confirmation_status = 'Probation extended'
 						employee_doc.save()

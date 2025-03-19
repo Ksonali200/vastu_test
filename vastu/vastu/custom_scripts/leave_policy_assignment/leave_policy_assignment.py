@@ -4,7 +4,11 @@ from calendar import monthrange
 from hrms.hr.doctype.leave_policy_assignment.leave_policy_assignment import LeavePolicyAssignment
 
 class CustomLeavePolicyAssignment(LeavePolicyAssignment):
-    
+    def validate(self):
+        self.set_dates()
+        # self.validate_policy_assignment_overlap()
+        self.warn_about_carry_forwarding()
+
     def create_leave_allocation(self, annual_allocation, leave_details, date_of_joining):
         # Creates leave allocation for the given employee in the provided leave period
         carry_forward = self.carry_forward
