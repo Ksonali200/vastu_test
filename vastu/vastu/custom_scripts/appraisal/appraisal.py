@@ -67,7 +67,6 @@ class CustomAppraisal(Appraisal):
 
 
                     # if i.remark_by_functional_head and i.remark_by_functional_head != 0:
-                    #     print(".......")
                     #     if i.remark_by_functional_head > 5:
                     #         frappe.throw("Rating by <b>Functional Head</b> must up to 5, Currently it is {0}".format(i.remark_by_functional_head))
                     #     else:
@@ -133,8 +132,9 @@ class CustomAppraisal(Appraisal):
                     
                     frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(round(avg_l1,2)))
                 else:
-                    self.self_score = round(avg_l1)       
-        print("4444444")
+                    self.self_score = round(avg_l1)   
+
+
     def calculate_final_score(self):
         final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
         # final_score = 0 
@@ -144,7 +144,6 @@ class CustomAppraisal(Appraisal):
 
         # elif self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
         #     final_score += self.custom_rating_by_l2_manager
-        print("............66666",final_score)
         self.final_score = flt(round(final_score)) 
 
 
