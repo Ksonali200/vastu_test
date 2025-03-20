@@ -3,7 +3,6 @@ frappe.ui.form.on('Appraisal', {
 	
 	appraisal_cycle: function(frm){
 		if(frm.doc.appraisal_cycle){
-			alert(".........1.........")
 			if(frm.doc.custom_ho == 1){
 				frm.set_df_property("appraisal_template", "hidden", 0);
 				frm.set_df_property("rate_goals_manually", "hidden", 0);
@@ -23,7 +22,6 @@ frappe.ui.form.on('Appraisal', {
 		frm.refresh_field('self_ratings');
 
 		if(frm.doc.custom_ho == 1){
-			alert("..........2..........")
 			frm.set_df_property("appraisal_template", "hidden", 0);
 			frm.set_df_property("rate_goals_manually", "hidden", 0);
 			frm.set_df_property("section_break_kras", "hidden", 0);
@@ -38,7 +36,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 
         if(frm.doc.custom_user_id == frappe.session.user){
-			alert(".......3...........")
 		    frm.set_df_property("appraisal_template", "hidden", 1);
 		    frm.set_df_property("rate_goals_manually", "hidden", 1);
 		    frm.set_df_property("section_break_kras", "hidden", 1);
@@ -63,7 +60,6 @@ frappe.ui.form.on('Appraisal', {
 		
 
 		if(frm.doc.custom_l1_manager == frappe.session.user && frm.doc.workflow_state == 'Pending With L1'){
-			alert(".............4.......")
 			frm.set_df_property("custom_rating_by_l2_manager", "hidden", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
@@ -74,7 +70,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 
 		if(frm.doc.custom_l2_manager == frappe.session.user && frm.doc.workflow_state == 'Pending With L2'){
-			alert(".........5............")
 		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
 		    frm.set_df_property("custom_rating_by_function_head", "hidden", 1);
 		    frm.set_df_property("custom_promotion_recommend", "hidden", 1);
@@ -86,7 +81,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 
 		if(frm.doc.custom_functional_head == frappe.session.user && frm.doc.workflow_state == 'Pending With Functional Head'){
-			alert(".............6........")
 		    frm.set_df_property("custom_rating_by_function_head", "read_only", 0);
 		    frm.set_df_property("custom_rating_by_l1_manager", "read_only", 1);
 		    frm.set_df_property("custom_rating_by_l2_manager", "read_only", 1);
@@ -100,27 +94,23 @@ frappe.ui.form.on('Appraisal', {
 		}
 
 		if(frm.doc.custom_user_id == frappe.session.user){
-			alert(".............7........")
 			cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
 		}
 		if(frm.doc.custom_l1_manager == frappe.session.user && frm.doc.workflow_state == 'Pending With L1'){
-			alert(".............8........")
 		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['appraisal_kra'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
         }
 		if(frm.doc.custom_l2_manager == frappe.session.user && frm.doc.workflow_state == 'Pending With L2'){
-			alert(".............9........")
 		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['appraisal_kra'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['custom_competency_assessment1'].grid.wrapper.find('.grid-add-row').hide();
         } 
 		if(frm.doc.custom_functional_head == frappe.session.user && frm.doc.workflow_state == 'Pending With Functional Head'){
-			alert(".............10........")
 		    cur_frm.fields_dict['custom_questionnaire1'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['self_ratings'].grid.wrapper.find('.grid-add-row').hide();
 			cur_frm.fields_dict['appraisal_kra'].grid.wrapper.find('.grid-add-row').hide();
@@ -152,7 +142,6 @@ frappe.ui.form.on("Employee Feedback Rating", "custom_l1_manager", function (frm
 frappe.ui.form.on('Appraisal', {
     onload: function(frm) {
 		if(frm.doc.custom_user_id == frappe.session.user){
-			alert(".............11........")
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
@@ -183,7 +172,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 		
 		if(frm.doc.custom_l1_manager == frappe.session.user && frm.doc.workflow_state == 'Pending With L1'){
-			alert(".............12........")
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
@@ -218,7 +206,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 
 		if(frm.doc.custom_l2_manager == frappe.session.user && frm.doc.workflow_state == 'Pending With L2'){
-			alert(".............13........")
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 
@@ -264,7 +251,6 @@ frappe.ui.form.on('Appraisal', {
 		}
 
 		if(frm.doc.custom_functional_head == frappe.session.user && frm.doc.workflow_state == 'Pending With Functional Head'){
-			alert(".............14........")
 			frm.fields_dict['self_ratings'].grid.get_data().forEach(row => {
 				frappe.meta.get_docfield(
 					'Employee Feedback Rating', 

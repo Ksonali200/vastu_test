@@ -32,7 +32,26 @@ frappe.ui.form.on("Job Applicant", {
 
 		}
 
-		
+		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_hike", "hidden", 1)
+
+		}
+
+		if(frappe.user.has_role('Offer Team')){
+			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
+			frm.set_df_property("custom_date_of_birth", "hidden", 0)
+			frm.set_df_property("custom_age_in_years", "hidden", 0)
+			frm.set_df_property("custom_gender", "hidden", 0)
+			frm.set_df_property("custom_total_experience_years", "hidden", 0)
+		}
+		else{
+			frm.set_df_property("custom_type_of_hirings", "hidden", 1)
+			frm.set_df_property("custom_date_of_birth", "hidden", 1)
+			frm.set_df_property("custom_age_in_years", "hidden", 1)
+			frm.set_df_property("custom_gender", "hidden", 1)
+			frm.set_df_property("custom_total_experience_years", "hidden", 1)
+		}
+
 		if (frappe.user.has_role('HR Manager')){
 			frm.set_df_property("custom_age_years", "read_only", 0)
 			frm.set_df_property("custom_no_of_job_changes", "read_only", 0)
@@ -186,8 +205,10 @@ frappe.ui.form.on("Job Applicant", {
 		// }
 
 		if(frappe.user.has_role('Hiring Manager')){
+			frm.set_df_property("custom_hike", "hidden", 1)
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
+
 		}
 		if(!frm.doc.__islocal){
 			if(frm.doc.workflow_state == 'Draft'){
@@ -342,6 +363,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_current_organization", "read_only", 0)
 			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 0)
 			frm.set_df_property("custom_hike", "read_only", 0)
+			frm.set_df_property("custom_hike", "reqd", 1)
 			frm.set_df_property("custom_current_ctc", "read_only", 0)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
 			frm.set_df_property("custom_salary_slip__2", "read_only", 0)
@@ -379,7 +401,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_housing_finance_experience_years", "read_only", 1)
 			frm.set_df_property("custom_current_organization", "read_only", 1)
 			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 1)
-			frm.set_df_property("custom_hike", "read_only", 1)
+			// frm.set_df_property("custom_hike", "read_only", 1)
 			frm.set_df_property("custom_current_ctc", "read_only", 1)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
 			frm.set_df_property("custom_salary_slip__2", "read_only", 1)
