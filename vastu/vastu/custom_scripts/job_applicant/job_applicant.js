@@ -38,7 +38,6 @@ frappe.ui.form.on("Job Applicant", {
 		}
 
 		if(frappe.user.has_role('Offer Team')){
-			alert("............444..........")
 			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
 			frm.set_df_property("custom_date_of_birth", "hidden", 0)
 			frm.set_df_property("custom_age_in_years", "hidden", 0)
@@ -46,7 +45,6 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_total_experience_years", "hidden", 0)
 		}
 		else{
-			alert("...............5555............")
 			frm.set_df_property("custom_type_of_hirings", "hidden", 1)
 			frm.set_df_property("custom_date_of_birth", "hidden", 1)
 			frm.set_df_property("custom_age_in_years", "hidden", 1)
