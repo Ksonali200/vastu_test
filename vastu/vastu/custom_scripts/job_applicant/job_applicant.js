@@ -50,27 +50,21 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_total_experience_years", "hidden", 1)
 			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
 		}
-		else{
-			frm.set_df_property("custom_hike", "hidden", 0)
-			frm.set_df_property("custom_first_name", "hidden", 0)
-			frm.set_df_property("custom_last_name", "hidden", 0)
 
-			frm.set_df_property("custom_date_of_birth", "hidden", 0)
-			frm.set_df_property("custom_gender", "hidden", 0)
+		if(frappe.user.has_role('Recruiter') && !frappe.user.has_role('System Manager')){
+			frm.set_df_property("custom_hike", "hidden", 0)
+			frm.set_df_property("custom_last_hike", "hidden", 0)
 			frm.set_df_property("custom_organization_worked_for", "hidden", 0)
-			frm.set_df_property("custom_current_organization", "hidden", 0)
-			frm.set_df_property("custom_tenure_in_current_organization", "hidden", 0)
 			frm.set_df_property("custom_average_tenure_in_last_company", "hidden", 0)
+			frm.set_df_property("custom_tenure_in_current_organization", "hidden", 0)
+			frm.set_df_property("custom_current_organization", "hidden", 0)
 			frm.set_df_property("custom_current_ctc", "hidden", 0)
 			frm.set_df_property("custom_housing_finance_experience_years", "hidden", 0)
 			frm.set_df_property("custom_no_of_job_changes", "hidden", 0)
-			frm.set_df_property("custom_last_hike", "hidden", 0)
 			frm.set_df_property("custom_total_experience_years", "hidden", 0)
 			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
 
 		}
-
-
 
 		if(frappe.user.has_role('Offer Team') && !frappe.user.has_role('System Manager')){
 			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
@@ -78,23 +72,23 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_age_in_years", "hidden", 0)
 			frm.set_df_property("custom_gender", "hidden", 0)
 			frm.set_df_property("custom_total_experience_years", "hidden", 0)
-		}
-		else{
-			// frm.set_df_property("custom_type_of_hirings", "hidden", 1)
-			frm.set_df_property("custom_date_of_birth", "hidden", 1)
-			frm.set_df_property("custom_age_in_years", "hidden", 1)
-			frm.set_df_property("custom_gender", "hidden", 1)
-			frm.set_df_property("custom_total_experience_years", "hidden", 1)
-		}
 
-		// if(frappe.user.has_role('Recruiter')){
-		// 	alert("...........1............")
-		// 	frm.set_df_property("applicant_name", "read_only", 0)
-		// 	// frm.set_df_property("custom_age_in_years", "hidden", 0)
-		// 	// frm.set_df_property("custom_gender", "hidden", 0)
-		// 	// frm.set_df_property("custom_total_experience_years", "hidden", 0)
+			frm.set_df_property("custom_hike", "hidden", 0)
+			frm.set_df_property("custom_last_hike", "hidden", 0)
+			frm.set_df_property("custom_organization_worked_for", "hidden", 0)
+			frm.set_df_property("custom_average_tenure_in_last_company", "hidden", 0)
+			frm.set_df_property("custom_tenure_in_current_organization", "hidden", 0)
+			frm.set_df_property("custom_current_organization", "hidden", 0)
+			frm.set_df_property("custom_current_ctc", "hidden", 0)
+			frm.set_df_property("custom_housing_finance_experience_years", "hidden", 0)
+			frm.set_df_property("custom_no_of_job_changes", "hidden", 0)
+		}
+		// else{
+		// 	frm.set_df_property("custom_date_of_birth", "hidden", 1)
+		// 	frm.set_df_property("custom_age_in_years", "hidden", 1)
+		// 	frm.set_df_property("custom_gender", "hidden", 1)
+		// 	frm.set_df_property("custom_total_experience_years", "hidden", 1)
 		// }
-
 
 
 		if (frappe.user.has_role('HR Manager')){
@@ -104,13 +98,7 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_average_tenure_in_last_company", "read_only", 0)
 			frm.set_df_property("custom_last_hike", "read_only", 0)
 		}
-		else{
-			frm.set_df_property("custom_age_years", "read_only", 1)
-			frm.set_df_property("custom_no_of_job_changes", "read_only", 1)
-			frm.set_df_property("custom_organisations_worked_for", "read_only", 1)
-			frm.set_df_property("custom_average_tenure_in_last_company", "read_only", 1)
-			frm.set_df_property("custom_last_hike", "read_only", 1)
-		}
+		
 
 		if (frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('System Manager')){
 			frm.set_df_property("custom_cxo", "hidden", 1)
@@ -194,7 +182,6 @@ frappe.ui.form.on("Job Applicant", {
 			callback: function (r) {
 				if(r.message){
 					frm.set_value('custom_interviewer_code', r.message)
-
 					frm.refresh_field('custom_interviewer_code')
 				}
 			},
@@ -209,7 +196,6 @@ frappe.ui.form.on("Job Applicant", {
 			callback: function (r) {
 				if(r.message){
 					frm.set_value('custom_hiring_approver_code', r.message)
-
 					frm.refresh_field('custom_hiring_approver_code')
 				}
 			},
@@ -446,7 +432,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_housing_finance_experience_years", "read_only", 0)
 			frm.set_df_property("custom_current_organization", "read_only", 0)
 			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 0)
-			frm.set_df_property("custom_hike", "read_only", 0)
+			// frm.set_df_property("custom_hike", "read_only", 0)
 			// frm.set_df_property("custom_hike", "reqd", 1)
 			frm.set_df_property("custom_current_ctc", "read_only", 0)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
