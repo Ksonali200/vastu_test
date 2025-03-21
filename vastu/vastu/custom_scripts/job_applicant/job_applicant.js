@@ -447,7 +447,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_current_organization", "read_only", 0)
 			frm.set_df_property("custom_tenure_in_current_organization", "read_only", 0)
 			frm.set_df_property("custom_hike", "read_only", 0)
-			frm.set_df_property("custom_hike", "reqd", 1)
+			// frm.set_df_property("custom_hike", "reqd", 1)
 			frm.set_df_property("custom_current_ctc", "read_only", 0)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
 			frm.set_df_property("custom_salary_slip__2", "read_only", 0)
