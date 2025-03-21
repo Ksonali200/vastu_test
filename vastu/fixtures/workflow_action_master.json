@@ -320,5 +320,19 @@
   "modified": "2024-12-19 10:51:26.933249",
   "name": "Send to HR Manager",
   "workflow_action_name": "Send to HR Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-03-19 14:45:30.815256",
+  "name": "Send to Functional Head",
+  "workflow_action_name": "Send to Functional Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-03-20 14:31:10.769473",
+  "name": "Pending With Recruiter",
+  "workflow_action_name": "Pending With Recruiter"
  }
 ]

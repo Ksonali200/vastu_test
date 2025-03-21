@@ -33,7 +33,7 @@ frappe.ui.form.on("Job Applicant", {
 		}
 
 		if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('System Manager')){
-			frm.set_df_property("custom_hike", "hidden", 1)
+			frm.set_df_property("custom_hike", "hidden", 0)
 			frm.set_df_property("custom_first_name", "hidden", 1)
 			frm.set_df_property("custom_last_name", "hidden", 1)
 
@@ -280,7 +280,7 @@ frappe.ui.form.on("Job Applicant", {
 		// }
 
 		if(frappe.user.has_role('Hiring Manager')){
-			frm.set_df_property("custom_hike", "hidden", 1)
+			frm.set_df_property("custom_hike", "hidden", 0)
 			frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 
