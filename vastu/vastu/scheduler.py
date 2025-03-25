@@ -2292,9 +2292,11 @@ def update_confimation_date():
 	emp_confim_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted'})
 	for i in emp_confim_list:
 		emp_confim_doc = frappe.get_doc("Employee Confirmation", i.name)
-		expected_relieving_date = datetime.strptime('2025-01-01', "%Y-%m-%d").date()
+
+		expected_date = datetime.strptime('2025-01-01', "%Y-%m-%d").date()
 		x = emp_confim_doc.modified.date()
-		if emp_confim_doc.modified.date() > expected_relieving_date:
+		previous_date = x - timedelta(days=1)
+		if emp_confim_doc.modified.date() > expected_date:
 			if emp_confim_doc.final_confirmation_date == emp_confim_doc.modified.date():
 				pass
 			else:
@@ -2302,3 +2304,45 @@ def update_confimation_date():
 				emp_doc = frappe.get_doc("Employee",emp_confim_doc.employee)
 				emp_doc.db_set("final_confirmation_date",x)
 				frappe.db.commit()
+				
+				exists_leave_policy_assign = frappe.db.exists("Leave Policy Assignment",{'employee':emp_confim_doc.employee,'leave_policy':'HR-LPOL-2024-00001','leave_period':'HR-LPR-2024-00003'})
+				if not exists_leave_policy_assign:
+					leave_period_Doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
+					leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+					leave_policy_assign.employee = emp_confim_doc.employee
+					leave_policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+					leave_policy_assign.carry_forward = 1
+					leave_policy_assign.assignment_based_on = 'Leave Period'
+					leave_policy_assign.leave_period = leave_period_Doc.name
+					leave_policy_assign.effective_from = leave_period_Doc.from_date
+					leave_policy_assign.effective_to = leave_period_Doc.to_date
+					leave_policy_assign.save()
+					leave_policy_assign.submit()
+					leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':emp_confim_doc.employee,'leave_type':'Privilege Leave for Confirmed Employees','from_date':['between',('2025-01-01','2025-12-31')]})
+					if leave_allocaion:
+						leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+						leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assign.name)
+						leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00001')
+						leave_allocaion_doc.db_set("carry_forward",1)
+						leave_allocaion_doc.db_set("from_date", x)
+						frappe.db.commit()
+
+					leave_allocation_p = frappe.get_all("Leave Allocation", filters= {'employee': emp_confim_doc.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},order_by='creation desc', limit = 1)
+					if leave_allocation_p:
+						for j in leave_allocation_p:
+							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+							frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
+					
+
+				else:
+					leave_allocation_p = frappe.get_all("Leave Allocation", filters= {'employee': emp_confim_doc.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},order_by='creation desc', limit = 1)
+					if leave_allocation_p:
+						for j in leave_allocation_p:
+							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+							frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
+
+					leave_application_c = frappe.get_all("Leave Allocation", filters={'employee':emp_confim_doc.employee , 'leave_type': 'Privilege Leave for Confirmed Employees'})
+					if leave_application_c:
+						for j in leave_application_c:
+							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+							frappe.db.set_value("Leave Allocation", j.name, "from_date", x)
