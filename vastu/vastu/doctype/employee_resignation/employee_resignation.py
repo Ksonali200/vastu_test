@@ -275,30 +275,22 @@ class EmployeeResignation(Document):
 			raise e
     
 	def on_update_after_submit(self):
-		print("..............................1....................................")
 		employee_doc = frappe.get_doc("Employee",self.employee)
 		if employee_doc:
 			employee_doc.relieving_date = self.approved_relieving_date
 			employee_doc.save()
 		
-		print(".............2...........")
 		if type(self.expected_relieving_date) != str:
-			print("............3..............")
 			expected_relieving_date = self.expected_relieving_date
 		else:
-			print(".......4..............")
 			expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
 
 		if type(self.approved_relieving_date) != str:
-			print(".......5.............")
 			approved_relieving_date = self.approved_relieving_date
 		else:
-			print("...........6.........")	
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 
-		print("...........approved_relieving_date.........",approved_relieving_date)
-		print("...........expected_relieving_date.........",expected_relieving_date)
 		total_days = approved_relieving_date - expected_relieving_date
 		# total_days = expected_relieving_date - approved_relieving_date
 		if self.waive_off == "No":
@@ -417,4 +409,3 @@ def record_employee_absconding(source_name, target_doc=None):
 			},
 		})
 		return target_doc
-
