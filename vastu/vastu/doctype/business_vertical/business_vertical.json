@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-03-14 12:54:24.739825",
+ "modified": "2025-02-19 11:36:58.761029",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Business Vertical",
@@ -42,5 +42,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

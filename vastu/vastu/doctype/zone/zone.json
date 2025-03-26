@@ -47,7 +47,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-07-24 10:40:40.992300",
+ "modified": "2025-02-19 11:33:32.412057",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Zone",
@@ -115,5 +115,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

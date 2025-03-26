@@ -3,6 +3,33 @@
   "docstatus": 0,
   "doctype": "Workflow State",
   "icon": "",
+  "modified": "2025-03-05 17:40:59.418539",
+  "name": "Submited(via System)",
+  "style": "",
+  "workflow_state_name": "Submited(via System)"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-06 15:19:16.147084",
+  "name": "Submited (Via System)",
+  "style": "",
+  "workflow_state_name": "Submited (Via System)"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-11-27 16:16:29.280882",
+  "name": "Resent for Approval",
+  "style": "",
+  "workflow_state_name": "Resent for Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
   "modified": "2024-09-24 17:43:52.552641",
   "name": "Apply",
   "style": "",
@@ -574,5 +601,68 @@
   "name": "Sent 2nd Warning",
   "style": "",
   "workflow_state_name": "Sent 2nd Warning"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-11 15:20:47.066808",
+  "name": "Pending With Employee",
+  "style": "",
+  "workflow_state_name": "Pending With Employee"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-12-11 15:39:43.847975",
+  "name": "Pending With Functional Head",
+  "style": "",
+  "workflow_state_name": "Pending With Functional Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-04 14:57:24.856752",
+  "name": "Left",
+  "style": "",
+  "workflow_state_name": "Left"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-17 10:35:23.663511",
+  "name": "Submitted (Via System)",
+  "style": "",
+  "workflow_state_name": "Submitted (Via System)"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-20 14:31:29.670097",
+  "name": "Pending With Recruiter",
+  "style": "",
+  "workflow_state_name": "Pending With Recruiter"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-20 14:33:26.723867",
+  "name": "Pending With Offer Team",
+  "style": "",
+  "workflow_state_name": "Pending With Offer Team"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-03-20 14:34:55.670360",
+  "name": "Pending With Final Approver",
+  "style": "",
+  "workflow_state_name": "Pending With Final Approver"
  }
 ]
