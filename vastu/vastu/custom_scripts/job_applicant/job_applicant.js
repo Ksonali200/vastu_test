@@ -68,7 +68,7 @@ frappe.ui.form.on("Job Applicant", {
 
 		}
 
-		if(!frappe.user.has_role('Recruiter') && !frappe.user.has_role('Offer Team') && !frappe.user.has_role('HR Manager') && !frappe.user.has_role('System Manager')){
+		if(!frappe.user.has_role('Recruiter') && !frappe.user.has_role('Offer Team') && !frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && !frappe.user.has_role('System Manager')){
 			frm.set_df_property("custom_highest_qualification", "read_only", 1)
 			frm.set_df_property("phone_number", "read_only", 1)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
@@ -448,7 +448,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_current_ctc", "read_only", 0)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
 			frm.set_df_property("custom_salary_slip__2", "read_only", 0)
-			frm.set_df_property("custom_salary_slip__0", "read_only", 0)
+			frm.set_df_property("custom_salary_slip__1", "read_only", 0)
 			frm.set_df_property("custom_salary_slip__3", "read_only", 0)
 			frm.set_df_property("custom_appointment_letter", "read_only", 0)
 			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
