@@ -36,6 +36,7 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_hike", "hidden", 0)
 			frm.set_df_property("custom_first_name", "hidden", 1)
 			frm.set_df_property("custom_last_name", "hidden", 1)
+			frm.set_df_property("custom_age_in_years", "hidden", 1)
 
 			frm.set_df_property("custom_date_of_birth", "hidden", 1)
 			frm.set_df_property("custom_gender", "hidden", 1)
@@ -63,7 +64,14 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_no_of_job_changes", "hidden", 0)
 			frm.set_df_property("custom_total_experience_years", "hidden", 0)
 			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
+			
 
+		}
+
+		if(!frappe.user.has_role('Recruiter') && !frappe.user.has_role('Offer Team') && !frappe.user.has_role('HR Manager') && !frappe.user.has_role('System Manager')){
+			frm.set_df_property("custom_highest_qualification", "read_only", 1)
+			frm.set_df_property("phone_number", "read_only", 1)
+			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
 		}
 
 		if(frappe.user.has_role('Offer Team') && !frappe.user.has_role('System Manager')){
@@ -82,6 +90,9 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_current_ctc", "hidden", 0)
 			frm.set_df_property("custom_housing_finance_experience_years", "hidden", 0)
 			frm.set_df_property("custom_no_of_job_changes", "hidden", 0)
+			frm.set_df_property("custom_highest_qualification", "read_only", 0)
+			frm.set_df_property("phone_number", "read_only", 0)
+			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
 		}
 		// else{
 		// 	frm.set_df_property("custom_date_of_birth", "hidden", 1)
@@ -456,7 +467,6 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("status", "read_only", 1)
 			frm.set_df_property("applicant_name", "read_only", 1)
 			frm.set_df_property("country", "read_only", 1)
-			frm.set_df_property("phone_number", "read_only", 1)
 			frm.set_df_property("applicant_name", "read_only", 1)
 			frm.set_df_property("lower_range", "read_only", 1)
 			frm.set_df_property("upper_range", "read_only", 1)
@@ -466,14 +476,17 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_first_name", "read_only", 1)
 			frm.set_df_property("custom_last_name", "read_only", 1)
 			frm.set_df_property("custom_gender", "read_only", 1)
-			frm.set_df_property("custom_highest_qualification", "read_only", 1)
 			frm.set_df_property("custom_total_experience", "read_only", 1)
 			// frm.set_df_property("custom_housing_finance_experience_years", "read_only", 1)
 			// frm.set_df_property("custom_current_organization", "read_only", 1)
 			// frm.set_df_property("custom_tenure_in_current_organization", "read_only", 1)
 			// frm.set_df_property("custom_hike", "read_only", 1)
 			// frm.set_df_property("custom_current_ctc", "read_only", 1)
-			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
+
+			// frm.set_df_property("custom_highest_qualification", "read_only", 1)
+			// frm.set_df_property("phone_number", "read_only", 1)
+			// frm.set_df_property("custom_proposed_ctc", "read_only", 1)
+
 			frm.set_df_property("custom_salary_slip__2", "read_only", 1)
 			frm.set_df_property("custom_salary_slip__1", "read_only", 1)
 			frm.set_df_property("custom_salary_slip__3", "read_only", 1)
