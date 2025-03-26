@@ -1,4 +1,3 @@
-
 from warnings import filters
 import frappe
 from frappe import _
@@ -10,13 +9,16 @@ from hrms.hr.doctype.shift_type.shift_type import *
 import pytz
 from pytz import timezone
 import calendar
-from datetime import datetime
+from datetime import datetime,timedelta
 import json
 import logging
 from frappe.core.doctype.user.user import *
+from hrms.hr.doctype.leave_application.leave_application import get_leave_details
+from datetime import date
+from calendar import monthrange
 
 
-
+	
 @frappe.whitelist()
 def get_vastu_settings():
 	vastu_settings = frappe.get_doc("Vastu Settings","Vastu Settings")
@@ -25,15 +27,13 @@ def get_vastu_settings():
 	else:
 		return False
 
-
+	
 @frappe.whitelist()
 def employee_confirmation_daily_reminder():
 
 	emp_get_all = frappe.get_all("Employee" , filters={'status':'Active','confirmation_status':['in',['On Probation', 'Probation extended']]})
-	print(".........emp_get_all.........",len(emp_get_all))
 	no = 1
 	for i in emp_get_all:
-		# print("-----",no)
 		no += 1
 		emp_get_doc = frappe.get_doc("Employee", i.name)
 		confimed_date =  emp_get_doc.final_confirmation_date
@@ -41,7 +41,6 @@ def employee_confirmation_daily_reminder():
 		xx = datetime.strptime(today_date,"%Y-%m-%d").date()
 
 		y = (confimed_date -xx).days
-		# print("=======",y)
 		if y >= 0 and y <= 30:
 			send_pre_incubation_offer_email(emp_get_doc , y)
 
@@ -59,7 +58,7 @@ def send_pre_incubation_offer_email(emp_get_doc , y):
 				"message": frappe.render_template("templates/email/employee_confirmation_daily_reminder.html", {"doc": emp_get_doc, "datediff" : y}),
 				"now": True,
 			}
-		enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
+		frappe.enqueue(method=frappe.sendmail, queue='short', timeout=300, is_async=True, delayed=False, **email_args)
 	except Exception as e:
 		frappe.log_error(e)
 
@@ -412,7 +411,7 @@ def calculate_age_of_employee():
 		batch_start = batch * batch_size
 		batch_end = batch_start + batch_size
 		emp = get_emp_data[batch_start:batch_end]
-		enqueue(method="vastu.vastu.scheduler.calculate_age_of_employee_in_batches",get_emp_data=emp,queue='long',timeout=6000)
+		frappe.enqueue(method="vastu.vastu.scheduler.calculate_age_of_employee_in_batches",get_emp_data=emp,queue='long',timeout=6000)
 
 
 
@@ -622,49 +621,59 @@ def employee_leave_policy_assignment():
 			pass
 
 
+
+
 @frappe.whitelist()
 def generate_backdated_attendance_in_batches():
 	batch_size = 200
 	todays_date = datetime.now()
-	end_date = todays_date - timedelta(5)
-	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
+	end_date = todays_date - timedelta(3)
+	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time , name from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
 	total_employees = len(get_emp_checkin)
 	batches = (total_employees + batch_size - 1) // batch_size
 	for batch in range(batches):
 		batch_start = batch * batch_size
 		batch_end = batch_start + batch_size
 		emp = get_emp_checkin[batch_start:batch_end]
-		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
-
+		frappe.enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=12000)
 
 
 @frappe.whitelist()
 def employee_backdated_attendance(employees=None):
 	for row in employees:
 		date1 = (row.get('time')).date()
-		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
+		get_attendance = frappe.db.sql("""SELECT name, employee, employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' """.format(date1, row.get('employee')), as_list=1)
 		if get_attendance:
 			if get_attendance[0][3] == 'Absent':
 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'skip_auto_attendance',1)
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'attendance',get_attendance[0][0])
 				frappe.db.commit()
 			elif get_attendance[0][3] == 'Present':
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'skip_auto_attendance',1)
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'attendance',get_attendance[0][0])
+				frappe.db.commit()
+			elif get_attendance[0][3] == 'On Leave':
 				pass
-			else:
+			elif get_attendance[0][3] == 'Work from Home':
 				pass
 		else:
 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-			attendance = frappe.new_doc('Attendance')
-			attendance.employee = row.get('employee')
-			attendance.employee_name = row.get('employee_name')
-			attendance.attendance_date = str(date1)
-			attendance.status = 'Present'
-			attendance.company = get_company
-			if get_shift:
-				attendance.shift = get_shift
-			attendance.save(ignore_permissions=True)
-			attendance.submit()
-			frappe.db.commit()
+			get_emp_status = frappe.get_value('Employee', {'name':row.get('employee')}, 'status')
+			if get_emp_status != 'Inactive':
+				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				attendance = frappe.new_doc('Attendance')
+				attendance.employee = row.get('employee')
+				attendance.attendance_date = str(date1)
+				attendance.status = 'Present'
+				attendance.company = get_company
+				if get_shift:
+					attendance.shift = get_shift
+				attendance.save(ignore_permissions=True)
+				attendance.submit()
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'skip_auto_attendance',1)
+				frappe.db.set_value('Employee Checkin', {'name': row.get('name')},'attendance',attendance.name)
+				frappe.db.commit()
 
 
 
@@ -703,77 +712,95 @@ def get_employee_updates():
 		print(data1)
 
 
-@frappe.whitelist()
-def set_user_permission_for_holiday_list():
-	print('**')
-	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
-
-	for row in get_emp:
-		if row.get('user_id') != None and row.get('user_id') != '':
-			if row.get('holiday_list') != None:
-				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
-					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
-					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
-					frappe.db.commit()
-				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
-					new_doc = frappe.new_doc('User Permission')
-					new_doc.user = row.get('user_id')
-					new_doc.allow = 'Holiday List'
-					new_doc.for_value = row.get('holiday_list')
-					new_doc.apply_to_all_doctypes = 1
-					frappe.db.commit()
-					new_doc.save(ignore_permissions=True)
-				else:
-					pass
-			else:
-				pass
-		else:
-			pass
-
-
 # @frappe.whitelist()
-# def generate_backdated_attendance_in_batches():
-# 	batch_size = 200
-# 	todays_date = datetime.now()
-# 	end_date = todays_date - timedelta(5)
-# 	get_emp_checkin = frappe.db.sql("""SELECT employee, employee_name,time from `tabEmployee Checkin` where time >= '{0}' and log_type = 'IN' order by time desc """.format(end_date.date(), todays_date.date()),as_dict =1)
-# 	total_employees = len(get_emp_checkin)
-# 	batches = (total_employees + batch_size - 1) // batch_size
-# 	for batch in range(batches):
-# 		batch_start = batch * batch_size
-# 		batch_end = batch_start + batch_size
-# 		emp = get_emp_checkin[batch_start:batch_end]
-# 		enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance",employees=emp,queue='long',timeout=6000)
+# def set_user_permission_for_holiday_list():
+# 	print('**')
+# 	get_emp = frappe.db.sql("""SELECT name, holiday_list, user_id from `tabEmployee` where status in ('Active', 'Resigned') """, as_dict =1)
 
-
-
-# @frappe.whitelist()
-# def employee_backdated_attendance(employees=None):
-# 	for row in employees:
-# 		date1 = (row.get('time')).date()
-# 		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee_name = '{1}' """.format(date1, row.get('employee_name')), as_list=1)
-# 		if get_attendance:
-# 			if get_attendance[0][3] == 'Absent':
-# 				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
-# 				frappe.db.commit()
-# 			elif get_attendance[0][3] == 'Present':
-# 				pass
+# 	for row in get_emp:
+# 		if row.get('user_id') != None and row.get('user_id') != '':
+# 			if row.get('holiday_list') != None:
+# 				if frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List'}):
+# 					get_doc = frappe.get_doc('User Permission', {'user':row.get('user_id'), 'allow':'Holiday List'})
+# 					frappe.db.sql("""delete from `tabUser Permission` where name = '{0}' """.format(get_doc.name))
+# 					frappe.db.commit()
+# 				elif not frappe.db.exists('User Permission', {'user':row.get('user_id'),'allow':'Holiday List', 'for_value':row.get('holiday_list')}):
+# 					new_doc = frappe.new_doc('User Permission')
+# 					new_doc.user = row.get('user_id')
+# 					new_doc.allow = 'Holiday List'
+# 					new_doc.for_value = row.get('holiday_list')
+# 					new_doc.apply_to_all_doctypes = 1
+# 					frappe.db.commit()
+# 					new_doc.save(ignore_permissions=True)
+# 				else:
+# 					pass
 # 			else:
 # 				pass
 # 		else:
-# 			get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
-# 			get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
-# 			attendance = frappe.new_doc('Attendance')
-# 			attendance.employee = row.get('employee')
-# 			attendance.employee_name = row.get('employee_name')
-# 			attendance.attendance_date = str(date1)
-# 			attendance.status = 'Present'
-# 			attendance.company = get_company
-# 			if get_shift:
-# 				attendance.shift = get_shift
-# 			attendance.save(ignore_permissions=True)
-# 			attendance.submit()
-# 			frappe.db.commit()
+# 			pass
+
+
+
+@frappe.whitelist()
+def update_enrollment():
+	update_enrollment_for_pr()
+	update_enrollment_for_set_end()
+	
+
+@frappe.whitelist()
+def update_enrollment_for_pr():
+	x = frappe.get_all("LMS Enrollment",filters={"progress":[">", 100]})
+	for i in x:
+		xx = frappe.get_doc("LMS Enrollment",i.name)
+		xx.db_set("progress",100)
+
+@frappe.whitelist()
+def update_enrollment_for_set_end():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'progress':["=", 100], "custom_end_date": ["is", "not set"]})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		if lms_enroll_doc.current_lesson:
+			course_progress_list = frappe.get_all("LMS Course Progress",filters={'member':lms_enroll_doc.member ,'lesson':lms_enroll_doc.current_lesson})
+			if course_progress_list:
+				for j in course_progress_list:
+					course_progress_doc = frappe.get_doc("LMS Course Progress",j.name)
+					# Format it to exclude microseconds
+					formatted_timestamp = course_progress_doc.creation.strftime("%Y-%m-%d %H:%M:%S")
+					lms_enroll_doc.db_set("custom_end_date",formatted_timestamp)
+
+@frappe.whitelist()
+def update_enrollment_from_quizsubmission():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'progress':["<", 100]})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		lms_submission_list = frappe.get_all("LMS Quiz Submission",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member},order_by="creation asc")
+		if len(lms_submission_list)> 0:
+			lms_submission = frappe.get_doc("LMS Quiz Submission", lms_submission_list[0].name)
+			lms_enroll_doc.db_set("progress",100)
+			lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
+
+
+
+@frappe.whitelist()
+def recover_progress_for_not_quiz_submission():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course': 'Induction NBFC - Collections','progress': 100})
+	n = 0
+	for i in lms_enroll_list:
+		n += 1
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		if not frappe.db.exists("LMS Quiz Submission", {'member': lms_enroll_doc.member,'course':lms_enroll_doc.course}):
+			lms_enroll_doc.db_set('progress',88.889)
+			lms_enroll_doc.db_set('custom_end_date',None)
+			frappe.db.commit()
+			print("......rrrrrr...",lms_enroll_doc)
+	print("........",n)
+
+
+
+
+
+
+
 
 
 
@@ -828,6 +855,52 @@ def update_employee_status():
 	else:
 		pass
 
+
+
+
+@frappe.whitelist()
+def create_attendance_for_leave_application():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_leave_application",queue='long', timeout=6000 ,is_async=True)
+
+
+@frappe.whitelist()
+def enqueue_create_attendance_for_leave_application():
+	# using current date of month fetch current year of first day of date & last day of date
+	current_date = datetime.now().date()
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	leave_app_list = frappe.get_all("Leave Application", filters={'workflow_state':'Submitted', 'docstatus':0 ,'from_date':['between',(first_day_of_current_year, last_day_of_current_year)]})
+	for i in leave_app_list:
+		leave_app_doc = frappe.get_doc("Leave Application",i.name)
+		leave_app_doc.db_set("docstatus",1)
+		leave_app_doc.on_submit()
+
+
+@frappe.whitelist()
+def create_attendance_for_attendance_request():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_attendance_for_attendance_request",queue='long', timeout=6000 ,is_async=True)
+
+@frappe.whitelist()
+def enqueue_create_attendance_for_attendance_request():
+	# using current date of month fetch current year of first day of date & last day of date
+	current_date = datetime.now().date()
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	emp_list = frappe.get_all("Employee",filters={'status': ['!=', 'Inactive']})
+	for i in emp_list:
+		att_request_list = frappe.get_all("Attendance Request", filters={'employee':i.name,'workflow_state':'Approved' , 'from_date':['between',(first_day_of_current_year,last_day_of_current_year)]})
+		for req in att_request_list:
+			req_doc = frappe.get_doc("Attendance Request", req.name)
+			attendance_list = frappe.db.exists("Attendance", {'employee':req_doc.employee, 'attendance_request':req_doc.name})
+			if not attendance_list:
+				req_doc.on_submit()
+
+
+
 @frappe.whitelist()
 def update_resignation_docstatus():
 	emp_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Submitted" """, as_dict=1)
@@ -835,18 +908,182 @@ def update_resignation_docstatus():
 		frappe.db.set_value("Employee Resignation", i.name, "docstatus", 1)
 		frappe.db.commit()
 		
+@frappe.whitelist()
+def resignation_user_disable_for_passed_dated():
+	frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l1",queue='long',timeout=3000,is_async=True)
+	frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l2",queue='long',timeout=3000,is_async=True)
+	
 
-		
 @frappe.whitelist()
-def x_update_user_permission(): 
-	frappe.enqueue("vastu.vastu.scheduler.update_user_permission")
-			
+def resignation_user_disable_for_l1():
+	today_date = today()
+	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L1" and expected_relieving_date < '{0}' """.format(today_date), as_dict=1)
+	for i in emp_resignation_list:
+		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
+		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
+		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
+		emp_doc.db_set("status","Inactive")
+		emp_user = frappe.get_doc("User",emp_doc.user_id)
+		emp_user.db_set("enabled",0)
+		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
+		frappe.db.commit()
+
 @frappe.whitelist()
-def update_user_permission():
+def resignation_user_disable_for_l2():
+	today_date = today()
+	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L2" and approved_relieving_date < '{0}' """.format(today_date), as_dict=1)
+	for i in emp_resignation_list:
+		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
+		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
+		emp_doc.db_set("relieving_date",emp_resignation_doc.approved_relieving_date)
+		emp_doc.db_set("status","Inactive")
+		emp_user = frappe.get_doc("User",emp_doc.user_id)
+		emp_user.db_set("enabled",0)
+		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
+		frappe.db.commit()
+
+
+@frappe.whitelist()
+def update_branch_user_permission():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_update_branch_user_permission",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_update_branch_user_permission():
+	update_branch_userid_permission()
+	update_branch_l1manager_permission()
+	update_branch_l2manager_permission()
+	update_branch_hrmanager_permission()
+	update_branch_exitmanager_permission()
+
+def update_branch_userid_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
 		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.user_id:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.user_id})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.user_id,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_l1manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.l1_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l1_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l1_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_l2manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.l2_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.l2_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.l2_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_hrmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.hr_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.hr_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.hr_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+def update_branch_exitmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			if emp_doc.exit_manager:
+				brach_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.exit_manager})
+				if not brach_user_permission_exists:
+					doc = frappe.get_doc(
+						dict(
+							doctype="User Permission",
+							user=emp_doc.exit_manager,
+							allow="Branch",
+							for_value=emp_doc.branch,
+							is_default=0,
+							applicable_for=None,
+							apply_to_all_doctypes=1,
+							hide_descendants=0,
+						)).insert(ignore_permissions=ignore_permissions)
+
+
+
+@frappe.whitelist()
+def update_employee_user_permission():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_update_employee_user_permission",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_update_employee_user_permission():
+	update_l1manager_user_permission()
+	update_l2manager_user_permission()
+	update_hrmanager_user_permission()
+	update_exitmanager_user_permission()
+	
+def update_l1manager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+	
 		if emp_doc.l1_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l1_manager})
 			if not employee_user_permission_exists:
@@ -861,7 +1098,12 @@ def update_user_permission():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
-
+					
+def update_l2manager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.l2_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.l2_manager})
@@ -878,7 +1120,12 @@ def update_user_permission():
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
-		
+def update_hrmanager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
 		if emp_doc.hr_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.hr_manager})
 			if not employee_user_permission_exists:
@@ -894,6 +1141,11 @@ def update_user_permission():
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
+def update_exitmanager_user_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.exit_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user":emp_doc.exit_manager})
@@ -911,8 +1163,30 @@ def update_user_permission():
 					)).insert(ignore_permissions=ignore_permissions)									
 
 
+
+
 @frappe.whitelist()
 def delete_previous_user_permission():
+	delete_previous_userid_permission()
+	delete_previous_l1manager_permission()
+	delete_previous_l2manager_permission()
+	delete_previous_hrmanager_permission()
+	delete_previous_exitmanager_permission()
+
+	
+def delete_previous_userid_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+
+		if emp_doc.branch:
+			branch_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Branch", "for_value": emp_doc.branch, "user": emp_doc.user_id})
+			if branch_user_permission_exists:
+				branch_user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.user_id, allow="Branch", for_value=emp_doc.branch))
+				frappe.delete_doc("User Permission", branch_user_permission_name, ignore_permissions =True)
+	
+def delete_previous_l1manager_permission():
 	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee", i.name)
@@ -924,6 +1198,11 @@ def delete_previous_user_permission():
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l1_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
+def delete_previous_l2manager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
 
 		if emp_doc.previous_l2_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_l2_manager})
@@ -931,14 +1210,24 @@ def delete_previous_user_permission():
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_l2_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
-		
+def delete_previous_hrmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True
+	
 		if emp_doc.previous_hr_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_hr_manager})
 			if employee_user_permission_exists:
 				user_permission_name = frappe.db.get_value("User Permission", dict(user=emp_doc.previous_hr_manager, allow="Employee", for_value=emp_doc.name))
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)
 
-		
+def delete_previous_exitmanager_permission():
+	emp_list = frappe.get_all("Employee", filters={"status": ["in",["Active", "Resigned"]]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee", i.name)
+		ignore_permissions= True	
+
 		if emp_doc.previous_exit_manager:
 			employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Employee", "for_value": emp_doc.name, "user": emp_doc.previous_exit_manager})
 			if employee_user_permission_exists:
@@ -946,22 +1235,1114 @@ def delete_previous_user_permission():
 				frappe.delete_doc("User Permission", user_permission_name, ignore_permissions =True)			
 
 
+
+
+
+# @frappe.whitelist()
+# def leave_allocation_for_onprobation_employee_joining_date():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee",queue='long',timeout=30000,is_async=True)
+
+# @frappe.whitelist()
+# def enqueue_leave_allocation_for_onprobation_employee():
+# 	#Testing Scheduler
+# 	vastu_setting = frappe.get_single("Vastu Settings")
+# 	vastu_setting.db_set("leave_allocation", frappe.utils.now())
+
+# 	current_date = datetime.now().date()
+# 	#using current date of month fetch first day of date & last day of date
+# 	first_day = current_date.replace(day=1)
+# 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+	
+# 	# using current date of month fetch current year of first day of date & last day of date
+# 	current_year = current_date.year
+# 	first_day_of_current_year = date(current_year, 1, 1)
+# 	last_day_of_current_year = date(current_year, 12, 31)
+
+# 	# using current date fetch next month of first day
+# 	next_month = current_date.replace(day=28) + timedelta(days=4)  
+# 	first_day_next_month = next_month.replace(day=1)
+
+# 	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active' ,'confirmation_status':'On Probation'})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee",i.name)
+# 		new_leave_allocation = frappe.new_doc("Leave Allocation")
+# 		new_leave_allocation.employee = emp_doc.name
+# 		new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+# 		new_leave_allocation.new_leaves_allocated = 1
+# 		new_leave_allocation.from_date = first_day_next_month
+# 		new_leave_allocation.to_date = last_day_of_current_year
+# 		new_leave_allocation.save()
+# 		new_leave_allocation.submit()
+
+
+
+# @frappe.whitelist()
+# def expired_passed_leave_allocation():
+# 	leave_allocation = frappe.get_all("Leave Allocation",filters={'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':['between',('2025-01-01','2025-12-31')]})
+# 	for i in leave_allocation:
+# 		leave_allocation_doc = frappe.get_doc("Leave Allocation",i.name)
+# 		leave_allocation_probation = frappe.db.exists("Leave Allocation", {'employee':leave_allocation_doc.employee,'leave_type':'Privilege Leave for Employees on Probation', 'from_date':['between',('2025-01-01','2025-12-31')]})
+# 		if leave_allocation_probation:
+# 			leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': leave_allocation_probation, 'is_carry_forward': 0})
+# 			for i in leave_ledger_entry:
+# 				leave_ledger_doc = frappe.get_doc("Leave Ledger Entry",i.name)
+# 				leave_ledger_doc.db_set('is_expired',1)
+
+
+
 @frappe.whitelist()
-def delete_lms_enrollmenr():
-	emp_doc =frappe.db.sql(""" SELECT tle.name FROM `tabLMS Enrollment` tle LEFT JOIN `tabEmployee` te ON te.user_id = tle.member WHERE te.status = 'Active' AND te.user_id IS NOT NULL AND te.date_of_joining < '2024-08-01' AND tle.course = 'Excel For Beginners'; """ , as_dict=1)
-	for i in emp_doc:
-		emp_doc = frappe.get_doc("LMS Enrollment", i.name)
-		# print("...........",emp_doc)
-		employee_user_permission_exists = frappe.db.exists("User Permission", {"allow": "LMS Enrollment", "for_value": emp_doc.name, "user": emp_doc.member})
-		if employee_user_permission_exists:
-			frappe.delete_doc("User Permission", employee_user_permission_exists, ignore_permissions =True)
+def leave_allocation_for_onprobation_employee_everymonth():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_onprobation_employee_everymonth",queue='long',timeout=30000,is_async=True)
 
-		employee_course_permission = frappe.db.exists("User Permission", {"allow": "LMS Course", "for_value": emp_doc.course, "user": emp_doc.member})
-		# print("11111111")
-		if employee_course_permission:
-			# print("........2")
-			frappe.delete_doc("User Permission", employee_course_permission, ignore_permissions =True)
-			# print(".........333")
+@frappe.whitelist()
+def enqueue_leave_allocation_for_onprobation_employee_everymonth():
+	current_date = datetime.now().date()
 
-		frappe.delete_doc("LMS Enrollment", emp_doc.name, ignore_permissions =True)
-		# print("ooooooooooooooo")
+	#using current date fetch First day of the previous month & Last day of the previous month
+	first_day_last_month = (current_date.replace(day=1) - timedelta(days=1)).replace(day=1)
+	last_day_last_month = current_date.replace(day=1) - timedelta(days=1)
+
+	#using current date of month fetch first day of date & last day of date
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+	# using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	first_day_of_current_year = date(current_year, 1, 1)
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',(first_day_last_month, last_day_last_month)]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		probation_leave_allocation_exists = frappe.db.exists("Leave Allocation",{'employee':emp_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation'})
+		if not probation_leave_allocation_exists:
+			new_leave_allocation = frappe.new_doc("Leave Allocation")
+			new_leave_allocation.employee = emp_doc.name
+			new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+			new_leave_allocation.new_leaves_allocated = 1
+			new_leave_allocation.from_date = first_day
+			new_leave_allocation.to_date = last_day_of_current_year
+			new_leave_allocation.save()
+			new_leave_allocation.submit()
+
+
+
+@frappe.whitelist()
+def create_leave_policy_assignment():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_create_leave_policy_assignment",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_create_leave_policy_assignment():
+	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',('2025-01-01','2025-02-28')]})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		leave_allocation = frappe.db.exists("Leave Allocation",{'employee':emp_doc.name,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+		if leave_allocation:
+			pass
+		else:
+			leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':emp_doc.name,'leave_policy':'HR-LPOL-2024-00002','leave_period':'HR-LPR-2024-00003'})
+			if not leave_policy_assignment:
+				leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+				leave_policy_assign.employee = emp_doc.name
+				leave_policy_assign.leave_policy = 'HR-LPOL-2024-00002'
+				leave_policy_assign.carry_forward = 1
+				leave_policy_assign.assignment_based_on = 'Leave Period'
+				leave_policy_assign.leave_period = 'HR-LPR-2024-00003'
+				leave_policy_assign.effective_from = '2025-01-01'
+				leave_policy_assign.effective_to = '2025-12-31'
+				leave_policy_assign.save()
+				leave_policy_assign.submit()
+
+
+
+
+@frappe.whitelist()
+def leave_allocation_for_floating_leave_joiningdate():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_leave_allocation_for_floating_leave_joiningdate",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_leave_allocation_for_floating_leave_joiningdate():
+
+	current_date = datetime.now().date()
+
+	#using current date of month fetch first day of date & last day of date
+	first_day = current_date.replace(day=1)
+	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+	# # using current date of month fetch current year of first day of date & last day of date
+	current_year = current_date.year
+	last_day_of_current_year = date(current_year, 12, 31)
+
+	emp_list = frappe.get_all("Employee",filters={'date_of_joining':['between',(first_day,last_day)],'status':'Active'})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+
+		new_leave_allocation = frappe.new_doc("Leave Allocation")
+		new_leave_allocation.employee = emp_doc.name
+		new_leave_allocation.leave_type = "Floating Holiday"
+		new_leave_allocation.new_leaves_allocated = 2
+		new_leave_allocation.from_date = emp_doc.date_of_joining
+		new_leave_allocation.to_date = last_day_of_current_year
+		new_leave_allocation.save()
+		new_leave_allocation.submit()
+
+
+
+# @frappe.whitelist()
+# def leave_allocation_for_floating_leave():
+# 	current_date = datetime.now().date()
+
+# 	#using current date of month fetch first day of date & last day of date
+# 	first_day = current_date.replace(day=1)
+# 	last_day = current_date.replace(day=calendar.monthrange(current_date.year, current_date.month)[1])
+
+# 	# using current date of month fetch current year of first day of date & last day of date
+# 	current_year = current_date.year
+# 	first_day_of_current_year = date(current_year, 1, 1)
+# 	last_day_of_current_year = date(current_year, 12, 31)
+
+# 	emp_list = frappe.get_all("Employee",filters={'status':'Active'})
+# 	for i in emp_list:
+# 		emp_doc = frappe.get_doc("Employee",i.name)
+# 		floating_leave_allocation_exists = frappe.db.exists("Leave Allocation", 
+# 				{'employee':emp_doc.employee, 'leave_type':'Floating Holiday', 'from_date':['between',(first_day_of_current_year,last_day_of_current_year)] })
+# 		if not floating_leave_allocation_exists:
+# 			from_date = None
+# 			if emp_doc.date_of_joining >= first_day:
+# 				from_date = emp_doc.date_of_joining
+# 			else:
+# 				from_date = first_day
+
+# 			new_leave_allocation = frappe.new_doc("Leave Allocation")
+# 			new_leave_allocation.employee = emp_doc.name
+# 			new_leave_allocation.leave_type = "Floating Holiday"
+# 			new_leave_allocation.new_leaves_allocated = 2
+# 			new_leave_allocation.from_date = from_date
+# 			new_leave_allocation.to_date = last_day_of_current_year
+# 			new_leave_allocation.save()
+# 			new_leave_allocation.submit()
+
+
+@frappe.whitelist()
+def update_attendance_via_vs(attendance_date):
+	batch_size = 200
+	get_emp_checkin = frappe.db.sql("""SELECT name, time, employee, employee_name  FROM `tabEmployee Checkin`  WHERE date(time) >= DATE_SUB('{0}', INTERVAL 7 DAY)  AND date(time) < '{0}' ORDER BY time DESC""".format(attendance_date), as_dict=1)	
+	total_employees = len(get_emp_checkin)
+	batches = (total_employees + batch_size - 1) // batch_size
+	for batch in range(batches):
+		batch_start = batch * batch_size
+		batch_end = batch_start + batch_size
+		emp = get_emp_checkin[batch_start:batch_end]
+		frappe.enqueue(method="vastu.vastu.scheduler.employee_backdated_attendance_via_vs",employees=emp,queue='long',timeout=6000)
+
+
+@frappe.whitelist()
+def employee_backdated_attendance_via_vs(employees=None):
+	for row in employees:
+		date1 = (row.get('time')).date()
+		get_attendance = frappe.db.sql("""SELECT name, employee,employee_name, status from `tabAttendance` where date(attendance_date) = '{0}' and employee = '{1}' and docstatus = 1 """.format(date1, row.get('employee')), as_list=1)
+		if get_attendance:
+			if get_attendance[0][3] == 'Absent':
+				frappe.db.set_value('Attendance', {'name':get_attendance[0][0]}, 'status', 'Present')
+				frappe.db.commit()
+			elif get_attendance[0][3] == 'Present':
+				pass
+			elif get_attendance[0][3] == 'On Leave':
+				pass
+			elif get_attendance[0][3] == 'Work from Home':
+				pass
+		else:
+			try:
+				get_company = frappe.get_value('Employee', {'name':row.get('employee')}, 'company')
+				get_shift = frappe.get_value('Employee', {'name':row.get('employee')}, 'default_shift')
+				attendance = frappe.new_doc('Attendance')
+				attendance.employee = row.get('employee')
+				attendance.employee_name = row.get('employee_name')
+				attendance.attendance_date = str(date1)
+				attendance.status = 'Present'
+				attendance.company = get_company
+				if get_shift:
+					attendance.shift = get_shift
+				attendance.save(ignore_permissions=True)
+				attendance.submit()
+				frappe.db.commit()
+			except Exception as e:
+				frappe.log_error("Error", e)
+
+
+@frappe.whitelist()
+def set_attendance_marked_for_exesiting_records():
+	get_emp_checkins = frappe.db.sql("""SELECT tec.name from `tabEmployee Checkin` tec where tec.attendance is NULL and tec.skip_auto_attendance = 0 and tec.time BETWEEN '2024-01-01' AND '2025-03-01' """,as_dict=1)
+	for i in get_emp_checkins:
+		emp_checkin = frappe.get_doc("Employee Checkin",i.name)
+		formatted_timestamp = emp_checkin.time.strftime("%Y-%m-%d")
+		attendance_exists = frappe.db.exists("Attendance", {'employee':emp_checkin.employee, 'attendance_date':formatted_timestamp})
+		if attendance_exists:
+			emp_checkin.db_set('attendance',attendance_exists)
+			emp_checkin.db_set('skip_auto_attendance',1)
+			frappe.db.commit()
+
+
+
+# @frappe.whitelist()
+# def approve_backdated_leave_application():
+# 	leave_app = frappe.get_all("Leave Application", filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Confirmed Employees'})
+# 	for i in leave_app:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+# 		if leave_allocation_exists:
+# 			leave_application_list = frappe.get_all("Leave Application", filters = {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees'})
+# 			allow_delete = 1
+# 			leave_allocation_doc = frappe.get_doc("Leave Allocation", leave_allocation_exists)
+# 			for i in leave_application_list:
+# 				leave_application_doc = frappe.get_doc("Leave Application",i.name)
+# 				leave_from_date =  datetime.strptime("2025-01-01", "%Y-%m-%d").date()
+# 				if leave_application_doc.from_date >= leave_from_date or leave_application_doc.to_date >= leave_from_date:
+# 					allow_delete = 0
+# 					continue
+# 			if allow_delete == 1:
+# 				if leave_allocation_doc.docstatus == 1: 
+# 					leave_allocation_doc.cancel()
+# 				frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
+
+
+
+
+
+# @frappe.whitelist()
+# def approve_backdated_leave_application_1():
+# 	leave_app = frappe.get_all("Leave Application", filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Employees on Probation'})
+# 	for i in leave_app:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+# 		if leave_allocation_exists:
+# 			leave_application_list = frappe.get_all("Leave Application", filters = {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation'})
+# 			allow_delete = 1
+# 			leave_allocation_doc = frappe.get_doc("Leave Allocation", leave_allocation_exists)
+# 			for i in leave_application_list:
+# 				leave_application_doc = frappe.get_doc("Leave Application",i.name)
+# 				leave_from_date =  datetime.strptime("2025-01-01", "%Y-%m-%d").date()
+# 				if leave_application_doc.from_date >= leave_from_date or leave_application_doc.to_date >= leave_from_date:
+# 					allow_delete = 0
+# 					continue
+# 			if allow_delete == 1:
+# 				if leave_allocation_doc.docstatus == 1: 
+# 					leave_allocation_doc.cancel()
+# 				frappe.delete_doc("Leave Allocation", leave_allocation_exists, ignore_permissions =True)
+
+
+# @frappe.whitelist()
+# def approve_backdated_leave_application():
+# 	leave_app = frappe.get_all("Leave Application",
+# 				filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Employees on Probation'})
+# 	for i in leave_app:
+# 		print(i.name)
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Employees on Probation', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+# 		if not leave_allocation_exists:
+# 			leave_doc.db_set('status','Approved')
+# 			leave_doc.db_set('workflow_state','Submitted')
+# 			leave_doc.on_submit()
+
+# @frappe.whitelist()
+# def approve_backdated_leave_application():
+# 	leave_app = frappe.get_all("Leave Application",
+# 				filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Privilege Leave for Confirmed Employees'})
+# 	for i in leave_app:
+
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_allocation_exists = frappe.db.exists("Leave Allocation", {'employee':leave_doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', 'from_date':'2025-01-01','to_date':'2025-12-31'})
+# 		if not leave_allocation_exists:
+# 			leave_doc.db_set('status','Approved')
+# 			leave_doc.db_set('workflow_state','Submitted')
+# 			leave_doc.on_submit()
+# 			print("..........2..........")
+
+# @frappe.whitelist()
+# def approve_backdated_leave_application():
+# 	leave_app = frappe.get_all("Leave Application",filters={'workflow_state':['in',['Pending With L1', 'Pending With L2']],'from_date':['<=','2024-12-31'],'leave_type':'Paternity Leave'})
+# 	for i in leave_app:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_doc.db_set('status','Approved')
+# 		leave_doc.db_set('workflow_state','Submitted')
+# 		leave_doc.on_submit()
+# 		print("...........2.....")
+
+
+
+
+# @frappe.whitelist()
+# def backdate_attendance():
+# 	start_date = datetime(2024, 5, 30)
+# 	end_date = datetime(2025, 1, 17)
+# 	date_range = [(start_date + timedelta(days=i)).date() for i in range((end_date - start_date).days + 1)]
+# 	holiday_list = "Madhya Pradesh Holiday List 2025"
+# 	old_holiday_list = "Madhya Pradesh Holiday List"
+# 	# x = ['09428']
+# 	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'name':'09428'})
+# 	for emp in emp_list:
+# 		attendance_dates = frappe.get_all(
+# 			"Attendance",
+# 			filters={
+# 				"employee": emp['employee'],
+# 				"attendance_date": ["between", [start_date, end_date]]
+# 			},
+# 			fields=["attendance_date"]
+# 		)
+# 		marked_dates = {att["attendance_date"] for att in attendance_dates}
+# 		missing_dates = [date for date in date_range if date not in marked_dates]
+# 		holidays = frappe.get_all("Holiday", {'parent': old_holiday_list, "holiday_date":["between", [start_date, end_date]]}, ['holiday_date'])
+# 		holiday_dates = {holiday["holiday_date"] for holiday in holidays}
+# 		leaves = frappe.get_all("Leave Application", {'employee': emp['employee'], "from_date":["between", [start_date, end_date]], "status": "Approved"}, ['from_date', 'to_date'])
+# 		leave_dates = {(leave["from_date"], leave["to_date"]) for leave in leaves}
+# 		for date in missing_dates:
+# 			if date not in holiday_dates and (date, date) not in leave_dates:
+# 				emp_checkin = frappe.get_all("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]},limit=1)
+# 				if emp_checkin:
+# 				# if frappe.db.exists("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]}):
+# 					attendance = frappe.new_doc("Attendance")
+# 					attendance.employee = emp['employee']
+# 					attendance.employee_name = emp['employee_name']
+# 					attendance.attendance_date = str(date)
+# 					attendance.status = "Present"
+# 					attendance.company = emp.get('company')
+# 					attendance.save(ignore_permissions=True)
+# 					attendance.submit()
+# 					frappe.db.commit()	
+# 					frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
+# 					frappe.db.commit()
+
+
+# 		absent_attendance = frappe.get_all(
+# 			"Attendance",
+# 			filters={
+# 				"employee": emp["employee"],
+# 				"status": "Absent",
+# 				"attendance_date": ["between", [start_date, end_date]]
+# 			})
+# 		for att in absent_attendance:
+# 			if frappe.db.exists("Employee Checkin", {"employee": emp["employee"], "time": ["between", [f"{att.attendance_date} 00:00:00", f"{att.attendance_date} 23:59:59"]]}):
+# 				frappe.db.set_value("Attendance", att.name, "status", "Present")
+# 				frappe.db.commit()			
+
+		
+
+@frappe.whitelist()
+def delete_cancelled_leavea_aaplication():
+	leave_app = frappe.get_all("Leave Application",filters={'docstatus': 2, 'amended_from':['is','not set']})
+	for i in leave_app:
+		if not frappe.db.exists("Leave Application",{'amended_from':i.name}):
+			attendance_list = frappe.get_all("Attendance",filters={'leave_application':i.name,})
+			if attendance_list:
+				att = []
+				for j in attendance_list:
+					att.append(j.name)
+				emp_checkin = frappe.get_all("Employee Checkin", filters={'attendance':['in',att]})
+				if emp_checkin:
+					pass
+				else:
+					for n in att:
+						frappe.delete_doc("Attendance", n, ignore_permissions =True)	
+
+					frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
+			else:
+				frappe.delete_doc("Leave Application", i.name, ignore_permissions =True)
+
+
+
+@frappe.whitelist()
+def backdate_attendance():
+	start_date = datetime(2024, 10, 1)
+	end_date = datetime(2025, 1, 17)
+	date_range = [(start_date + timedelta(days=i)).date() for i in range((end_date - start_date).days + 1)]
+	holiday_list = "Rajasthan Holiday List 2025"
+	old_holiday_list = "Rajasthan Holiday List"
+	# x = ['10826', '07781', '07645']
+	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'holiday_list': ["in", [old_holiday_list, holiday_list]], 'status': ['!=', 'Inactive']})
+	print("----------------", len(emp_list))
+	xx = 1
+	for emp in emp_list:
+		print("---", xx , "---", emp['employee'])
+		xx += 1
+		delete_attendance(emp['employee'])
+		emp_checkin_fix(emp['employee'])
+		attendance_dates = frappe.get_all(
+			"Attendance",
+			filters={
+				"employee": emp['employee'],
+				"attendance_date": ["between", [start_date, end_date]]
+			},
+			fields=["attendance_date"]
+		)
+		marked_dates = {att["attendance_date"] for att in attendance_dates}
+		missing_dates = [date for date in date_range if date not in marked_dates]
+		holidays = frappe.get_all("Holiday", {'parent': ["in",[old_holiday_list, holiday_list] ] , "holiday_date":["between", [start_date, end_date]]}, ['holiday_date'])
+		holiday_dates = {holiday["holiday_date"] for holiday in holidays}
+		leaves = frappe.get_all("Leave Application", {'employee': emp['employee'], "from_date":["between", [start_date, end_date]], "status": "Approved"}, ['from_date', 'to_date'])
+		leave_dates = {(leave["from_date"], leave["to_date"]) for leave in leaves}
+		emp_doc = frappe.get_doc("Employee", emp['employee'])
+		for date in missing_dates:
+			if date not in holiday_dates and (date, date) not in leave_dates and date >= emp_doc.date_of_joining:
+				emp_checkin = frappe.get_all("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]},limit=1)
+				if emp_checkin:
+				# if frappe.db.exists("Employee Checkin", {"employee": emp['employee'], "time": ["between", [f"{date} 00:00:00", f"{date} 23:59:59"]]}):
+					attendance = frappe.new_doc("Attendance")
+					attendance.employee = emp['employee']
+					attendance.employee_name = emp['employee_name']
+					attendance.attendance_date = str(date)
+					attendance.status = "Present"
+					attendance.company = emp.get('company')
+					attendance.save(ignore_permissions=True)
+					attendance.submit()
+					frappe.db.commit()  
+					frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
+					frappe.db.commit()
+				else:
+					attendance = frappe.new_doc("Attendance")
+					attendance.employee = emp['employee']
+					attendance.employee_name = emp['employee_name']
+					attendance.attendance_date = str(date)
+					attendance.status = "Absent"
+					attendance.company = emp.get('company')
+					attendance.save(ignore_permissions=True)
+					attendance.submit()
+					frappe.db.commit()  
+					frappe.db.set_value("Employee Checkin",emp_checkin[0]['name'],'attendance',attendance.name)
+					frappe.db.commit()
+		# absent_attendance = frappe.get_all(
+		# 	"Attendance",
+		# 	filters={
+		# 		"employee": emp["employee"],
+		# 		"status": "Absent",
+		# 		"attendance_date": ["between", [start_date, end_date]]
+		# 	})
+		# for att in absent_attendance:
+		# 	if frappe.db.exists("Employee Checkin", {"employee": emp["employee"], "time": ["between", [f"{att.attendance_date} 00:00:00", f"{att.attendance_date} 23:59:59"]]}):
+		# 		frappe.db.set_value("Attendance", att.name, "status", "Present")
+		# 		frappe.db.commit()
+
+
+@frappe.whitelist()
+def set_absconding_dates():
+	absconding_list = frappe.get_all("Employee Absconding",filters={'workflow_state':'Sent 2nd Warning','first_warning':['is','not set']})
+	for i in absconding_list:
+		absconding_doc = frappe.get_doc("Employee Absconding",i.name)
+		formatted_timestamp = absconding_doc.creation.strftime("%Y-%m-%d")
+		future_date = absconding_doc.first_warning + timedelta(days=3)
+		absconding_doc.db_set('first_warning',formatted_timestamp)
+		absconding_doc.db_set('second_warning',future_date)
+		frappe.db.commit()
+
+@frappe.whitelist()
+def set_attendance_request():
+	holiday_list = "Rajasthan Holiday List 2025"
+	old_holiday_list = "Rajasthan Holiday List"
+	emp_list = frappe.get_all("Employee", fields=['employee', 'company', 'employee_name', 'default_shift'], filters={'holiday_list': ["in", [old_holiday_list, holiday_list]], 'status': ['!=', 'Inactive']})
+	print(".........",len(emp_list))
+	for j in emp_list:
+		approved_requests = frappe.get_all("Attendance Request",filters={'employee':j['employee'],'workflow_state':['in',['Submitted','Approved']], 'from_date': ["between",  (datetime(2024, 11, 1), datetime(2024, 12, 31))]})
+		print(".........",approved_requests)
+		for req in approved_requests:
+			req_doc = frappe.get_doc("Attendance Request", req.name)
+			req_doc.on_submit()
+			print("........Successfully........")
+
+
+# @frappe.whitelist()
+# def deduction_total_leave_days_for_holiday_and_weekoff_days():
+# 	print("........222222..................................")
+# 	from vastu.vastu.custom_scripts.leave_application.leave_application import custom_get_number_of_leave_days
+
+# 	leave_application = frappe.get_all("Leave Application", filters={'workflow_state': ['in',['Pending With L1','Pending With L2']]})
+# 	for i in leave_application:
+# 		leave_application_doc = frappe.get_doc("Leave Application",i.name)
+# 		if leave_application_doc.from_date and leave_application_doc.to_date:
+# 			x = custom_get_number_of_leave_days(
+# 				leave_application_doc.employee,
+# 				leave_application_doc.leave_type,
+# 				leave_application_doc.from_date,
+# 				leave_application_doc.to_date,
+# 				leave_application_doc.half_day,
+# 				leave_application_doc.half_day_date,
+# 			)
+# 			leave_application_doc.db_set('total_leave_days',x, update_modified=False)
+# 			frappe.db.commit()
+
+
+@frappe.whitelist()
+def test():
+	# Set Progress 100 and End date for which has created LMS submission(completed Assessment)
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':['in',['Induction HFC - Credit & Risk','The Power of Concise Communication']],'custom_end_date':['is','not set']})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		lms_submission_list = frappe.get_all("LMS Quiz Submission",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member},order_by="creation asc")
+		if len(lms_submission_list)> 0:
+			lms_submission = frappe.get_doc("LMS Quiz Submission", lms_submission_list[0].name)
+			lms_enroll_doc.db_set("progress",100)
+			lms_enroll_doc.db_set("custom_end_date",lms_submission.creation)
+
+
+# Set Progress 100 for which has PDF link
+@frappe.whitelist()
+def test_1():
+	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'course':'kyc-aml','progress':0})
+	for i in lms_enroll_list:
+		lms_enroll_doc = frappe.get_doc("LMS Enrollment",i.name)
+		lms_progress_list = frappe.get_all("LMS Course Progress",filters={'course':lms_enroll_doc.course,'member':lms_enroll_doc.member})
+		if len(lms_progress_list)> 0:
+			lms_enroll_doc.db_set("progress",50)
+
+
+
+# @frappe.whitelist()
+# def tetsting_for_member_type_lms_enrollments():
+# 	lms_enroll_list = frappe.get_all("LMS Enrollment",filters={'member_type':'Staff'})
+# 	for i in lms_enroll_list:
+# 		lms_enroll_doc = frappe.get_doc("LMS Enrollment", i.name)
+# 		x = lms_enroll_doc.member_type
+# 		lms_enroll_doc.db_set("custom_member_type_1",x)
+# 		lms_enroll_doc.validate()
+# 		print(".........",x)
+
+# @frappe.whitelist()
+# def set_shift_att():
+# 	att_list = frappe.get_all("Attendance",filters={'shift':['is','not set']})
+# 	for i in att_list:
+# 		frappe.db.set_value("Attendance", i.name, "shift", 'Normal')
+# 		frappe.db.commit()
+
+# @frappe.whitelist()
+# def del_leave_ledger_wellness():
+# 	x = ['05837','03235','V1602','VF293','11108','10894','07545','04272','10262','06948','09014','06278','05338','V1896','05680','V3412','10801','V3289','03137','06845','08038','03577',]
+# 	leave_app_list = frappe.get_all("Leave Application",filters={'employee':['not in',x],'leave_type':'Wellness Leave','from_date': ["between", ('2025-02-1', '2025-02-28')]})
+# 	for i in leave_app_list:
+# 		leave_doc = frappe.get_doc("Leave Application",i.name)
+# 		leave_ledger_entry = frappe.db.exists('Leave Ledger Entry',{'transaction_name': leave_doc.name, 'is_carry_forward': 1})
+# 		if leave_ledger_entry:
+# 			ledge = frappe.get_doc("Leave Ledger Entry",leave_ledger_entry)
+# 			ledge.db_set('is_expired',1)
+# 			ledge.cancel()
+			
+	
+@frappe.whitelist()
+def update_employee_manager_details():
+	emp_list = frappe.get_all("Employee",filters={'status':['!=','Inactive']})
+	for i in emp_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		leave_app = frappe.db.exists('Leave Application', {'employee':emp_doc.employee})
+		if leave_app:
+			leave_application = frappe.get_doc("Leave Application",leave_app)
+			leave_application.db_set("custom_l1_manager",emp_doc.l1_manager)
+			leave_application.db_set("custom_l1_manager_name",emp_doc.reports_to_name)
+			leave_application.db_set("custom_l2_manager",emp_doc.l2_manager)
+			leave_application.db_set("custom_l1_manager_name",emp_doc.l2_manager_name)
+			leave_application.db_set("custom_hr_manager",emp_doc.hr_manager)
+			leave_application.db_set("custom_hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+		emp_resign = frappe.db.exists('Employee Resignation', {'employee':emp_doc.employee})
+		if emp_resign:
+			emp_resignation = frappe.get_doc("Employee Resignation",emp_resign)
+			emp_resignation.db_set("l1_manager",emp_doc.l1_manager)
+			emp_resignation.db_set("l1_manager_name",emp_doc.reports_to_name)
+			emp_resignation.db_set("l2_manager",emp_doc.l2_manager)
+			emp_resignation.db_set("l2_manager_name",emp_doc.l2_manager_name)
+			emp_resignation.db_set("hr_manager",emp_doc.hr_manager)
+			emp_resignation.db_set("hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+		emp_confim = frappe.db.exists('Employee Confirmation', {'employee':emp_doc.employee})
+		if emp_confim:
+			emp_confimation = frappe.get_doc("Employee Confirmation",emp_confim)
+			emp_confimation.db_set("l1_manager",emp_doc.l1_manager)
+			emp_confimation.db_set("l1_manager_name",emp_doc.reports_to_name)
+			emp_confimation.db_set("l2_manager",emp_doc.l2_manager)
+			emp_confimation.db_set("l2_manager_name",emp_doc.l2_manager_name)
+			emp_confimation.db_set("hr_manager",emp_doc.hr_manager)
+			emp_confimation.db_set("hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+
+		emp_recod_upt = frappe.db.exists('Employee Record Update', {'employee':emp_doc.employee})
+		if emp_recod_upt:
+			emp_record_update = frappe.get_doc("Employee Record Update",emp_recod_upt)
+			emp_record_update.db_set("l1_manager",emp_doc.l1_manager)
+			emp_record_update.db_set("l1_manager_name",emp_doc.reports_to_name)
+			emp_record_update.db_set("hr_manager",emp_doc.hr_manager)
+			emp_record_update.db_set("hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+
+		att_reqst = frappe.db.exists('Attendance Request', {'employee':emp_doc.employee})
+		if att_reqst:
+			att_request = frappe.get_doc("Attendance Request",att_reqst)
+			att_request.db_set("custom_l1_manager",emp_doc.l1_manager)
+			att_request.db_set("custom_l1_mnager_name",emp_doc.reports_to_name)
+			att_request.db_set("custom_l2_manager",emp_doc.l2_manager)
+			att_request.db_set("custom_l2_mnager_name",emp_doc.l2_manager_name)
+			frappe.db.commit()
+
+		emp_abscon = frappe.db.exists('Employee Absconding', {'employee':emp_doc.employee})
+		if emp_abscon:
+			emp_absconding = frappe.get_doc("Employee Absconding",emp_abscon)
+			emp_absconding.db_set("custom_l1_manager",emp_doc.l1_manager)
+			emp_absconding.db_set("custom_l1_manager_name",emp_doc.reports_to_name)
+			emp_absconding.db_set("custom_l2_manager",emp_doc.l2_manager)
+			emp_absconding.db_set("custom_l2_manager_name",emp_doc.l2_manager_name)
+			emp_absconding.db_set("custom_hr_manager",emp_doc.hr_manager)
+			emp_absconding.db_set("custom_hr_manager_name",emp_doc.hr_manager_name)
+			frappe.db.commit()
+
+								
+
+@frappe.whitelist()
+def create_attendance_inactive_empployee():
+	emp_list = frappe.get_all("Employee",filters={'status':'Inactive','resignation_letter_date':["between", ('2025-01-16', '2025-02-15')]})
+	for j in emp_list:
+		frappe.enqueue('vastu.vastu.scheduler.create_attendance',employee = j.name)
+
+
+
+def create_attendance(employee):
+	emp_chekin = frappe.get_all("Employee Checkin", filters={'employee':employee,'time':["between", ('2025-01-16', '2025-02-15')]})
+	x =[]
+	emp_doc = frappe.get_doc("Employee",employee)
+	user_doc = frappe.get_doc("User",emp_doc.user_id)
+	user_doc.db_set("enabled", 1)
+	emp_doc.db_set("status",'Active')
+	frappe.db.commit()
+	for i in emp_chekin:
+		emp_chekin_doc = frappe.get_doc("Employee Checkin",i.name)
+		if emp_chekin_doc.time.date() not in x:
+			if frappe.db.exists("Attendance",{'employee':emp_chekin_doc.employee,'attendance_date':emp_chekin_doc.time.date()}):
+				pass
+			else:
+				attendance = frappe.new_doc("Attendance")
+				attendance.employee = emp_chekin_doc.employee
+				attendance.attendance_date = emp_chekin_doc.time
+				attendance.status = "Present"
+				attendance.save()
+				attendance.submit()
+				emp_chekin_doc.db_set("attendance",attendance.name)
+				frappe.db.commit()
+				x.append(emp_chekin_doc.time.date())
+
+	emp_doc.db_set("status",'Inactive')
+	user_doc.db_set("enabled", 0)
+	frappe.db.commit()
+
+
+
+# .................................................... For Confirmed ............................................
+def create_leave_policy_assignment_for_confirmed():
+	x = ['07838', '07758', '07613', '08451', '07022', '08366', '07092', '08015', '08648', '08593', '08547', '07288', '07385', '08485', '07713',
+	 '08671', '08423', '08363', '08533', '06708', '07324', '06961', '06231', '05787', '08539', '08364', '03902', '08484', '07653', '08514', '08675',
+	  '08554', '08573', '06778', '08373', '08540', '05709', '06891', '08678', '07858', '08443', '05986', '08609', '07574', '08516', '06005', '08160', 
+	  '08501', '08652', '07916', '08161', '08437', '08686', '06073', '07038', '05143', '07247', '08541', '08461', '08333', '06271', '08548', '08518',
+	   '08653', '07702', '08632', '07990', '05320', '08604', '08463', '08454', '08237', '06321', '06969', '08726', '07862', '07239', '07016', '08245', 
+	   '08059', '08596', '08425', '08701', '10998', '07122', '08091', '07518', '08697', '08552', '07567', '07305', '08329', '07786', '08462', '08314', 
+	   '07174', '08330', '07386', '08782', '07151', '08808', '06691', '07900', '06072', '08592', '08745', '07868', '08349', '06912', '07320', '07647', 
+	   '07633', '06317', '08284', '07285', '05978', '07434', '08660', '07670', '08738', '08381', '06699', '08401', '08187', '08006', '08493', '07671', 
+	   '08421', '07424', '06431', '06723', '08762', '08500', '04664', '08631', '05428', '07641', '08088', '08125', '08520', '07227', '07645', '08022', 
+	   '06634', '06740', '08354', '07420', '08465', '08494', '08775', '08026', '07153', '07435', '06320', '08007', '07405', '07578', '07529', '07030', 
+	   '08569', '07021', '08295', '07648', '08455', '08077', '08522', 'V1285', 'V1702', 'V2316', 'V2642', 'V2486', 'V2528', 'V2493', 'V2110', 'V2623', 
+	   'V2550', 'V2491', 'V2518', 'V2589', 'V2524', 'V2191', 'V2558', 'V2548', 'V2546', 'V2431', 'V2406', 'V3754', 'V2513', 'V2495', 'V2580', 'V2222',
+	    'V2541', 'V2268', 'V2515', 'V2397', 'V2029', 'V2085', 'V2563', 'V2453', 'V2490', 'V2077', 'V2368', 'V2502', 'V2164', 'V2339', 'V2345', 'V2503',
+		'V2357', 'V2127', 'V2520', 'V2510', 'V2388', 'V2555', 'V2256', 'V2435', 'V2634', 'V1902', 'V2075', 'V2464', 'V1882', 'V2443', 'V1940', 'V2606', 
+		'V2186', 'V1899', 'V2135', 'V2276', 'V2501', 'V1801', 'V2572', 'V2060', 'V1959', 'V1917', 'V2441', 'V2587', 'V2604', 'V1919', 'V2442', 'V1784', 
+		'V2559', 'V1883', 'V2277']
+	
+	for i in x:
+		leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':i,'leave_policy':'HR-LPOL-2024-00001','leave_period':'HR-LPR-2024-00003'})
+		if not leave_policy_assignment:
+			leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+			leave_policy_assign.employee = i
+			leave_policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+			leave_policy_assign.carry_forward = 1
+			leave_policy_assign.assignment_based_on = 'Leave Period'
+			leave_policy_assign.leave_period = 'HR-LPR-2024-00003'
+			leave_policy_assign.effective_from = '2025-01-01'
+			leave_policy_assign.effective_to = '2025-12-31'
+			leave_policy_assign.save()
+			leave_policy_assign.submit()
+			leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':i,'leave_type':'Privilege Leave for Confirmed Employees','from_date':['between',('2025-01-01','2025-12-31')]})
+			if leave_allocaion:
+				leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+				leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assign.name)
+				leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00001')
+				leave_allocaion_doc.db_set("carry_forward",1)
+				frappe.db.commit()
+
+
+
+from hrms.hr.utils import get_earned_leaves, get_leave_allocations, get_monthly_earned_leave,create_additional_leave_ledger_entry
+from frappe import _
+from datetime import datetime
+from frappe.utils import (
+	add_days,
+	cstr,
+	flt,
+	format_datetime,
+	formatdate,
+	get_datetime,
+	get_first_day,
+	get_last_day,
+	get_link_to_form,
+	get_number_format_info,
+	getdate,
+	nowdate,
+)
+def allocate_earned_leaves():
+	"""Allocate earned leaves to Employees"""
+	e_leave_types = get_earned_leaves()
+	today = frappe.flags.current_date or getdate()
+
+	for e_leave_type in e_leave_types:
+		leave_allocations = get_leave_allocations(today, e_leave_type.name)
+		for allocation in leave_allocations:
+			if not allocation.leave_policy_assignment and not allocation.leave_policy:
+				continue
+
+			leave_policy = (
+				allocation.leave_policy
+				if allocation.leave_policy
+				else frappe.db.get_value(
+					"Leave Policy Assignment", allocation.leave_policy_assignment, ["leave_policy"]
+				)
+			)
+			annual_allocation = frappe.db.get_value(
+				"Leave Policy Detail",
+				filters={"parent": leave_policy, "leave_type": e_leave_type.name},
+				fieldname=["annual_allocation"],
+			)
+			date_of_joining = frappe.db.get_value("Employee", allocation.employee, "date_of_joining")
+
+			from_date = allocation.from_date
+
+			if e_leave_type.allocate_on_day == "Date of Joining":
+				from_date = date_of_joining
+
+			# if check_effective_date(
+			# 	from_date, today, e_leave_type.earned_leave_frequency, e_leave_type.allocate_on_day
+			# ):
+				
+			update_previous_leave_allocation(allocation, annual_allocation, e_leave_type, date_of_joining)
+
+
+def update_previous_leave_allocation(allocation, annual_allocation, e_leave_type, date_of_joining):
+
+	x = ['07838', '07758', '07613', '08451', '07022', '08366', '07092', '08015', '08648', '08593', '08547', '07288', '07385', '08485', '07713',
+		'08671', '08423', '08363', '08533', '06708', '07324', '06961', '06231', '05787', '08539', '08364', '03902', '08484', '07653', '08514', '08675',
+		'08554', '08573', '06778', '08373', '08540', '05709', '06891', '08678', '07858', '08443', '05986', '08609', '07574', '08516', '06005', '08160', 
+		'08501', '08652', '07916', '08161', '08437', '08686', '06073', '07038', '05143', '07247', '08541', '08461', '08333', '06271', '08548', '08518',
+		'08653', '07702', '08632', '07990', '05320', '08604', '08463', '08454', '08237', '06321', '06969', '08726', '07862', '07239', '07016', '08245', 
+		'08059', '08596', '08425', '08701', '10998', '07122', '08091', '07518', '08697', '08552', '07567', '07305', '08329', '07786', '08462', '08314', 
+		'07174', '08330', '07386', '08782', '07151', '08808', '06691', '07900', '06072', '08592', '08745', '07868', '08349', '06912', '07320', '07647', 
+		'07633', '06317', '08284', '07285', '05978', '07434', '08660', '07670', '08738', '08381', '06699', '08401', '08187', '08006', '08493', '07671', 
+		'08421', '07424', '06431', '06723', '08762', '08500', '04664', '08631', '05428', '07641', '08088', '08125', '08520', '07227', '07645', '08022', 
+		'06634', '06740', '08354', '07420', '08465', '08494', '08775', '08026', '07153', '07435', '06320', '08007', '07405', '07578', '07529', '07030', 
+		'08569', '07021', '08295', '07648', '08455', '08077', '08522', 'V1285', 'V1702', 'V2316', 'V2642', 'V2486', 'V2528', 'V2493', 'V2110', 'V2623', 
+		'V2550', 'V2491', 'V2518', 'V2589', 'V2524', 'V2191', 'V2558', 'V2548', 'V2546', 'V2431', 'V2406', 'V3754', 'V2513', 'V2495', 'V2580', 'V2222',
+		'V2541', 'V2268', 'V2515', 'V2397', 'V2029', 'V2085', 'V2563', 'V2453', 'V2490', 'V2077', 'V2368', 'V2502', 'V2164', 'V2339', 'V2345', 'V2503',
+		'V2357', 'V2127', 'V2520', 'V2510', 'V2388', 'V2555', 'V2256', 'V2435', 'V2634', 'V1902', 'V2075', 'V2464', 'V1882', 'V2443', 'V1940', 'V2606', 
+		'V2186', 'V1899', 'V2135', 'V2276', 'V2501', 'V1801', 'V2572', 'V2060', 'V1959', 'V1917', 'V2441', 'V2587', 'V2604', 'V1919', 'V2442', 'V1784', 
+		'V2559', 'V1883', 'V2277']
+	allocation = frappe.get_doc("Leave Allocation", allocation.name)
+	if allocation.leave_type == 'Privilege Leave for Confirmed Employees' and allocation.employee in x:
+		annual_allocation = flt(annual_allocation, allocation.precision("total_leaves_allocated"))
+
+		# earned_leaves = get_monthly_earned_leave(
+		# 	date_of_joining,
+		# 	annual_allocation,
+		# 	e_leave_type.earned_leave_frequency,
+		# 	e_leave_type.rounding,
+		# )
+		create_date = allocation.creation
+			
+		# Check conditions and return the corresponding leave allocation
+		if create_date < datetime(2025, 1, 1):
+			earned_leaves = 7.5
+		elif datetime(2024, 12, 31) < create_date < datetime(2025, 2, 1):
+			earned_leaves = 5
+		elif datetime(2025, 1, 31) < create_date < datetime(2025, 3, 1):
+			earned_leaves = 2.5
+		elif create_date > datetime(2025, 2, 28):
+			earned_leaves = 0
+			
+		new_allocation = flt(allocation.total_leaves_allocated) + flt(earned_leaves)
+		# new_allocation = 1 + flt(earned_leaves)
+		new_allocation_without_cf = flt(
+			flt(allocation.get_existing_leave_count()) + flt(earned_leaves),
+			allocation.precision("total_leaves_allocated"),
+		)
+
+		if new_allocation > e_leave_type.max_leaves_allowed and e_leave_type.max_leaves_allowed > 0:
+			new_allocation = e_leave_type.max_leaves_allowed
+
+		if (
+			new_allocation != allocation.total_leaves_allocated
+			# annual allocation as per policy should not be exceeded
+			and new_allocation_without_cf <= annual_allocation
+		):
+			today_date = frappe.flags.current_date or getdate()
+
+			allocation.db_set("total_leaves_allocated", new_allocation, update_modified=True)
+
+			create_additional_leave_ledger_entry(allocation, earned_leaves, today_date)
+
+			if e_leave_type.allocate_on_day:
+				text = _(
+					"Allocated {0} leave(s) via scheduler on {1} based on the 'Allocate on Day' option set to {2}"
+				).format(
+					frappe.bold(earned_leaves), frappe.bold(formatdate(today_date)), e_leave_type.allocate_on_day
+				)
+
+			allocation.add_comment(comment_type="Info", text=text)
+
+
+
+
+
+# .................................................... For Probation ............................................
+@frappe.whitelist()
+def create_leave_policy_assignment_for_probation():
+	frappe.log_error("...1...","...2.....")
+	y = ['11662', '11654', '11459', '11484', '11547', '11597', '11468', '11604', '11636', '11438', '11423', '11465', '11483', '11682', '11634', '11446', '11697', '11481', '11599', '11614', '11777', '11679', '11715', '11581', '11686', '11847', '11628', '11621', '11825', '11745', '11801', '11467', '11862', '11685', '11690', '11860', '11857', '11523', '11869', '11746', '11854', '11853', '11803', '11852', '11410', '11590', '11833', '11443', '11851', '11449', '11767', '11629', '11872', '11633', '11741', '11850', '11800', '11835', '11784', '11849', '11584', '11755', '11848', '11744', '11858', '11749', '11684', '11683', '11846', '11883', '11742', '11845', '11882', '11595', '11448', '11816', '11545', '11552', '11722', '11752', '11756', '11844', '11398', '11780', '11880', '11383', '11680', '11611', '11734', '11409', '11843', '11879', '11453', '11842', '11720', '11667', '11477', '11673', '11841', '11878', '11891', '11711', '11814', '11534', '11890', '11644', '11502', '11832', '11758', '11607', '11889', '11491', '11871', '11886', '11411', '11888', '11554', '11551', '11663', '11870', '11385', '11885', '11678', '11868', '11691', '11877', '11479', '11542', '11867', '11727', '11470', '11866', '11893', '11544', '11674', '11876', '11480', '11865', '11731', '11838', '11818', '11864', '11863', '11585', '11873', '11757', '11754', '11517', '11787', '11510', '11615', '11807', '11570', '11386', '11829', '11401', '11795', '11521', '11457', '11392', '11716', '11820', '11740', '11526', '11598', '11450', '11709', '11791', '11751', '11546', '11649', '11509', '11790', '11658', '11650', '11809', '11460', '11503', '11733', '11471', '11855', '11717', '11384', '11805', '11750', '11874', '11640', '11447', '11765', '11381', '11473', '11798', '11494', '11836', '11429', '11766', '11433', '11594', '11737', '11875', '11492', '11489', '11639', '11613', '11157', '11469', '11533', '11405', '11396', '11735', '11810', '11721', '11527', '11404', '11490', '11389', '11444', '11500', '11675', '11435', '11647', '11407', '11813', '11703', '11641', '11643', '11859', '11559', '11399', '11616', '11804', '11501', '11505', '11622', '11665', '11699', '11391', '11522', '11578', '11610', '11730', '11466', '11464', '11819', '11535', '11515', '11540', '11602', '11420', '11437', '11575', '11624', '11499', '11789', '11695', '11603', '11580', '11413', '11796', '11395', '11600', '11462', '11696', '11441', '11768', '11431', '11573', '11783', '11567', '11588', '11700', '11668', '11454', '11524', '11708', '11785', '11793', '11557', '11419', '11440', '11596', '11677', '11601', '11442', '11828', '11769', '11532', '11474', '11417', '11797', '11486', '11493', '11558', '11608', '11712', '11591', '11511', '11747', '11635', '11609', '11617', '11653', '11400', '11561', '11664', '11458', '11773', '11806', '11487', '11605', '11626', '11724', '11786', '11606', '11586', '11625', '11811', '11666', '11713', '11562', '11402', '11548', '11563', '11538', '11416', '11726', '11461', '11506', '11632', '11774', '11812', '11637', '11823', '11763', '11539', '11566', '11428', '11824', '11507', '11418', '11571', '11728', '11692', '11815', '11485', '11421', '11723', '11778', '11569', '11432', '11642', '11579', '11518', '08617', '11631', '11382', '11788', '11645', '11729', '11714', '11719', '11528', '11827', '11393', '11572', '11463', '11693', '11748', '11387', '11781', '11560', '11736', '11661', '11660', '11646', '11856', '11831', '11762', '11541', '11822', '11732', '11529', '11427', '11577', '11652', '11834', '11894', '11694', '11895', '11896', '11897', '11779', '11516', '11898', '11794', '11426', '11901', '11397', '11659', '11902', '11903', '11576', '11904', '11905', '11430', '11906', '11907', '11530', '11476', '11656', '11908', '11909', '11910', '11911', '11912', '11536', '11582', '11913', '11914', '11915', '11839', '11718', '11916', '11406', '11669', '11689', '11698', '11403', '11592', '11670', '11408', '11775', '11620', '11738', '11651', '11390', '11830', '08681', '11826', '11761', '11537', '11739', '11564', '11671', '11702', '11776', '11672', '11414', '11422', '11619', '11574', '11525', '11583', '11439', '11549', '11705', '11861', '11770', '11808', '11676', '11782', '11553', '11475', '11706', '11760', '11627', '11681', '11764', '11587', '11436', '11802', '11837', '11388', '11482', '11725', '11707', '11688', '11593', '11771', '11900', '11899', '11817', '11759', '11887', '11881', '11884', '11840', '11498', '11743', '11655', '11648', '11555', '11821', '11657', '11451', '11369', '11753', '11772', '11504', '11892', '11531', '11513', '11792', '11799', '11394', '11424', '11434', '11514', '11630', '11623', '11520', '11456', '08524', 'V3773', 'V3663', 'V3753', 'V3707', 'V3687', 'V3669', 'V3784', 'V3783', 'V3782', 'V3781', 'V3676', 'V3778', 'V3776', 'V3709', 'V3708', 'V3774', 'V3672', 'V3771', 'V3666', 'V3639', 'V3704', 'V3775', 'V3720', 'V3654', 'V3758', 'V3785', 'V3772', 'V3681', 'V3724', 'V3739', 'V3688', 'V3703', 'V3679', 'V3714', 'V3734', 'V3752', 'V3698', 'V3642', 'V3731', 'V3678', 'V3668', 'V3755', 'V3644', 'V3719', 'V3662', 'V3693', 'V3638', 'V3659', 'V3674', 'V3763', 'V3750', 'V3651', 'V3697', 'V3745', 'V3702', 'V3634', 'V3723', 'V3652', 'V3641', 'V3647', 'V3682', 'V3769', 'V3717', 'V3711', 'V3691', 'V3637', 'V3765', 'V3780', 'V3645', 'V3635', 'V3675', 'V3660', 'V3757', 'V3729', 'V3658', 'V3699', 'V3741', 'V3747', 'V3779', 'V3749', 'V3762', 'V3727', 'V3690', 'V3653', 'V3768', 'V3650', 'V3738', 'V3770', 'V3640', 'V3689', 'V3761', 'V3636', 'V3685', 'V3673', 'V3661', 'V3705', 'V3683', 'V3748', 'V3648', 'V3732', 'V3744', 'V3710', 'V3713', 'V3767', 'V3746', 'V3667', 'V3686', 'V3665', 'V3722', 'V3715', 'V3730', 'V3725', 'V3759', 'V3646', 'V3671', 'V3737', 'V3742', 'V3694', 'V3766', 'V3760', 'V3712', 'V3728', 'V3726', 'V3692', 'V3764', 'V3777', 'V3680', 'V3786', 'V3756', 'V3787', 'V3790', 'V3791', 'V3792', 'V3793', 'V3794', 'V3735', 'V3795', 'V3796', 'V3798', 'V3799', 'V3800', 'V3801', 'V3802', 'V3803', 'V3804', 'V3805', 'V3657', 'V3649', 'V3751', 'V3716', 'V3788', 'V3740', 'V3733', 'V3736', 'V3797', 'V3789', 'V3700', 'V3721', 'V3643', 'V3743', 'V3696', 'V3664', 'V3718', 'V3706']
+	for i in y:
+
+		emp_doc_date_joining = frappe.get_value("Employee",i,'date_of_joining')
+		first_day_next_month = next_month_first_date(emp_doc_date_joining)
+
+		leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':i,'leave_policy':'HR-LPOL-2024-00002','leave_period':'HR-LPR-2024-00003'})
+		if not leave_policy_assignment:
+			leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+			leave_policy_assign.employee = i
+			leave_policy_assign.leave_policy = 'HR-LPOL-2024-00002'
+			leave_policy_assign.carry_forward = 1
+			leave_policy_assign.assignment_based_on = 'Leave Period'
+			leave_policy_assign.leave_period = 'HR-LPR-2024-00003'
+			leave_policy_assign.effective_from = '2025-01-01'
+			leave_policy_assign.effective_to = '2025-12-31'
+			leave_policy_assign.save()
+			leave_policy_assign.submit()
+			leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':i,'leave_type':'Privilege Leave for Employees on Probation','from_date':['between',('2025-01-01','2025-12-31')]})
+			if leave_allocaion:
+				leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+				leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assign.name)
+				leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00002')
+				leave_allocaion_doc.db_set("carry_forward",1)
+				frappe.db.commit()
+			else:
+				new_leave_allocation = frappe.new_doc("Leave Allocation")
+				new_leave_allocation.employee = i
+				new_leave_allocation.leave_type = "Privilege Leave for Employees on Probation"
+				new_leave_allocation.new_leaves_allocated = 0
+				new_leave_allocation.from_date = first_day_next_month
+				new_leave_allocation.to_date = '2025-12-31'
+				new_leave_allocation.leave_policy_assignment = leave_policy_assign.name
+				new_leave_allocation.leave_policy = 'HR-LPOL-2024-00002'
+				new_leave_allocation.carry_forward =1
+				new_leave_allocation.save()
+				new_leave_allocation.submit()
+				frappe.log_error("...3...","...4.....")
+
+
+
+def next_month_first_date(input_date):
+	# Convert input string to a datetime object if it's a string
+	if isinstance(input_date, str):
+		input_date = datetime.strptime(input_date, "%Y-%m-%d")
+	
+	# Calculate next month
+	if input_date.month == 12:
+		next_month = 1
+		year = input_date.year + 1
+	else:
+		next_month = input_date.month + 1
+		year = input_date.year
+	
+	# The first date of the next month
+	first_day_of_next_month = datetime(year, next_month, 1)
+	return first_day_of_next_month
+
+
+
+
+from hrms.hr.utils import get_earned_leaves, get_leave_allocations, get_monthly_earned_leave,create_additional_leave_ledger_entry
+from frappe import _
+from datetime import datetime
+from frappe.utils import (
+	add_days,
+	cstr,
+	flt,
+	format_datetime,
+	formatdate,
+	get_datetime,
+	get_first_day,
+	get_last_day,
+	get_link_to_form,
+	get_number_format_info,
+	getdate,
+	nowdate,
+)
+def allocate_earned_leaves_1():
+	"""Allocate earned leaves to Employees"""
+	e_leave_types = get_earned_leaves()
+	today = frappe.flags.current_date or getdate()
+
+	for e_leave_type in e_leave_types:
+		leave_allocations = get_leave_allocations(today, e_leave_type.name)
+		for allocation in leave_allocations:
+			if not allocation.leave_policy_assignment and not allocation.leave_policy:
+				continue
+
+			leave_policy = (
+				allocation.leave_policy
+				if allocation.leave_policy
+				else frappe.db.get_value(
+					"Leave Policy Assignment", allocation.leave_policy_assignment, ["leave_policy"]
+				)
+			)
+			annual_allocation = frappe.db.get_value(
+				"Leave Policy Detail",
+				filters={"parent": leave_policy, "leave_type": e_leave_type.name},
+				fieldname=["annual_allocation"],
+			)
+			date_of_joining = frappe.db.get_value("Employee", allocation.employee, "date_of_joining")
+
+			from_date = allocation.from_date
+
+			if e_leave_type.allocate_on_day == "Date of Joining":
+				from_date = date_of_joining
+
+			# if check_effective_date(
+			# 	from_date, today, e_leave_type.earned_leave_frequency, e_leave_type.allocate_on_day
+			# ):
+				
+			update_previous_leave_allocation_1(allocation, annual_allocation, e_leave_type, date_of_joining)
+
+
+def update_previous_leave_allocation_1(allocation, annual_allocation, e_leave_type, date_of_joining):
+
+	y = ['11662', '11654', '11459', '11484', '11547', '11597', '11468', '11604', '11636', '11438', '11423', '11465', '11483', '11682', '11634', '11446', '11697', '11481', '11599', '11614', '11777', '11679', '11715', '11581', '11686', '11847', '11628', '11621', '11825', '11745', '11801', '11467', '11862', '11685', '11690', '11860', '11857', '11523', '11869', '11746', '11854', '11853', '11803', '11852', '11410', '11590', '11833', '11443', '11851', '11449', '11767', '11629', '11872', '11633', '11741', '11850', '11800', '11835', '11784', '11849', '11584', '11755', '11848', '11744', '11858', '11749', '11684', '11683', '11846', '11883', '11742', '11845', '11882', '11595', '11448', '11816', '11545', '11552', '11722', '11752', '11756', '11844', '11398', '11780', '11880', '11383', '11680', '11611', '11734', '11409', '11843', '11879', '11453', '11842', '11720', '11667', '11477', '11673', '11841', '11878', '11891', '11711', '11814', '11534', '11890', '11644', '11502', '11832', '11758', '11607', '11889', '11491', '11871', '11886', '11411', '11888', '11554', '11551', '11663', '11870', '11385', '11885', '11678', '11868', '11691', '11877', '11479', '11542', '11867', '11727', '11470', '11866', '11893', '11544', '11674', '11876', '11480', '11865', '11731', '11838', '11818', '11864', '11863', '11585', '11873', '11757', '11754', '11517', '11787', '11510', '11615', '11807', '11570', '11386', '11829', '11401', '11795', '11521', '11457', '11392', '11716', '11820', '11740', '11526', '11598', '11450', '11709', '11791', '11751', '11546', '11649', '11509', '11790', '11658', '11650', '11809', '11460', '11503', '11733', '11471', '11855', '11717', '11384', '11805', '11750', '11874', '11640', '11447', '11765', '11381', '11473', '11798', '11494', '11836', '11429', '11766', '11433', '11594', '11737', '11875', '11492', '11489', '11639', '11613', '11157', '11469', '11533', '11405', '11396', '11735', '11810', '11721', '11527', '11404', '11490', '11389', '11444', '11500', '11675', '11435', '11647', '11407', '11813', '11703', '11641', '11643', '11859', '11559', '11399', '11616', '11804', '11501', '11505', '11622', '11665', '11699', '11391', '11522', '11578', '11610', '11730', '11466', '11464', '11819', '11535', '11515', '11540', '11602', '11420', '11437', '11575', '11624', '11499', '11789', '11695', '11603', '11580', '11413', '11796', '11395', '11600', '11462', '11696', '11441', '11768', '11431', '11573', '11783', '11567', '11588', '11700', '11668', '11454', '11524', '11708', '11785', '11793', '11557', '11419', '11440', '11596', '11677', '11601', '11442', '11828', '11769', '11532', '11474', '11417', '11797', '11486', '11493', '11558', '11608', '11712', '11591', '11511', '11747', '11635', '11609', '11617', '11653', '11400', '11561', '11664', '11458', '11773', '11806', '11487', '11605', '11626', '11724', '11786', '11606', '11586', '11625', '11811', '11666', '11713', '11562', '11402', '11548', '11563', '11538', '11416', '11726', '11461', '11506', '11632', '11774', '11812', '11637', '11823', '11763', '11539', '11566', '11428', '11824', '11507', '11418', '11571', '11728', '11692', '11815', '11485', '11421', '11723', '11778', '11569', '11432', '11642', '11579', '11518', '08617', '11631', '11382', '11788', '11645', '11729', '11714', '11719', '11528', '11827', '11393', '11572', '11463', '11693', '11748', '11387', '11781', '11560', '11736', '11661', '11660', '11646', '11856', '11831', '11762', '11541', '11822', '11732', '11529', '11427', '11577', '11652', '11834', '11894', '11694', '11895', '11896', '11897', '11779', '11516', '11898', '11794', '11426', '11901', '11397', '11659', '11902', '11903', '11576', '11904', '11905', '11430', '11906', '11907', '11530', '11476', '11656', '11908', '11909', '11910', '11911', '11912', '11536', '11582', '11913', '11914', '11915', '11839', '11718', '11916', '11406', '11669', '11689', '11698', '11403', '11592', '11670', '11408', '11775', '11620', '11738', '11651', '11390', '11830', '08681', '11826', '11761', '11537', '11739', '11564', '11671', '11702', '11776', '11672', '11414', '11422', '11619', '11574', '11525', '11583', '11439', '11549', '11705', '11861', '11770', '11808', '11676', '11782', '11553', '11475', '11706', '11760', '11627', '11681', '11764', '11587', '11436', '11802', '11837', '11388', '11482', '11725', '11707', '11688', '11593', '11771', '11900', '11899', '11817', '11759', '11887', '11881', '11884', '11840', '11498', '11743', '11655', '11648', '11555', '11821', '11657', '11451', '11369', '11753', '11772', '11504', '11892', '11531', '11513', '11792', '11799', '11394', '11424', '11434', '11514', '11630', '11623', '11520', '11456', '08524', 'V3773', 'V3663', 'V3753', 'V3707', 'V3687', 'V3669', 'V3784', 'V3783', 'V3782', 'V3781', 'V3676', 'V3778', 'V3776', 'V3709', 'V3708', 'V3774', 'V3672', 'V3771', 'V3666', 'V3639', 'V3704', 'V3775', 'V3720', 'V3654', 'V3758', 'V3785', 'V3772', 'V3681', 'V3724', 'V3739', 'V3688', 'V3703', 'V3679', 'V3714', 'V3734', 'V3752', 'V3698', 'V3642', 'V3731', 'V3678', 'V3668', 'V3755', 'V3644', 'V3719', 'V3662', 'V3693', 'V3638', 'V3659', 'V3674', 'V3763', 'V3750', 'V3651', 'V3697', 'V3745', 'V3702', 'V3634', 'V3723', 'V3652', 'V3641', 'V3647', 'V3682', 'V3769', 'V3717', 'V3711', 'V3691', 'V3637', 'V3765', 'V3780', 'V3645', 'V3635', 'V3675', 'V3660', 'V3757', 'V3729', 'V3658', 'V3699', 'V3741', 'V3747', 'V3779', 'V3749', 'V3762', 'V3727', 'V3690', 'V3653', 'V3768', 'V3650', 'V3738', 'V3770', 'V3640', 'V3689', 'V3761', 'V3636', 'V3685', 'V3673', 'V3661', 'V3705', 'V3683', 'V3748', 'V3648', 'V3732', 'V3744', 'V3710', 'V3713', 'V3767', 'V3746', 'V3667', 'V3686', 'V3665', 'V3722', 'V3715', 'V3730', 'V3725', 'V3759', 'V3646', 'V3671', 'V3737', 'V3742', 'V3694', 'V3766', 'V3760', 'V3712', 'V3728', 'V3726', 'V3692', 'V3764', 'V3777', 'V3680', 'V3786', 'V3756', 'V3787', 'V3790', 'V3791', 'V3792', 'V3793', 'V3794', 'V3735', 'V3795', 'V3796', 'V3798', 'V3799', 'V3800', 'V3801', 'V3802', 'V3803', 'V3804', 'V3805', 'V3657', 'V3649', 'V3751', 'V3716', 'V3788', 'V3740', 'V3733', 'V3736', 'V3797', 'V3789', 'V3700', 'V3721', 'V3643', 'V3743', 'V3696', 'V3664', 'V3718', 'V3706']
+	
+	allocation = frappe.get_doc("Leave Allocation", allocation.name)
+	if allocation.leave_type == 'Privilege Leave for Employees on Probation' and allocation.employee in y:
+		annual_allocation = flt(annual_allocation, allocation.precision("total_leaves_allocated"))
+
+		# earned_leaves = get_monthly_earned_leave(
+		# 	date_of_joining,
+		# 	annual_allocation,
+		# 	e_leave_type.earned_leave_frequency,
+		# 	e_leave_type.rounding,
+		# )
+
+		date_joining = frappe.get_value("Employee",allocation.employee,'date_of_joining')
+
+		# Check conditions and return the corresponding leave allocation
+		if date_joining < datetime(2025, 1, 1).date():
+			earned_leaves = 3
+		elif datetime(2024, 12, 31).date() < date_joining < datetime(2025, 2, 1).date():
+			earned_leaves = 2
+		elif datetime(2025, 1, 31).date() < date_joining < datetime(2025, 3, 1).date():
+			earned_leaves = 1
+		elif date_joining > datetime(2025, 2, 28).date():
+			earned_leaves = 0
+			
+		leave_ledger_list = frappe.get_all("Leave Ledger Entry", filters={'transaction_name': allocation.name, 'from_date':['between',('2025-01-01','2025-12-31')] })
+		if len(leave_ledger_list) > 0:
+			leave_ledger_doc= frappe.get_doc("Leave Ledger Entry", leave_ledger_list[0].name)
+			earned_leaves = earned_leaves - leave_ledger_doc.leaves
+		new_allocation = flt(allocation.total_leaves_allocated) + flt(earned_leaves)
+		
+		# new_allocation = 1 + flt(earned_leaves)
+		new_allocation_without_cf = flt(
+			flt(allocation.get_existing_leave_count()) + flt(earned_leaves),
+			allocation.precision("total_leaves_allocated"),
+		)
+
+		if new_allocation > e_leave_type.max_leaves_allowed and e_leave_type.max_leaves_allowed > 0:
+			new_allocation = e_leave_type.max_leaves_allowed
+
+		if (
+			new_allocation != allocation.total_leaves_allocated
+			# annual allocation as per policy should not be exceeded
+			and new_allocation_without_cf <= annual_allocation
+		):
+			today_date = frappe.flags.current_date or getdate()
+
+			allocation.db_set("total_leaves_allocated", new_allocation, update_modified=True)
+
+			create_additional_leave_ledger_entry(allocation, earned_leaves, today_date)
+
+			if e_leave_type.allocate_on_day:
+				text = _(
+					"Allocated {0} leave(s) via scheduler on {1} based on the 'Allocate on Day' option set to {2}"
+				).format(
+					frappe.bold(earned_leaves), frappe.bold(formatdate(today_date)), e_leave_type.allocate_on_day
+				)
+
+			allocation.add_comment(comment_type="Info", text=text)
+
+
+
+# .............................................. Set final confirmtion date in Employee Confirmation ........................................
+@frappe.whitelist()
+def update_confimation_date():
+	emp_confim_list = frappe.get_all("Employee Confirmation", filters={'workflow_state':'Submitted'})
+	for i in emp_confim_list:
+		emp_confim_doc = frappe.get_doc("Employee Confirmation", i.name)
+
+		expected_date = datetime.strptime('2025-01-01', "%Y-%m-%d").date()
+		x = emp_confim_doc.modified.date()
+		previous_date = x - timedelta(days=1)
+		if emp_confim_doc.modified.date() > expected_date:
+			if emp_confim_doc.final_confirmation_date == emp_confim_doc.modified.date():
+				pass
+			else:
+				emp_confim_doc.db_set("final_confirmation_date",x)
+				emp_doc = frappe.get_doc("Employee",emp_confim_doc.employee)
+				emp_doc.db_set("final_confirmation_date",x)
+				frappe.db.commit()
+				
+				exists_leave_policy_assign = frappe.db.exists("Leave Policy Assignment",{'employee':emp_confim_doc.employee,'leave_policy':'HR-LPOL-2024-00001','leave_period':'HR-LPR-2024-00003'})
+				if not exists_leave_policy_assign:
+					leave_period_Doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
+					leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+					leave_policy_assign.employee = emp_confim_doc.employee
+					leave_policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+					leave_policy_assign.carry_forward = 1
+					leave_policy_assign.assignment_based_on = 'Leave Period'
+					leave_policy_assign.leave_period = leave_period_Doc.name
+					leave_policy_assign.effective_from = leave_period_Doc.from_date
+					leave_policy_assign.effective_to = leave_period_Doc.to_date
+					leave_policy_assign.save()
+					leave_policy_assign.submit()
+					leave_allocaion = frappe.db.exists("Leave Allocation",{'employee':emp_confim_doc.employee,'leave_type':'Privilege Leave for Confirmed Employees','from_date':['between',('2025-01-01','2025-12-31')]})
+					if leave_allocaion:
+						leave_allocaion_doc = frappe.get_doc("Leave Allocation",leave_allocaion)
+						leave_allocaion_doc.db_set("leave_policy_assignment",leave_policy_assign.name)
+						leave_allocaion_doc.db_set("leave_policy",'HR-LPOL-2024-00001')
+						leave_allocaion_doc.db_set("carry_forward",1)
+						leave_allocaion_doc.db_set("from_date", x)
+						frappe.db.commit()
+
+					leave_allocation_p = frappe.get_all("Leave Allocation", filters= {'employee': emp_confim_doc.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},order_by='creation desc', limit = 1)
+					if leave_allocation_p:
+						for j in leave_allocation_p:
+							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+							frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
+					
+
+				else:
+					leave_allocation_p = frappe.get_all("Leave Allocation", filters= {'employee': emp_confim_doc.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},order_by='creation desc', limit = 1)
+					if leave_allocation_p:
+						for j in leave_allocation_p:
+							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+							frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
+
+					leave_application_c = frappe.get_all("Leave Allocation", filters={'employee':emp_confim_doc.employee , 'leave_type': 'Privilege Leave for Confirmed Employees'})
+					if leave_application_c:
+						for j in leave_application_c:
+							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
+							frappe.db.set_value("Leave Allocation", j.name, "from_date", x)

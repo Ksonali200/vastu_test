@@ -14,9 +14,8 @@ frappe.ui.form.on('Employee', {
 	},
 });	
 
-
 frappe.ui.form.on("Employee",{
-	l2_manager:function(frm){
+	l2_manager:function(frm){	
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_employee_code",
 			args: {user:frm.doc.l2_manager, 
@@ -64,6 +63,7 @@ frappe.ui.form.on("Employee",{
 	confirmation_status:function(frm){
 		if(frm.doc.confirmation_status == 'On Probation'){
 			frm.set_value("notice_number_of_days", 60);
+			// frm.set_value("notice_number_of_days", 90);
 		}
 
 		if(frm.doc.confirmation_status == 'Probation extended'){
@@ -98,6 +98,7 @@ frappe.ui.form.on("Employee",{
 
 			if(frm.doc.confirmation_status == 'On Probation'){
 				frm.set_value("notice_number_of_days", 60);
+				// frm.set_value("notice_number_of_days", 90);
 			}
 	
 			if(frm.doc.confirmation_status == 'Probation extended'){
@@ -137,6 +138,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+	
 	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
@@ -178,11 +180,11 @@ frappe.ui.form.on("Employee",{
 			frm.set_df_property("custom_number_of_children", "hidden", 1);
 		}
 	},
-	resignation_letter_date:function(frm){
-		if(frm.doc.resignation_letter_date){
-			frm.set_value('confirmation_status', 'Resigned')
-		}
-	},
+	// resignation_letter_date:function(frm){
+	// 	if(frm.doc.resignation_letter_date){
+	// 		frm.set_value('confirmation_status', 'Resigned')
+	// 	}
+	// },
 	setup:function(frm){
 		frm.fields_dict['department'].get_query = function(doc, cdt, cdn) { 
             return {
@@ -463,7 +465,6 @@ frappe.ui.form.on('Employee', {
 	})
 
 
-// Fetch Holiday  List from 	
 frappe.ui.form.on("Employee", {
 	refresh(frm){
 		if (frappe.user.has_role('Employee') && !frappe.user.has_role('System Manager')){
@@ -474,29 +475,36 @@ frappe.ui.form.on("Employee", {
 		}
 		else{
 			frm.set_df_property("abbreviates", "hidden", 0)
-			frm.set_df_property("abbreviates", "hidden", 0)
-			frm.set_df_property("abbreviates", "hidden", 0)
+			// frm.set_df_property("abbreviates", "hidden", 0)
+			// frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("state_bifurcation", "hidden", 0)
 		}
-
-		// if (frappe.user.has_role('HR Manager')){
-		// 	frm.set_df_property("custom_is_whatsapp_no", "reqd", 0)
-		// 	frm.set_df_property("current_address", "reqd", 0)
-		// 	frm.set_df_property("permanent_address", "reqd", 0)
-		// 	frm.set_df_property("person_to_be_contacted", "reqd", 0)
-		// 	frm.set_df_property("emergency_phone_number", "reqd", 0)
-		// 	frm.set_df_property("relation", "reqd", 0)
-		// }
-		// else{
-		// 	frm.set_df_property("custom_is_whatsapp_no", "reqd", 1)
-		// 	frm.set_df_property("current_address", "reqd", 1)
-		// 	frm.set_df_property("permanent_address", "reqd", 1)
-		// 	frm.set_df_property("person_to_be_contacted", "reqd", 1)
-		// 	frm.set_df_property("emergency_phone_number", "reqd", 1)
-		// 	frm.set_df_property("relation", "reqd", 1)
-		// }
 	},
 })			
+
+
+
+// frappe.ui.form.on("Employee", {
+// 	refresh(frm){
+		
+// 		if (frappe.user.has_role('HR Manager')){
+// 			frm.set_df_property("custom_is_whatsapp_no", "reqd", 0)
+// 			frm.set_df_property("current_address", "reqd", 0)
+// 			frm.set_df_property("permanent_address", "reqd", 0)
+// 			frm.set_df_property("person_to_be_contacted", "reqd", 0)
+// 			frm.set_df_property("emergency_phone_number", "reqd", 0)
+// 			frm.set_df_property("relation", "reqd", 0)
+// 		}
+// 		else{
+// 			frm.set_df_property("custom_is_whatsapp_no", "reqd", 1)
+// 			frm.set_df_property("current_address", "reqd", 1)
+// 			frm.set_df_property("permanent_address", "reqd", 1)
+// 			frm.set_df_property("person_to_be_contacted", "reqd", 1)
+// 			frm.set_df_property("emergency_phone_number", "reqd", 1)
+// 			frm.set_df_property("relation", "reqd", 1)
+// 		}
+// 	},
+// })			
 
 
 

@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-15 19:42:09.169639",
+ "modified": "2025-02-19 11:35:44.039615",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Nationality",
@@ -45,5 +45,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

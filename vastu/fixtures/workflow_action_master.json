@@ -2,6 +2,13 @@
  {
   "docstatus": 0,
   "doctype": "Workflow Action Master",
+  "modified": "2024-11-05 14:15:16.643786",
+  "name": "Edit",
+  "workflow_action_name": "Edit"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
   "modified": "2024-08-30 15:50:12.787845",
   "name": "Helpdesk workflow",
   "workflow_action_name": "Helpdesk workflow"
@@ -271,5 +278,61 @@
   "modified": "2024-09-26 18:28:17.573860",
   "name": "Pending With L1",
   "workflow_action_name": "Pending With L1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-11 15:35:08.210076",
+  "name": "Approval from Function Head",
+  "workflow_action_name": "Approval from Function Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:49:56.916771",
+  "name": "Send to Employee",
+  "workflow_action_name": "Send to Employee"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:50:19.027454",
+  "name": "Send to L1 Manager",
+  "workflow_action_name": "Send to L1 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:50:34.867073",
+  "name": "Send to L2 Manager",
+  "workflow_action_name": "Send to L2 Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:51:07.518600",
+  "name": "Send to Functiona Head",
+  "workflow_action_name": "Send to Functiona Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2024-12-19 10:51:26.933249",
+  "name": "Send to HR Manager",
+  "workflow_action_name": "Send to HR Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-03-19 14:45:30.815256",
+  "name": "Send to Functional Head",
+  "workflow_action_name": "Send to Functional Head"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-03-20 14:31:10.769473",
+  "name": "Pending With Recruiter",
+  "workflow_action_name": "Pending With Recruiter"
  }
 ]

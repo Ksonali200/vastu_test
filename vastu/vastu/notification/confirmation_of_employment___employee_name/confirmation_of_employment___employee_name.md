@@ -6,6 +6,5 @@ We hope this message finds you well. On behalf of the entire team at Vastu, we a
 Confirmation Date.
 </p>
 
-
 <p>Regards,<br>
  Team HR</p>

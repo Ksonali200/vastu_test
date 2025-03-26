@@ -156,6 +156,12 @@ def get_columns():
 			"fieldtype": "Data",
 			"width": 100,
 		},
+		# {
+		# 	"fieldname": "certificate",
+		# 	"label": "LMS Certificate",
+		# 	"fieldtype": "Data",
+		# 	"width": 130,
+		# },
 		{
 			"fieldname": "question",
 			"label": "Question",
@@ -186,7 +192,7 @@ def get_columns():
 	# 		"width": 300,
 	# 	}
 	# 	)
-	print("...........",columns)
+	# print("...........",columns)
 	return columns
 
 def get_data(filter):
@@ -217,18 +223,23 @@ def get_data(filter):
 					tlqs.custom_result as result,
 					tlqr.question,
 					tlqr.answer
-				FROM `tabLMS Enrollment` tle
-				left join tabEmployee te on te.user_id = tle.`member`
-				left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
-				left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
+					FROM `tabLMS Enrollment` tle
+					left join tabEmployee te on te.user_id = tle.`member`
+					left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
+					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
 				
-	print(".....dddd...",query)
+	# print(".....dddd...",query)
 	data = frappe.db.sql(query, as_dict=True)
-	print("....0000000000000",data)
+	# print("....0000000000000",data)
 	x_data = []
 	emp = None
 	course = None
 	for i in data:
+		# if i.certificate:
+		# 	i['certificate']='Yes'
+		# else:
+		# 	i['certificate']= 'No'	
+
 		if i.emp_code != emp or i.course != course:
 			emp=i.emp_code
 			course= i.course
@@ -239,7 +250,12 @@ def get_data(filter):
 			temp["answer"]= i.answer
 			x_data.append(temp)
 
+	# tlc.name as certificate,
+	# left join `tabLMS Certificate` tlc on tlc.`member` = tle.`member` and tlc.course = tle.course 
 	
+
+
+
 	
 	# y_data=[]
 	# for ii in data:
