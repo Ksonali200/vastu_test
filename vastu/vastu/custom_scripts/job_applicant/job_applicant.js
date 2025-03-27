@@ -64,6 +64,10 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_no_of_job_changes", "hidden", 0)
 			frm.set_df_property("custom_total_experience_years", "hidden", 0)
 			frm.set_df_property("custom_type_of_hirings", "hidden", 0)
+			frm.set_df_property("custom_highest_qualification", "read_only", 0)
+			frm.set_df_property("phone_number", "read_only", 0)
+			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
+			frm.set_df_property("custom_business_vertical", "read_only", 0)
 			
 
 		}
@@ -72,6 +76,7 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_highest_qualification", "read_only", 1)
 			frm.set_df_property("phone_number", "read_only", 1)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 1)
+			frm.set_df_property("custom_business_vertical", "read_only", 1)
 		}
 
 		if(frappe.user.has_role('Offer Team') && !frappe.user.has_role('System Manager')){
@@ -93,6 +98,7 @@ frappe.ui.form.on("Job Applicant", {
 			frm.set_df_property("custom_highest_qualification", "read_only", 0)
 			frm.set_df_property("phone_number", "read_only", 0)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
+			frm.set_df_property("custom_business_vertical", "read_only", 0)
 		}
 		// else{
 		// 	frm.set_df_property("custom_date_of_birth", "hidden", 1)
@@ -164,9 +170,12 @@ frappe.ui.form.on("Job Applicant", {
 			args: {user:frm.doc.custom_l2_manager, 
 			},
 			callback: function (r) {
+				console.log(r.message)
 				if(r.message){
-					frm.set_value('custom_l2_manager_code', r.message)
+					frm.set_value('custom_l2_manager_code', r.message[0])
 					frm.refresh_field('custom_l2_manager_code')
+					frm.set_value('custom_l2_manager_name', r.message[1])
+					frm.refresh_field('custom_l2_manager_name')
 				}
 			},
 		});
@@ -178,8 +187,10 @@ frappe.ui.form.on("Job Applicant", {
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_l1_manager_code', r.message)
+					frm.set_value('custom_l1_manager_code', r.message[0])
 					frm.refresh_field('custom_l1_manager_code')
+					frm.set_value('custom_l1_manager_name', r.message[1])
+					frm.refresh_field('custom_l1_manager_name')
 				}
 			},
 		});
@@ -448,7 +459,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_current_ctc", "read_only", 0)
 			frm.set_df_property("custom_proposed_ctc", "read_only", 0)
 			frm.set_df_property("custom_salary_slip__2", "read_only", 0)
-			frm.set_df_property("custom_salary_slip__1", "read_only", 0)
+			frm.set_df_property("custom_salary_slip___1", "read_only", 0)
 			frm.set_df_property("custom_salary_slip__3", "read_only", 0)
 			frm.set_df_property("custom_appointment_letter", "read_only", 0)
 			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
@@ -488,9 +499,9 @@ function set_fieldwise_permissions(frm){
 			// frm.set_df_property("custom_proposed_ctc", "read_only", 1)
 
 			frm.set_df_property("custom_salary_slip__2", "read_only", 1)
-			frm.set_df_property("custom_salary_slip__1", "read_only", 1)
+			frm.set_df_property("custom_salary_slip___1", "read_only", 1)
 			frm.set_df_property("custom_salary_slip__3", "read_only", 1)
-			frm.set_df_property("custom_appointment_letter", "read_only", 1)
+			// frm.set_df_property("custom_appointment_letter", "read_only", 1)
 			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
 			frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
 			frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
