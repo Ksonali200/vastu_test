@@ -199,10 +199,10 @@ class EmployeeResignation(Document):
 				self.recover_days = 0
 
 	def prevent_save(self):
-		if self.l1_manager == frappe.session.user and self.user_id != frappe.session.user:
+		if self.l1_manager == frappe.session.user and self.user_id == frappe.session.user:
 			frappe.throw("You have Not Access For Approve Other Resignation")
 
-		if self.l2_manager == frappe.session.user and self.user_id != frappe.session.user:
+		if self.l2_manager == frappe.session.user and self.user_id == frappe.session.user:
 			frappe.throw("You have Not Access For Approve Other Resignation")	
 
 
