@@ -22,7 +22,7 @@ frappe.ui.form.on("Employee",{
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_l2_manager_code', r.message)
+					frm.set_value('custom_l2_manager_code', r.message[0])
 					frm.refresh_field('custom_l2_manager_code')
 				}
 			},
@@ -35,7 +35,7 @@ frappe.ui.form.on("Employee",{
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_hr_manager_code', r.message)
+					frm.set_value('custom_hr_manager_code', r.message[0])
 					frm.refresh_field('custom_hr_manager_code')
 				}
 			},
@@ -49,7 +49,7 @@ frappe.ui.form.on("Employee",{
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_abbreviation', r.message)
+					frm.set_value('custom_abbreviation', r.message[0])
 					frm.refresh_field('custom_abbreviation')
 				}
 			},
