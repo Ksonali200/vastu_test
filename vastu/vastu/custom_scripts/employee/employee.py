@@ -601,9 +601,9 @@ def on_update(doc,method=None):
 
 @frappe.whitelist()
 def get_employee_code(user):
-	emp_list = frappe.get_all("Employee" , filters={"user_id" : user})
+	emp_list = frappe.get_all("Employee" , filters={"user_id" : user}, fields="*")
 	if len(emp_list) > 0:
-		return emp_list[0].name
+		return emp_list[0].name, emp_list[0].employee_name 
 
 @frappe.whitelist()
 def get_employee_confirmation_abbreviates():
