@@ -1306,11 +1306,21 @@ def enqueue_leave_allocation_for_onprobation_employee_everymonth():
 	first_day_last_month = (current_date.replace(day=1) - timedelta(days=1)).replace(day=1)
 	last_day_last_month = current_date.replace(day=1) - timedelta(days=1)
 
+	#using current date fetch First day of the current Year & Last day of the current Year
+	current_year = datetime.now().year
+	first_date_1 = datetime(current_year, 1, 1)
+	last_date_2 = datetime(current_year, 12, 31)
+
 	emp_list = frappe.get_all("Employee",filters={'status':'Active' ,'confirmation_status':'On Probation','date_of_joining':['between',(first_day_last_month, last_day_last_month)]})
 	x = []
+
+	leave_period_list = frappe.get_all("Leave Period",filters={'from_date':['between',(first_date_1,last_date_2)],'to_date':['between',(first_date_1,last_date_2)]},order_by="creation asc",limit_page_length=1)
+	if leave_period_list:
+		for i in leave_period_list:
+			leave_period_Doc = frappe.get_doc("Leave Period", i.name)
+		
 	for i in emp_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
-		leave_period_Doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
 		leave_policy_assignment = frappe.db.exists("Leave Policy Assignment",{'employee':emp_doc.name,'leave_policy':'HR-LPOL-2024-00002','leave_period':'HR-LPR-2024-00003'})
 		if leave_policy_assignment:
 			leave_assign_doc = frappe.get_doc("Leave Policy Assignment",leave_policy_assignment)
