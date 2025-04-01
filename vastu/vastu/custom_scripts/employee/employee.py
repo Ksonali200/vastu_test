@@ -42,8 +42,9 @@ class CustomEmployee(Employee):
 		self.inactive_employees_lwd_blank()
 		# self.update_employee_resignation()
 		# self.inactive_employee_for_future_lwd()
-		
-		
+		self.validation_prevent_previous_relieving_date()
+
+
 
 		if self.user_id:
 			self.validate_user_details()
@@ -162,6 +163,13 @@ class CustomEmployee(Employee):
 			
 	# 	if self.status == 'Inactive' and relievings_date != todays_date:
 	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
+
+	def validation_prevent_previous_relieving_date(self):
+		if self.resignation_letter_date:
+			resignation_date = datetime.strptime(self.resignation_letter_date, "%Y-%m-%d").date()
+			relieving_date = datetime.strptime(self.relieving_date, "%Y-%m-%d").date()
+			if relieving_date < resignation_date:
+				frappe.throw("Relieving Date Cannot be Earlier than The Resignation Date.")
 
 
 	# def update_employee_resignation(self):
