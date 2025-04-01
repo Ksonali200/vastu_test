@@ -196,7 +196,12 @@ class EmployeeConfirmation(Document):
 		else:
 			leave_allocat.from_date = self.final_confirmation_date
 			leave_allocat.to_date = convert_end_date
-		leave_allocat.new_leaves_allocated = leave_used
+
+		if leave_used > 5:
+			leave_allocat.new_leaves_allocated = 5
+		else:
+			leave_allocat.new_leaves_allocated = leave_used
+
 		leave_allocat.leave_policy_assignment = leave_policy_assign.name
 		leave_allocat.carry_forward = 1
 		leave_allocat.save()
