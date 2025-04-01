@@ -133,6 +133,7 @@ def get_data(filters):
 		first_day_of_year = datetime.strptime(first_day_of_year, "%Y-%m-%d").date()
 	else:
 		first_day_of_year = datetime(today_date.year, 1, 1).date()
+	
 	last_day_of_year = datetime(today_date.year, 12, 31).date()
 
 
@@ -184,9 +185,9 @@ def get_data(filters):
 
 def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_year, confirmation_date, confirmation_status):
 	today_date = today_date
-	if confirmation_date < first_day_of_year:
+	if confirmation_date < first_day_of_year and confirmation_status == "Confirmed":
 		return 2.5 * today_date.month
-	elif confirmation_date >= first_day_of_year and confirmation_date <= today_date:
+	elif confirmation_date >= first_day_of_year and confirmation_date <= last_day_of_year:
 		if confirmation_date.month == 12:
 			x_confirmation_date = confirmation_date.replace(year=confirmation_date.year + 1, month=1, day=1)
 		else:
@@ -200,6 +201,10 @@ def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_yea
 			probation_allocation = get_first_dates(first_day_of_year, confirmation_date)
 			ytd_entitlement = (len(confiramtion_allocation) * 2.5) + (len(probation_allocation) * 1) 
 			return ytd_entitlement
+	elif confirmation_date >= last_day_of_year and confirmation_status == "On Probation":
+		probation_allocation = get_first_dates(first_day_of_year, today_date)
+		ytd_entitlement = (len(probation_allocation) * 1) 
+		return ytd_entitlement
 	else:
 		return 0
 	
