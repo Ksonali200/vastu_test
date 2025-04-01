@@ -201,10 +201,10 @@ class EmployeeResignation(Document):
 	def prevent_save(self):
 		if self.is_new():
 			if self.l1_manager == frappe.session.user and self.user_id != frappe.session.user:
-				frappe.throw("You have Not Access For Approve Other Resignation")
+				frappe.throw("You do not have Rights to Raise Resignation for other Employees")
 
 			if self.l2_manager == frappe.session.user and self.user_id != frappe.session.user:
-				frappe.throw("You have Not Access For Approve Other Resignation")	
+				frappe.throw("You do not have Rights to Raise Resignation for other Employees")	
 
 
 	def on_cancel(self):
