@@ -406,3 +406,5 @@ def record_employee_absconding(source_name, target_doc=None):
 			},
 		})
 		return target_doc
+
+
