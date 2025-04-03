@@ -161,7 +161,7 @@ def get_data(filters):
 		yy = get_allocated_and_expired_leaves(first_day_of_year, last_day_of_year, i.get("employee_code"), "Privilege Leave for Confirmed Employees")
 		xx = get_allocated_and_expired_leaves(first_day_of_year, last_day_of_year, i.get("employee_code"), "Privilege Leave for Employees on Probation")
 		i["opening_balance"] = yy[-1] + xx[-1]
-		ytd_entitlement = get_ytd_entitlement(i.get("employee_code"), today_date, first_day_of_year, last_day_of_year, i.get("confirmation_date"), i.get("confirmation_status"))
+		ytd_entitlement = get_ytd_entitlement(i.get("employee_code"), today_date, first_day_of_year, last_day_of_year, i.get("confirmation_date"), i.get("confirmation_status"), i.get("group_of_doj"))
 		i["ytd_entitlement"] = ytd_entitlement
 		leave_query = """
 			select 
@@ -183,7 +183,7 @@ def get_data(filters):
 
 	return data
 
-def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_year, confirmation_date, confirmation_status):
+def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_year, confirmation_date, confirmation_status, group_of_doj):
 	today_date = today_date
 	if confirmation_date < first_day_of_year and confirmation_status == "Confirmed":
 		return 2.5 * today_date.month
@@ -202,7 +202,12 @@ def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_yea
 			ytd_entitlement = (len(confiramtion_allocation) * 2.5) + (len(probation_allocation) * 1) 
 			return ytd_entitlement
 	elif confirmation_date >= last_day_of_year and confirmation_status == "On Probation":
-		probation_allocation = get_first_dates(first_day_of_year, today_date)
+		if group_of_doj.month == 12:
+			x_group_of_doj = group_of_doj.replace(year=group_of_doj.year + 1, month=1, day=1)
+		else:
+			x_group_of_doj = group_of_doj.replace(month=group_of_doj.month + 1, day=1)
+
+		probation_allocation = get_first_dates(x_group_of_doj, today_date)
 		ytd_entitlement = (len(probation_allocation) * 1) 
 		return ytd_entitlement
 	else:

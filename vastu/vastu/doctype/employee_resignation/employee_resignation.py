@@ -113,7 +113,7 @@ class EmployeeResignation(Document):
 
 			if frappe.session.user == self.l1_manager or frappe.session.user == self.l2_manager or frappe.session.user == self.hr_manager:
 				if resignation_date > approved_relieving_date:
-					frappe.throw("Approved Relieving Date <b>({0})</b> Can Not Less Than Resignation Date <b>({1})</b>".format(self.approved_relieving_date, self.resignation_date))
+					frappe.throw("Approved Relieving Date cannot be earlier than the Resignation Date")
 
 
 			
@@ -311,7 +311,7 @@ class EmployeeResignation(Document):
 
 		if frappe.session.user == self.hr_manager:
 			if resignation_date > approved_relieving_date:
-				frappe.throw("Approved Relieving Date <b>({0})</b> Can Not Less Than Resignation Date <b>({1})</b>".format(self.approved_relieving_date, self.resignation_date))
+				frappe.throw("Approved Relieving Date cannot be earlier than the Resignation Date")
 
 
 @frappe.whitelist(allow_guest=True)
