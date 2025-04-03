@@ -125,6 +125,7 @@ def get_data(filters):
 	if filters.get("end_date"):
 		today_date = filters.get("end_date")
 		today_date = datetime.strptime(today_date, "%Y-%m-%d").date()
+		# conditions += " AND te.date_of_joining <= '{0}'".format(filters.get("end_date"))
 	else:
 		today_date = date.today()
 
@@ -156,6 +157,7 @@ def get_data(filters):
 				order by te.date_of_joining desc
 					""".format(conditions)
 	data = frappe.db.sql(query, as_dict=True)
+	print("....................................................",data)				
 
 	for i in data:
 		yy = get_allocated_and_expired_leaves(first_day_of_year, last_day_of_year, i.get("employee_code"), "Privilege Leave for Confirmed Employees")
