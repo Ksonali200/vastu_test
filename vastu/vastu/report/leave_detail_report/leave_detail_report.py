@@ -125,7 +125,7 @@ def get_data(filters):
 	if filters.get("end_date"):
 		today_date = filters.get("end_date")
 		today_date = datetime.strptime(today_date, "%Y-%m-%d").date()
-		# conditions += " AND te.date_of_joining <= '{0}'".format(filters.get("end_date"))
+		conditions += " AND te.date_of_joining <= '{0}'".format(filters.get("end_date"))
 	else:
 		today_date = date.today()
 
