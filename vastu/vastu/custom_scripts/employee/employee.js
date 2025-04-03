@@ -55,11 +55,13 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
 		}
 	},
+	
 	confirmation_status:function(frm){
 		if(frm.doc.confirmation_status == 'On Probation'){
 			frm.set_value("notice_number_of_days", 60);
@@ -139,18 +141,19 @@ frappe.ui.form.on("Employee",{
 		});
 	},
 	
-	branch:function(frm){
-		frappe.call({
-			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
-			args: {
-				branch:frm.doc.branch,
-				company:frm.doc.company
-			},
-			callback: function (r) {
-				frm.set_value('branch_cost_center',r.message)
-			},
-		});
-	},
+	// branch:function(frm){
+	// 	frappe.call({
+	// 		method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
+	// 		args: {
+	// 			branch:frm.doc.branch,
+	// 			company:frm.doc.company
+	// 		},
+	// 		callback: function (r) {
+	// 			frm.set_value('branch_cost_center',r.message)
+	// 		},
+	// 	});
+	// },
+
 	l1_manager:function(frm){
 
 		frappe.call({
@@ -163,6 +166,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	marital_status:function(frm){
 		if(frm.doc.marital_status == 'Single'){
 			frm.set_df_property("marriage_date", "hidden", 1);
@@ -202,19 +206,21 @@ frappe.ui.form.on("Employee",{
 			frm.set_df_property("custom_is_geo_fencing", "hidden",1);
 		}
 	},
-	sub_department:function(frm){
-		if(frm.doc.sub_department){
-			frappe.call({
-				method: "vastu.vastu.custom_scripts.employee.employee.get_department",
-				args: {'sub_department':frm.doc.sub_department},
-				callback: function (r) {
-					if(r.message){
-						frm.set_value('department', r.message)
-					}
-				},
-			});
-		}
-	},
+
+	// sub_department:function(frm){
+	// 	if(frm.doc.sub_department){
+	// 		frappe.call({
+	// 			method: "vastu.vastu.custom_scripts.employee.employee.get_department",
+	// 			args: {'sub_department':frm.doc.sub_department},
+	// 			callback: function (r) {
+	// 				if(r.message){
+	// 					frm.set_value('department', r.message)
+	// 				}
+	// 			},
+	// 		});
+	// 	}
+	// },
+
 	state:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_holiday",
@@ -226,6 +232,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	after_save:function(frm){
 		if(!frm.is_new()){
 			if(frm.doc.holiday_list){

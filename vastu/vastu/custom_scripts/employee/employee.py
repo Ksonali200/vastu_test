@@ -165,19 +165,19 @@ class CustomEmployee(Employee):
 	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
 
 	def validation_prevent_previous_relieving_date(self):
-		if self.resignation_letter_date:
-			if type(self.resignation_letter_date) != str:
-				resignation_letter_date = self.resignation_letter_date
-			else:
-				resignation_letter_date = datetime.strptime(self.resignation_letter_date, "%Y-%m-%d").date()
-
-			if type(self.relieving_date) != str:
-				relieving_date = self.relieving_date
-			else:		
-				relieving_date = datetime.strptime(self.relieving_date, "%Y-%m-%d").date()
-
-			if relieving_date < resignation_letter_date:
-				frappe.throw("Relieving Date Cannot be Earlier than The Resignation Date.")
+ 		if self.resignation_letter_date:
+ 			if type(self.resignation_letter_date) != str:
+ 				resignation_letter_date = self.resignation_letter_date
+ 			else:
+ 				resignation_letter_date = datetime.strptime(self.resignation_letter_date, "%Y-%m-%d").date()
+ 
+ 			if type(self.relieving_date) != str:
+ 				relieving_date = self.relieving_date
+ 			else:	
+ 				relieving_date = datetime.strptime(self.relieving_date, "%Y-%m-%d").date()
+ 
+ 			if relieving_date < resignation_letter_date:
+ 				frappe.throw("Relieving Date cannot be earlier than the Resignation Date")
 
 
 	# def update_employee_resignation(self):
