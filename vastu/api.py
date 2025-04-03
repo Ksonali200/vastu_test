@@ -336,36 +336,39 @@ def employee_updation(data=None):
                 if len(get_emp) != 0:
                     for row in get_emp:
                         data = json.loads(row['data'])
-                        for i in data['changed']:
-                            if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
-                                data1 = json.loads(row['data'])
-                                get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
-                                data1.update({'changed':get_data})
-                                row['data'] = data1
-                                row.update({'Action':'Create'})
-                            else:
-                                row.update({'Action':'Update'})
+                        if 'changed' in data:
+                            for i in data['changed']:
+                                if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                    data1 = json.loads(row['data'])
+                                    get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                    data1.update({'changed':get_data})
+                                    row['data'] = data1
+                                    row.update({'Action':'Create'})
+                                else:
+                                    row.update({'Action':'Update'})
+                        if 'added' in data:
+                            for i in data['added']:
+                                if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                    data1 = json.loads(row['data'])
+                                    get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                    data1.update({'added':get_data})
+                                    row['data'] = data1
+                                    row.update({'Action':'Create'})
+                                else:
+                                    row.update({'Action':'Update'})
 
-                        for i in data['added']:
-                            if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
-                                data1 = json.loads(row['data'])
-                                get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
-                                data1.update({'added':get_data})
-                                row['data'] = data1
-                                row.update({'Action':'Create'})
-                            else:
-                                row.update({'Action':'Update'})
+                        if 'removed' in data:
+                            for i in data['removed']:
+                                if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                    data1 = json.loads(row['data'])
+                                    get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                    data1.update({'removed':get_data})
+                                    row['data'] = data1
+                                    row.update({'Action':'Create'})
+                                else:
+                                    row.update({'Action':'Update'})
 
-                        for i in data['removed']:
-                            if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
-                                data1 = json.loads(row['data'])
-                                get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
-                                data1.update({'removed':get_data})
-                                row['data'] = data1
-                                row.update({'Action':'Create'})
-                            else:
-                                row.update({'Action':'Update'})
-
+                    # get_emp.append({"Create" :get_new_emp})
                     get_emp.append(get_new_emp)
                     frappe.log_error("api 4",get_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_emp}
