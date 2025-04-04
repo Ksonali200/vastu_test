@@ -100,6 +100,12 @@ def get_columns(filters):
 			"fieldtype": "Data",
 			"width": 150,
 		},
+		{
+			"fieldname": "carryforward_from_probation",
+			"label": "Carryforward From Probation",
+			"fieldtype": "Data",
+			"width": 220,
+		},
 		
 	]
 	if filters.get("include_31_dec") == 1:
@@ -149,7 +155,7 @@ def get_data(filters):
 					te.final_confirmation_date as confirmation_date,
 					CASE 
 						WHEN te.confirmation_status = 'Confirmed' THEN 30
-						WHEN te.confirmation_status = 'On Probation' THEN 12
+						WHEN te.confirmation_status IN ('On Probation' , 'Probation extended') THEN 12
 						ELSE NULL 
 					END AS annual_quota
 				from tabEmployee te 
@@ -157,7 +163,6 @@ def get_data(filters):
 				order by te.date_of_joining desc
 					""".format(conditions)
 	data = frappe.db.sql(query, as_dict=True)
-	print("....................................................",data)				
 
 	for i in data:
 		yy = get_allocated_and_expired_leaves(first_day_of_year, last_day_of_year, i.get("employee_code"), "Privilege Leave for Confirmed Employees")
@@ -172,10 +177,35 @@ def get_data(filters):
 			where tla.workflow_state = "Submitted" and tla.employee = "{0}" and tla.leave_type in ('Privilege Leave for Confirmed Employees', 'Privilege Leave for Employees on Probation') and tla.from_date between '{1}' and '{2}'
 		""".format(i.get("employee_code"), first_day_of_year, last_day_of_year)
 		leave_taken_data = frappe.db.sql(leave_query)
+
 		taken_leave = leave_taken_data[0][0] if leave_taken_data[0][0] else 0
 		i["no_of_leave_taken"] = taken_leave
 		current_balance = (ytd_entitlement + yy[-1] + xx[-1]) - taken_leave
 		i["current_balance"] = current_balance
+
+		if i.get("confirmation_status") == "Confirmed":
+			leave_used = frappe.db.sql("""
+				SELECT
+					IFNULL(la.total_leaves_allocated, 0) - IFNULL(SUM(lapp.total_leave_days), 0) AS leave_used
+				FROM
+					(
+						SELECT total_leaves_allocated
+						FROM `tabLeave Allocation`
+						WHERE employee = %(employee)s
+						AND leave_type = 'Privilege Leave for Employees on Probation'
+						ORDER BY creation DESC
+						LIMIT 1
+					) la
+				LEFT JOIN `tabLeave Application` lapp
+					ON lapp.employee = %(employee)s
+				AND lapp.leave_type = 'Privilege Leave for Employees on Probation'
+				AND lapp.docstatus = 1;
+			""", {"employee": i.get("employee_code")}, as_dict=True)[0].leave_used
+		else:
+			leave_used = 0
+		i["carryforward_from_probation"] = leave_used
+
+		
 		i['confirmation_date'] = formatdate(i['confirmation_date'], "dd-MM-yyyy")
 		if filters.get("include_31_dec") == 1:
 			if current_balance > 5:
