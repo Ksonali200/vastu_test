@@ -368,8 +368,8 @@ def employee_updation(data=None):
                                 else:
                                     row.update({'Action':'Update'})
 
-                    # get_emp.append({"Create" :get_new_emp})
-                    get_emp.append(get_new_emp)
+                    get_emp.append({"Create" :get_new_emp})
+                    # get_emp.append(get_new_emp)
                     frappe.log_error("api 4",get_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_emp}
 
