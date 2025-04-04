@@ -36,6 +36,7 @@ class EmployeeConfirmation(Document):
 			frappe.throw("Employee confirmation not allowed prior to date")
 
 	def update_employee_confirmation(self):
+		 
 		emp_doc = frappe.get_doc("Employee",self.employee)
 		if self.confirmation_status == "Confirmed":
 			if self.workflow_state == "Submitted":
@@ -66,7 +67,20 @@ class EmployeeConfirmation(Document):
 					frappe.throw("In the Employee extension, positive ratings are not permitted to be submitted.")
 		
 		
+	def after_insert(self):
+		emp_doc = frappe.get_doc("Employee", self.employee)
 
+		if emp_doc.hr_manager == frappe.session.user:
+			self.workflow_state = "Submitted"
+			self.db_set('workflow_state' , "Submitted")
+			self.db_set('docstatus', 1)
+			self.on_submit()
+			self.save()
+			self.update_employee_confirmation()
+			
+		 
+
+			
 	def before_insert(self):
 		if self.employee:
 			try:
@@ -85,22 +99,22 @@ class EmployeeConfirmation(Document):
 					
 
 					if "HR Manager" in frappe.get_roles(frappe.session.user):
-						print("look")
+						 
 						hr_manager = employee_doc.get('hr_manager')
 						if not hr_manager:
 							frappe.throw("Employee confirmation not allowed to create due to <b> HR Manager not assigned </b>")
 						else:
 							if frappe.session.user != hr_manager:
-								frappe.throw("no")
+								frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
 					
 					elif "L1 Manager" in frappe.get_roles(frappe.session.user):
-						print("hey")
+						 
 						l1_manager = self.get_user_id(employee_doc.get('reports_to'))
 						if not l1_manager:
 							frappe.throw("Employee confirmation not allowed to create due to <b> L1 Manager not assigned </b>")
 						else:
 							if frappe.session.user != l1_manager:
-								frappe.throw("ok")	
+								frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")	
 					else:
 						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
 			except Exception as e:
@@ -113,11 +127,13 @@ class EmployeeConfirmation(Document):
 
 
 	def on_submit(self):
+		 
 		try:
 			today_date = today()
 			datetime_confimation = datetime.strptime(today_date, "%Y-%m-%d").date()
 			self.db_set("final_confirmation_date",  datetime_confimation)
-			self.confirmed_leave_allocate()
+			if  self.confirmation_status == "Confirmed":
+				self.confirmed_leave_allocate()
 
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
