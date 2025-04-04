@@ -145,9 +145,9 @@ override_doctype_class = {
     "Leave Policy Assignment": "vastu.vastu.custom_scripts.leave_policy_assignment.leave_policy_assignment.CustomLeavePolicyAssignment",
    
     #..........
-    # "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
-    # "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
-    # "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
+    "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
+    "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
 }   #............
 
 
@@ -338,9 +338,9 @@ doc_events = {
     },
 
     # ...........
-    # "Appraisal Template": {
-    #     "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
-    # },
+    "Appraisal Template": {
+        "validate" :["vastu.vastu.custom_scripts.appraisal_template.appraisal_template.validate"],
+    },
     # .........
 
     # "Leave Type": {
@@ -394,10 +394,10 @@ doctype_js = {
     "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
 
     #.................
-    # "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
-    # "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
+    "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
+    "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",
     #.................
-    # "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
+    "Appraisal Cycle" : "vastu/custom_scripts/appraisal_cycle/appraisal_cycle.js",
     #.................
 
 
@@ -520,10 +520,6 @@ override_whitelisted_methods = {
     "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress",
     "lms.lms.doctype.lms_certificate.lms_certificate.create_certificate" : "vastu.vastu.custom_scripts.lms_certificate.lms_certificate.create_certificate",
 }
-
-
-
-
 
 
 
