@@ -159,7 +159,7 @@ def check_absent_employee(X_date=None):
             
             
             frappe.sendmail(recipients=role_user,
-                        sender = 'anjukakran999@gmail.com',
+                        sender = 'hr.notifications@vastuhfc.com',
                         message=msg,
                         subject = "Notification: Employee Absent",
                         now=True,
@@ -434,7 +434,7 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
         temp["fid"]=fil.name
         y.append(temp)
         frappe.sendmail(recipients=appointment_latter_doc.custom_email_address,
-								sender = "anjukakran999@gmail.com", 
+								sender = "hr.notifications@vastuhfc.com", 
 								subject="Esign Succssfully Completed !",
 								message="Get your esigned file here ",
 								attachments=y,
