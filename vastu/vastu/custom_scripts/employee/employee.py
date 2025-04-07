@@ -150,35 +150,8 @@ class CustomEmployee(Employee):
 		if self.status == 'Inactive' and not self.relieving_date:
 			frappe.throw("System not Allow Without LWD Date")
 
-	# def inactive_employee_for_future_lwd(self):
-	# 	today_date = today()
-	# 	todays_date = datetime.strptime(today_date, "%Y-%m-%d")
-	# 	relievings_date = datetime.strptime(self.relieving_date, "%Y-%m-%d")
-		
-	# 	date = " "
-	# 	if relievings_date < todays_date:
-	# 		date = "Previous"
-
-	# 	if relievings_date > todays_date:
-	# 		date = "Future"	
-			
-	# 	if self.status == 'Inactive' and relievings_date != todays_date:
-	# 		frappe.throw("System not Allow {0}  <b>{1}</b> LWD Date".format(date,today_date))
-
-	def validation_prevent_previous_relieving_date(self):
- 		if self.resignation_letter_date:
- 			if type(self.resignation_letter_date) != str:
- 				resignation_letter_date = self.resignation_letter_date
- 			else:
- 				resignation_letter_date = datetime.strptime(self.resignation_letter_date, "%Y-%m-%d").date()
- 
- 			if type(self.relieving_date) != str:
- 				relieving_date = self.relieving_date
- 			else:	
- 				relieving_date = datetime.strptime(self.relieving_date, "%Y-%m-%d").date()
- 
- 			if relieving_date < resignation_letter_date:
- 				frappe.throw("Relieving Date cannot be earlier than the Resignation Date")
+	
+	
 
 
 	# def update_employee_resignation(self):
@@ -394,7 +367,23 @@ class CustomEmployee(Employee):
 					)).insert(ignore_permissions=ignore_permissions)														
 
 
+	def validation_prevent_previous_relieving_date(self):
+		try:
+			if self.resignation_letter_date and self.relieving_date:
+				if type(self.resignation_letter_date) != str:
+					resignation_letter_date = self.resignation_letter_date
+				else:
+					resignation_letter_date = datetime.strptime(self.resignation_letter_date, "%Y-%m-%d").date()
 
+				if type(self.relieving_date) != str:
+					relieving_date = self.relieving_date
+				else:	
+					relieving_date = datetime.strptime(self.relieving_date, "%Y-%m-%d").date()
+
+				if relieving_date < resignation_letter_date:
+					frappe.throw("Relieving Date cannot be earlier than the Resignation Date")
+		except Exception as e:
+			raise e 
 
 
 	def on_update(self):

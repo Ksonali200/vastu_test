@@ -13,7 +13,7 @@
  "is_standard": 1,
  "message": "<p>Dear {{doc.employee_name}},<p>\n\n\n<p>\nThis is an automated notification to inform you that the employee confirmation for <b>{{doc.name}}, {{doc.employee_name}}</b>, is created .</p>\n\n<p>Regards,<br>\n Team HR</p>\n",
  "message_type": "Markdown",
- "modified": "2025-03-25 12:08:09.891812",
+ "modified": "2025-04-07 15:39:26.421036",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Probation extended letter",
