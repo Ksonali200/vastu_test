@@ -58,42 +58,42 @@ class CustomShiftType(ShiftType):
         return sorted(set(date_range) - set(holiday_dates) - set(marked_attendance_dates))
 
 
-    def get_assigned_employees(self, from_date=None, consider_default_shift=False) -> list[str]:
-        filters = {"shift_type": self.name, "docstatus": "1", "status": ["in",["Active","Resigned"]]}
-        if from_date:
-            filters["start_date"] = (">=", from_date)
+    # def get_assigned_employees(self, from_date=None, consider_default_shift=False) -> list[str]:
+    #     filters = {"shift_type": self.name, "docstatus": "1", "status": ["in",["Active","Resigned"]]}
+    #     if from_date:
+    #         filters["start_date"] = (">=", from_date)
 
-        assigned_employees = frappe.get_all("Shift Assignment", filters=filters, pluck="employee")
+    #     assigned_employees = frappe.get_all("Shift Assignment", filters=filters, pluck="employee")
 
-        if consider_default_shift:
-            default_shift_employees = self.get_employees_with_default_shift(filters)
-            assigned_employees = set(assigned_employees + default_shift_employees)
+    #     if consider_default_shift:
+    #         default_shift_employees = self.get_employees_with_default_shift(filters)
+    #         assigned_employees = set(assigned_employees + default_shift_employees)
 
-        # exclude inactive employees
-        inactive_employees = frappe.db.get_all("Employee", {"status": "Inactive"}, pluck="name")
+    #     # exclude inactive employees
+    #     inactive_employees = frappe.db.get_all("Employee", {"status": "Inactive"}, pluck="name")
 
-        return list(set(assigned_employees) - set(inactive_employees))
+    #     return list(set(assigned_employees) - set(inactive_employees))
 
 
-    def get_employees_with_default_shift(self, filters: dict) -> list:
-        default_shift_employees = frappe.get_all(
-            "Employee", filters={"default_shift": self.name, "status": ["in",["Active","Resigned"]]}, pluck="name"
-        )
+    # def get_employees_with_default_shift(self, filters: dict) -> list:
+    #     default_shift_employees = frappe.get_all(
+    #         "Employee", filters={"default_shift": self.name, "status": ["in",["Active","Resigned"]]}, pluck="name"
+    #     )
 
-        if not default_shift_employees:
-            return []
+    #     if not default_shift_employees:
+    #         return []
 
-        # exclude employees from default shift list if any other valid shift assignment exists
-        del filters["shift_type"]
-        filters["employee"] = ("in", default_shift_employees)
+    #     # exclude employees from default shift list if any other valid shift assignment exists
+    #     del filters["shift_type"]
+    #     filters["employee"] = ("in", default_shift_employees)
 
-        active_shift_assignments = frappe.get_all(
-            "Shift Assignment",
-            filters=filters,
-            pluck="employee",
-        )
+    #     active_shift_assignments = frappe.get_all(
+    #         "Shift Assignment",
+    #         filters=filters,
+    #         pluck="employee",
+    #     )
 
-        return list(set(default_shift_employees) - set(active_shift_assignments))    
+    #     return list(set(default_shift_employees) - set(active_shift_assignments))    
 
 def custom_get_holiday_dates_between(
     holiday_list: str,
