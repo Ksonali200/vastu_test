@@ -141,18 +141,18 @@ frappe.ui.form.on("Employee",{
 		});
 	},
 	
-	// branch:function(frm){
-	// 	frappe.call({
-	// 		method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
-	// 		args: {
-	// 			branch:frm.doc.branch,
-	// 			company:frm.doc.company
-	// 		},
-	// 		callback: function (r) {
-	// 			frm.set_value('branch_cost_center',r.message)
-	// 		},
-	// 	});
-	// },
+	branch:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
+			args: {
+				branch:frm.doc.branch,
+				company:frm.doc.company
+			},
+			callback: function (r) {
+				frm.set_value('branch_cost_center',r.message)
+			},
+		});
+	},
 
 	l1_manager:function(frm){
 
@@ -207,19 +207,19 @@ frappe.ui.form.on("Employee",{
 		}
 	},
 
-	// sub_department:function(frm){
-	// 	if(frm.doc.sub_department){
-	// 		frappe.call({
-	// 			method: "vastu.vastu.custom_scripts.employee.employee.get_department",
-	// 			args: {'sub_department':frm.doc.sub_department},
-	// 			callback: function (r) {
-	// 				if(r.message){
-	// 					frm.set_value('department', r.message)
-	// 				}
-	// 			},
-	// 		});
-	// 	}
-	// },
+	sub_department:function(frm){
+		if(frm.doc.sub_department){
+			frappe.call({
+				method: "vastu.vastu.custom_scripts.employee.employee.get_department",
+				args: {'sub_department':frm.doc.sub_department},
+				callback: function (r) {
+					if(r.message){
+						frm.set_value('department', r.message)
+					}
+				},
+			});
+		}
+	},
 
 	state:function(frm){
 		frappe.call({
@@ -267,9 +267,7 @@ frappe.ui.form.on("Employee",{
 		}
 		
 		frm.add_custom_button(__('Fetch Employee Pre Joining Data'), function () {
-			// alert("ok..........");
 			frappe.call({
-				// doc : frm.doc,
 				method: "vastu.vastu.custom_scripts.employee.employee.get_pre_joining_data",
 				args: {
 					data:frm.doc.custom_employee_pre_joning,
