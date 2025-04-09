@@ -307,33 +307,33 @@ class CustomEmployee(Employee):
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
-			zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
-			if not zone_user_permission_exists:
+			state_user_permission_exists = frappe.db.exists("User Permission", {"allow": "State", "for_value": self.state, "user": self.hr_manager})
+			if not state_user_permission_exists:
 				doc = frappe.get_doc(
 					dict(
 						doctype="User Permission",
 						user=self.hr_manager,
-						allow="Zone",
-						for_value=self.zone,
+						allow="State",
+						for_value=self.state,
 						is_default=0,
 						applicable_for=None,
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
-			# state_user_permission_exists = frappe.db.exists("User Permission", {"allow": "State", "for_value": self.state, "user": self.hr_manager})
-			# if not state_user_permission_exists:
+			# zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
+			# if not zone_user_permission_exists:
 			# 	doc = frappe.get_doc(
 			# 		dict(
 			# 			doctype="User Permission",
 			# 			user=self.hr_manager,
-			# 			allow="State",
-			# 			for_value=self.state,
+			# 			allow="Zone",
+			# 			for_value=self.zone,
 			# 			is_default=0,
 			# 			applicable_for=None,
 			# 			apply_to_all_doctypes=1,
 			# 			hide_descendants=0,
-			# 		)).insert(ignore_permissions=ignore_permissions)				
+			# 		)).insert(ignore_permissions=ignore_permissions)						
 
 	def create_exit_manager_user_permission(self):
 		ignore_permissions= True
@@ -709,9 +709,20 @@ def get_holiday(state):
 		return ""
 
 
+# @frappe.whitelist()
+# def get_hr_manager(zone):
+# 	zone_doc = frappe.get_doc("Zone" ,zone)
+# 	if not zone_doc.entity_manager:
+# 		return "","",""
+# 	for i in zone_doc.entity_manager:
+# 		user_name = frappe.get_value("Employee",i.manager,"user_id")
+# 		user_code = i.manager
+# 		user_names = i.manager_name
+# 		return user_name , user_code , user_names
+
 @frappe.whitelist()
-def get_hr_manager(zone):
-	zone_doc = frappe.get_doc("Zone" ,zone)
+def get_hr_manager(state):
+	zone_doc = frappe.get_doc("State" ,state)
 	if not zone_doc.entity_manager:
 		return "","",""
 	for i in zone_doc.entity_manager:
@@ -719,7 +730,6 @@ def get_hr_manager(zone):
 		user_code = i.manager
 		user_names = i.manager_name
 		return user_name , user_code , user_names
-
         
 
 @frappe.whitelist()
