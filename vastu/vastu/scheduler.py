@@ -2357,3 +2357,72 @@ def update_confimation_date():
 						for j in leave_application_c:
 							leavea_app_docs = frappe.get_doc("Leave Allocation" , j.name)
 							frappe.db.set_value("Leave Allocation", j.name, "from_date", x)
+
+
+#..................................................... Set user Permission for HR manager based on State ...........................
+@frappe.whitelist()
+def set_user_permission_for_state():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_user_permission_for_state",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_user_permission_for_state():
+	emp_doc_list = frappe.db.sql("""Select name from `tabEmployee` where status in ('Active','Resigned')""",as_dict=1)
+	for i in emp_doc_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		ignore_permissions= True
+		if emp_doc.hr_manager:
+			state_user_permission_exists = frappe.db.exists("User Permission", {"allow": "State", "for_value": emp_doc.state, "user": emp_doc.hr_manager})
+			if not state_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user = emp_doc.hr_manager,
+						allow = "State",
+						for_value = emp_doc.state,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)
+				print("...................2......................")
+
+
+#..................................................... Set HR manager details based on State in Employee...........................
+@frappe.whitelist()
+def set_hr_manager_from_state():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_hr_manager_from_state",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_hr_manager_from_state():
+	emp_doc_list = frappe.db.sql("""Select name from `tabEmployee` where status in ('Active','Resigned') and state = 'Rajasthan' """,as_dict=1)
+	for i in emp_doc_list:
+		emp_doc = frappe.get_doc("Employee",i.name)
+		state_doc = frappe.get_doc("State", emp_doc.state)
+		for j in state_doc.entity_manager:
+			emp_doc.db_set("hr_manager", j.company_email)
+			emp_doc.db_set("hr_manager_name" , j.manager_name)
+			emp_doc.db_set("custom_hr_manager_code" , j.manager)
+			frappe.db.commit()
+
+
+
+#..................................................... Set Entity manager Child Table  based on State in Branch ...........................
+@frappe.whitelist()
+def set_hr_manager_in_state():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_hr_manager_in_state",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_hr_manager_in_state():
+	branch_doc_list = frappe.db.sql("""Select name from `tabBranch` where status ='Active' """,as_dict=1)
+	for i in branch_doc_list:
+		branch_doc = frappe.get_doc("Branch",i.name)
+		branch_doc.set("custom_entity_manager", [])
+		state_doc = frappe.get_doc("State", branch_doc.state)
+
+		for rec in state_doc.entity_manager:
+			branch_doc.append("custom_entity_manager", {
+				"company_email": rec.company_email,
+				"manager_name": rec.manager_name,
+				"manager": rec.manager,
+			})
+		branch_doc.save()
