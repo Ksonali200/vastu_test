@@ -292,9 +292,9 @@ doc_events = {
         "on_submit" :["vastu.vastu.custom_scripts.exit_interview.exit_interview.on_submit"],
     },
     
-    #  "Branch": {
-    #     "validate" :["vastu.vastu.custom_scripts.branch.branch.validate"],
-    # },
+     "Branch": {
+        "validate" :["vastu.vastu.custom_scripts.branch.branch.validate"],
+    },
     
      "Job Requisition": {
         "validate" :["vastu.vastu.custom_scripts.job_requisition.job_requisition.validate"],
@@ -506,9 +506,9 @@ scheduler_events = {
         # "0 3 1 * *":["vastu.vastu.scheduler.create_leave_policy_assignment"],
         # "0 0 1 1 *":["vastu.vastu.scheduler.update_confimation_date"],
 
-        "0 0 1 1 *":["vastu.vastu.scheduler.set_user_permission_for_state"],
+        # "0 0 1 1 *":["vastu.vastu.scheduler.set_user_permission_for_state"],
         "0 0 1 1 *":["vastu.vastu.scheduler.set_hr_manager_from_state"],
-        "0 0 1 1 *":["vastu.vastu.scheduler.set_hr_manager_in_state"],
+        # "0 0 1 1 *":["vastu.vastu.scheduler.set_hr_manager_in_state"],
     },
 
     "daily": [
