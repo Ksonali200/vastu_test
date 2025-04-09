@@ -2362,6 +2362,10 @@ def update_confimation_date():
 #..................................................... Set user Permission for HR manager based on State ...........................
 @frappe.whitelist()
 def set_user_permission_for_state():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_user_permission_for_state",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_user_permission_for_state():
 	emp_doc_list = frappe.db.sql("""Select name from `tabEmployee` where status in ('Active','Resigned')""",as_dict=1)
 	for i in emp_doc_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
@@ -2380,11 +2384,16 @@ def set_user_permission_for_state():
 						apply_to_all_doctypes=1,
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
+				print("...................2......................")
 
 
 #..................................................... Set HR manager details based on State in Employee...........................
 @frappe.whitelist()
 def set_hr_manager_from_state():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_hr_manager_from_state",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_hr_manager_from_state():
 	emp_doc_list = frappe.db.sql("""Select name from `tabEmployee` where status in ('Active','Resigned') and state = 'Rajasthan' """,as_dict=1)
 	for i in emp_doc_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
@@ -2400,7 +2409,11 @@ def set_hr_manager_from_state():
 #..................................................... Set Entity manager Child Table  based on State in Branch ...........................
 @frappe.whitelist()
 def set_hr_manager_in_state():
-	branch_doc_list = frappe.db.sql("""Select name from `tabBranch` where status ='Active' and state = 'Rajasthan' """,as_dict=1)
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_hr_manager_in_state",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_hr_manager_in_state():
+	branch_doc_list = frappe.db.sql("""Select name from `tabBranch` where status ='Active' """,as_dict=1)
 	for i in branch_doc_list:
 		branch_doc = frappe.get_doc("Branch",i.name)
 		branch_doc.set("custom_entity_manager", [])
