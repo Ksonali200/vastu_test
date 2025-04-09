@@ -2394,7 +2394,7 @@ def set_hr_manager_from_state():
 
 @frappe.whitelist()
 def enqueue_set_hr_manager_from_state():
-	emp_doc_list = frappe.db.sql("""Select name from `tabEmployee` where status in ('Active','Resigned') and state = 'Rajasthan' """,as_dict=1)
+	emp_doc_list = frappe.db.sql("""Select name from `tabEmployee` where status in ('Active','Resigned') """,as_dict=1)
 	for i in emp_doc_list:
 		emp_doc = frappe.get_doc("Employee",i.name)
 		state_doc = frappe.get_doc("State", emp_doc.state)
