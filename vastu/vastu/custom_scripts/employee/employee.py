@@ -19,6 +19,8 @@ import re
 PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
 AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
 
+# AADHAR_NAME_PATTERN = re.compile(r"([a-zA-Z\s]+)$")
+
 class CustomEmployee(Employee):
 	def validate(self):
 		from erpnext.controllers.status_updater import validate_status
@@ -118,6 +120,9 @@ class CustomEmployee(Employee):
 			if data_field_options == "Aadhar":
 				self.afs_validate_aadhar_number(data, throw=True)
 
+			# if data_field_options == "Aadhar Name":
+			# 	self.afs_validate_aadhar_name(data, throw=True)	
+
 
 	def afs_validate_pan_number(self ,pan_number, throw=False):
 		if not pan_number:
@@ -144,6 +149,19 @@ class CustomEmployee(Employee):
 			)
 
 		return bool(match)
+
+	# def afs_validate_aadhar_name(self,name_as_per_aadhar, throw=False):
+	# 	if not name_as_per_aadhar:
+	# 		return False
+
+	# 	name_as_per_aadhar = name_as_per_aadhar.strip()
+	# 	match = AADHAR_NAME_PATTERN.match(name_as_per_aadhar)
+	# 	if not match and throw:
+	# 		frappe.throw(
+	# 			frappe._("{0} is not a valid Aadhar Name").format(name_as_per_aadhar), frappe.InvalidPhoneNumberError
+	# 		)
+
+		return bool(match)	
 
 
 	def inactive_employees_lwd_blank(self):
@@ -307,33 +325,33 @@ class CustomEmployee(Employee):
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
-			state_user_permission_exists = frappe.db.exists("User Permission", {"allow": "State", "for_value": self.state, "user": self.hr_manager})
-			if not state_user_permission_exists:
-				doc = frappe.get_doc(
-					dict(
-						doctype="User Permission",
-						user=self.hr_manager,
-						allow="State",
-						for_value=self.state,
-						is_default=0,
-						applicable_for=None,
-						apply_to_all_doctypes=1,
-						hide_descendants=0,
-					)).insert(ignore_permissions=ignore_permissions)
-
-			# zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
-			# if not zone_user_permission_exists:
+			# state_user_permission_exists = frappe.db.exists("User Permission", {"allow": "State", "for_value": self.state, "user": self.hr_manager})
+			# if not state_user_permission_exists:
 			# 	doc = frappe.get_doc(
 			# 		dict(
 			# 			doctype="User Permission",
 			# 			user=self.hr_manager,
-			# 			allow="Zone",
-			# 			for_value=self.zone,
+			# 			allow="State",
+			# 			for_value=self.state,
 			# 			is_default=0,
 			# 			applicable_for=None,
 			# 			apply_to_all_doctypes=1,
 			# 			hide_descendants=0,
-			# 		)).insert(ignore_permissions=ignore_permissions)						
+			# 		)).insert(ignore_permissions=ignore_permissions)
+
+			zone_user_permission_exists = frappe.db.exists("User Permission", {"allow": "Zone", "for_value": self.zone, "user": self.hr_manager})
+			if not zone_user_permission_exists:
+				doc = frappe.get_doc(
+					dict(
+						doctype="User Permission",
+						user=self.hr_manager,
+						allow="Zone",
+						for_value=self.zone,
+						is_default=0,
+						applicable_for=None,
+						apply_to_all_doctypes=1,
+						hide_descendants=0,
+					)).insert(ignore_permissions=ignore_permissions)						
 
 	def create_exit_manager_user_permission(self):
 		ignore_permissions= True
@@ -709,20 +727,9 @@ def get_holiday(state):
 		return ""
 
 
-# @frappe.whitelist()
-# def get_hr_manager(zone):
-# 	zone_doc = frappe.get_doc("Zone" ,zone)
-# 	if not zone_doc.entity_manager:
-# 		return "","",""
-# 	for i in zone_doc.entity_manager:
-# 		user_name = frappe.get_value("Employee",i.manager,"user_id")
-# 		user_code = i.manager
-# 		user_names = i.manager_name
-# 		return user_name , user_code , user_names
-
 @frappe.whitelist()
-def get_hr_manager(state):
-	zone_doc = frappe.get_doc("State" ,state)
+def get_hr_manager(zone):
+	zone_doc = frappe.get_doc("Zone" ,zone)
 	if not zone_doc.entity_manager:
 		return "","",""
 	for i in zone_doc.entity_manager:
@@ -730,6 +737,17 @@ def get_hr_manager(state):
 		user_code = i.manager
 		user_names = i.manager_name
 		return user_name , user_code , user_names
+
+# @frappe.whitelist()
+# def get_hr_manager(state):
+# 	zone_doc = frappe.get_doc("State" ,state)
+# 	if not zone_doc.entity_manager:
+# 		return "","",""
+# 	for i in zone_doc.entity_manager:
+# 		user_name = frappe.get_value("Employee",i.manager,"user_id")
+# 		user_code = i.manager
+# 		user_names = i.manager_name
+# 		return user_name , user_code , user_names
         
 
 @frappe.whitelist()
