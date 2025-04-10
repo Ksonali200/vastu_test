@@ -2426,3 +2426,21 @@ def enqueue_set_hr_manager_in_state():
 				"manager": rec.manager,
 			})
 		branch_doc.save()
+
+#.......................................................Set only 5 Leave Balance in Confimed Leave allocation creation date > 01-03-2025.......................................
+@frappe.whitelist()
+def set_leave_for_leave_allocation():
+	leave_allocation_list = frappe.get_all("Leave Allocation",filters={'leave_type':'Privilege Leave for Confirmed Employees','creation':['>','2025-03-31'],'new_leaves_allocated':['>',5]})
+	for i in leave_allocation_list:
+		leave_allocation = frappe.get_doc("Leave Allocation",i.name)
+		new_leave = leave_allocation.new_leaves_allocated - 5
+		total_leave = leave_allocation.total_leaves_allocated - new_leave
+		leave_allocation.db_set("new_leaves_allocated",5)
+		leave_allocation.db_set("total_leaves_allocated",total_leave)
+		frappe.db.commit()
+
+		leave_ledger_entry_list = frappe.get_all("Leave Ledger Entry",filters={'employee':leave_allocation.employee,'leave_type':'Privilege Leave for Confirmed Employees','transaction_name':leave_allocation.name})
+		for i in leave_ledger_entry_list:
+			leave_ledger_entry = frappe.get_doc("Leave Ledger Entry",i.name)
+			leave_ledger_entry.db_set("leaves",5)
+			frappe.db.commit()

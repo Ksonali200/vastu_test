@@ -167,6 +167,7 @@ def get_data(filters):
 	for i in data:
 		yy = get_allocated_and_expired_leaves(first_day_of_year, last_day_of_year, i.get("employee_code"), "Privilege Leave for Confirmed Employees")
 		xx = get_allocated_and_expired_leaves(first_day_of_year, last_day_of_year, i.get("employee_code"), "Privilege Leave for Employees on Probation")
+		print("............................................",xx)
 		i["opening_balance"] = yy[-1] + xx[-1]
 		ytd_entitlement = get_ytd_entitlement(i.get("employee_code"), today_date, first_day_of_year, last_day_of_year, i.get("confirmation_date"), i.get("confirmation_status"), i.get("group_of_doj"))
 		i["ytd_entitlement"] = ytd_entitlement
@@ -203,7 +204,12 @@ def get_data(filters):
 			""", {"employee": i.get("employee_code")}, as_dict=True)[0].leave_used
 		else:
 			leave_used = 0
-		i["carryforward_from_probation"] = leave_used
+
+		if leave_used > 5:
+			i["carryforward_from_probation"] = 5
+		else:
+			i["carryforward_from_probation"] = leave_used
+
 
 		
 		i['confirmation_date'] = formatdate(i['confirmation_date'], "dd-MM-yyyy")

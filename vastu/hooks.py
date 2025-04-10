@@ -145,6 +145,7 @@ override_doctype_class = {
     "Leave Policy Assignment": "vastu.vastu.custom_scripts.leave_policy_assignment.leave_policy_assignment.CustomLeavePolicyAssignment",
    
     #..........
+    # "Comment": "vastu.vastu.custom_scripts.comment.comment.CustomComment",
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
     "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
     "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
