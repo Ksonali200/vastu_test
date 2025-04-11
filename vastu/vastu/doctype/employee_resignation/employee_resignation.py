@@ -123,7 +123,6 @@ class EmployeeResignation(Document):
 		emp_doc.db_set("resignation_letter_date", self.resignation_date)
 		frappe.db.commit()
 
-	# def change_employee_status(self):
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Withdrawn":
 			frappe.db.set_value("Employee", self.employee, "resignation_letter_date", None)
@@ -289,12 +288,12 @@ class EmployeeResignation(Document):
 
 
 		total_days = approved_relieving_date - expected_relieving_date
-		# total_days = expected_relieving_date - approved_relieving_date
+		x = abs(total_days.days)
 		if self.waive_off == "No":
-			if total_days.days != 0:	
-				self.recover_days = abs(total_days.days)
+			if total_days.days != 0:
+				self.db_set('recover_days',x)	
 			else:
-				self.recover_days = 0
+				self.db_set('recover_days',0)
 		else :
 			self.recover_days = 0
 
