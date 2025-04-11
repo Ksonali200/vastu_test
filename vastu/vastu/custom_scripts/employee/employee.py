@@ -19,7 +19,6 @@ import re
 PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
 AADHAR_NUMBER_PATTERN = re.compile(r"([0-9]){12,12}$")
 
-# AADHAR_NAME_PATTERN = re.compile(r"([a-zA-Z\s]+)$")
 
 class CustomEmployee(Employee):
 	def validate(self):
@@ -120,9 +119,6 @@ class CustomEmployee(Employee):
 			if data_field_options == "Aadhar":
 				self.afs_validate_aadhar_number(data, throw=True)
 
-			# if data_field_options == "Aadhar Name":
-			# 	self.afs_validate_aadhar_name(data, throw=True)	
-
 
 	def afs_validate_pan_number(self ,pan_number, throw=False):
 		if not pan_number:
@@ -149,19 +145,6 @@ class CustomEmployee(Employee):
 			)
 
 		return bool(match)
-
-	# def afs_validate_aadhar_name(self,name_as_per_aadhar, throw=False):
-	# 	if not name_as_per_aadhar:
-	# 		return False
-
-	# 	name_as_per_aadhar = name_as_per_aadhar.strip()
-	# 	match = AADHAR_NAME_PATTERN.match(name_as_per_aadhar)
-	# 	if not match and throw:
-	# 		frappe.throw(
-	# 			frappe._("{0} is not a valid Aadhar Name").format(name_as_per_aadhar), frappe.InvalidPhoneNumberError
-	# 		)
-
-		return bool(match)	
 
 
 	def inactive_employees_lwd_blank(self):

@@ -204,35 +204,6 @@ def validate(doc, method):
     #         frappe.throw("You are not Eligilble for <b>{0} Leave </b> Submit".format(doc.leave_type))
 
 
-    #.........................Nagative Leave Balance............................
-    # total_days_leave =[]
-    # leave_app_list = frappe.get_all("Leave Application", filters={'status':"Approved" , 'employee': doc.employee, 'name': ["!=", doc.name] })
-    # for i in leave_app_list:
-    #     leave_app_doc = frappe.get_doc("Leave Application" , i.name)
-    #     total_days_leave.append(leave_app_doc.total_leave_days)
-    # Sum = sum(total_days_leave)
-
-    # leave_type = frappe.get_doc("Leave Type" , doc.leave_type)
-    # max_leave_allocate = leave_type.max_leaves_allowed
-    
-    # if doc.leave_type == "Privilege Leave for Confirmed Employees" and leave_type.allow_negative == 1:
-    #     if leave_type.is_carry_forward == 1:
-    #         today_date = datetime.today()
-
-    #         first_date_of_year = datetime(today_date.year, 1, 1)
-
-    #         last_date_of_year = datetime(today_date.year, 12, 31)
-
-    #         leave_allocation = frappe.get_all("Leave Allocation", filters={'employee': doc.employee, 'leave_type':'Privilege Leave for Confirmed Employees', "from_date": ["between",[first_date_of_year, last_date_of_year]], "to_date": ["between",[first_date_of_year, last_date_of_year]]})
-    #         unused_leave = 0
-    #         for i in leave_allocation:
-    #             leave_allocation_doc = frappe.get_doc("Leave Allocation", i.name)
-    #             unused_leave += leave_allocation_doc.unused_leaves
-    #         if max_leave_allocate + unused_leave < Sum + doc.total_leave_days:
-    #             frappe.throw("Not Sufficient Leave Balance")
-    #     else:    
-    #         if max_leave_allocate < Sum + doc.total_leave_days:
-    #             frappe.throw("Not Sufficient Leave Balance")
 
 # Floating Holiday  
 def validate_floating_leaves(doc):
