@@ -4,12 +4,12 @@
 
 frappe.query_reports["LMS Report"] = {
 	"filters": [
-		{
-			"fieldname": "course",
-			"label": __("Course"),
-			"fieldtype": "Link",
-			"options": "LMS Course"
-		},
+		// {
+		// 	"fieldname": "course",
+		// 	"label": __("Course"),
+		// 	"fieldtype": "Link",
+		// 	"options": "LMS Course"
+		// },
 
 	]
 };

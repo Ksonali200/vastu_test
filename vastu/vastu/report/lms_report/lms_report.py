@@ -181,9 +181,9 @@ def get_columns():
 	return columns
 
 def get_data(filters):
-	conditions = ""
-	if filters.get("course"):
-		conditions += " AND tle.course = '{0}'".format(filters.get("course"))
+	# conditions = ""
+	# if filters.get("course"):
+	# 	conditions += " AND tle.course = '{0}'".format(filters.get("course"))
 	
 	query = """
 				SELECT 
@@ -214,8 +214,8 @@ def get_data(filters):
 					FROM `tabLMS Enrollment` tle
 					left join tabEmployee te on te.user_id = tle.`member`
 					left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
-					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name
-					where 1 = 1 {0}""".format(conditions)
+					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
+					# .format(conditions)
 	data = frappe.db.sql(query, as_dict=True)
 	x_data = []
 	emp = None
