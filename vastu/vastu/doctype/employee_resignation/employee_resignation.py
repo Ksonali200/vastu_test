@@ -90,16 +90,17 @@ class EmployeeResignation(Document):
 
 
 			if frappe.session.user != self.user_id:
-				total_days = approved_relieving_date - expected_relieving_date
-				if self.waive_off == "No":
-					if total_days.days != 0:	
-						self.recover_days = abs(total_days.days)
-					else:
-
+				if approved_relieving_date > expected_relieving_date:
+					total_days = approved_relieving_date - expected_relieving_date
+					if self.waive_off == "No":
+						if total_days.days != 0:	
+							self.recover_days = abs(total_days.days)
+						else:
+							self.recover_days = 0
+					else :
 						self.recover_days = 0
-				else :
-					self.recover_days = 0
-
+				else:
+					self.recover_days = '0'
 
 			if type(self.resignation_date) != str:
 				resignation_date = self.resignation_date
@@ -187,15 +188,18 @@ class EmployeeResignation(Document):
 			else:		
 				approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
-
-			total_days = approved_relieving_date - expected_relieving_date
-			if self.waive_off == "No":
-				if total_days.days != 0:	
-					self.recover_days = abs(total_days.days)
-				else:
+			if approved_relieving_date > expected_relieving_date:
+				total_days = approved_relieving_date - expected_relieving_date
+				if self.waive_off == "No":
+					if total_days.days != 0:	
+						self.recover_days = abs(total_days.days)
+					else:
+						self.recover_days = 0
+				else :
 					self.recover_days = 0
-			else :
-				self.recover_days = 0
+			else:
+				self.recover_days = '0'
+
 
 	def prevent_save(self):
 		if self.is_new():
@@ -286,16 +290,18 @@ class EmployeeResignation(Document):
 		else:
 			approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
-
-		total_days = approved_relieving_date - expected_relieving_date
-		x = abs(total_days.days)
-		if self.waive_off == "No":
-			if total_days.days != 0:
-				self.db_set('recover_days',x)	
-			else:
-				self.db_set('recover_days',0)
-		else :
-			self.recover_days = 0
+		if approved_relieving_date > expected_relieving_date:
+			total_days = approved_relieving_date - expected_relieving_date
+			x = abs(total_days.days)
+			if self.waive_off == "No":
+				if total_days.days != 0:
+					self.db_set('recover_days',x)	
+				else:
+					self.db_set('recover_days',0)
+			else :
+				self.recover_days = 0
+		else:
+			self.recover_days = '0'
 
 
 		if type(self.resignation_date) != str:
