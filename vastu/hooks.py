@@ -510,6 +510,7 @@ scheduler_events = {
         # "0 0 1 2 *":["vastu.vastu.scheduler.set_user_permission_for_state"],
         # "0 0 1 1 *":["vastu.vastu.scheduler.set_hr_manager_from_state"],
         # "0 0 1 1 *":["vastu.vastu.scheduler.set_hr_manager_in_state"],
+        # "0 0 1 1 *":["vastu.vastu.scheduler.set_leave_allocation"],
     },
 
     "daily": [

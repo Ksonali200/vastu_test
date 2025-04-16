@@ -2451,3 +2451,29 @@ def enqueue_set_hr_manager_in_state():
 		# 	leave_ledger_entry = frappe.get_doc("Leave Ledger Entry",i.name)
 		# 	leave_ledger_entry.db_set("leaves",5)
 		# 	frappe.db.commit()
+
+#-----------------------------Carry forword leave balance for confirmed emplpoyee--------------
+
+@frappe.whitelist()
+def set_leave_allocation():
+	 
+	leave_allocation_list = frappe.get_all("Leave Allocation",filters={'leave_type':'Privilege Leave for Confirmed Employees','creation':['>','2025-04-01'],'new_leaves_allocated':['=',5],'total_leaves_allocated':['=',5]})
+	for i in leave_allocation_list:
+		leave_allocation = frappe.get_doc("Leave Allocation",i.name)
+		leave_allocation_probation = frappe.get_all("Leave Allocation", filters= {'employee': leave_allocation.employee, 'leave_type': 'Privilege Leave for Employees on Probation'},order_by='creation desc', limit = 1)
+		for j in leave_allocation_probation:
+			leave_allocation_p = frappe.get_doc("Leave Allocation",j.name)
+				
+
+		total_leave = leave_allocation_p.total_leaves_allocated
+		
+		leave_allocation.db_set("new_leaves_allocated",total_leave)
+		leave_allocation.db_set("total_leaves_allocated",total_leave)
+		frappe.db.commit()
+		 
+		leave_ledger_entry_list = frappe.get_all("Leave Ledger Entry",filters={'employee':leave_allocation.employee,'leave_type':'Privilege Leave for Confirmed Employees','transaction_name':leave_allocation.name})
+		for i in leave_ledger_entry_list:
+			leave_ledger_entry = frappe.get_doc("Leave Ledger Entry",i.name)
+			leave_ledger_entry.db_set("leaves",leave_allocation.total_leaves_allocated)
+			frappe.db.commit()
+			 
