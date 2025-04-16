@@ -90,7 +90,7 @@ class EmployeeResignation(Document):
 
 
 			if frappe.session.user != self.user_id:
-				if approved_relieving_date > expected_relieving_date:
+				if approved_relieving_date < expected_relieving_date:
 					total_days = approved_relieving_date - expected_relieving_date
 					if self.waive_off == "No":
 						if total_days.days != 0:	
