@@ -49,6 +49,9 @@ doctype_list_js = {
     # "Job Applicant":"vastu/custom_scripts/job_applicant/job_applicant_list.js",
     "Attendance Request":"vastu/custom_scripts/attendance_request/attendance_request_list.js",
     "Appraisal":"vastu/custom_scripts/appraisal/appraisal_list.js",
+    "User":"vastu/custom_scripts/user/user.js",
+    
+
 }
 
 
