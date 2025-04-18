@@ -29,7 +29,30 @@ frappe.ui.form.on("Employee Onboarding",{
 
 			},
 		});
+	
 
-	}	
+	},
+	before_save: function(frm) {
+        const fieldsToCheck = [
+            { field: 'employee_name', label: 'Employee Name' },
+             
+        ];
+
+        const regex = /^[A-Za-z\s]+$/;
+        let invalidFields = [];
+
+        for (let field of fieldsToCheck) {
+            let fieldValue = frm.doc[field.field];
+            if (fieldValue && !regex.test(fieldValue)) {
+                invalidFields.push(field.label);
+            }
+        }
+
+        if (invalidFields.length > 0) {
+            let message = __('Please enter only alphabets in the following field: ') + invalidFields.join(', ') + '. Special characters and numbers are not allowed.';
+            frappe.msgprint(message);
+            frappe.validated = false;
+        }
+    }
 });
 
