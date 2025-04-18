@@ -204,11 +204,12 @@ def get_data(filters):
 			""", {"employee": i.get("employee_code")}, as_dict=True)[0].leave_used
 		else:
 			leave_used = 0
-
-		if leave_used > 5:
-			i["carryforward_from_probation"] = 5
-		else:
-			i["carryforward_from_probation"] = leave_used
+			
+		i["carryforward_from_probation"] = leave_used
+		# if leave_used > 5:
+		# 	i["carryforward_from_probation"] = 5
+		# else:
+		# 	i["carryforward_from_probation"] = leave_used
 
 
 		
