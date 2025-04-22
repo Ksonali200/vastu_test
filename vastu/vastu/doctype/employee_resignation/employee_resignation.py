@@ -169,6 +169,7 @@ class EmployeeResignation(Document):
 				frappe.throw("You cannot <b>Retain</b> since your Status is Resigned")			
 
 	def validate_workflow_state_user_status(self):
+		 
 		user = frappe.session.user
 		if self.hr_manager == user and self.workflow_state == 'Submitted (Via System)':
 			emp_doc = frappe.get_doc("Employee",self.employee)
@@ -180,25 +181,36 @@ class EmployeeResignation(Document):
 
 			if type(self.expected_relieving_date) != str:
 				expected_relieving_date = self.expected_relieving_date
+				print("expected_relieving_date",expected_relieving_date)
 			else:
 				expected_relieving_date = datetime.strptime(self.expected_relieving_date, "%Y-%m-%d").date()
 
 			if type(self.approved_relieving_date) != str:
 				approved_relieving_date = self.approved_relieving_date
+				print("approved_relieving_date",approved_relieving_date)
 			else:		
 				approved_relieving_date = datetime.strptime(self.approved_relieving_date, "%Y-%m-%d").date()
 
 			if approved_relieving_date < expected_relieving_date:
+				 
 				total_days = approved_relieving_date - expected_relieving_date
-				# if self.waive_off == "No":
 				if total_days.days != 0:	
 					self.recover_days = abs(total_days.days)
 				else:
 					self.recover_days = 0
-				# else :
-				# 	self.recover_days = 0
 			else:
 				self.recover_days = '0'
+			# if approved_relieving_date < expected_relieving_date:
+			# 	total_days = approved_relieving_date - expected_relieving_date
+			# 	# if self.waive_off == "No":
+			# 	if total_days.days != 0:	
+			# 		self.recover_days = abs(total_days.days)
+			# 	else:
+			# 		self.recover_days = 0
+			# 	# else :
+			# 	# 	self.recover_days = 0
+			# else:
+			# 	self.recover_days = '0'
 
 
 	def prevent_save(self):
