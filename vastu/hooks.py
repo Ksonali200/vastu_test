@@ -510,11 +510,10 @@ scheduler_events = {
         # "0 3 1 * *":["vastu.vastu.scheduler.create_leave_policy_assignment"],
         # "0 0 1 1 *":["vastu.vastu.scheduler.update_confimation_date"],
 
-        "0 */24 * * *":["vastu.vastu.scheduler.set_user_permission_for_state"],
-        "0 */24 * * *":["vastu.vastu.scheduler.set_hr_manager_from_state"],
-        "0 */24 * * *":["vastu.vastu.scheduler.set_hr_manager_in_state"],
-
-        "0 */24 * * *":["vastu.vastu.scheduler.set_leave_allocation"],
+        "0 0 1 2 *":["vastu.vastu.scheduler.set_user_permission_for_state"],
+        "0 0 1 3 *":["vastu.vastu.scheduler.set_hr_manager_from_state"],
+        "0 0 1 4 *":["vastu.vastu.scheduler.set_hr_manager_in_state"],
+        "0 0 1 1 *":["vastu.vastu.scheduler.set_leave_allocation"],
     },
 
     "daily": [
