@@ -208,7 +208,7 @@ class EmployeeResignation(Document):
 					else:
 						self.recover_days = '0'
 				else :
-					self.recover_days = 0
+					self.recover_days = '0'
 			else:
 				self.recover_days = '0'
 
