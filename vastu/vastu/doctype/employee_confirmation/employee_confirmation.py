@@ -145,6 +145,10 @@ class EmployeeConfirmation(Document):
 						final_confirmation_date = add_months(employee_doc.get('final_confirmation_date'),
 							vastu_settings.get('probation_extension'))
 						employee_doc.final_confirmation_date = final_confirmation_date
+						frappe.log_error("Final Confirmation Date",final_confirmation_date)
+						frappe.log_error("Fromat 2",type(final_confirmation_date))
+						frappe.log_error("Confirmation Date",employee_doc.final_confirmation_date)
+						frappe.log_error("Fromat 1",type(employee_doc.final_confirmation_date))
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
 						employee_doc.confirmation_status = 'Probation extended'
 						employee_doc.save()
@@ -152,6 +156,7 @@ class EmployeeConfirmation(Document):
 						frappe.db.commit()
 				
 		except Exception as e:
+			frappe.log_error("Error while Set Date", e)
 			raise e
 
 
