@@ -132,7 +132,7 @@ class EmployeeConfirmation(Document):
 			today_date = today()
 			datetime_confimation = datetime.strptime(today_date, "%Y-%m-%d").date()
 			self.db_set("final_confirmation_date",  datetime_confimation)
-			self.db_set("submitted_on",  datetime_confimation)
+			 
 			
 			if  self.confirmation_status == "Confirmed":
 				self.confirmed_leave_allocate()
