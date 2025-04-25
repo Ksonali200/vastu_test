@@ -132,6 +132,8 @@ class EmployeeConfirmation(Document):
 			today_date = today()
 			datetime_confimation = datetime.strptime(today_date, "%Y-%m-%d").date()
 			self.db_set("final_confirmation_date",  datetime_confimation)
+			self.db_set("submitted_on",  datetime_confimation)
+			
 			if  self.confirmation_status == "Confirmed":
 				self.confirmed_leave_allocate()
 
@@ -142,7 +144,7 @@ class EmployeeConfirmation(Document):
 					if vastu_settings:
 						final_confirmation_date = add_months(employee_doc.get('final_confirmation_date'),
 							vastu_settings.get('probation_extension'))
-						employee_doc.final_confirmation_date = today_date
+						employee_doc.final_confirmation_date = final_confirmation_date
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
 						employee_doc.confirmation_status = 'Probation extended'
 						employee_doc.save()
