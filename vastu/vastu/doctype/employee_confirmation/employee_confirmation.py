@@ -145,6 +145,7 @@ class EmployeeConfirmation(Document):
 						final_confirmation_date = add_months(employee_doc.get('final_confirmation_date'),
 							vastu_settings.get('probation_extension'))
 						employee_doc.final_confirmation_date = final_confirmation_date
+						self.custom_confirmation_date_ = final_confirmation_date
 						frappe.log_error("Final Confirmation Date",final_confirmation_date)
 						frappe.log_error("Fromat 2",type(final_confirmation_date))
 						frappe.log_error("Confirmation Date",employee_doc.final_confirmation_date)
