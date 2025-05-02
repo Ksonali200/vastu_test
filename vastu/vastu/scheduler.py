@@ -2477,3 +2477,22 @@ def set_leave_allocation():
 			leave_ledger_entry.db_set("leaves",leave_allocation.total_leaves_allocated)
 			frappe.db.commit()
 			 
+
+ 
+@frappe.whitelist()
+def update_inactive_emp():
+	inactive_emp_list = frappe.get_all("Employee", filters={"status": "Inactive", "relieving_date": [">", "2025-01-01"]})
+	print(inactive_emp_list)
+
+	for m in inactive_emp_list:
+		leave_allocation = frappe.get_all("Leave Allocation", filters={"employee": m.name},fields=["name", "employee"])
+		
+		if leave_allocation:
+			for k in leave_allocation:
+				leave_ledger_entry_list = frappe.get_all("Leave Ledger Entry",filters={'employee':k.employee,'transaction_name':k.name})
+				for l in leave_ledger_entry_list:
+					ledger_entry_doc = frappe.get_doc("Leave Ledger Entry", l.name)
+					ledger_entry_doc.db_set("is_expired",1)
+				
+
+	frappe.db.commit()

@@ -120,9 +120,10 @@ class EmployeeResignation(Document):
 			
 
 		emp_doc =frappe.get_doc("Employee", self.employee) 
-		emp_doc.db_set("status", "Resigned")
-		emp_doc.db_set("resignation_letter_date", self.resignation_date)
-		frappe.db.commit()
+		emp_doc.status =  "Resigned"
+		emp_doc.resignation_letter_date =  self.resignation_date
+		emp_doc.save()
+		# frappe.db.commit()
 
 		emp_docs =frappe.get_doc("Employee", self.employee)  
 		if self.workflow_state == "Withdrawn":
