@@ -17,19 +17,18 @@
 frappe.ui.form.on('Employee Resignation', {
     validate: function(frm) {
         if (!frm.confirmed_save) {
-            frappe.validated = false; // Stop the save process
+            frappe.validated = false; 
             frappe.confirm(
-                'Are you sure you want to submit your resignation ?',
+                'Are you sure you want to submit <b>'+ frm.doc.employee +' - '+ frm.doc.employee_name + '</b> resignation ?',
                 function() {
-                    frm.confirmed_save = true; // Set a flag to avoid looping
-                    frm.save(); // Trigger save again
+                    frm.confirmed_save = true; 
+                    frm.save(); 
                 },
                 function() {
                     frappe.msgprint('Save operation cancelled.');
                 }
             );
         } else {
-            // Reset the flag for subsequent saves
             frm.confirmed_save = false;
         }
     }
@@ -274,12 +273,23 @@ cur_frm.add_fetch("employee", "personal_email", "personal_email");
 
 
 cur_frm.fields_dict["employee"].get_query = function (doc) {
-	return {
-		filters: {
-			status: "Active"
-			// status: ["in", ["Active"]],
-		},
-	};
+	if (frappe.user.has_role('HR Manager')){
+		return {
+			filters: {
+				status: "Active"
+			},
+		};
+	}
+	else{
+		return {
+			filters: {
+				status: "Active",
+				user_id:frappe.session.user
+
+			},
+		};
+	}
+	
 };
 
 

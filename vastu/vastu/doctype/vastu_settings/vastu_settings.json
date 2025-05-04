@@ -33,6 +33,7 @@
   "section_break_1yhs3",
   "l1_manager",
   "date1",
+  "leave_allocation",
   "column_break_k547f",
   "l2_manager",
   "date2",
@@ -161,7 +162,7 @@
   {
    "fieldname": "last_update_for_update_emolyee_status",
    "fieldtype": "Data",
-   "label": "Last update for Update Emolyee Status"
+   "label": "Last update for Update Employee Status"
   },
   {
    "collapsible": 1,
@@ -225,12 +226,18 @@
    "fieldtype": "Button",
    "label": "Update Attendance",
    "read_only_depends_on": "eval:doc.attendance_date != 'None'"
+  },
+  {
+   "description": "Probation Leave Allocation",
+   "fieldname": "leave_allocation",
+   "fieldtype": "Datetime",
+   "label": "Leave Allocation"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-12-12 14:51:16.521150",
+ "modified": "2025-03-20 15:55:33.291797",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Vastu Settings",
@@ -249,5 +256,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

@@ -47,7 +47,8 @@
    "fieldname": "key_achievement",
    "fieldtype": "Select",
    "label": "Key Achievement / Performance during Probation Period",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -64,13 +65,15 @@
    "fieldname": "functional_knowledge",
    "fieldtype": "Select",
    "label": "Functional / Process / Product / Knowledge",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fieldname": "discipline",
    "fieldtype": "Select",
    "label": "Discipline and approach towards work",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fieldname": "vastu_values",
@@ -189,7 +192,8 @@
   {
    "fieldname": "l1_additional_feedback",
    "fieldtype": "Small Text",
-   "label": "L1 Additional Feedback"
+   "label": "L1 Additional Feedback",
+   "reqd": 1
   },
   {
    "fieldname": "column_break_5ut3y",
@@ -223,25 +227,29 @@
    "fieldname": "externally_focused_customer_centric",
    "fieldtype": "Select",
    "label": "Externally Focused & Customer Centric",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fieldname": "execution_excellence",
    "fieldtype": "Select",
    "label": "Execution & Excellence",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fieldname": "ethical_transparent",
    "fieldtype": "Select",
    "label": "Ethical & Transparent",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fieldname": "engaging_inclusive",
    "fieldtype": "Select",
    "label": "Engaging & Inclusive",
-   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations"
+   "options": "\n1-Excellent / Exceeds Expectations at all times\n2-Good & Exceeds Expectations sometimes\n3-Fair & Meets Basic Expectations\n4-Significantly Below Expectations\n5-Poor & Does Not Meet Expectations",
+   "reqd": 1
   },
   {
    "fetch_from": "employee.personal_email",
@@ -261,7 +269,7 @@
    "link_fieldname": "employee"
   }
  ],
- "modified": "2024-12-26 18:30:49.972863",
+ "modified": "2025-04-25 17:11:32.727876",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Confirmation",
@@ -346,5 +354,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "employee_name"
+ "title_field": "employee_name",
+ "track_changes": 1,
+ "track_views": 1
 }

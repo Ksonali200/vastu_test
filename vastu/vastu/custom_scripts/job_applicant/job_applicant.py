@@ -11,23 +11,25 @@ PHONE_NUMBER_PATTERN = re.compile(r"([0-9]){10,10}$")
 IFSC_CODE_PATTERN = re.compile(r"[a-zA-Z]{4}0[a-zA-Z0-9]{6}$")
 
 def validate(doc,method):
-    validate_fields(doc)
+	validate_fields(doc)
+	if doc.is_new():
+		check_if_job_applicant_exist(doc)
     # branch_doc = frappe.db.get_value("Job Opening", doc.job_title, "custom_zonal_branch_manager_name")
     # doc.custom_reporting_manager = branch_doc
 
 def validate_fields(doc):
-		for data_field in doc.meta.get_data_fields():
-			data = doc.get(data_field.fieldname)
-			data_field_options = data_field.get("options")
+	for data_field in doc.meta.get_data_fields():
+		data = doc.get(data_field.fieldname)
+		data_field_options = data_field.get("options")
 
-			if data_field_options == "PAN":
-				afs_validate_pan_number(data, throw=True)
+		if data_field_options == "PAN":
+			afs_validate_pan_number(data, throw=True)
 
-			if data_field_options == "Aadhar":
-				afs_validate_aadhar_number(data, throw=True)
+		if data_field_options == "Aadhar":
+			afs_validate_aadhar_number(data, throw=True)
 
-			if data_field_options == "Phone":
-				afs_validate_phone_mnumber(data, throw=True)		
+		if data_field_options == "Phone":
+			afs_validate_phone_mnumber(data, throw=True)		
 				
 
 					
@@ -75,6 +77,13 @@ def afs_validate_phone_mnumber(phone_number,throw=False):
 	return bool(match)
 
 
+def check_if_job_applicant_exist(doc):
+	job_applicant = frappe.db.exists("Job Applicant",{"custom_adhar_card_number": doc.custom_adhar_card_number})
+	if job_applicant:
+		job_applicant_doc = frappe.get_doc("Job Applicant",job_applicant)
+		frappe.throw("Aadhar Card Number Already existes for <b>{0}</b> Candidated".format(job_applicant_doc.applicant_name))
+
+
 # @frappe.whitelist()
 # def set_functional_head():
 # 	get_functional_heads = frappe.db.sql("""SELECT parent from `tabHas Role` where role = 'Functional Head' and parenttype = 'User' and parent != 'Administrator' """, as_dict =1)
@@ -99,82 +108,93 @@ def get_employee_code(user):
 
 
 
-@frappe.whitelist()
-def get_permission_query_conditions(user):
-	if not user:
-		user = frappe.session.user
+# @frappe.whitelist()
+# def get_permission_query_conditions(user):
+# 	if not user:
+# 		user = frappe.session.user
 
-	user_roles = frappe.get_roles(user)
+# 	user_roles = frappe.get_roles(user)
 
-	conditions = False
+# 	conditions = False
 	
-	if user != 'Administrator':
-		if 'Functional Head' in user_roles and 'HR Manager' not in user_roles:
-			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant` where custom_functional_head = '{0}' """.format(user), as_dict=1, debug=1)
+# 	if user != 'Administrator':
+# 		if 'Functional Head' in user_roles and 'HR Manager' not in user_roles:
+# 			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant` where custom_functional_head = '{0}' """.format(user), as_dict=1, debug=1)
 			
 
-			if get_ja:
-				ja_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_ja) + ")"
+# 			if get_ja:
+# 				ja_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_ja) + ")"
 				
-				if get_ja:
-					if len(get_ja) >= 1:
-						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
-					else:
-						conditions = '`tabJob Applicant`.name = "00000" '
-				else:
-					conditions = '`tabJob Applicant`.name = "00000" '
+# 				if get_ja:
+# 					if len(get_ja) >= 1:
+# 						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
+# 					else:
+# 						conditions = '`tabJob Applicant`.name = "00000" '
+# 				else:
+# 					conditions = '`tabJob Applicant`.name = "00000" '
 				
-				return conditions
-			else:
-				conditions = ' `tabJob Applicant`.name = "00000" '
-				return conditions
-		elif 'CXO' in user_roles and 'HR Manager' not in user_roles:
-			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant` where custom_cxo = '{0}' """.format(user), as_dict=1, debug=1)
-			get_ja_list = [item.name for item in get_ja]
+# 				return conditions
+# 			else:
+# 				conditions = ' `tabJob Applicant`.name = "00000" '
+# 				return conditions
+# 		elif 'CXO' in user_roles and 'HR Manager' not in user_roles:
+# 			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant` where custom_cxo = '{0}' """.format(user), as_dict=1, debug=1)
+# 			get_ja_list = [item.name for item in get_ja]
 
-			if get_ja:
-				ja_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_ja) + ")"
+# 			if get_ja:
+# 				ja_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_ja) + ")"
 				
-				if get_ja:
-					if len(get_ja) >= 1:
-						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
-					else:
-						conditions = '`tabJob Applicant`.name = "00000" '
-				else:
-					conditions = '`tabJob Applicant`.name = "00000" '
+# 				if get_ja:
+# 					if len(get_ja) >= 1:
+# 						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
+# 					else:
+# 						conditions = '`tabJob Applicant`.name = "00000" '
+# 				else:
+# 					conditions = '`tabJob Applicant`.name = "00000" '
 				
-				return conditions
-			else:
-				conditions = ' `tabJob Applicant`.name = "00000" '
-				return conditions
-		elif 'HR Manager' in user_roles:
-			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant`  """.format(user), as_dict=1, debug=1)
+# 				return conditions
+# 			else:
+# 				conditions = ' `tabJob Applicant`.name = "00000" '
+# 				return conditions
+# 		elif 'HR Manager' in user_roles:
+# 			get_ja = frappe.db.sql("""SELECT name from `tabJob Applicant`  """.format(user), as_dict=1, debug=1)
 			
 
-			if get_ja:
-				ja_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_ja) + ")"
+# 			if get_ja:
+# 				ja_list = "(" + ",".join("'{0}'".format(app.get("name")) for app in get_ja) + ")"
 				
-				if get_ja:
-					if len(get_ja) >= 1:
-						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
-						return conditions
-					else:
-						conditions = '`tabJob Applicant`.name = "00000" '
-						return conditions
-				else:
-					conditions = '`tabJob Applicant`.name = "00000" '
-					return conditions
-			else:
-				conditions = ' `tabJob Applicant`.name = "00000" '
-				return conditions
+# 				if get_ja:
+# 					if len(get_ja) >= 1:
+# 						conditions = '`tabJob Applicant`.name in {0}'.format(ja_list)
+# 						return conditions
+# 					else:
+# 						conditions = '`tabJob Applicant`.name = "00000" '
+# 						return conditions
+# 				else:
+# 					conditions = '`tabJob Applicant`.name = "00000" '
+# 					return conditions
+# 			else:
+# 				conditions = ' `tabJob Applicant`.name = "00000" '
+# 				return conditions
 
 
+
+# @frappe.whitelist()
+# def set_assessment_test_button_as_per_abbreviation(designation, job_applicant):
+# 	get_abbreviation = frappe.get_value("Designation",{'name':designation}, 'custom_abbreviates')
+# 	if get_abbreviation in ['SM','OFCR','FOS']:
+# 		return 'yes'
 
 @frappe.whitelist()
-def set_assessment_test_button_as_per_abbreviation(designation, job_applicant):
-	get_abbreviation = frappe.get_value("Designation",{'name':designation}, 'custom_abbreviates')
-	if get_abbreviation in ['SM','OFCR','FOS']:
-		return 'yes'
+def set_hr_manager_details(custom_branchcost_center):
+	print(".......")
+	branch_doc = frappe.get_doc("Branch",custom_branchcost_center)
+	x = []
+	for i in branch_doc.custom_entity_manager:
+		x.append(i.manager)
+		x.append(i.manager_name)
+		x.append(i.company_email)
+	return x	
 
 
 @frappe.whitelist()

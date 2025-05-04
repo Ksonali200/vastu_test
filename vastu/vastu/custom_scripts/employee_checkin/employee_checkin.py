@@ -10,7 +10,11 @@ from frappe.utils import nowdate,getdate
 from datetime import date
 from frappe.utils.background_jobs import enqueue
 
-
+def after_insert(doc,method):
+	if not doc.shift:
+		doc.shift = 'Normal'
+		doc.save()
+		
 @frappe.whitelist()
 def fetch_emp_shift(employee):
 	shift = frappe.db.get_value('Employee', {'name':employee},'default_shift')

@@ -1,12 +1,17 @@
 frappe.listview_settings["Attendance"] = {
 	add_fields: ["status", "attendance_date"],
-
+	
 	get_indicator: function (doc) {
 		if (["Present", "Work From Home"].includes(doc.status)) {
 			return [__(doc.status), "green", "status,=," + doc.status];
-		} else if (["Absent", "On Leave"].includes(doc.status)) {
+
+		}else if (doc.status == "On Leave") {
+			return [__(doc.status), "blue", "status,=," + doc.status];
+		
+		}else if (doc.status == "Absent") {
 			return [__(doc.status), "red", "status,=," + doc.status];
-		} else if (doc.status == "Half Day") {
+				
+		}else if (doc.status == "Half Day") {
 			return [__(doc.status), "orange", "status,=," + doc.status];
 		}
 	},
@@ -15,8 +20,10 @@ frappe.listview_settings["Attendance"] = {
 		listview.page.add_action_item(__("Attendance Regularization"), function() {
 			const assets = listview.get_checked_items();
 			var data = {attendance_data:assets};
+			// console.log("...............data.............",date)
 			// var data = assets[0]
 			var myJSON = JSON.stringify(data);
+			// console.log(".................myJSON.....................",myJSON)
 			frappe.call({
 				method : "vastu.vastu.custom_scripts.attendance.attendance.create_attendance_regularization",
 				freeze : true,
@@ -25,28 +32,14 @@ frappe.listview_settings["Attendance"] = {
 				},
 				callback:function(r){
 					if(r.message){
-						console.log("======================r",r.message)
-						frappe.msgprint("Attendance Regularization Created Succesfully")
+						frappe.msgprint("<b>Attendance Regularization Created Succesfully.</b>")
 					}
 				}
 			})
 		});
 	},
 
-	// get_indicator: function (doc) {
-	// 	if (["Present", "Work From Home"].includes(doc.status)) {
-	// 		return [__(doc.status), "green", "status,=," + doc.status];
-
-	// 	}else if (doc.status == "On Leave") {
-	// 		return [__(doc.status), "blue", "status,=," + doc.status];
-		
-	// 	}else if (doc.status == "Absent") {
-	// 		return [__(doc.status), "red", "status,=," + doc.status];
-				
-	// 	}else if (doc.status == "Half Day") {
-	// 		return [__(doc.status), "orange", "status,=," + doc.status];
-	// 	}
-	// },
+	
 
 		onload: function (list_view) {
 			let me = this;

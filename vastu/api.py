@@ -26,7 +26,9 @@ from frappe.core.doctype.user.user import *
 import datetime
 from dateutil.relativedelta import relativedelta
 from lms.lms.md import find_macros
-from lms.lms.utils import get_course_progress
+# from lms.lms.utils import get_course_progress
+from vastu.vastu.custom_scripts.lms_course_progress.lms_course_progress import get_course_progress
+from erpnext.setup.doctype.employee.employee import get_holiday_list_for_employee
 
 # Fetch Job Applicant Data From Vastu Carrer Portal to ERP
 @frappe.whitelist(allow_guest= True)
@@ -157,7 +159,7 @@ def check_absent_employee(X_date=None):
             
             
             frappe.sendmail(recipients=role_user,
-                        sender = 'anjukakran999@gmail.com',
+                        sender = 'hr.notifications@vastuhfc.com',
                         message=msg,
                         subject = "Notification: Employee Absent",
                         now=True,
@@ -311,14 +313,19 @@ def employee_updation(data=None):
     try:
         if frappe.request.method == "POST":
             data = json.loads(frappe.request.data)
-    
+            frappe.log_error("..........data.......",data)
             site_url = frappe.utils.get_url()
-
             url = f"{site_url}/api/method/login"
-            
+            frappe.log_error("api 1",url)
+
+            frappe.log_error(".........1.1........",data.get("username"))
+            frappe.log_error(".........1.2........",data.get("password"))
             response=requests.post(url, data={"usr":data.get("username"), "pwd":data.get("password")})
+            frappe.log_error("api 2",response)
 
             if response.status_code == 200:
+                frappe.log_error("api 3",response.status_code)
+
                 get_emp = frappe.db.sql("""SELECT data, docname from `tabVersion` where ref_doctype = 'Employee' and creation >= (now() - interval 4 HOUR)""", as_dict=1)
                 get_new_emp = frappe.db.sql("""SELECT * from `tabEmployee` where creation > (now() - interval 4 HOUR) """, as_dict =1)
 
@@ -329,27 +336,58 @@ def employee_updation(data=None):
                 if len(get_emp) != 0:
                     for row in get_emp:
                         data = json.loads(row['data'])
-                        for i in data['changed']:
-                            if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
-                                data1 = json.loads(row['data'])
-                                get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
-                                data1.update({'changed':get_data})
-                                row['data'] = data1
-                                row.update({'Action':'Create'})
-                            else:
-                                row.update({'Action':'Update'})
-                    get_emp.append(get_new_emp)
+                        if 'changed' in data:
+                            for i in data['changed']:
+                                if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                    data1 = json.loads(row['data'])
+                                    get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                    data1.update({'changed':get_data})
+                                    row['data'] = data1
+                                    row.update({'Action':'Create'})
+                                else:
+                                    row.update({'Action':'Update'})
+                        if 'added' in data:
+                            for i in data['added']:
+                                if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                    data1 = json.loads(row['data'])
+                                    get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                    data1.update({'added':get_data})
+                                    row['data'] = data1
+                                    row.update({'Action':'Create'})
+                                else:
+                                    row.update({'Action':'Update'})
+
+                        if 'removed' in data:
+                            for i in data['removed']:
+                                if i[0] == 'sent_confirmation' and i[1] == 0 and i[2] == 1:
+                                    data1 = json.loads(row['data'])
+                                    get_data = frappe.db.get_list('Employee', filters={'name':row.get('docname')}, fields=['*'])
+                                    data1.update({'removed':get_data})
+                                    row['data'] = data1
+                                    row.update({'Action':'Create'})
+                                else:
+                                    row.update({'Action':'Update'})
+
+                    get_emp.append({"Create" :get_new_emp})
+                    # get_emp.append(get_new_emp)
+                    frappe.log_error("api 4",get_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_emp}
+
                 elif len(get_new_emp) != 0 and len(get_emp) == 0:
+                    frappe.log_error("api 5",get_emp)
                     return {"status_code":200, "success":True, 'Emp_data':get_new_emp}
+
                 else:
+                    frappe.log_error("api 5",get_emp)
                     return {'status_code':200, "success":True, 'Emp_data':'There is no data available'}
             else:
+                frappe.log_error("api 6",'get_emp')
                 return {'status_code':500, 'message':'Invalid login credentials'}
         else:
+            frappe.log_error("api 7",'get_emp')
             return {'status_code':400, "success":False, 'message':'This is POST API'}
     except Exception as e:
-        frappe.log_error("Error while getting employee updates", e)
+        frappe.log_error("Error while getting employee updates", frappe.get_traceback(e))
 
 
 
@@ -396,7 +434,7 @@ def get_esign_success_data(docid, status=None, digio_doc_id=None, message=None):
         temp["fid"]=fil.name
         y.append(temp)
         frappe.sendmail(recipients=appointment_latter_doc.custom_email_address,
-								sender = "anjukakran999@gmail.com", 
+								sender = "hr.notifications@vastuhfc.com", 
 								subject="Esign Succssfully Completed !",
 								message="Get your esigned file here ",
 								attachments=y,
@@ -435,25 +473,18 @@ def validate_lesson(course,lesson):
 
 @frappe.whitelist()
 def save_progress(lesson, course, status):
-    print("11111111111")
     membership = frappe.db.exists(
         "LMS Enrollment", {"member": frappe.session.user, "course": course}
     )
-    print("2222222")
     if not membership:
         return 0
 
     body = frappe.db.get_value("Course Lesson", lesson, "body")
-    print("333333")
     macros = find_macros(body)
-    print("44444444")
     quizzes = [value for name, value in macros if name == "Quiz"]
-    print("55555555")
 
     for quiz in quizzes:
-        print("6666666")
         passing_percentage = frappe.db.get_value("LMS Quiz", quiz, "passing_percentage")
-        print("77777777777")
         if not frappe.db.exists(
 
             "LMS Quiz Submission",
@@ -466,14 +497,11 @@ def save_progress(lesson, course, status):
             return 0
 
     filters = {"lesson": lesson, "owner": frappe.session.user, "course": course}
-    print("999999999")
     if frappe.db.exists("LMS Course Progress", filters):
-        print("..........................100000000000")
         doc = frappe.get_doc("LMS Course Progress", filters)
         doc.status = status
         doc.save(ignore_permissions=True)
     else:
-        print("..........12")
         frappe.get_doc(
             {
                 "doctype": "LMS Course Progress",
@@ -482,19 +510,11 @@ def save_progress(lesson, course, status):
                 "member": frappe.session.user,
             }
         ).save(ignore_permissions=True)
-        print("..........eeee..........6666666")
 
 
     progress = get_course_progress(course)
-    print("........................14",progress)
 
-    print(".............13")
-
-    lesson_quiz = frappe.get_value("Course Lesson" , lesson , "quiz_id")
-    print(".....****....",lesson_quiz)
-    if not lesson_quiz:
-        print(".........%")
-        frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
+    frappe.db.set_value("LMS Enrollment", membership, "progress", progress)
 
     return progress
 
@@ -508,7 +528,6 @@ def save_progress(lesson, course, status):
 @frappe.whitelist()
 def save_current_lesson(course_name, lesson_name):
     """Saves the current lesson for a student/mentor."""
-    print("............11111111111111111111111111111111.............",course_name)
     name = frappe.get_value(
         doctype="LMS Enrollment",
         filters={"course": course_name, "member": frappe.session.user},
@@ -725,4 +744,13 @@ def get_details_report(employee=None):
 
     html += html_heading
     return html
+
+@frappe.whitelist()
+def get_employee_data(user):
+    if user:
+        emp_list = frappe.get_all("Employee",filters={"user_id":user})
+        emp_doc = frappe.get_doc("Employee",emp_list[0].name)
+        if not emp_doc.emergency_phone_number:
+            return 1, emp_doc
+
 

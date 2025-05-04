@@ -7,6 +7,7 @@ from frappe.query_builder.functions import Count, Extract, Sum, Concat, Cast ,Li
 from frappe.utils import cint, cstr, getdate
 import datetime
 import calendar
+import json
 
 
 Filters = frappe._dict
@@ -25,6 +26,7 @@ status_map = {
 	"Sick Leave": "SL",
 	"Wellness Leave":"WL",
 	"Sabbatical" : "SB",
+	"Floating Holiday" : "FH",
 }
 
 day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -42,7 +44,7 @@ def execute(filters: Filters | None = None) -> tuple:
 	
 	attendance_map = get_attendance_map(filters)
 	if not attendance_map:
-		frappe.msg (_("No attendance records found."), alert=True, indicator="orange")
+		frappe.msgprint (_("No attendance records found."), alert=True, indicator="orange")
 		return [], [], None, None
 
 	columns = get_columns(filters)
@@ -352,7 +354,7 @@ def get_attendance_map(filters: Filters) -> dict:
 	# # Convert the filtered data to a string and truncate if needed
 	# full_data = str(filtered_data)[:5000]  # Limit to the first 5000 characters
 	# frappe.log_error(title="Attendance List for Employee 06278", message=full_data)
-
+	# print("..........................................",attendance_list)
 	for d in attendance_list:
 		# print(d)
 		if d.status == "On Leave":
@@ -367,17 +369,17 @@ def get_attendance_map(filters: Filters) -> dict:
 			elif d.leave_type == "Wellness Leave":
 				d_status = "Wellness Leave"
 			elif d.leave_type == "Sabbatical":
-				d_status = "Sabbatical"	
+				d_status = "Sabbatical"
+			elif d.leave_type == "Floating Holiday":
+				d_status = "Floating Holiday"			
 			else:
 				d_status = "On Leave"
-			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status})
+			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status,'shift':'Normal'})
 			continue
 
-		if d.shift is None:
-			d.shift = ""
-
-
+		d.shift = "Normal"
 		attendance_map.setdefault(d.employee, {}).setdefault(d.shift, {})
+
 		if d.status == "On Leave":
 			if d.leave_type == "Leave Without Pay":
 				d_status = "Leave Without Pay"
@@ -390,19 +392,22 @@ def get_attendance_map(filters: Filters) -> dict:
 			elif d.leave_type == "Wellness Leave":
 				d_status = "Wellness Leave"
 			elif d.leave_type == "Sabbatical":
-				d_status = "Sabbatical"	
+				d_status = "Sabbatical"
+			elif d.leave_type == "Floating Holiday":
+				d_status = "Floating Holiday"		
 			else:
 				d_status = "On Leave"
 		else:
 			d_status = d.status
 
+		d.shift = "Normal"
 		attendance_map[d.employee][d.shift][d.day_of_month] = d_status
 
 	# leave is applicable for the entire day so all shifts should show the leave entry
 	for employee, leave_days in leave_map.items():
 		# no attendance records exist except leaves
 		if employee not in attendance_map:
-			attendance_map.setdefault(employee, {}).setdefault(None, {})
+			attendance_map.setdefault(employee, {}).setdefault(d.shift, {})
 
 		for day in leave_days:
 			for shift in attendance_map[employee].keys():
@@ -579,7 +584,30 @@ def get_rows(employee_details: dict, filters: Filters, holiday_map: dict, attend
 	for employee, details in employee_details.items():
 		# emp_holiday_list = details.holiday_list or default_holiday_list
 		emp_holiday_list = details.holiday_list
-		holidays = holiday_map.get(emp_holiday_list)
+
+		# holidays = holiday_map.get(emp_holiday_list)
+
+
+		x_holiday_list = []
+		data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': employee}, fields=["*"])
+		for i in data:
+			chg_data = i.get("data")
+			chg_data = json.loads(chg_data)
+			x_data = chg_data.get("changed")
+			if x_data:
+				for x in x_data:
+					for xx in x:
+						if "holiday_list" == xx:
+							x_holiday_list.append(x)
+		x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
+		if len(x_holiday_list)== 0:
+			x_holiday_list.append(frappe.get_value('Employee',employee , 'holiday_list'))
+
+		holidays = []
+		for xx in x_holiday_list:
+			if holiday_map.get(xx):
+				holidays = holiday_map.get(xx)
+		
 
 		if filters.summarized_view:
 			attendance = get_attendance_status_for_summarized_view(employee, filters, holidays)

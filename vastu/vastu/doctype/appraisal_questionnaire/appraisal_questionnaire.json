@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-12-06 12:19:18.916362",
+ "modified": "2025-02-19 11:32:31.948691",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Appraisal Questionnaire",
@@ -44,5 +44,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "question"
+ "title_field": "question",
+ "track_changes": 1,
+ "track_views": 1
 }

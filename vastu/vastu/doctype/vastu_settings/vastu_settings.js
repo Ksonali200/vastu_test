@@ -36,7 +36,6 @@ frappe.ui.form.on('Vastu Settings', {
 		});
 	},
 	update_attendance:function(frm){
-		console.log('******************')
 		frappe.call({
 			method: "vastu.vastu.scheduler.update_attendance_via_vs",
 			args: {'attendance_date':frm.doc.attendance_date}

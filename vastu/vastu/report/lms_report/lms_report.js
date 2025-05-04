@@ -5,11 +5,19 @@
 frappe.query_reports["LMS Report"] = {
 	"filters": [
 		// {
-		// 	"fieldname": "emp_name",
-		// 	"label": __("Employee Name"),
+		// 	"fieldname": "course",
+		// 	"label": __("Course"),
 		// 	"fieldtype": "Link",
-		// 	"options": "Employee"
+		// 	"options": "LMS Course"
 		// },
+		{
+			fieldname: "course",
+			label: __("Course"),
+			fieldtype: "MultiSelectList",
+			get_data: function (txt) {
+				return frappe.db.get_link_options("LMS Course", txt);
+			},
+		},
 
 	]
 };

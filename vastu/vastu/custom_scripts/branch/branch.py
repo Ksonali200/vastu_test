@@ -3,7 +3,7 @@ import frappe
 
 
 def validate(doc,method):
-    fetch_entity_manager(doc.zone)
+    fetch_entity_manager(doc.state)
 
     emp_list = frappe.get_all("Employee", filters={"status":"Active", "branch": doc.branch_code})
 
@@ -86,7 +86,7 @@ def validate(doc,method):
 
 
 @frappe.whitelist()
-def fetch_entity_manager(zone):
-    zone_doc = frappe.get_doc('Zone', zone)
-    return zone_doc
+def fetch_entity_manager(state):
+    state_doc = frappe.get_doc('State', state)
+    return state_doc
 

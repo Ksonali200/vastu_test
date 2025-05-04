@@ -112,7 +112,7 @@ def email_esign_url(doc, url):
     msg += """</body></html>"""
 
     frappe.sendmail(recipients=reciever,
-                    sender = 'anjukakran999@gmail.com',
+                    sender = 'hr.notifications@vastuhfc.com',
                     subject= subject,
                     message= msg,
                     now=True)

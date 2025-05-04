@@ -177,144 +177,134 @@ def get_columns():
 		
 		
 	]
-	# quetion = frappe.get_all("LMS Question",fields=["*"])
-	# for i in quetion:
-	# 	if "div" in i.question:
-	# 		soup = BeautifulSoup(i.question, 'html.parser')
-	# 		x = soup.p.text
-	# 	else:
-	# 		x = i.question
-	# 	columns.append(
-	# 		{
-	# 		"fieldname": x,
-	# 		"label": x,
-	# 		"fieldtype": "Data",
-	# 		"width": 300,
-	# 	}
-	# 	)
-	# print("...........",columns)
-	return columns
-
-def get_data(filter):
 	
-	query = """
-				SELECT 
-					te.name  as emp_code,
-					te.employee_name as emp_name,
-					te.status,
-					te.business_vertical,
-					te.department,
-					te.date_of_joining,
-					te.zone,
-					te.state,
-					te.state_bifurcation,
-					te.branch,
-					te.company_email,
-					te.designation,
-					te.l1_manager,
-					te.l2_manager,
-					te.hr_manager,
-					tle.course,
-					tle.custom_start_date,
-					tle.custom_assigned_by,
-					tle.custom_end_date,
-					tle.progress,
-					tlqs.percentage,
-					tlqs.custom_result as result,
-					tlqr.question,
-					tlqr.answer
-					FROM `tabLMS Enrollment` tle
-					left join tabEmployee te on te.user_id = tle.`member`
-					left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
-					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name"""
-				
-	# print(".....dddd...",query)
+	return columns
+def get_data(filters):
+	conditions = ""
+	course_filter = filters.get("course")
+
+	if course_filter:
+		if isinstance(course_filter, list):
+			courses = "', '".join(course_filter)
+			conditions += " AND tle.course IN ('{0}')".format(courses)
+		else:
+			conditions += " AND tle.course = '{0}'".format(course_filter)
+
+	query = f"""
+		SELECT 
+			te.name  as emp_code,
+			te.employee_name as emp_name,
+			te.status,
+			te.business_vertical,
+			te.department,
+			te.date_of_joining,
+			te.zone,
+			te.state,
+			te.state_bifurcation,
+			te.branch,
+			te.company_email,
+			te.designation,
+			te.l1_manager,
+			te.l2_manager,
+			te.hr_manager,
+			tle.course,
+			tle.custom_start_date,
+			tle.custom_assigned_by,
+			tle.custom_end_date,
+			tle.progress,
+			tlqs.percentage,
+			tlqs.custom_result as result,
+			tlqr.question,
+			tlqr.answer
+		FROM `tabLMS Enrollment` tle
+		LEFT JOIN `tabEmployee` te ON te.user_id = tle.`member`
+		LEFT JOIN `tabLMS Quiz Submission` tlqs ON tlqs.`member` = tle.`member` AND tlqs.course = tle.course
+		LEFT JOIN `tabLMS Quiz Result` tlqr ON tlqr.parent = tlqs.name
+		WHERE 1 = 1 {conditions}
+	"""
+
+	frappe.msgprint(query)
 	data = frappe.db.sql(query, as_dict=True)
-	# print("....0000000000000",data)
 	x_data = []
 	emp = None
 	course = None
-	for i in data:
-		# if i.certificate:
-		# 	i['certificate']='Yes'
-		# else:
-		# 	i['certificate']= 'No'	
 
+	for i in data:
 		if i.emp_code != emp or i.course != course:
-			emp=i.emp_code
-			course= i.course
+			emp = i.emp_code
+			course = i.course
 			x_data.append(i)
 		else:
-			temp={}
-			temp["question"]=i.question
-			temp["answer"]= i.answer
+			temp = {
+				"question": i.question,
+				"answer": i.answer
+			}
 			x_data.append(temp)
 
-	# tlc.name as certificate,
-	# left join `tabLMS Certificate` tlc on tlc.`member` = tle.`member` and tlc.course = tle.course 
-	
-
-
-
-	
-	# y_data=[]
-	# for ii in data:
-	# 	x_temp = {}
-	# 	x_temp["emp_code"] = ii.emp_code
-	# 	x_temp["course"] = ii.course
-	# 	y_data.append(x_temp)
-	# print(".................................1111",y_data)
-	# yy_data = []
-	# seen = set()
-
-	# for item in y_data:
-	# 	# Create a tuple of 'emp_code' and 'course' to use as a unique identifier
-	# 	identifier = (item['emp_code'], item['course'])
-		
-	# 	# Add to result if not seen before
-	# 	if identifier not in seen:
-	# 		seen.add(identifier)
-	# 		yy_data.append(item)
-	# # yy_data = list(set(y_data))
-	# print("................22222222",yy_data)
-	
-	# for ii in yy_data:
-	# 	print("......................iiiiiiiiiiiiiiiii",ii)
-	# 	temp = {}
-	# 	for i in data:
-	# 		print(333333333333333,i)
-	# 		print("....ii_emp_code",ii.get("emp_code"))
-	# 		# print("............i_course",i.course)
-	# 		# print("........i_code",i.emp_code)
-	# 		# print("........ii_course",ii.course)
-	# 		if i.emp_code == ii.get("emp_code") and i.course == ii.get("course"):
-	# 			print(44444444444444444444444)
-	# 			temp["emp_code"] = i.emp_code
-	# 			temp["emp_name"] = i.emp_name
-	# 			temp["status"] = i.status 
-	# 			temp["business_vertical"] = i.business_vertical
-	# 			temp["department"] = i.department
-	# 			temp["date_of_joining"] = i.date_of_joining
-	# 			temp["zone"] = i.zone
-	# 			temp["state"] = i.state
-	# 			temp["state_bifurcation"] = i.state_bifurcation
-	# 			temp["branch"] = i.branch
-	# 			temp["company_email"] = i.company_email
-	# 			temp["designation"] = i.designation
-	# 			temp["l1_manager"] = i.l1_manager
-	# 			temp["l2_manager"] = i.l2_manager
-	# 			temp["hr_manager"] = i.hr_manager
-	# 			temp["course"] = i.course
-	# 			temp["custom_start_date"] = i.custom_start_date
-	# 			temp["custom_assigned_by"] = i.custom_assigned_by
-	# 			temp["progress"] = i.progress
-	# 			temp["score"] = i.score
-	# 			temp["result"] = i.result
-	# 			for j in data:
-	# 				if i.emp_code == j.emp_code and i.course == j.course:
-	# 					temp[j.question] = j.answer 
-					
-	# 	x_data.append(temp)
-			
-	
 	return x_data
+
+# def get_data(filters):
+# 	conditions = ""
+# 	if filters.get("course"):
+# 		conditions += " AND tle.course = '{0}'".format(filters.get("course"))
+
+# 	query = """
+# 				SELECT 
+# 					te.name  as emp_code,
+# 					te.employee_name as emp_name,
+# 					te.status,
+# 					te.business_vertical,
+# 					te.department,
+# 					te.date_of_joining,
+# 					te.zone,
+# 					te.state,
+# 					te.state_bifurcation,
+# 					te.branch,
+# 					te.company_email,
+# 					te.designation,
+# 					te.l1_manager,
+# 					te.l2_manager,
+# 					te.hr_manager,
+# 					tle.course,
+# 					tle.custom_start_date,
+# 					tle.custom_assigned_by,
+# 					tle.custom_end_date,
+# 					tle.progress,
+# 					tlqs.percentage,
+# 					tlqs.custom_result as result,
+# 					tlqr.question,
+# 					tlqr.answer
+# 					FROM `tabLMS Enrollment` tle
+# 					left join tabEmployee te on te.user_id = tle.`member`
+# 					left join `tabLMS Quiz Submission` tlqs  on tlqs.`member`= tle.`member` and tlqs.course = tle.course
+# 					left join `tabLMS Quiz Result` tlqr on tlqr.parent =tlqs.name
+# 					where 1 = 1 {0}""".format(conditions)
+					 
+
+# 					# .format(conditions)
+# 	frappe.msgprint(query)
+# 	data = frappe.db.sql(query, as_dict=True)
+# 	x_data = []
+# 	emp = None
+# 	course = None
+# 	for i in data:
+# 		# if i.certificate:
+# 		# 	i['certificate']='Yes'
+# 		# else:
+# 		# 	i['certificate']= 'No'	
+
+# 		if i.emp_code != emp or i.course != course:
+# 			emp=i.emp_code
+# 			course= i.course
+# 			x_data.append(i)
+# 		else:
+# 			temp={}
+# 			temp["question"]=i.question
+# 			temp["answer"]= i.answer
+# 			x_data.append(temp)
+
+# 	# tlc.name as certificate,
+# 	# left join `tabLMS Certificate` tlc on tlc.`member` = tle.`member` and tlc.course = tle.course 
+
+# 	return x_data
+	

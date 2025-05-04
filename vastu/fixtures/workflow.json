@@ -4,13 +4,13 @@
   "doctype": "Workflow",
   "document_type": "Employee Transfer",
   "is_active": 1,
-  "modified": "2024-07-09 17:08:04.354597",
+  "modified": "2025-03-05 10:01:18.921443",
   "name": "Employee Transfer",
   "override_status": 0,
   "send_email_alert": 0,
   "states": [
    {
-    "allow_edit": "L1 Manager",
+    "allow_edit": "All",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -157,6 +157,17 @@
     "allowed": "L1 Manager",
     "condition": "doc.custom_l1_manager==frappe.session.user",
     "next_state": "Pending With L2",
+    "parent": "Employee Transfer",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.custom_hr_manager==frappe.session.user",
+    "next_state": "Submitted",
     "parent": "Employee Transfer",
     "parentfield": "transitions",
     "parenttype": "Workflow",
@@ -428,150 +439,9 @@
  {
   "docstatus": 0,
   "doctype": "Workflow",
-  "document_type": "Employee Confirmation",
-  "is_active": 1,
-  "modified": "2024-12-13 17:26:38.549103",
-  "name": "Employee Confirmation",
-  "override_status": 0,
-  "send_email_alert": 0,
-  "states": [
-   {
-    "allow_edit": "L1 Manager",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": "",
-    "parent": "Employee Confirmation",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Draft",
-    "update_field": null,
-    "update_value": null
-   },
-   {
-    "allow_edit": "HR Manager",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": "",
-    "parent": "Employee Confirmation",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Pending With HR",
-    "update_field": null,
-    "update_value": null
-   },
-   {
-    "allow_edit": "HR Manager",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "Employee Confirmation",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Rejected by HR",
-    "update_field": null,
-    "update_value": null
-   },
-   {
-    "allow_edit": "HR Manager",
-    "avoid_status_override": 0,
-    "doc_status": "1",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "Employee Confirmation",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Submitted",
-    "update_field": null,
-    "update_value": null
-   },
-   {
-    "allow_edit": "HR Manager",
-    "avoid_status_override": 0,
-    "doc_status": "2",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "Employee Confirmation",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Cancelled",
-    "update_field": null,
-    "update_value": null
-   }
-  ],
-  "transitions": [
-   {
-    "action": "Approval From HR",
-    "allow_self_approval": 1,
-    "allowed": "L1 Manager",
-    "condition": "doc.l1_manager==frappe.session.user",
-    "next_state": "Pending With HR",
-    "parent": "Employee Confirmation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Draft"
-   },
-   {
-    "action": "Approve",
-    "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.hr_manager==frappe.session.user",
-    "next_state": "Submitted",
-    "parent": "Employee Confirmation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With HR"
-   },
-   {
-    "action": "Reject",
-    "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.hr_manager==frappe.session.user",
-    "next_state": "Rejected by HR",
-    "parent": "Employee Confirmation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With HR"
-   },
-   {
-    "action": "Approval From HR",
-    "allow_self_approval": 1,
-    "allowed": "L1 Manager",
-    "condition": "doc.l1_manager==frappe.session.user",
-    "next_state": "Pending With HR",
-    "parent": "Employee Confirmation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Rejected by HR"
-   },
-   {
-    "action": "Cancel",
-    "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.hr_manager==frappe.session.user",
-    "next_state": "Cancelled",
-    "parent": "Employee Confirmation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Submitted"
-   }
-  ],
-  "workflow_name": "Employee Confirmation",
-  "workflow_state_field": "workflow_state"
- },
- {
-  "docstatus": 0,
-  "doctype": "Workflow",
   "document_type": "Employee Resignation",
   "is_active": 1,
-  "modified": "2024-11-14 13:09:36.329013",
+  "modified": "2025-03-21 15:49:24.086963",
   "name": "Employee Resignation",
   "override_status": 0,
   "send_email_alert": 0,
@@ -713,6 +583,20 @@
     "parentfield": "states",
     "parenttype": "Workflow",
     "state": "Draft",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Resignation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Submitted (Via System)",
     "update_field": null,
     "update_value": null
    }
@@ -937,6 +821,17 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Withdrawn"
+   },
+   {
+    "action": "Close",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Closed",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Submitted (Via System)"
    }
   ],
   "workflow_name": "Employee Resignation",
@@ -1377,8 +1272,8 @@
   "docstatus": 0,
   "doctype": "Workflow",
   "document_type": "Job Applicant",
-  "is_active": 1,
-  "modified": "2024-08-07 13:15:17.102223",
+  "is_active": 0,
+  "modified": "2025-03-20 14:26:49.816503",
   "name": "Job Applicant Workflow",
   "override_status": 0,
   "send_email_alert": 1,
@@ -1819,7 +1714,7 @@
   "doctype": "Workflow",
   "document_type": "Employee Absconding",
   "is_active": 1,
-  "modified": "2024-10-11 13:07:15.398733",
+  "modified": "2025-03-13 14:56:08.785641",
   "name": "Employee Absconding",
   "override_status": 0,
   "send_email_alert": 0,
@@ -1891,6 +1786,20 @@
     "parentfield": "states",
     "parenttype": "Workflow",
     "state": "Submitted",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Absconding",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Closed",
     "update_field": null,
     "update_value": null
    },
@@ -1991,6 +1900,17 @@
     "state": "Submitted"
    },
    {
+    "action": "Close",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.custom_hr_manager==frappe.session.user",
+    "next_state": "Closed",
+    "parent": "Employee Absconding",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Submitted"
+   },
+   {
     "action": "Cancel",
     "allow_self_approval": 1,
     "allowed": "HR Manager",
@@ -2010,7 +1930,7 @@
   "doctype": "Workflow",
   "document_type": "Appraisal",
   "is_active": 1,
-  "modified": "2024-12-24 12:13:32.499587",
+  "modified": "2025-03-19 14:45:33.943875",
   "name": "Appraisal",
   "override_status": 0,
   "send_email_alert": 0,
@@ -2072,7 +1992,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "HR Manager",
+    "allow_edit": "System Manager",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -2086,7 +2006,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "HR Manager",
+    "allow_edit": "System Manager",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -2100,7 +2020,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "HR Manager",
+    "allow_edit": "System Manager",
     "avoid_status_override": 0,
     "doc_status": "1",
     "is_optional_state": 0,
@@ -2128,7 +2048,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "HR Manager",
+    "allow_edit": "System Manager",
     "avoid_status_override": 0,
     "doc_status": "2",
     "is_optional_state": 0,
@@ -2177,7 +2097,7 @@
     "state": "Pending With L1"
    },
    {
-    "action": "Send to Functiona Head",
+    "action": "Send to Functional Head",
     "allow_self_approval": 1,
     "allowed": "L2 Manager",
     "condition": "doc.custom_l2_manager==frappe.session.user",
@@ -2201,8 +2121,8 @@
    {
     "action": "Cancel",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.custom_hr_manager_==frappe.session.user",
+    "allowed": "System Manager",
+    "condition": "",
     "next_state": "Cancelled",
     "parent": "Appraisal",
     "parentfield": "transitions",
@@ -2212,8 +2132,8 @@
    {
     "action": "Submit",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.custom_hr_manager_==frappe.session.user",
+    "allowed": "System Manager",
+    "condition": "",
     "next_state": "Submitted",
     "parent": "Appraisal",
     "parentfield": "transitions",
@@ -2223,7 +2143,7 @@
    {
     "action": "Submit",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
+    "allowed": "System Manager",
     "condition": "doc.custom_hr_manager_==frappe.session.user",
     "next_state": "Submitted",
     "parent": "Appraisal",
@@ -2234,8 +2154,8 @@
    {
     "action": "Submit",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.custom_hr_manager_==frappe.session.user",
+    "allowed": "System Manager",
+    "condition": "",
     "next_state": "Submitted",
     "parent": "Appraisal",
     "parentfield": "transitions",
@@ -2245,8 +2165,8 @@
    {
     "action": "Submit",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.custom_hr_manager_==frappe.session.user",
+    "allowed": "System Manager",
+    "condition": "",
     "next_state": "Submitted",
     "parent": "Appraisal",
     "parentfield": "transitions",
@@ -2256,8 +2176,8 @@
    {
     "action": "Submit",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.custom_hr_manager_==frappe.session.user",
+    "allowed": "System Manager",
+    "condition": "",
     "next_state": "Submitted",
     "parent": "Appraisal",
     "parentfield": "transitions",
@@ -2271,9 +2191,128 @@
  {
   "docstatus": 0,
   "doctype": "Workflow",
+  "document_type": "Job Applicant",
+  "is_active": 0,
+  "modified": "2025-03-20 16:20:51.160774",
+  "name": "Job Applicant",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "Hiring Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Recruiter",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With Recruiter",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Offer Team",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With Offer Team",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Final Approver",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With Final Approver",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Final Approver",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job Applicant",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Approved",
+    "update_field": null,
+    "update_value": null
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Pending With Recruiter",
+    "allow_self_approval": 1,
+    "allowed": "Hiring Manager",
+    "condition": null,
+    "next_state": "Pending With Recruiter",
+    "parent": "Job Applicant",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Recruiter",
+    "condition": null,
+    "next_state": "Pending With Offer Team",
+    "parent": "Job Applicant",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With Recruiter"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "Offer Team",
+    "condition": null,
+    "next_state": "Pending With Final Approver",
+    "parent": "Job Applicant",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With Offer Team"
+   }
+  ],
+  "workflow_name": "Job Applicant",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
   "document_type": "Leave Application",
   "is_active": 1,
-  "modified": "2024-12-23 10:55:11.942823",
+  "modified": "2025-04-04 17:40:35.239895",
   "name": "Leave Application",
   "override_status": 0,
   "send_email_alert": 0,
@@ -2307,21 +2346,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "L2 Manager",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "Leave Application",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Pending With L2",
-    "update_field": null,
-    "update_value": null
-   },
-   {
-    "allow_edit": "All",
+    "allow_edit": "L1 Manager",
     "avoid_status_override": 0,
     "doc_status": "1",
     "is_optional_state": 0,
@@ -2335,7 +2360,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "All",
+    "allow_edit": "HR Manager",
     "avoid_status_override": 0,
     "doc_status": "2",
     "is_optional_state": 0,
@@ -2363,20 +2388,6 @@
     "update_value": null
    },
    {
-    "allow_edit": "L2 Manager",
-    "avoid_status_override": 0,
-    "doc_status": "0",
-    "is_optional_state": 0,
-    "message": null,
-    "next_action_email_template": null,
-    "parent": "Leave Application",
-    "parentfield": "states",
-    "parenttype": "Workflow",
-    "state": "Rejected by L2",
-    "update_field": null,
-    "update_value": null
-   },
-   {
     "allow_edit": "All",
     "avoid_status_override": 0,
     "doc_status": "0",
@@ -2391,7 +2402,7 @@
     "update_value": null
    },
    {
-    "allow_edit": "L2 Manager",
+    "allow_edit": "HR Manager",
     "avoid_status_override": 0,
     "doc_status": "2",
     "is_optional_state": 0,
@@ -2410,7 +2421,7 @@
     "action": "Approval from L1",
     "allow_self_approval": 1,
     "allowed": "Employee",
-    "condition": "doc.leave_type in [\"Privilege Leave for Confirmed Employees\",\n                  \"Privilege Leave for Employees on Probation\",\n                  \"Office Levae\",\n                  \"Maternity Leave\",\n                  \"Paternity Leave\",\n                  \"Maternity Leave for 3rd Child\",\n                  \"Leave Without Pay\",\n                  \"Privilege Leave\",\n                  \"Sick Leave\",\n                  \"Compensatory Off\",\n                  \"Sabbatical\",\n                  \"Casual Leave\",]",
+    "condition": "doc.leave_type in [\"Privilege Leave for Confirmed Employees\",\n                  \"Privilege Leave for Employees on Probation\",\n                  \"Office Levae\",\n                  \"Maternity Leave\",\n                  \"Paternity Leave\",\n                  \"Maternity Leave for 3rd Child\",\n                  \"Leave Without Pay\",\n                  \"Privilege Leave\",\n                  \"Sick Leave\",\n                  \"Compensatory Off\",\n                  \"Sabbatical\",\n                  \"Casual Leave\",\n                  \"Floating Holiday\",]",
     "next_state": "Pending With L1",
     "parent": "Leave Application",
     "parentfield": "transitions",
@@ -2418,10 +2429,32 @@
     "state": "Draft"
    },
    {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "L1 Manager",
+    "condition": "doc.custom_l1_manager==frappe.session.user and doc.leave_type in [\"Floating Holiday\"]",
+    "next_state": "Submitted",
+    "parent": "Leave Application",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L1"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "L1 Manager",
+    "condition": "doc.custom_l1_manager==frappe.session.user and doc.leave_type in [\"Floating Holiday\"]",
+    "next_state": "Rejected by L1",
+    "parent": "Leave Application",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L1"
+   },
+   {
     "action": "Submit",
     "allow_self_approval": 1,
     "allowed": "Employee",
-    "condition": "doc.leave_type in [\"Wellness Leave\",]",
+    "condition": "doc.leave_type == \"Wellness Leave\"",
     "next_state": "Submitted",
     "parent": "Leave Application",
     "parentfield": "transitions",
@@ -2431,8 +2464,8 @@
    {
     "action": "Submit",
     "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.leave_type in [\"Sabbatical\"]",
+    "allowed": "System Manager",
+    "condition": "doc.leave_type in [\"Sabbatical\",\n                   \"Sick Leave\",]",
     "next_state": "Submitted",
     "parent": "Leave Application",
     "parentfield": "transitions",
@@ -2444,7 +2477,7 @@
     "allow_self_approval": 1,
     "allowed": "L1 Manager",
     "condition": "doc.custom_l1_manager==frappe.session.user and doc.leave_type in [\"Privilege Leave for Confirmed Employees\",\n                                                                  \"Privilege Leave for Employees on Probation\",\n                                                                  \"Office Levae\",\n                                                                  \"Maternity Leave\",\n                                                                  \"Paternity Leave\",\n                                                                  \"Maternity Leave for 3rd Child\",\n                                                                  \"Leave Without Pay\",\n                                                                  \"Privilege Leave\",\n                                                                  \"Sick Leave\",\n                                                                  \"Compensatory Off\",\n                                                                  \"Casual Leave\",]",
-    "next_state": "Pending With L2",
+    "next_state": "Submitted",
     "parent": "Leave Application",
     "parentfield": "transitions",
     "parenttype": "Workflow",
@@ -2462,31 +2495,9 @@
     "state": "Pending With L1"
    },
    {
-    "action": "Approve",
-    "allow_self_approval": 1,
-    "allowed": "L2 Manager",
-    "condition": "doc.custom_l2_manager==frappe.session.user and doc.leave_type in [\"Privilege Leave for Confirmed Employees\",\n                                                                  \"Privilege Leave for Employees on Probation\",\n                                                                  \"Office Levae\",\n                                                                  \"Maternity Leave\",\n                                                                  \"Paternity Leave\",\n                                                                  \"Maternity Leave for 3rd Child\",\n                                                                  \"Leave Without Pay\",\n                                                                  \"Privilege Leave\",\n                                                                  \"Sick Leave\",\n                                                                  \"Compensatory Off\",\n                                                                  \"Casual Leave\",]",
-    "next_state": "Submitted",
-    "parent": "Leave Application",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
-   },
-   {
-    "action": "Reject",
-    "allow_self_approval": 1,
-    "allowed": "L2 Manager",
-    "condition": "doc.custom_l2_manager==frappe.session.user and doc.leave_type in [\"Privilege Leave for Confirmed Employees\",\n                                                                  \"Privilege Leave for Employees on Probation\",\n                                                                  \"Office Levae\",\n                                                                  \"Maternity Leave\",\n                                                                  \"Paternity Leave\",\n                                                                  \"Maternity Leave for 3rd Child\",\n                                                                  \"Leave Without Pay\",\n                                                                  \"Privilege Leave\",\n                                                                  \"Sick Leave\",\n                                                                  \"Compensatory Off\",\n                                                                  \"Casual Leave\",]                                  ",
-    "next_state": "Rejected by L2",
-    "parent": "Leave Application",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
-   },
-   {
     "action": "Cancel",
     "allow_self_approval": 1,
-    "allowed": "L2 Manager",
+    "allowed": "HR Manager",
     "condition": null,
     "next_state": "Cancelled",
     "parent": "Leave Application",
@@ -2496,6 +2507,147 @@
    }
   ],
   "workflow_name": "Leave Application",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
+  "document_type": "Employee Confirmation",
+  "is_active": 1,
+  "modified": "2025-04-04 13:56:40.220615",
+  "name": "Employee Confirmation",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "L1 Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": "",
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Draft",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": "",
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Pending With HR",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Rejected by HR",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Submitted",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Employee Confirmation",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Cancelled",
+    "update_field": null,
+    "update_value": null
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Approval From HR",
+    "allow_self_approval": 1,
+    "allowed": "L1 Manager",
+    "condition": "doc.l1_manager==frappe.session.user",
+    "next_state": "Pending With HR",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Draft"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Submitted",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With HR"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Rejected by HR",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With HR"
+   },
+   {
+    "action": "Approval From HR",
+    "allow_self_approval": 1,
+    "allowed": "L1 Manager",
+    "condition": "doc.l1_manager==frappe.session.user",
+    "next_state": "Pending With HR",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Rejected by HR"
+   },
+   {
+    "action": "Cancel",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Cancelled",
+    "parent": "Employee Confirmation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Submitted"
+   }
+  ],
+  "workflow_name": "Employee Confirmation",
   "workflow_state_field": "workflow_state"
  }
 ]

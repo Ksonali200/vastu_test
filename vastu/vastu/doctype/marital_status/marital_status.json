@@ -20,7 +20,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-04-26 19:51:30.154976",
+ "modified": "2025-02-19 11:35:02.998111",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Marital Status",
@@ -42,5 +42,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

@@ -22,7 +22,7 @@ frappe.ui.form.on("Employee",{
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_l2_manager_code', r.message)
+					frm.set_value('custom_l2_manager_code', r.message[0])
 					frm.refresh_field('custom_l2_manager_code')
 				}
 			},
@@ -35,7 +35,7 @@ frappe.ui.form.on("Employee",{
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_hr_manager_code', r.message)
+					frm.set_value('custom_hr_manager_code', r.message[0])
 					frm.refresh_field('custom_hr_manager_code')
 				}
 			},
@@ -49,17 +49,19 @@ frappe.ui.form.on("Employee",{
 			},
 			callback: function (r) {
 				if(r.message){
-					frm.set_value('custom_abbreviation', r.message)
+					frm.set_value('custom_abbreviation', r.message[0])
 					frm.refresh_field('custom_abbreviation')
 				}
 			},
 		});
 	},
+
 	date_of_joining:function(frm){
 		if(frm.doc.date_of_joining){
 			frm.set_value('final_confirmation_date', frappe.datetime.add_months(frm.doc.date_of_joining, 12));
 		}
 	},
+	
 	confirmation_status:function(frm){
 		if(frm.doc.confirmation_status == 'On Probation'){
 			frm.set_value("notice_number_of_days", 60);
@@ -138,6 +140,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+	
 	branch:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_branch",
@@ -150,6 +153,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	l1_manager:function(frm){
 
 		frappe.call({
@@ -162,6 +166,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	marital_status:function(frm){
 		if(frm.doc.marital_status == 'Single'){
 			frm.set_df_property("marriage_date", "hidden", 1);
@@ -179,11 +184,11 @@ frappe.ui.form.on("Employee",{
 			frm.set_df_property("custom_number_of_children", "hidden", 1);
 		}
 	},
-	resignation_letter_date:function(frm){
-		if(frm.doc.resignation_letter_date){
-			frm.set_value('confirmation_status', 'Resigned')
-		}
-	},
+	// resignation_letter_date:function(frm){
+	// 	if(frm.doc.resignation_letter_date){
+	// 		frm.set_value('confirmation_status', 'Resigned')
+	// 	}
+	// },
 	setup:function(frm){
 		frm.fields_dict['department'].get_query = function(doc, cdt, cdn) { 
             return {
@@ -201,6 +206,7 @@ frappe.ui.form.on("Employee",{
 			frm.set_df_property("custom_is_geo_fencing", "hidden",1);
 		}
 	},
+
 	sub_department:function(frm){
 		if(frm.doc.sub_department){
 			frappe.call({
@@ -214,6 +220,7 @@ frappe.ui.form.on("Employee",{
 			});
 		}
 	},
+
 	state:function(frm){
 		frappe.call({
 			method: "vastu.vastu.custom_scripts.employee.employee.get_holiday",
@@ -225,6 +232,7 @@ frappe.ui.form.on("Employee",{
 			},
 		});
 	},
+
 	after_save:function(frm){
 		if(!frm.is_new()){
 			if(frm.doc.holiday_list){
@@ -259,9 +267,7 @@ frappe.ui.form.on("Employee",{
 		}
 		
 		frm.add_custom_button(__('Fetch Employee Pre Joining Data'), function () {
-			// alert("ok..........");
 			frappe.call({
-				// doc : frm.doc,
 				method: "vastu.vastu.custom_scripts.employee.employee.get_pre_joining_data",
 				args: {
 					data:frm.doc.custom_employee_pre_joning,
@@ -442,27 +448,47 @@ cur_frm.fields_dict["exit_manager"].get_query = function(doc){
 }
 
 // fetch HR Manager From Zone
-frappe.ui.form.on('Employee', {
-	zone:function(frm){
-			frappe.call({
-				method: "vastu.vastu.custom_scripts.employee.employee.get_hr_manager",
-				args: {
-					zone:cur_frm.doc.zone,
-				},
-				callback: function (r) {
-					if (r.message){
-						frm.doc.hr_manager = r.message[0]
-						frm.doc.custom_hr_manager_code = r.message[1]
-						frm.doc.hr_manager_name = r.message[2]
-						frm.refresh_field('hr_manager')
-						frm.refresh_field('custom_hr_manager_code')
-						frm.refresh_field('hr_manager_name')
-					}
-				},
-			});
+frappe.ui.form.on('Employee', 
+	{state:function(frm){
+		frappe.call({
+			method: "vastu.vastu.custom_scripts.employee.employee.get_hr_manager",
+			args: {
+				state:cur_frm.doc.state,
+			},
+			callback: function (r) {
+				if (r.message){
+					frm.doc.hr_manager = r.message[0]
+					frm.doc.custom_hr_manager_code = r.message[1]
+					frm.doc.hr_manager_name = r.message[2]
+					frm.refresh_field('hr_manager')
+					frm.refresh_field('custom_hr_manager_code')
+					frm.refresh_field('hr_manager_name')
+				}
+			},
+		});
 	},
-	})
+})
 
+// frappe.ui.form.on('Employee', {
+// 	zone:function(frm){
+// 			frappe.call({
+// 				method: "vastu.vastu.custom_scripts.employee.employee.get_hr_manager",
+// 				args: {
+// 					zone:cur_frm.doc.zone,
+// 				},
+// 				callback: function (r) {
+// 					if (r.message){
+// 						frm.doc.hr_manager = r.message[0]
+// 						frm.doc.custom_hr_manager_code = r.message[1]
+// 						frm.doc.hr_manager_name = r.message[2]
+// 						frm.refresh_field('hr_manager')
+// 						frm.refresh_field('custom_hr_manager_code')
+// 						frm.refresh_field('hr_manager_name')
+// 					}
+// 				},
+// 			});
+// 	},
+// })
 
 frappe.ui.form.on("Employee", {
 	refresh(frm){
@@ -474,8 +500,8 @@ frappe.ui.form.on("Employee", {
 		}
 		else{
 			frm.set_df_property("abbreviates", "hidden", 0)
-			frm.set_df_property("abbreviates", "hidden", 0)
-			frm.set_df_property("abbreviates", "hidden", 0)
+			// frm.set_df_property("abbreviates", "hidden", 0)
+			// frm.set_df_property("abbreviates", "hidden", 0)
 			frm.set_df_property("state_bifurcation", "hidden", 0)
 		}
 	},
@@ -504,6 +530,35 @@ frappe.ui.form.on("Employee", {
 // 		}
 // 	},
 // })			
+
+frappe.ui.form.on('Employee', {
+    before_save: function(frm) {
+        const fieldsToCheck = [
+            { field: 'first_name', label: 'First Name' },
+            { field: 'last_name', label: 'Last Name' },
+			{ field: 'fathers_name', label: 'Fathers Name' },
+            { field: 'person_to_be_contacted', label: 'Emergency Contact Name' }
+        ];
+
+        const regex = /^[A-Za-z\s]+$/;
+        let invalidFields = [];
+
+        for (let field of fieldsToCheck) {
+            let fieldValue = frm.doc[field.field];
+            if (fieldValue && !regex.test(fieldValue)) {
+                invalidFields.push(field.label);
+            }
+        }
+
+        if (invalidFields.length > 0) {
+            let message = __('Please enter only alphabets in the following fields: ') + invalidFields.join(', ') + '. Special characters and numbers are not allowed.';
+            frappe.msgprint(message);
+            frappe.validated = false;
+        }
+    }
+});
+
+
 
 
 

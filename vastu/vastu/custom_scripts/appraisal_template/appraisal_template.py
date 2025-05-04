@@ -21,7 +21,14 @@ def validate(doc,method):
         frappe.throw("Total weightage for <b>KRA</b> must add up to 100. Currently, it is <b>{0}%</b>".format(x_weightage))         
 
 
-
+    for k in doc.goals:
+        criteria = []
+        for kk in doc.rating_criteria:
+            if k.key_result_area == kk.custom_kra_:
+                if kk.criteria in criteria:
+                    frappe.throw("<b>{0}</b> Criteria is Alredy Used for <b>{1}</b> KRA".format(kk.criteria, kk.custom_kra_))
+                else:
+                    criteria.append(kk.criteria)
 
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs

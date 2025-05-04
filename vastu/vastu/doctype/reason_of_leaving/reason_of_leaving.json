@@ -22,7 +22,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-03-15 14:00:02.516772",
+ "modified": "2025-02-19 11:36:32.419767",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Reason of Leaving",
@@ -77,5 +77,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

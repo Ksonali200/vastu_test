@@ -11,90 +11,97 @@ class CustomAppraisal(Appraisal):
    
     def validate(self):
         # super().validate()
-        if not self.status:
-            self.status = "Draft"
+        try:
+            if not self.status:
+                self.status = "Draft"
 
-        self.set_kra_evaluation_method()
+            self.set_kra_evaluation_method()
 
-        validate_active_employee(self.employee)
-        validate_active_appraisal_cycle(self.appraisal_cycle)
-        self.validate_duplicate()
-        # self.validate_total_weightage("appraisal_kra", "KRAs")
-        # self.validate_total_weightage("self_ratings", "Self Ratings")
+            validate_active_employee(self.employee)
+            validate_active_appraisal_cycle(self.appraisal_cycle)
+            self.validate_duplicate()
+            # self.validate_total_weightage("appraisal_kra", "KRAs")
+            # self.validate_total_weightage("self_ratings", "Self Ratings")
 
-        self.set_goal_score()
-        self.calculate_self_appraisal_score()
-        self.calculate_avg_feedback_score()
-        self.calculate_final_score()
+            self.set_goal_score()
+            self.calculate_self_appraisal_score()
+            self.calculate_avg_feedback_score()
+            self.calculate_final_score()
 
-        if self.custom_l1_manager == frappe.session.user:
-            if flt(self.custom_rating_by_l1_manager) != 0:
-                if flt(self.custom_rating_by_l1_manager) > 5:
-                    frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+            if self.custom_l1_manager == frappe.session.user and self.workflow_state == 'Pending With L1':
+                if self.custom_rating_by_l1_manager:
+                    if flt(self.custom_rating_by_l1_manager) != 0:
+                        if flt(self.custom_rating_by_l1_manager) > 5:
+                            frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+                        else:
+                            self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
+                    else:
+                        frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
+
+
+            if self.custom_l2_manager == frappe.session.user and self.workflow_state == 'Pending With L2':
+                if self.custom_rating_by_l2_manager:
+                    if flt(self.custom_rating_by_l2_manager) != 0:
+                        self.custom_rating_by_function_head = self.custom_rating_by_l2_manager
+
+            
+
+
+
+            if not self.custom_functional_head:
+                frappe.throw("Please Add Functionl Head")
+
+            # calculate Avg
+            if self.custom_competency_assessment1:
+
+                for ii in self.custom_competency_assessment1:
+                    if ii.remark_by_l1_manager:
+                        if flt(ii.remark_by_l1_manager) != 0:
+                            if flt(ii.remark_by_l1_manager) > 5:
+                                frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(ii.remark_by_l1_manager))
+                            else:
+                                ii.appraiser_rating = flt(ii.remark_by_l1_manager)
+                                self.custom_rating_by_l1_manager = flt(ii.remark_by_l1_manager)      
+                        else:
+                            frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(ii.remark_by_l1_manager))
+
+
+                    # if i.remark_by_functional_head and i.remark_by_functional_head != 0:
+                    #     if i.remark_by_functional_head > 5:
+                    #         frappe.throw("Rating by <b>Functional Head</b> must up to 5, Currently it is {0}".format(i.remark_by_functional_head))
+                    #     else:
+                    #         i.appraiser_rating = i.remark_by_functional_head
+
+                    
+                    # elif i.remark_by_l2_manager and i.remark_by_l2_manager != 0:
+                    #     if i.remark_by_l2_manager > 5:
+                    #         frappe.throw("Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l2_manager))
+                    #     else:
+                    #         i.appraiser_rating = i.remark_by_l2_manager
+
+
+                    
+
+            if self.custom_l2_manager == frappe.session.user and self.workflow_state == 'Pending With L2':
+                if self.custom_rating_by_l2_manager and flt(self.custom_rating_by_l2_manager) != 0:
+                    if flt(self.custom_rating_by_l2_manager) > 5:
+                        frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
+                    else:
+                        self.final_score = self.custom_rating_by_l2_manager
                 else:
-                    self.custom_rating_by_l2_manager = self.custom_rating_by_l1_manager
-            else:
-                frappe.throw("Final Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l1_manager))
-
-
-        if self.custom_l2_manager == frappe.session.user:
-            if flt(self.custom_rating_by_l2_manager) != 0:
-                self.custom_rating_by_function_head = self.custom_rating_by_l2_manager
-
-        
-
-
-
-        if not self.custom_functional_head:
-            frappe.throw("Please Add Function Head")
-
-        # calculate Avg
-        if self.custom_competency_assessment1:
-            for i in self.custom_competency_assessment1:
-
-                if i.remark_by_functional_head and i.remark_by_functional_head != 0:
-                    if i.remark_by_functional_head > 5:
-                        frappe.throw("Rating by <b>Functional Head</b> must up to 5, Currently it is {0}".format(i.remark_by_functional_head))
-                    else:
-                        i.appraiser_rating = i.remark_by_functional_head
-
-                
-                elif i.remark_by_l2_manager and i.remark_by_l2_manager != 0:
-                    if i.remark_by_l2_manager > 5:
-                        frappe.throw("Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l2_manager))
-                    else:
-                        i.appraiser_rating = i.remark_by_l2_manager
-
-                elif i.remark_by_l1_manager and i.remark_by_l1_manager != 0:
-                    if i.remark_by_l1_manager > 5:
-                        frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.remark_by_l1_manager))
-                    else:
-                        i.appraiser_rating = i.remark_by_l1_manager
-                        self.custom_rating_by_l1_manager = i.remark_by_l1_manager       
-        
-
-        
-
-
-        if self.custom_l2_manager == frappe.session.user:
-            if flt(self.custom_rating_by_l2_manager) and flt(self.custom_rating_by_l2_manager) != 0:
-                if flt(self.custom_rating_by_l2_manager) > 5:
                     frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
+
+
+            if self.custom_functional_head == frappe.session.user and self.workflow_state == 'Pending With Functional Head':
+                if self.custom_rating_by_function_head and flt(self.custom_rating_by_function_head) != 0:
+                    if flt(self.custom_rating_by_function_head) > 5:
+                        frappe.throw("Final Rating by <b>Functional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
+                    else:
+                        self.final_score = self.custom_rating_by_function_head 
                 else:
-                    self.final_score = self.custom_rating_by_l2_manager
-            else:
-                frappe.throw("Final Rating by <b>L2 Manager</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_l2_manager))
-
-
-        if self.custom_functional_head == frappe.session.user:
-            if flt(self.custom_rating_by_function_head) and flt(self.custom_rating_by_function_head) != 0:
-                if flt(self.custom_rating_by_function_head) > 5:
-                    frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
-                else:
-                    self.final_score = self.custom_rating_by_function_head 
-            else:
-                frappe.throw("Final Rating by <b>Fonactional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
-
+                    frappe.throw("Final Rating by <b>Functional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
+        except Exception as e:
+            print(e)
 
     def calculate_self_appraisal_score(self):
         if self.custom_user_id == frappe.session.user:
@@ -102,30 +109,31 @@ class CustomAppraisal(Appraisal):
                 lenth = len(self.self_ratings)
                 ratings = 0
                 for i in self.self_ratings:
-                    if i.rating:
-                        if int(i.rating) < 1 or int(i.rating) > 5:
-                            frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(i.rating))
-                        ratings += int(i.rating) if i.rating else 0
+                    if i.custom_rating:
+                        if int(i.custom_rating) < 1 or int(i.custom_rating) > 5:
+                            frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(i.custom_rating))
+                        ratings += int(i.custom_rating) if i.custom_rating else 0
                 avg = ratings/lenth
                 if avg > 5:
                     frappe.throw("Rating by <b>Employee</b>  must up to 5, Currently it is {0}".format(round(avg,2)))
                 self.self_score = (round(avg))
 
-        if self.custom_l1_manager == frappe.session.user:   
+        if self.custom_l1_manager == frappe.session.user and self.workflow_state == 'Pending With L1':   
             if self.self_ratings:
                 lenth = len(self.self_ratings)
                 ratings_l1 = 0
                 for i in self.self_ratings:
-                    if i.custom_l1_manager_rating:
-                        if int(i.custom_l1_manager_rating) < 1 or int(i.custom_l1_manager_rating) > 5:
-                            frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager_rating))
-                        ratings_l1 += int(i.custom_l1_manager_rating) if i.custom_l1_manager_rating else 0
+                    if i.custom_l1_manager:
+                        if int(i.custom_l1_manager) < 1 or int(i.custom_l1_manager) > 5:
+                            frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(i.custom_l1_manager))
+                        ratings_l1 += int(i.custom_l1_manager) if i.custom_l1_manager else 0
                 avg_l1 = ratings_l1/lenth
                 if avg_l1 > 5:
                     
                     frappe.throw("Rating by <b>L1 Manager</b>  must up to 5, Currently it is {0}".format(round(avg_l1,2)))
                 else:
-                    self.self_score = round(avg_l1)       
+                    self.self_score = round(avg_l1)   
+
 
     def calculate_final_score(self):
         final_score = (flt(self.total_score) + flt(self.avg_feedback_score) + flt(self.self_score)) / 3
@@ -136,8 +144,8 @@ class CustomAppraisal(Appraisal):
 
         # elif self.custom_rating_by_l2_manager and self.custom_rating_by_l2_manager != 0:
         #     final_score += self.custom_rating_by_l2_manager
+        self.final_score = flt(round(final_score)) 
 
-        self.final_score = flt(round(final_score))  
 
 
 

@@ -3,12 +3,13 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import nowdate,getdate
+from frappe.utils import nowdate,getdate, today
 from frappe.utils import add_months,add_days
 from frappe.desk.form.utils import  add_comment
 from frappe.model.naming import make_autoname
-from datetime import datetime
+from datetime import datetime, date
 from datetime import datetime,timedelta
+import calendar
 
 
 
@@ -35,12 +36,14 @@ class EmployeeConfirmation(Document):
 			frappe.throw("Employee confirmation not allowed prior to date")
 
 	def update_employee_confirmation(self):
+		 
 		emp_doc = frappe.get_doc("Employee",self.employee)
 		if self.confirmation_status == "Confirmed":
 			if self.workflow_state == "Submitted":
 				content = "Employee confirmation status updated to <b> confirmed </b>"
 				emp_doc.confirmation_status = 'Confirmed'
 				emp_doc.custom_probation_period  = 0
+				emp_doc.notice_number_of_days  = 90
 				emp_doc.save()
 				add_comment("Employee",emp_doc.get('name'),content,frappe.session.user,frappe.session.user_fullname)
 				frappe.db.commit()
@@ -64,6 +67,20 @@ class EmployeeConfirmation(Document):
 					frappe.throw("In the Employee extension, positive ratings are not permitted to be submitted.")
 		
 		
+	def after_insert(self):
+		emp_doc = frappe.get_doc("Employee", self.employee)
+
+		if emp_doc.hr_manager == frappe.session.user:
+			self.workflow_state = "Submitted"
+			self.db_set('workflow_state' , "Submitted")
+			self.db_set('docstatus', 1)
+			self.on_submit()
+			self.save()
+			self.update_employee_confirmation()
+			
+		 
+
+			
 	def before_insert(self):
 		if self.employee:
 			try:
@@ -79,23 +96,27 @@ class EmployeeConfirmation(Document):
 
 				elif employee_doc.get('confirmation_status') != "Confirmed":
 
-					if "L1 Manager" in frappe.get_roles(frappe.session.user):
-						l1_manager = self.get_user_id(employee_doc.get('reports_to'))
-						if not l1_manager:
-							frappe.throw("Employee confirmation not allowed to create due to <b> L1 Manager not assigned </b>")
-						else:
-							if frappe.session.user != l1_manager:
-								frappe.throw("Only assigned L1 Manager/ HR Manager can create Employee Confirmation")
+					
 
-					elif "HR Manager" in frappe.get_roles(frappe.session.user):
+					if "HR Manager" in frappe.get_roles(frappe.session.user):
+						 
 						hr_manager = employee_doc.get('hr_manager')
 						if not hr_manager:
 							frappe.throw("Employee confirmation not allowed to create due to <b> HR Manager not assigned </b>")
 						else:
 							if frappe.session.user != hr_manager:
-								frappe.throw("Only assigned L1 Manager/ HR Manager Can create Employee Confirmation")
+								frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
+					
+					elif "L1 Manager" in frappe.get_roles(frappe.session.user):
+						 
+						l1_manager = self.get_user_id(employee_doc.get('reports_to'))
+						if not l1_manager:
+							frappe.throw("Employee confirmation not allowed to create due to <b> L1 Manager not assigned </b>")
+						else:
+							if frappe.session.user != l1_manager:
+								frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")	
 					else:
-						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")		
+						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
 			except Exception as e:
 				raise e 
 
@@ -106,8 +127,16 @@ class EmployeeConfirmation(Document):
 
 
 	def on_submit(self):
-		self.confirmed_leave_allocate()
+		 
 		try:
+			today_date = today()
+			datetime_confimation = datetime.strptime(today_date, "%Y-%m-%d").date()
+			self.db_set("final_confirmation_date",  datetime_confimation)
+			 
+			
+			if  self.confirmation_status == "Confirmed":
+				self.confirmed_leave_allocate()
+
 			employee_doc = frappe.get_doc("Employee",self.employee)
 			if employee_doc:
 				if self.confirmation_status == "Extend":
@@ -116,6 +145,12 @@ class EmployeeConfirmation(Document):
 						final_confirmation_date = add_months(employee_doc.get('final_confirmation_date'),
 							vastu_settings.get('probation_extension'))
 						employee_doc.final_confirmation_date = final_confirmation_date
+						self.custom_confirmation_date_ = final_confirmation_date
+						self.save()
+						frappe.log_error("Final Confirmation Date",final_confirmation_date)
+						frappe.log_error("Fromat 2",type(final_confirmation_date))
+						frappe.log_error("Confirmation Date",employee_doc.final_confirmation_date)
+						frappe.log_error("Fromat 1",type(employee_doc.final_confirmation_date))
 						content = "Employee confirmation extented till <b> {0} </b>".format(final_confirmation_date)
 						employee_doc.confirmation_status = 'Probation extended'
 						employee_doc.save()
@@ -123,8 +158,8 @@ class EmployeeConfirmation(Document):
 						frappe.db.commit()
 				
 		except Exception as e:
+			frappe.log_error("Error while Set Date", e)
 			raise e
-
 
 
 	def confirmed_leave_allocate(self):
@@ -143,6 +178,11 @@ class EmployeeConfirmation(Document):
 				x += leavea_app_docs.total_leaves_allocated
 				frappe.db.set_value("Leave Allocation", j.name, "to_date", previous_date)
 
+				leave_ledger_entry = frappe.get_all('Leave Ledger Entry', filters={'transaction_name': j.name, 'is_carry_forward': 0})
+				for i in leave_ledger_entry:
+					leave_ledger_doc = frappe.get_doc("Leave Ledger Entry",i.name)
+					leave_ledger_doc.db_set('is_expired',1)
+
 
 		leave_application = frappe.get_all("Leave Application", filters={'employee':self.employee , 'leave_type': 'Privilege Leave for Employees on Probation','docstatus':1})
 		total_leave_days_use = 0
@@ -152,22 +192,42 @@ class EmployeeConfirmation(Document):
 
 		leave_used = x - total_leave_days_use
 
-		reaming_leave = leave_used+2.5
-
 		datetime_str = self.final_confirmation_date.strftime("%Y-%m-%d %H:%M:%S")
-
 		convert_str = datetime_str.split('-')[0]
-
 		end_date = convert_str+'-12-31'
 
-		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d")
+		convert_end_date = datetime.strptime(end_date, "%Y-%m-%d").date()
+		minus_date = (convert_end_date - self.final_confirmation_date).days
 
-		print("............employee..............",self.employee)
+		next_year = self.final_confirmation_date.year + 1
+		day_next_year = date(next_year, 1, 1)
+		last_day_next_year = date(next_year, 12, 31)
+
+		leave_period_Doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
+
+		leave_policy_assign = frappe.new_doc("Leave Policy Assignment")	
+		leave_policy_assign.employee = emp_doc.name
+		leave_policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+		leave_policy_assign.carry_forward = 1
+		leave_policy_assign.assignment_based_on = 'Leave Period'
+		leave_policy_assign.leave_period = leave_period_Doc.name
+		leave_policy_assign.effective_from = leave_period_Doc.from_date
+		leave_policy_assign.effective_to = leave_period_Doc.to_date
+		leave_policy_assign.save()
+		leave_policy_assign.submit()
+
+
 		leave_allocat = frappe.new_doc("Leave Allocation")
 		leave_allocat.employee = self.employee
 		leave_allocat.leave_type = 'Privilege Leave for Confirmed Employees'
-		leave_allocat.from_date = self.final_confirmation_date
-		leave_allocat.to_date = convert_end_date
+		if leave_used >= minus_date:
+			leave_allocat.from_date = day_next_year
+			leave_allocat.to_date = last_day_next_year
+		else:
+			leave_allocat.from_date = self.final_confirmation_date
+			leave_allocat.to_date = convert_end_date
 		leave_allocat.new_leaves_allocated = leave_used
+		leave_allocat.leave_policy_assignment = leave_policy_assign.name
+		leave_allocat.carry_forward = 1
 		leave_allocat.save()
 		leave_allocat.submit()
