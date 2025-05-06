@@ -105,7 +105,7 @@ class EmployeeConfirmation(Document):
 							frappe.throw("Employee confirmation not allowed to create due to <b> HR Manager not assigned </b>")
 						else:
 							if frappe.session.user != hr_manager:
-								frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
+								frappe.throw("Only L1 Manager/ HR Manager can create Employee Confirmation")
 					
 					elif "L1 Manager" in frappe.get_roles(frappe.session.user):
 						 
@@ -114,9 +114,9 @@ class EmployeeConfirmation(Document):
 							frappe.throw("Employee confirmation not allowed to create due to <b> L1 Manager not assigned </b>")
 						else:
 							if frappe.session.user != l1_manager:
-								frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")	
+								frappe.throw("Only L1 Manager/ HR Manager can create Employee Confirmation")	
 					else:
-						frappe.throw("Only L1 Manager/ HR Manager can crate Employee Confirmation")
+						frappe.throw("Only L1 Manager/ HR Manager can create Employee Confirmation")
 			except Exception as e:
 				raise e 
 

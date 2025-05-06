@@ -22,6 +22,15 @@ class EmployeeAbsconding(Document):
 				user_doc = frappe.get_doc("User", emp_doc.user_id)
 				user_doc.db_set("enabled", 0)
 			frappe.db.commit()
+		
+		if self.workflow_state == 'Closed':
+			emp_doc = frappe.get_doc("Employee", self.employee)
+			emp_doc.db_set("status","Active")
+			 
+			if emp_doc.user_id:
+				user_doc = frappe.get_doc("User", emp_doc.user_id)
+				user_doc.db_set("enabled", 1)
+			frappe.db.commit()
 
 
 	def after_insert(self):
@@ -39,6 +48,10 @@ class EmployeeAbsconding(Document):
 		if self.workflow_state == "Cancelled":
 			emp_doc = frappe.get_doc("Employee", self.employee)
 			emp_doc.db_set("status","Active")
+			frappe.db.commit()
+			if emp_doc.user_id:
+				user_doc = frappe.get_doc("User", emp_doc.user_id)
+				user_doc.db_set("enabled", 1)
 			frappe.db.commit()
 
 		
