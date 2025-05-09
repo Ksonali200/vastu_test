@@ -122,7 +122,7 @@ class EmployeeResignation(Document):
 		emp_doc =frappe.get_doc("Employee", self.employee) 
 		emp_doc.status =  "Resigned"
 		emp_doc.resignation_letter_date =  self.resignation_date
-		emp_doc.save()
+		emp_doc.save(ignore_permissions=True)
 		# frappe.db.commit()
 
 		emp_docs =frappe.get_doc("Employee", self.employee)  
