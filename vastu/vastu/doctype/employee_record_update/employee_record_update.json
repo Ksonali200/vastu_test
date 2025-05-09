@@ -81,6 +81,7 @@
   },
   {
    "fetch_from": "employee.l1_manager",
+   "fetch_if_empty": 1,
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "L1 manager",
@@ -93,6 +94,7 @@
   },
   {
    "fetch_from": "employee.hr_manager",
+   "fetch_if_empty": 1,
    "fieldname": "hr_manager",
    "fieldtype": "Link",
    "label": "HR manager",
@@ -141,6 +143,7 @@
   },
   {
    "fetch_from": "employee.reports_to_name",
+   "fetch_if_empty": 1,
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
    "label": "L1 Manager Name",
@@ -148,6 +151,7 @@
   },
   {
    "fetch_from": "employee.hr_manager_name",
+   "fetch_if_empty": 1,
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
    "label": "HR Manager Name",
@@ -175,7 +179,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-02-27 16:38:11.108647",
+ "modified": "2025-05-09 12:26:31.115564",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Record Update",

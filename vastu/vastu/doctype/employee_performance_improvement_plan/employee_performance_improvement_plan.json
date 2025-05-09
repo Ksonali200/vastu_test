@@ -140,6 +140,7 @@
   },
   {
    "fetch_from": "employee.l1_manager",
+   "fetch_if_empty": 1,
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "L1 Manager",
@@ -147,6 +148,7 @@
   },
   {
    "fetch_from": "l1_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
    "label": "L1  Manager Name"
@@ -157,6 +159,7 @@
   },
   {
    "fetch_from": "employee.l2_manager",
+   "fetch_if_empty": 1,
    "fieldname": "l2_manager",
    "fieldtype": "Link",
    "label": "L2 Manager",
@@ -164,6 +167,7 @@
   },
   {
    "fetch_from": "l2_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
    "label": "L2 Manager Name"
@@ -174,6 +178,7 @@
   },
   {
    "fetch_from": "employee.hr_manager",
+   "fetch_if_empty": 1,
    "fieldname": "hr_manager",
    "fieldtype": "Link",
    "label": "HR Manager",
@@ -181,6 +186,7 @@
   },
   {
    "fetch_from": "hr_manager.full_name",
+   "fetch_if_empty": 1,
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
    "label": "HR Manager Name"
@@ -262,7 +268,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-02-27 17:37:04.088909",
+ "modified": "2025-05-09 12:30:48.240410",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",
