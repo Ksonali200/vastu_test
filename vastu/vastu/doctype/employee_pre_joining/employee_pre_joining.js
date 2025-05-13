@@ -131,31 +131,31 @@ frappe.ui.form.on('Employee Pre Joining', {
 		frm.page.menu.find('[data-label="Menu"],[data-label="Copy to Clipboard"]').parent().parent().remove();
     }
 });
-frappe.ui.form.on('Employee Pre Joining', {
-    before_save: function(frm) {
-        const fieldsToCheck = [
-            { field: 'first_name', label: 'First Name' },
-            { field: 'last_name', label: 'Last Name' },
-			{ field: 'fathers_name', label: 'Fathers Name' },
-			{ field: 'emlpoyee_name', label: 'Employee Name (As per Aadhaar Card)'},
-			{ field: 'mothers_maiden_full_name', label: 'Mother/ s Maiden Full Name' },
-			{ field: 'emergency_contact_name', label: 'Emergency Contact Name'},
-        ];
+// frappe.ui.form.on('Employee Pre Joining', {
+//     before_save: function(frm) {
+//         const fieldsToCheck = [
+//             { field: 'first_name', label: 'First Name' },
+//             { field: 'last_name', label: 'Last Name' },
+// 			{ field: 'fathers_name', label: 'Fathers Name' },
+// 			{ field: 'emlpoyee_name', label: 'Employee Name (As per Aadhaar Card)'},
+// 			{ field: 'mothers_maiden_full_name', label: 'Mother/ s Maiden Full Name' },
+// 			{ field: 'emergency_contact_name', label: 'Emergency Contact Name'},
+//         ];
 
-        const regex = /^[A-Za-z\s]+$/;
-        let invalidFields = [];
+//         const regex = /^[A-Za-z\s]+$/;
+//         let invalidFields = [];
 
-        for (let field of fieldsToCheck) {
-            let fieldValue = frm.doc[field.field];
-            if (fieldValue && !regex.test(fieldValue)) {
-                invalidFields.push(field.label);
-            }
-        }
+//         for (let field of fieldsToCheck) {
+//             let fieldValue = frm.doc[field.field];
+//             if (fieldValue && !regex.test(fieldValue)) {
+//                 invalidFields.push(field.label);
+//             }
+//         }
 
-        if (invalidFields.length > 0) {
-            let message = __('Please enter only alphabets in the following fields: ') + invalidFields.join(', ') + '. Special characters and numbers are not allowed.';
-            frappe.msgprint(message);
-            frappe.validated = false;
-        }
-    }
-});
+//         if (invalidFields.length > 0) {
+//             let message = __('Please enter only alphabets in the following fields: ') + invalidFields.join(', ') + '. Special characters and numbers are not allowed.';
+//             frappe.msgprint(message);
+//             frappe.validated = false;
+//         }
+//     }
+// });

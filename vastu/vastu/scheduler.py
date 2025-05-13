@@ -2496,3 +2496,52 @@ def update_inactive_emp():
 				
 
 	frappe.db.commit()
+
+#Set user permission to entity manager
+@frappe.whitelist()
+def set_user_permission_for_entity_manager():
+	frappe.enqueue(method="vastu.vastu.scheduler.enqueue_set_user_permission_for_entity_manager",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def enqueue_set_user_permission_for_entity_manager():
+	ignore_permissions = True
+	try:
+		state = frappe.db.sql("""SELECT name, state FROM `tabBranch` WHERE status = 'Active'""", as_dict=1)
+		
+		for i in state:
+			state_doc = frappe.get_doc("State", i.state)
+			branch_doc = frappe.get_doc("Branch", i.name)
+			for m in state_doc.entity_manager:
+				for k in branch_doc.custom_entity_manager:
+					k.manager = m.manager
+					k.manager_name = m.manager_name
+					k.company_email = m.company_email
+					k.mobile = m.mobile
+				
+			branch_doc.save(ignore_permissions=ignore_permissions)
+
+			if branch_doc.custom_entity_manager:
+				for k in branch_doc.custom_entity_manager:
+					entity_user_permission_exists = frappe.db.exists(
+						"User Permission", 
+						{"allow": "Branch", "for_value": branch_doc.name, "user": k.company_email}
+					)
+					if not entity_user_permission_exists:
+						doc = frappe.get_doc(
+							dict(
+								doctype="User Permission",
+								user=k.company_email,
+								allow="Branch",
+								for_value=branch_doc.name,
+								is_default=0,
+								applicable_for=None,
+								apply_to_all_doctypes=1,
+								hide_descendants=0,
+							)
+						).insert(ignore_permissions=ignore_permissions)
+						print("...................2......................")
+	except Exception as e:
+		frappe.log_error(f"Error in enqueue_set_user_permission_for_entity_manager: {str(e)}")
+		print(f"Error: {e}")
+
+

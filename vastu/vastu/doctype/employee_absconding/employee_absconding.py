@@ -26,6 +26,7 @@ class EmployeeAbsconding(Document):
 		if self.workflow_state == 'Closed':
 			emp_doc = frappe.get_doc("Employee", self.employee)
 			emp_doc.db_set("status","Active")
+			emp_doc.db_set("relieving_date",)
 			 
 			if emp_doc.user_id:
 				user_doc = frappe.get_doc("User", emp_doc.user_id)
@@ -48,6 +49,7 @@ class EmployeeAbsconding(Document):
 		if self.workflow_state == "Cancelled":
 			emp_doc = frappe.get_doc("Employee", self.employee)
 			emp_doc.db_set("status","Active")
+			emp_doc.db_set("relieving_date",)
 			frappe.db.commit()
 			if emp_doc.user_id:
 				user_doc = frappe.get_doc("User", emp_doc.user_id)
