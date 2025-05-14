@@ -1,18 +1,18 @@
-frappe.ui.form.on('Attendance Request', {
-	refresh: function(frm) {
-		{
-            if (frappe.user.has_role('Employee') && !frappe.user.has_role('HR Manager')){
-                $(".form-assignments").hide();
-                $(".form-attachments").hide();
-                $(".form-shared").hide();
-                $(".form-tags").hide();
-                $(".form-sidebar-stats").hide();
-                $(".list-unstyled.sidebar-menu.text-muted").hide();
-            }
-		}
+// frappe.ui.form.on('Attendance Request', {
+// 	refresh: function(frm) {
+// 		{
+//             if (frappe.user.has_role('Employee') && !frappe.user.has_role('HR Manager')){
+//                 $(".form-assignments").hide();
+//                 $(".form-attachments").hide();
+//                 $(".form-shared").hide();
+//                 $(".form-tags").hide();
+//                 $(".form-sidebar-stats").hide();
+//                 $(".list-unstyled.sidebar-menu.text-muted").hide();
+//             }
+// 		}
 		
-	},
-});	
+// 	},
+// });	
 
 
 frappe.ui.form.on('Attendance Request', {
@@ -95,39 +95,19 @@ function show_employee_assign_dialog_at_request(frm) {
 
 function get_users_with_role(role, callback) {
     frappe.call({
-        method: "frappe.client.get_list",
+        method: "vastu.api.get_users_by_role",
         args: {
-            doctype: "User",
-            filters: {
-                enabled: 1,
-                user_type: "System User"
-            },
-            fields: ["name", "full_name"],
-            limit_page_length: 1000
+            role: role
         },
-        callback: function (res) {
-            if (res.message) {
-                const users = res.message;
+        callback: function (r) {
+            if (r.message) {
+                const user_options = r.message;
                 const user_map = {};
-                users.forEach(user => {
-                    user_map[user.name] = user.full_name;
+                user_options.forEach(user => {
+                    const full_name = user.label.split(' (')[0];
+                    user_map[user.value] = full_name;
                 });
-
-                frappe.db.get_list('Has Role', {
-                    filters: {
-                        role: role,
-                        parenttype: 'User',
-                        parent: ["in", Object.keys(user_map)]
-                    },
-                    fields: ['parent'],
-                    limit: 1000
-                }).then(records => {
-                    const user_options = records.map(r => ({
-                        value: r.parent,
-                        label: `${user_map[r.parent]} (${r.parent})`
-                    }));
-                    callback(user_options, user_map);
-                });
+                callback(user_options, user_map);
             }
         }
     });

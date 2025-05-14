@@ -1,5 +1,13 @@
 frappe.ui.form.on("Leave Application", {
     refresh(frm){
+        if (
+            !frm.is_new() &&
+            (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
+        ) {
+            frm.add_custom_button('Reassign', () => {
+                show_employee_assign_dialog(frm);
+            });
+        }
 		
 		if (frappe.user.has_role('Employee')) {
 			frm.set_df_property("from_date","read_only",0)
@@ -44,18 +52,18 @@ frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
 
 
 
-frappe.ui.form.on('Leave Application', {
-    refresh(frm) {
-        if (
-            !frm.is_new() &&
-            (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
-        ) {
-            frm.add_custom_button('Reassign', () => {
-                show_employee_assign_dialog(frm);
-            });
-        }
-    }
-});
+// frappe.ui.form.on('Leave Application', {
+//     refresh(frm) {
+//         if (
+//             !frm.is_new() &&
+//             (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
+//         ) {
+//             frm.add_custom_button('Reassign', () => {
+//                 show_employee_assign_dialog(frm);
+//             });
+//         }
+//     }
+// });
 
 function show_employee_assign_dialog(frm) {
     let dialog = new frappe.ui.Dialog({
@@ -149,39 +157,19 @@ function show_employee_assign_dialog(frm) {
 
 function get_users_with_role(role, callback) {
     frappe.call({
-        method: "frappe.client.get_list",
+        method: "vastu.api.get_users_by_role",
         args: {
-            doctype: "User",
-            filters: {
-                enabled: 1,
-                user_type: "System User"
-            },
-            fields: ["name", "full_name"],
-            limit_page_length: 1000
+            role: role
         },
-        callback: function (res) {
-            if (res.message) {
-                const users = res.message;
+        callback: function (r) {
+            if (r.message) {
+                const user_options = r.message;
                 const user_map = {};
-                users.forEach(user => {
-                    user_map[user.name] = user.full_name;
+                user_options.forEach(user => {
+                    const full_name = user.label.split(' (')[0];
+                    user_map[user.value] = full_name;
                 });
-
-                frappe.db.get_list('Has Role', {
-                    filters: {
-                        role: role,
-                        parenttype: 'User',
-                        parent: ["in", Object.keys(user_map)]
-                    },
-                    fields: ['parent'],
-                    limit: 1000
-                }).then(records => {
-                    const user_options = records.map(r => ({
-                        value: r.parent,
-                        label: `${user_map[r.parent]} (${r.parent})`
-                    }));
-                    callback(user_options, user_map);
-                });
+                callback(user_options, user_map);
             }
         }
     });
