@@ -25,7 +25,7 @@ frappe.ui.form.on('Employee Confirmation', {
 frappe.ui.form.on('Employee Confirmation', {
 
 	confirmation_status: function (frm) {
-		if (frm.doc.confirmation_status ==="Confirmed"){
+		// if (frm.doc.confirmation_status ==="Confirmed"){
 			frm.set_df_property('key_achievement', 'reqd', 1);
 			frm.set_df_property('functional_knowledge', 'reqd', 1);
 			frm.set_df_property('discipline', 'reqd', 1);
@@ -34,16 +34,16 @@ frappe.ui.form.on('Employee Confirmation', {
 			frm.set_df_property('ethical_transparent', 'reqd', 1);
 			frm.set_df_property('engaging_inclusive', 'reqd', 1);
 			
-		}
-		else{
-			frm.set_df_property('key_achievement', 'reqd', 0);
-			frm.set_df_property('functional_knowledge', 'reqd', 0);
-			frm.set_df_property('discipline', 'reqd', 0);
-			frm.set_df_property('externally_focused_customer_centric', 'reqd', 0);
-			frm.set_df_property('execution_excellence', 'reqd', 0);
-			frm.set_df_property('ethical_transparent', 'reqd', 0);
-			frm.set_df_property('engaging_inclusive', 'reqd',0);
-		}
+		// }
+		// else{
+		// 	frm.set_df_property('key_achievement', 'reqd', 0);
+		// 	frm.set_df_property('functional_knowledge', 'reqd', 0);
+		// 	frm.set_df_property('discipline', 'reqd', 0);
+		// 	frm.set_df_property('externally_focused_customer_centric', 'reqd', 0);
+		// 	frm.set_df_property('execution_excellence', 'reqd', 0);
+		// 	frm.set_df_property('ethical_transparent', 'reqd', 0);
+		// 	frm.set_df_property('engaging_inclusive', 'reqd',0);
+		// }
 	},
 
 	refresh:function(frm){
