@@ -397,6 +397,7 @@ doctype_js = {
     "Appointment Letter" : "vastu/custom_scripts/appointment_latter/appointment_latter.js",
     "LMS Enrollment" : "vastu/custom_scripts/lms_enrollment/lms_enrollment.js",
 
+    "Attendance Request": "vastu/custom_scripts/attendance_request/attendance_request.js",
     #.................
     "Appraisal Template" : "vastu/custom_scripts/appraisal_template/appraisal_template.js",
     "Appraisal" : "vastu/custom_scripts/appraisal/appraisal.js",

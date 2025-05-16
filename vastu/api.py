@@ -754,3 +754,18 @@ def get_employee_data(user):
             return 1, emp_doc
 
 
+@frappe.whitelist()
+def get_users_by_role(role):
+    users_with_role = frappe.db.sql("""
+        SELECT u.name, u.full_name
+        FROM `tabUser` u
+        JOIN `tabHas Role` hr ON u.name = hr.parent
+        WHERE hr.role = %s AND u.enabled = 1 AND u.user_type = 'System User'
+    """, (role,), as_dict=True)
+
+    return [
+        {
+            "value": user.name,
+            "label": f"{user.full_name or user.name} ({user.name})"
+        } for user in users_with_role
+    ]

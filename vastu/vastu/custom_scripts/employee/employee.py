@@ -44,6 +44,7 @@ class CustomEmployee(Employee):
 		# self.update_employee_resignation()
 		# self.inactive_employee_for_future_lwd()
 		self.validation_prevent_previous_relieving_date()
+		self.name_validation()
 		
 
 
@@ -466,6 +467,21 @@ class CustomEmployee(Employee):
 						hide_descendants=0,
 					)).insert(ignore_permissions=ignore_permissions)
 
+	def name_validation(self):
+		# Fields to check
+		fields_to_check = {
+			"Name as per Aadhar": self.name_as_per_aadhar,
+			"First Name": self.first_name,
+			"Middle Name": self.middle_name,
+			"Last Name": self.last_name,
+			"Father's Name": self.fathers_name,
+			"Emergency Contact Name": self.person_to_be_contacted
+		}
+		pattern = re.compile("^[A-Za-z ]+$")
+
+		for field_label, value in fields_to_check.items():
+			if value and not pattern.match(value):
+				frappe.throw(f"{field_label} should not contain digits or special characters.")
 
 # Rename Document Name
 def on_after_insert(doc, method):
