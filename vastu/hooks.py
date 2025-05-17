@@ -375,8 +375,9 @@ doc_events = {
     "Employee Checkin":{
         "after_insert":"vastu.vastu.custom_scripts.employee_checkin.employee_checkin.after_insert"
     },
-
-        
+    "Comment": {
+        "validate": "vastu.vastu.custom_scripts.comment.comment.validate_comment"
+    }
 }
 
 
