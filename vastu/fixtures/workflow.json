@@ -441,7 +441,7 @@
   "doctype": "Workflow",
   "document_type": "Employee Resignation",
   "is_active": 1,
-  "modified": "2025-03-21 15:49:24.086963",
+  "modified": "2025-05-20 18:18:17.791688",
   "name": "Employee Resignation",
   "override_status": 0,
   "send_email_alert": 0,
@@ -693,50 +693,6 @@
    {
     "action": "Approve",
     "allow_self_approval": 1,
-    "allowed": "L2 Manager",
-    "condition": "doc.l2_manager==frappe.session.user",
-    "next_state": "Pending With HR",
-    "parent": "Employee Resignation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
-   },
-   {
-    "action": "Withdraw",
-    "allow_self_approval": 1,
-    "allowed": "Employee",
-    "condition": "frappe.session.user == doc.company_email",
-    "next_state": "Withdrawn",
-    "parent": "Employee Resignation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
-   },
-   {
-    "action": "Reject",
-    "allow_self_approval": 1,
-    "allowed": "L2 Manager",
-    "condition": "doc.l2_manager==frappe.session.user",
-    "next_state": "Rejected",
-    "parent": "Employee Resignation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
-   },
-   {
-    "action": "Retain",
-    "allow_self_approval": 1,
-    "allowed": "L2 Manager",
-    "condition": "doc.l2_manager==frappe.session.user",
-    "next_state": "Retain",
-    "parent": "Employee Resignation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
-   },
-   {
-    "action": "Approve",
-    "allow_self_approval": 1,
     "allowed": "HR Manager",
     "condition": "doc.hr_manager==frappe.session.user",
     "next_state": "Submitted",
@@ -744,17 +700,6 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Pending With L1"
-   },
-   {
-    "action": "Approve",
-    "allow_self_approval": 1,
-    "allowed": "HR Manager",
-    "condition": "doc.hr_manager==frappe.session.user",
-    "next_state": "Submitted",
-    "parent": "Employee Resignation",
-    "parentfield": "transitions",
-    "parenttype": "Workflow",
-    "state": "Pending With L2"
    },
    {
     "action": "Approve",
@@ -832,6 +777,72 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Submitted (Via System)"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Submitted",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Submitted",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L1"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Rejected",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L1"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Rejected",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Retain",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Retain",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Retain",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Retain",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L1"
    }
   ],
   "workflow_name": "Employee Resignation",
