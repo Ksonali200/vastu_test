@@ -56,3 +56,48 @@ frappe.ui.form.on("Employee Onboarding",{
     // }
 });
 
+
+frappe.ui.form.on('Employee Onboarding', {
+    onload(frm) {
+        const allowed_roles = ['HR Manager', 'System Manager'];
+        const has_permission = allowed_roles.some(role => frappe.user.has_role(role));
+
+        if (!has_permission) {
+            function disableSidebar() {
+                // Hide sidebar & toggle
+                frm.page.sidebar.hide();
+                frm.page.wrapper.find('.sidebar-toggle').hide();
+
+                // Remove content inside sidebar (extra safety)
+                frm.page.sidebar.empty();
+
+                // Block show/toggle permanently
+                frm.page.sidebar.show = function () {};
+                frm.page.sidebar.toggle = function () {};
+            }
+
+            // Initial call
+            disableSidebar();
+
+            // Reapply when form is refreshed
+            frm.refresh = (function(original_refresh) {
+                return function() {
+                    original_refresh.apply(this, arguments);
+                    disableSidebar();
+                };
+            })(frm.refresh);
+
+            // Watch for DOM changes and hide sidebar again if shown
+            const observer = new MutationObserver(() => {
+                if (frm.page.sidebar.is(':visible')) {
+                    disableSidebar();
+                }
+            });
+
+            observer.observe(frm.page.wrapper[0], {
+                childList: true,
+                subtree: true,
+            });
+        }
+    }
+});

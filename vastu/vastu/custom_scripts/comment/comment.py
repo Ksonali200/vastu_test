@@ -18,3 +18,45 @@
 #                 print("Content is valid.")
 
 
+
+import re
+import frappe
+
+
+TARGET_DOCTYPES = [
+    "Employee",
+    "User",
+    "Employee Pre Joining",
+    "Leave Application",
+    "Attendance Request",
+    "Employee Resignation",
+    "Employee Record Update",
+    "Employee Transfer",
+    "Employee Confirmation",
+    "Employee Absconding",
+    "Employee Onboarding",
+    "Job Applicant"
+]
+
+
+@frappe.whitelist()
+def validate_comment(doc, method):
+    if doc.reference_doctype in TARGET_DOCTYPES and doc.comment_type == "Comment":
+        if contains_disallowed_link(doc.content):
+            frappe.throw("❌ Links are not allowed in the comments")
+
+def contains_disallowed_link(text):
+    urls = re.findall(r"https?://[^\s)<>]+|www\.[^\s)<>]+", text)
+
+    allowed_patterns = [
+        r"^https://vastu\.frappe\.cloud/app/user-profile/[^/\s]+$",
+        r"^http://127\.0\.0\.1:8000/app/user-profile/[^/\s]+$"
+    ]
+
+    for url in urls:
+        # Clean up trailing characters if any
+        url = url.rstrip('.,)')
+        if not any(re.match(pattern, url) for pattern in allowed_patterns):
+            return True
+
+    return False
