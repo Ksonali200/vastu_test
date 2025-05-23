@@ -62,7 +62,16 @@ frappe.listview_settings["Leave Application"] = {
 		// 	listview.filter_area.add([['Leave Application', 'custom_hr_manager', '=', frappe.session.user],['Leave Application', 'workflow_state', '=','Pending With HR']]);
         //     listview.refresh();
         // },__("Task Interface"));
-
+		if (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager")) {
+            listview.page.add_actions_menu_item(__('Bulk Reassign'), () => {
+                const selected = listview.get_checked_items();
+                if (!selected.length) {
+                    frappe.msgprint(__('Please select at least one Employee Resignation'));
+                    return;
+                }
+                show_bulk_reassign_dialog(selected, listview, "Leave Application");
+            });
+        }
     },
 };	
 
