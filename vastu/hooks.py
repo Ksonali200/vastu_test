@@ -412,6 +412,7 @@ doctype_js = {
     "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
     "Employee Resignation": "vastu/doctype/employee_resignation/employee_resignation_list.js",
+    "Attendance": "vastu/custom_scripts/attendance/attendance.js",
 }
 
 

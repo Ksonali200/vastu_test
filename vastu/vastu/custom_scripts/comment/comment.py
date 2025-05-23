@@ -35,7 +35,8 @@ TARGET_DOCTYPES = [
     "Employee Confirmation",
     "Employee Absconding",
     "Employee Onboarding",
-    "Job Applicant"
+    "Job Applicant",
+    "Attendance"
 ]
 
 

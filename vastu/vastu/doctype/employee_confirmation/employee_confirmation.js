@@ -97,10 +97,9 @@ function show_employee_assign_dialog(frm) {
                 fieldtype: 'Check',
                 change: function () {
                     if (dialog.get_value('l1_check')) {
-                        get_users_with_role('L1 Manager', function(users, user_map) {
-                            dialog.set_df_property('l1_manager_select', 'options', [''].concat(users));
-                            dialog.fields_dict['l1_manager_select'].refresh();
+                        get_users_with_role('L1 Manager', function (users, user_map) {
                             dialog.l1_map = user_map;
+                            dialog.l1_users = users.map(user => user.value);
                         });
                     }
                 }
@@ -108,9 +107,16 @@ function show_employee_assign_dialog(frm) {
             {
                 fieldname: 'l1_manager_select',
                 label: 'Select L1 Manager',
-                fieldtype: 'Select',
-                depends_on: 'eval:doc.l1_check',
-                options: []
+                fieldtype: 'Link',
+                options: 'User',
+                get_query: () => {
+                    return {
+                        filters: {
+                            name: ['in', dialog.l1_users || []]
+                        }
+                    };
+                },
+                depends_on: 'eval:doc.l1_check'
             },
             {
                 fieldname: 'l2_check',
@@ -118,10 +124,9 @@ function show_employee_assign_dialog(frm) {
                 fieldtype: 'Check',
                 change: function () {
                     if (dialog.get_value('l2_check')) {
-                        get_users_with_role('L2 Manager', function(users, user_map) {
-                            dialog.set_df_property('l2_manager_select', 'options', [''].concat(users));
-                            dialog.fields_dict['l2_manager_select'].refresh();
+                        get_users_with_role('L2 Manager', function (users, user_map) {
                             dialog.l2_map = user_map;
+                            dialog.l2_users = users.map(user => user.value);
                         });
                     }
                 }
@@ -129,9 +134,16 @@ function show_employee_assign_dialog(frm) {
             {
                 fieldname: 'l2_manager_select',
                 label: 'Select L2 Manager',
-                fieldtype: 'Select',
-                depends_on: 'eval:doc.l2_check',
-                options: []
+                fieldtype: 'Link',
+                options: 'User',
+                get_query: () => {
+                    return {
+                        filters: {
+                            name: ['in', dialog.l2_users || []]
+                        }
+                    };
+                },
+                depends_on: 'eval:doc.l2_check'
             },
             {
                 fieldname: 'hr_check',
@@ -139,10 +151,9 @@ function show_employee_assign_dialog(frm) {
                 fieldtype: 'Check',
                 change: function () {
                     if (dialog.get_value('hr_check')) {
-                        get_users_with_role('HR Manager', function(users, user_map) {
-                            dialog.set_df_property('hr_manager_select', 'options', [''].concat(users));
-                            dialog.fields_dict['hr_manager_select'].refresh();
+                        get_users_with_role('HR Manager', function (users, user_map) {
                             dialog.hr_map = user_map;
+                            dialog.hr_users = users.map(user => user.value);
                         });
                     }
                 }
@@ -150,9 +161,16 @@ function show_employee_assign_dialog(frm) {
             {
                 fieldname: 'hr_manager_select',
                 label: 'Select HR Manager',
-                fieldtype: 'Select',
-                depends_on: 'eval:doc.hr_check',
-                options: []
+                fieldtype: 'Link',
+                options: 'User',
+                get_query: () => {
+                    return {
+                        filters: {
+                            name: ['in', dialog.hr_users || []]
+                        }
+                    };
+                },
+                depends_on: 'eval:doc.hr_check'
             },
         ],
         primary_action_label: 'Assign',
@@ -176,7 +194,6 @@ function show_employee_assign_dialog(frm) {
 
     dialog.show();
 }
-
 
 function get_users_with_role(role, callback) {
     frappe.call({
