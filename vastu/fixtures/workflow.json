@@ -441,7 +441,7 @@
   "doctype": "Workflow",
   "document_type": "Employee Resignation",
   "is_active": 1,
-  "modified": "2025-05-20 18:18:17.791688",
+  "modified": "2025-05-26 20:07:25.200951",
   "name": "Employee Resignation",
   "override_status": 0,
   "send_email_alert": 0,
@@ -700,6 +700,39 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Pending With L1"
+   },
+   {
+    "action": "Approve",
+    "allow_self_approval": 1,
+    "allowed": "L2 Manager",
+    "condition": "doc.l2_manager==frappe.session.user",
+    "next_state": "Pending With HR",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Reject",
+    "allow_self_approval": 1,
+    "allowed": "L2 Manager",
+    "condition": "doc.l2_manager==frappe.session.user",
+    "next_state": "Rejected",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
+   },
+   {
+    "action": "Retain",
+    "allow_self_approval": 1,
+    "allowed": "L2 Manager",
+    "condition": "doc.l2_manager==frappe.session.user",
+    "next_state": "Retain",
+    "parent": "Employee Resignation",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Pending With L2"
    },
    {
     "action": "Approve",
