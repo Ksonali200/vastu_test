@@ -1,0 +1,85 @@
+{% if frappe.session.user == "Guest" %}
+  <script>
+    window.location.href = "/login?redirect-to=" + window.location.pathname;
+  </script>
+{% endif %}
+
+{% extends "templates/web.html" %}
+
+{% block title %}Policy Documents{% endblock %}
+
+{% block content %}
+<style>
+  footer {
+    display: none !important;
+  }
+
+  /* Optional: Also prevent spacing where footer was */
+  body {
+    padding-bottom: 0 !important;
+  }
+
+  #download {
+    display: none !important; /* Hide download in viewer */
+  }
+
+  .card-img-top {
+    height: 200px;
+    object-fit: contain;
+    cursor: pointer;
+  }
+  .pdf-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px; /* space between items */
+  }
+
+  .pdf-item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+  }
+
+</style>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">Policies and Process Documents</h2>
+  <div class="row" id="policy-list">
+    <div class="col-12 text-center text-muted" id="loading">Loading policies...</div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('contextmenu', event => event.preventDefault());
+
+  frappe.ready(() => {
+    frappe.call({
+      method: "vastu.api.get_policy_documents",
+      callback: function(r) {
+        const container = document.getElementById("policy-list");
+        container.innerHTML = "";
+
+        if (!r.message || r.message.length === 0) {
+          container.innerHTML = `<div class="col-12 text-center text-muted">No active policies found.</div>`;
+          return;
+        }
+
+        r.message.forEach(doc => {
+          const viewer_url = `/secure-viewer?file=${encodeURIComponent(doc.policy_pdf_url)}`;
+          container.innerHTML += `
+            <div class="col-md-4 mb-4">
+              <div class="card h-100 shadow-sm p-3">
+                <div class="card-body">
+                  <h5 class="card-title">${doc.policy_title}</h5>
+                  <a href="${viewer_url}" target="_blank" class="btn btn-primary mt-2">View PDF</a>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      }
+    });
+  });
+</script>
+
+{% endblock %}

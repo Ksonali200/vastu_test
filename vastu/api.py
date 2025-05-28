@@ -819,3 +819,24 @@ def bulk_reassign(doctype_name, docs, assignments):
         doc.save(ignore_permissions=True)
 
     frappe.db.commit()
+
+
+
+@frappe.whitelist()
+def get_policy_documents():
+    site_url = frappe.utils.get_url()
+    policies = frappe.get_all(
+        "Policy Document",
+        filters={"is_active": 1},
+        fields=["name", "policy_title", "policy_pdf"]
+    )
+
+    for p in policies:
+        if p.policy_pdf:
+            if p.policy_pdf.startswith("/private/files/"):
+                p.policy_pdf_url = f"{site_url}{p.policy_pdf}"
+            elif p.policy_pdf.startswith("/files/"):
+                p.policy_pdf_url = f"{site_url}{p.policy_pdf}"
+            else:
+                p.policy_pdf_url = f"{site_url}/files/{p.policy_pdf}"
+    return policies
