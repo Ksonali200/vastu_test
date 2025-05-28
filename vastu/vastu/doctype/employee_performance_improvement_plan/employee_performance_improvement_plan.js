@@ -25,26 +25,30 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 		}
 
 		const today = frappe.datetime.get_today();
-		const pip_end_date = frappe.datetime.add_days(frm.doc.pip_end_date, 0);
 
-		if (frm.doc.pip_state === "PIP 2" && today > pip_end_date) {
-			console.log("sssssssdddddddddd")
-			frm.add_custom_button(__('Send PIP 2'), function() {
-				frappe.call({
-					method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2", 
-					args: {
-						doc: frm.doc.name,
-						print_format: "Performance Improvement Plan"
-					},
-					callback: function (response) {
-						if (response.message) {
-							frappe.msgprint("PIP 2 Email Sent Successfully.");
-							//window.open(response.message);
-						}
-					}
-				});
-			});
-}
+        if (frm.doc.pip_state === "PIP 2" && frm.doc.pip_end_date) {
+            const pip_end_date = frappe.datetime.add_days(frm.doc.pip_end_date, 0);
+
+            if (today > pip_end_date) {
+                frm.add_custom_button(__('Send PIP 2'), function() {
+                    frappe.call({
+                        method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2",
+                        args: {
+                            doc: frm.doc.name,
+                            print_format: "Performance Improvement Plan"
+                        },
+                        callback: function(response) {
+                            if (response.message) {
+                                frappe.msgprint("PIP 2 Email Sent Successfully.");
+                            }
+                        }
+                    });
+                });
+            }
+        }
+    
+
+		
 
 
 	},
@@ -87,64 +91,6 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 30));
 		}
 	},
-
-	pip_state: function(frm) {
-		frm.clear_custom_buttons();
-		console.log("halllooo 11111")
-		const today = frappe.datetime.get_today();
-
-		const pip_end_date = frappe.datetime.add_days(frm.doc.pip_end_date, 0);
-
-		if (frm.doc.pip_state === "PIP 2" && today > pip_end_date) {
-			frm.add_custom_button(__('Send PIP 2'), function() {
-				frappe.call({
-					method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2", 
-					args: {
-						doc: frm.doc.name,
-						print_format: "Performance Improvement Plan"
-					},
-					callback: function (response) {
-						frappe.msgprint("PIP 2 Email Sent Successfully.");
-						if (response.message) {
-							//window.open(response.message);
-						}
-					}
-				});
-			});
-		}
-	},	
-
-
-	pip_end_date: function(frm) {
-        frm.clear_custom_buttons();
-		console.log("halllooo 222222")
-
-        const today = frappe.datetime.get_today();
-        const pip_end_date = frm.doc.pip_end_date;
-
-        if (!pip_end_date) return;
-
-        
-        if (frm.doc.pip_state === "PIP 2" && today > pip_end_date) {
-            frm.add_custom_button(__('Send PIP 2'), function() {
-                frappe.call({
-                    method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2", 
-                    args: {
-                        doc: frm.doc,
-                        print_format: "Performance Improvement Plan"
-                    },
-                    callback: function (response) {
-						
-                        if (response.message) {
-							frappe.msgprint("PIP 2 Email Sent Successfully.");
-                            //window.open(response.message);
-                        }
-                    }
-                });
-            });
-        }
-    },
-
 
 	before_workflow_action :function (frm,action) {
 		// Reject
