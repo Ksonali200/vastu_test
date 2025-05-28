@@ -840,3 +840,12 @@ def get_policy_documents():
             else:
                 p.policy_pdf_url = f"{site_url}/files/{p.policy_pdf}"
     return policies
+
+@frappe.whitelist()
+def get_employee_for_session_user():
+    user = frappe.session.user
+    if user == "Administrator":
+        return {"name": "Administrator", "employee_name": "Administrator"}
+    
+    emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["name", "employee_name"])
+    return emp[0] if emp else None

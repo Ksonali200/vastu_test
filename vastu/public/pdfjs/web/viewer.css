@@ -6405,6 +6405,7 @@ dialog :link{
   display: none !important;
 }
 
+#presentationMode,
 #cursorHandTool,
 #scrollPage,
 #scrollVertical,
@@ -6433,3 +6434,31 @@ body, html {
   transition: filter 0.3s ease;
 }
 
+
+.multi-watermark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  transform: rotate(-30deg);
+  transform-origin: center;
+  gap: 50px 30px;
+}
+
+.watermark-line {
+  font-size: 28px;
+  color: rgba(80, 80, 80, 0.25);
+  font-weight: 500;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.blurred-content {
+  filter: blur(5px);
+}

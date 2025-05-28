@@ -35,50 +35,79 @@ See https://github.com/adobe-type-tools/cmap-resources
 
   <script src="viewer.mjs" type="module"></script>
 
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      // 🔒 Remove download button
-      const download = document.getElementById("downloadButton");
-      if (download) {
-        download.remove();
-      }
+<script>
+  function addWatermarks() {
+    fetch("/api/method/vastu.api.get_employee_for_session_user")
+      .then(response => response.json())
+      .then(data => {
+        if (!data.message) return;
 
-      // ❌ Disable right-click
-      document.addEventListener("contextmenu", e => e.preventDefault());
+        // Remove existing watermarks
+        const oldMarks = document.querySelector(".multi-watermark");
+        if (oldMarks) oldMarks.remove();
 
-      // ❌ Disable Ctrl+P (Print), Ctrl+S (Save)
-      document.addEventListener("keydown", function(e) {
-        if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(e.key.toLowerCase())) {
-          e.preventDefault();
+        const emp = data.message;
+        const full_name = emp.employee_name || "Confidential";
+        const doc_name = emp.name || "EMPXXXX";
+        const today = new Date().toISOString().split('T')[0];
+        const watermarkText = `${full_name} - ${doc_name} - ${today}`;
+
+        const rows = 20; // ✅ Change as needed
+        const cols = Math.floor(window.innerWidth / 300); // ✅ Adjust based on screen width
+
+        const container = document.createElement("div");
+        container.className = "multi-watermark";
+
+        // ✅ Set dynamic grid
+        container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+        container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+        for (let i = 0; i < rows * cols; i++) {
+          const mark = document.createElement("div");
+          mark.className = "watermark-line";
+          mark.textContent = watermarkText;
+          container.appendChild(mark);
         }
+
+        document.body.appendChild(container);
       });
+  }
 
-      // 🔏 Watermark logic
-      const params = new URLSearchParams(window.location.search);
-      const user = params.get("user") || "Confidential";
-      document.body.setAttribute("data-user", `Confidential - ${user}`);
-      document.body.classList.add("viewer-watermark");
+  document.addEventListener("DOMContentLoaded", function () {
+    const download = document.getElementById("downloadButton");
+    if (download) download.remove();
 
-      // 👁️ Blur logic
-      const contentArea = document.getElementById("viewerContainer");
-      if (!contentArea) return;
-
-      function applyBlur() {
-        contentArea.classList.add("blurred-content");
-      }
-
-      function removeBlur() {
-        contentArea.classList.remove("blurred-content");
-      }
-
-      window.addEventListener("blur", applyBlur);
-      window.addEventListener("focus", removeBlur);
-
-      if (document.hidden) {
-        applyBlur();
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
       }
     });
-  </script>
+
+    addWatermarks();
+
+    const contentArea = document.getElementById("viewerContainer");
+    if (contentArea) {
+      window.addEventListener("blur", () => contentArea.classList.add("blurred-content"));
+      window.addEventListener("focus", () => contentArea.classList.remove("blurred-content"));
+      if (document.hidden) contentArea.classList.add("blurred-content");
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    setTimeout(() => addWatermarks(), 300);
+  });
+
+  window.addEventListener("presentationmodechanged", (e) => {
+    if (e.detail?.active) {
+      setTimeout(() => addWatermarks(), 300);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    setTimeout(() => addWatermarks(), 300); // Recalculate grid on resize
+  });
+</script>
 
   </head>
 
