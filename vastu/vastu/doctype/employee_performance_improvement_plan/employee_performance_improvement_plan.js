@@ -2,6 +2,14 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('Employee Performance Improvement Plan', {
+
+    validate: function(frm) {
+        
+        if (frm.doc.pip_state === 'PIP 1' && frm.doc.pip_end_date) {
+            frm.doc.pip_date = frm.doc.pip_end_date;
+        }
+    },
+
 	refresh: function(frm) {
 
         if (
@@ -24,12 +32,14 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 			});
 		}
 
-		const today = frappe.datetime.get_today();
+
+        const today = frappe.datetime.get_today();
 
         if (frm.doc.pip_state === "PIP 2" && frm.doc.pip_end_date) {
-            const pip_end_date = frappe.datetime.add_days(frm.doc.pip_end_date, 0);
+            //const today = frappe.datetime.str_to_obj(today_str);
 
-            if (today > pip_end_date) {
+            if (today > frm.doc.pip_date) {
+                
                 frm.add_custom_button(__('Send PIP 2'), function() {
                     frappe.call({
                         method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2",
@@ -46,6 +56,30 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
                 });
             }
         }
+    
+    
+		// const today = frappe.datetime.get_today();
+
+        // if (frm.doc.pip_state === "PIP 2" && frm.doc.pip_end_date) {
+        //     const pip_end_date = frappe.datetime.add_days(frm.doc.pip_end_date, 0);
+
+        //     if (today > pip_end_date) {
+        //         frm.add_custom_button(__('Send PIP 2'), function() {
+        //             frappe.call({
+        //                 method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2",
+        //                 args: {
+        //                     doc: frm.doc.name,
+        //                     print_format: "Performance Improvement Plan"
+        //                 },
+        //                 callback: function(response) {
+        //                     if (response.message) {
+        //                         frappe.msgprint("PIP 2 Email Sent Successfully.");
+        //                     }
+        //                 }
+        //             });
+        //         });
+        //     }
+        // }
     
 
 		
