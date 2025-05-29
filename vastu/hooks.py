@@ -20,6 +20,8 @@ app_license = "MIT"
 
 # app_include_js = "/assets/vastu/js/vastu.js"
 
+app_include_js = "/assets/vastu/js/employee_common.js"
+
 # include js, css files in header of web template
 # web_include_css = "/assets/vastu/css/vastu.css"
 
@@ -409,6 +411,8 @@ doctype_js = {
 
     "Leave Type" : "vastu/custom_scripts/leave_type/leave_type.js",
     "Leave Application" : "vastu/custom_scripts/leave_application/leave_application.js",
+    "Employee Resignation": "vastu/doctype/employee_resignation/employee_resignation_list.js",
+    "Attendance": "vastu/custom_scripts/attendance/attendance.js",
 }
 
 
@@ -517,7 +521,8 @@ scheduler_events = {
         "0 0 1 4 *":["vastu.vastu.scheduler.set_hr_manager_in_state"],
         "0 0 1 1 *":["vastu.vastu.scheduler.set_leave_allocation"],
         "0 0 1 * *":["vastu.vastu.scheduler.update_inactive_emp"],
-        # "*/30 * * 1 *":["vastu.vastu.scheduler.set_user_permission_for_entity_manager"]
+        # "*/30 * * 1 *":["vastu.vastu.scheduler.set_user_permission_for_entity_manager"],
+        "30 9 * * *": ["vastu.vastu.scheduler.birthday_wishes"]
     },
 
     "daily": [

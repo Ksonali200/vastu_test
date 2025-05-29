@@ -1,0 +1,28 @@
+{% if frappe.session.user == "Guest" %}
+  <script>
+    window.location.href = "/login?redirect-to=" + window.location.pathname + location.search;
+  </script>
+{% else %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PDF Viewer</title>
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe
+      src="/assets/vastu/pdfjs/web/viewer.html?file={{ frappe.form_dict.file | urlencode }}&user={{ frappe.session.user }}"
+    ></iframe>
+  </body>
+</html>
+{% endif %}

@@ -2545,3 +2545,37 @@ def enqueue_set_user_permission_for_entity_manager():
 		print(f"Error: {e}")
 
 
+from frappe.utils import nowdate
+
+def birthday_wishes():
+    today = datetime.strptime(nowdate(), "%Y-%m-%d")
+    day = today.day
+    month = today.month
+
+    employees = frappe.db.sql("""
+        SELECT company_email, name_as_per_aadhar, department
+        FROM `tabEmployee`
+        WHERE status IN ("Active", "Resigned")
+        AND DAY(date_of_birth) = %s
+        AND MONTH(date_of_birth) = %s
+    """, (day, month), as_dict=True)
+
+    for emp in employees:
+        if emp.company_email:
+            subject = f"Happy Birthday - {emp.name_as_per_aadhar} 🎉"
+            message = f"""
+                Dear {emp.name_as_per_aadhar},<br><br>
+                Wishing you a very happy birthday on behalf of the Vastu team! Your dedication to the <b>{emp.department}</b> team is truly appreciated.<br>
+                May this year bring you continued success, good health, and happiness.<br><br>
+                Best Wishes,<br>
+                Team HR
+            """
+
+            frappe.sendmail(
+                sender="hr.notifications@vastuhfc.com",
+                recipients=[emp.company_email],
+                subject=subject,
+                message=message,
+                now=True
+            )
+

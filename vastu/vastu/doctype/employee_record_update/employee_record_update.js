@@ -403,21 +403,6 @@ frappe.ui.form.on('Employee Record Update', 'get_family_detail' ,function(frm,  
 
 })	
 
-
-
-// frappe.ui.form.on('Employee Record Update', {
-//     refresh(frm) {
-//         if (
-//             !frm.is_new() &&
-//             (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
-//         ) {
-//             frm.add_custom_button('Reassign', () => {
-//                 show_employee_assign_dialog(frm);
-//             });
-//         }
-//     }
-// });
-
 function show_employee_assign_dialog(frm) {
     let dialog = new frappe.ui.Dialog({
         title: 'Assign Managers',
@@ -429,9 +414,8 @@ function show_employee_assign_dialog(frm) {
                 change: function () {
                     if (dialog.get_value('l1_check')) {
                         get_users_with_role('L1 Manager', function(users, user_map) {
-                            dialog.set_df_property('l1_manager_select', 'options', [''].concat(users));
-                            dialog.fields_dict['l1_manager_select'].refresh();
                             dialog.l1_map = user_map;
+                            dialog.l1_users = users.map(u => u.value);
                         });
                     }
                 }
@@ -439,9 +423,16 @@ function show_employee_assign_dialog(frm) {
             {
                 fieldname: 'l1_manager_select',
                 label: 'Select L1 Manager',
-                fieldtype: 'Select',
+                fieldtype: 'Link',
+                options: 'User',
                 depends_on: 'eval:doc.l1_check',
-                options: []
+                get_query: function () {
+                    return {
+                        filters: {
+                            name: ['in', dialog.l1_users || []]
+                        }
+                    };
+                }
             },
             {
                 fieldname: 'hr_check',
@@ -450,9 +441,8 @@ function show_employee_assign_dialog(frm) {
                 change: function () {
                     if (dialog.get_value('hr_check')) {
                         get_users_with_role('HR Manager', function(users, user_map) {
-                            dialog.set_df_property('hr_manager_select', 'options', [''].concat(users));
-                            dialog.fields_dict['hr_manager_select'].refresh();
                             dialog.hr_map = user_map;
+                            dialog.hr_users = users.map(u => u.value);
                         });
                     }
                 }
@@ -460,9 +450,16 @@ function show_employee_assign_dialog(frm) {
             {
                 fieldname: 'hr_manager_select',
                 label: 'Select HR Manager',
-                fieldtype: 'Select',
+                fieldtype: 'Link',
+                options: 'User',
                 depends_on: 'eval:doc.hr_check',
-                options: []
+                get_query: function () {
+                    return {
+                        filters: {
+                            name: ['in', dialog.hr_users || []]
+                        }
+                    };
+                }
             },
         ],
         primary_action_label: 'Assign',
@@ -482,6 +479,7 @@ function show_employee_assign_dialog(frm) {
 
     dialog.show();
 }
+
 
 function get_users_with_role(role, callback) {
     frappe.call({

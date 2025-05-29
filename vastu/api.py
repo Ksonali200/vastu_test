@@ -769,3 +769,83 @@ def get_users_by_role(role):
             "label": f"{user.full_name or user.name} ({user.name})"
         } for user in users_with_role
     ]
+
+
+@frappe.whitelist()
+def bulk_reassign(doctype_name, docs, assignments):
+    import json
+    docs = json.loads(docs)
+    assignments = json.loads(assignments)
+
+    for docname in docs:
+        doc = frappe.get_doc(doctype_name, docname)
+
+        # L1 Manager
+        if assignments.get("l1_check") and assignments.get("l1_manager"):
+            full_name = frappe.db.get_value("User", assignments["l1_manager"], "full_name")
+            if hasattr(doc, "l1_manager") and doc.l1_manager:
+                doc.l1_manager = assignments["l1_manager"]
+                if hasattr(doc, "l1_manager_name"):
+                    doc.l1_manager_name = full_name
+            elif hasattr(doc, "custom_l1_manager"):
+                doc.custom_l1_manager = assignments["l1_manager"]
+                if hasattr(doc, "custom_l1_manager_name"):
+                    doc.custom_l1_manager_name = full_name
+
+        # L2 Manager
+        if assignments.get("l2_check") and assignments.get("l2_manager"):
+            full_name = frappe.db.get_value("User", assignments["l2_manager"], "full_name")
+            if hasattr(doc, "l2_manager") and doc.l2_manager:
+                doc.l2_manager = assignments["l2_manager"]
+                if hasattr(doc, "l2_manager_name"):
+                    doc.l2_manager_name = full_name
+            elif hasattr(doc, "custom_l2_manager"):
+                doc.custom_l2_manager = assignments["l2_manager"]
+                if hasattr(doc, "custom_l2_manager_name"):
+                    doc.custom_l2_manager_name = full_name
+
+        # HR Manager
+        if assignments.get("hr_check") and assignments.get("hr_manager"):
+            full_name = frappe.db.get_value("User", assignments["hr_manager"], "full_name")
+            if hasattr(doc, "hr_manager") and doc.hr_manager:
+                doc.hr_manager = assignments["hr_manager"]
+                if hasattr(doc, "hr_manager_name"):
+                    doc.hr_manager_name = full_name
+            elif hasattr(doc, "custom_hr_manager"):
+                doc.custom_hr_manager = assignments["hr_manager"]
+                if hasattr(doc, "custom_hr_manager_name"):
+                    doc.custom_hr_manager_name = full_name
+
+        doc.save(ignore_permissions=True)
+
+    frappe.db.commit()
+
+
+
+@frappe.whitelist()
+def get_policy_documents():
+    site_url = frappe.utils.get_url()
+    policies = frappe.get_all(
+        "Policy Document",
+        filters={"is_active": 1},
+        fields=["name", "policy_title", "policy_pdf"]
+    )
+
+    for p in policies:
+        if p.policy_pdf:
+            if p.policy_pdf.startswith("/private/files/"):
+                p.policy_pdf_url = f"{site_url}{p.policy_pdf}"
+            elif p.policy_pdf.startswith("/files/"):
+                p.policy_pdf_url = f"{site_url}{p.policy_pdf}"
+            else:
+                p.policy_pdf_url = f"{site_url}/files/{p.policy_pdf}"
+    return policies
+
+@frappe.whitelist()
+def get_employee_for_session_user():
+    user = frappe.session.user
+    if user == "Administrator":
+        return {"name": "Administrator", "employee_name": "Administrator"}
+    
+    emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["name", "employee_name"])
+    return emp[0] if emp else None
