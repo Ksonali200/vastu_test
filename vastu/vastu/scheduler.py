@@ -2413,9 +2413,15 @@ def set_hr_manager_in_state():
 
 @frappe.whitelist()
 def enqueue_set_hr_manager_in_state():
-	branch_doc_list = frappe.db.sql("""Select name from `tabBranch` where status ='Active' """,as_dict=1)
+	print("3333333333333333333333333")
+	# branch_doc_list = frappe.db.sql("""Select name from `tabBranch` where status ='Active' """,as_dict=1)
+	branch_doc_list = ['0027','0187','0058','0175','0155','0118','0172','0053','0056','0082','0092','0098','0174',
+						'0128','0126','0063','0055','0062','0066','0069','0079','0081','0084','0096','0111',
+						'0177','0212','0030','0115','0122','0135','0169','0011','0190','0094','0051','0195',
+						'0018','0165','0181','0059','0067','0086','0057','0105','0147','0113','0074','0160',
+						'0161','0090','0045','0104','0004']
 	for i in branch_doc_list:
-		branch_doc = frappe.get_doc("Branch",i.name)
+		branch_doc = frappe.get_doc("Branch",i)
 		branch_doc.set("custom_entity_manager", [])
 		state_doc = frappe.get_doc("State", branch_doc.state)
 
