@@ -849,3 +849,21 @@ def get_employee_for_session_user():
     
     emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["name", "employee_name"])
     return emp[0] if emp else None
+
+def assign_role_profile_to_user(doc, method):
+    if not doc.user_id:
+        return  # No linked user
+
+    # Determine role profile based on abbreviate
+    role_profile = None
+    if doc.abbreviates in ["FOS", "OFCR", "TR"]:
+        role_profile = "Employee"
+    elif doc.abbreviates == "SM":
+        role_profile = "L1 Manager"
+    else:
+        role_profile = "L1/L2 Manager"
+    # Update the User's role_profile_name
+    user = frappe.get_doc("User", doc.user_id)
+    user.role_profile_name = role_profile
+    user.save(ignore_permissions=True)
+    frappe.logger().info(f"Assigning role profile '{role_profile}' to user {doc.user_id}")
