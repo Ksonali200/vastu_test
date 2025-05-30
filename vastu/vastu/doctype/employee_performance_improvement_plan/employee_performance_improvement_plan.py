@@ -29,6 +29,11 @@ class EmployeePerformanceImprovementPlan(Document):
 	
 	def before_update_after_submit(self):
 		try:
+			if self.pip_state == 'PIP 1' and self.pip_end_date:
+				self.pip_date = self.pip_end_date
+				frappe.db.commit()
+			if self.pip_start_date > self.pip_end_date:
+				frappe.throw("PIP Start Date can not be greater than PIP End Date")
 			if self.workflow_state == "Closed":
 				employee_doc = frappe.get_doc("Employee",self.employee)
 				if employee_doc:
@@ -113,100 +118,6 @@ def create_employee_termination(source_name, target_doc=None):
 
 
 
-# @frappe.whitelist()
-# def send_pip_2(doc, print_format=None, doctype="Employee Performance Improvement Plan"):
-# 	print("sdsdddsd")
+ 
 	
-	
-# 	pdf_content = frappe.get_print(doctype, doc, print_format, as_pdf=True)
-	
-	
-# 	file_name = f"alllow.pdf"
-	
-# 	file_path = frappe.utils.get_files_path(file_name)
 
-# 	with open(file_path, "wb") as f:
-# 		f.write(pdf_content)
-	
-	
-	# if emp:
-	# 	employee = frappe.get_doc("Employee", emp)
-
-	# 	recipient_email = (
-	# 		employee.user_id or
-	# 		employee.prefered_email or
-	# 		employee.company_email
-	# 	)
-	# else:
-	# 	recipient_email = None
-
-	# if recipient_email:
-		
-	# 	frappe.sendmail(
-	# 		recipients=[recipient_email],
-	# 		subject="Performance Improvement Plan (PIP 2)",
-	# 		message=f"""
-	# 			Dear {employee.employee_name},
-
-	# 			Please find attached your Performance Improvement Plan (PIP 2).
-
-	# 			Regards,<br>
-	# 			HR Department
-	# 		""",
-	# 		attachments=[{
-	# 			"fname": file_name,
-	# 			"fcontent": pdf_content
-	# 		}]
-	# 	)
-	# else:
-	# 	frappe.log_error("No valid email address found for employee.", "PIP Email Error")
-
-# 	return "/files/" + file_name
-	
-@frappe.whitelist()
-def send_pip_2(doc, print_format=None, doctype="Employee Performance Improvement Plan"):
-	doc = frappe.get_doc(doctype, doc)
-
-
-	pdf_content = frappe.get_print(doctype, doc, print_format, as_pdf=True)
-
-	file_name = f"{doc}.pdf"
-	file_path = frappe.utils.get_files_path(file_name)
-
-	with open(file_path, "wb") as f:
-		f.write(pdf_content)
-
-	if doc:
-		employee = frappe.get_doc("Employee", doc)
-
-		recipient_email = (
-			employee.user_id or
-			employee.prefered_email or
-			employee.company_email
-		)
-	else:
-		recipient_email = None
-
-	if recipient_email:
-		
-		frappe.sendmail(
-			recipients=[recipient_email],
-			subject="Performance Improvement Plan (PIP 2)",
-			message=f"""
-				Dear {employee.employee_name},
-
-				Please find attached your Performance Improvement Plan (PIP 2).
-
-				Regards,<br>
-				HR Department
-			""",
-			attachments=[{
-				"fname": file_name,
-				"fcontent": pdf_content
-			}]
-		)
-	else:
-		frappe.log_error("No valid email address found for employee.", "PIP Email Error")
-
-
-	return "/files/" + file_name

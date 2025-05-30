@@ -8,6 +8,10 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
         if (frm.doc.pip_state === 'PIP 1' && frm.doc.pip_end_date) {
             frm.doc.pip_date = frm.doc.pip_end_date;
         }
+         if (frm.doc.pip_end_date < frm.doc.pip_start_date)
+        {
+            frappe.throw("PIP Start Date can not be greater than PIP End Date")
+        }
     },
 
 	refresh: function(frm) {
@@ -31,59 +35,7 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 				})
 			});
 		}
-
-
-        const today = frappe.datetime.get_today();
-
-        if (frm.doc.pip_state === "PIP 2" && frm.doc.pip_end_date) {
-            //const today = frappe.datetime.str_to_obj(today_str);
-
-            if (today > frm.doc.pip_date) {
-                
-                frm.add_custom_button(__('Send PIP 2'), function() {
-                    frappe.call({
-                        method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2",
-                        args: {
-                            doc: frm.doc.name,
-                            print_format: "Performance Improvement Plan"
-                        },
-                        callback: function(response) {
-                            if (response.message) {
-                                frappe.msgprint("PIP 2 Email Sent Successfully.");
-                            }
-                        }
-                    });
-                });
-            }
-        }
-    
-    
-		// const today = frappe.datetime.get_today();
-
-        // if (frm.doc.pip_state === "PIP 2" && frm.doc.pip_end_date) {
-        //     const pip_end_date = frappe.datetime.add_days(frm.doc.pip_end_date, 0);
-
-        //     if (today > pip_end_date) {
-        //         frm.add_custom_button(__('Send PIP 2'), function() {
-        //             frappe.call({
-        //                 method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.send_pip_2",
-        //                 args: {
-        //                     doc: frm.doc.name,
-        //                     print_format: "Performance Improvement Plan"
-        //                 },
-        //                 callback: function(response) {
-        //                     if (response.message) {
-        //                         frappe.msgprint("PIP 2 Email Sent Successfully.");
-        //                     }
-        //                 }
-        //             });
-        //         });
-        //     }
-        // }
-    
-
-		
-
+ 
 
 	},
 	pip_start_date :function(frm){
