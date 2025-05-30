@@ -29,6 +29,11 @@ class EmployeePerformanceImprovementPlan(Document):
 	
 	def before_update_after_submit(self):
 		try:
+			if self.pip_state == 'PIP 1' and self.pip_end_date:
+				self.pip_date = self.pip_end_date
+				frappe.db.commit()
+			if self.pip_start_date > self.pip_end_date:
+				frappe.throw("PIP Start Date can not be greater than PIP End Date")
 			if self.workflow_state == "Closed":
 				employee_doc = frappe.get_doc("Employee",self.employee)
 				if employee_doc:

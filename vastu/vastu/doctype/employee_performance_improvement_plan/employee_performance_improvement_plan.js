@@ -8,6 +8,10 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
         if (frm.doc.pip_state === 'PIP 1' && frm.doc.pip_end_date) {
             frm.doc.pip_date = frm.doc.pip_end_date;
         }
+         if (frm.doc.pip_end_date < frm.doc.pip_start_date)
+        {
+            frappe.throw("PIP Start Date can not be greater than PIP End Date")
+        }
     },
 
 	refresh: function(frm) {
