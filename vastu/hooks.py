@@ -525,7 +525,8 @@ scheduler_events = {
         "0 0 1 1 *":["vastu.vastu.scheduler.set_leave_allocation"],
         "0 0 1 * *":["vastu.vastu.scheduler.update_inactive_emp"],
         # "*/30 * * 1 *":["vastu.vastu.scheduler.set_user_permission_for_entity_manager"],
-        "30 9 * * *": ["vastu.vastu.scheduler.birthday_wishes"]
+        "30 9 * * *": ["vastu.vastu.scheduler.birthday_wishes"],
+        "30 9 * * *": ["vastu.vastu.scheduler.anniversary_wishes"],
     },
 
     "daily": [

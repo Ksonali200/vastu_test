@@ -2586,3 +2586,42 @@ def birthday_wishes():
                 now=True
             )
 
+def anniversary_wishes():
+    today = datetime.strptime(nowdate(), "%Y-%m-%d")
+    day = today.day
+    month = today.month
+
+    employees = frappe.db.sql("""
+        SELECT company_email, name_as_per_aadhar, department, l1_manager, l2_manager, hr_manager, exit_manager
+        FROM `tabEmployee`
+        WHERE status IN ("Active", "Resigned")
+        AND DAY(date_of_joining) = %s
+        AND MONTH(date_of_joining) = %s
+    """, (day, month), as_dict=True)
+
+    for emp in employees:
+        if emp.company_email:
+            subject = f"Happy Work Anniversary - {emp.name_as_per_aadhar}"
+
+            message = f"""
+            Dear {emp.name_as_per_aadhar},<br>
+			<br>
+
+            Congratulations on completing another year with Vastu! On behalf of the entire team, we sincerely appreciate your continued dedication and contributions to the <b>{emp.department}</b> team.<br>
+
+            Wishing you many more successful years ahead, filled with growth, learning, and achievements.<br>
+			<br>
+
+            Regards,<br>
+            Team HR
+            """
+
+            frappe.sendmail(
+                sender="hr.notifications@vastuhfc.com",
+				# sender = "saumyaranjan.pati@vastuhfc.com",
+                recipients=[emp.company_email],
+                cc=[emp.l1_manager, emp.l2_manager, emp.hr_manager, emp.exit_manager],
+                subject=subject,
+                message=message,
+                now=True
+            )
