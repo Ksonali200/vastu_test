@@ -2611,10 +2611,10 @@ def anniversary_wishes():
             """
 
             frappe.sendmail(
-                # sender="hr.notifications@vastuhfc.com",
-				sender = "saumyaranjan.pati@vastuhfc.com",
+                sender="hr.notifications@vastuhfc.com",
+				# sender = "saumyaranjan.pati@vastuhfc.com",
                 recipients=[emp.company_email],
-                # cc=[emp.l1_manager, emp.l2_manager, emp.hr_manager, emp.exit_manager],
+                cc=[emp.l1_manager, emp.l2_manager, emp.hr_manager, emp.exit_manager],
                 subject=subject,
                 message=message,
                 now=True
