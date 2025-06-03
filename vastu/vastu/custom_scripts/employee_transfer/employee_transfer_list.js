@@ -40,10 +40,10 @@ frappe.listview_settings["Employee Transfer"] = {
 			},__("Task Interface"));
 		}
 		if (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager")) {
-            listview.page.add_actions_menu_item(__('Bulk Reassign'), () => {
+            listview.page.add_button(__('Bulk Reassign'), () => {
                 const selected = listview.get_checked_items();
                 if (!selected.length) {
-                    frappe.msgprint(__('Please select at least one Employee Resignation'));
+                    frappe.msgprint(__('Please select at least one Employee Transfer'));
                     return;
                 }
                 show_bulk_reassign_dialog(selected, listview, "Employee Transfer");

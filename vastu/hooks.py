@@ -379,6 +379,9 @@ doc_events = {
     },
     "Comment": {
         "validate": "vastu.vastu.custom_scripts.comment.comment.validate_comment"
+    },
+    "Employee": {
+        "after_insert": "vastu.api.assign_role_profile_to_user"
     }
 }
 

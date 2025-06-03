@@ -2559,7 +2559,7 @@ def birthday_wishes():
     month = today.month
 
     employees = frappe.db.sql("""
-        SELECT company_email, name_as_per_aadhar, department
+        SELECT company_email, name_as_per_aadhar, department, l1_manager, l2_manager, hr_manager, exit_manager
         FROM `tabEmployee`
         WHERE status IN ("Active", "Resigned")
         AND DAY(date_of_birth) = %s
@@ -2580,6 +2580,7 @@ def birthday_wishes():
             frappe.sendmail(
                 sender="hr.notifications@vastuhfc.com",
                 recipients=[emp.company_email],
+				cc=[emp.l1_manager, emp.l2_manager, emp.hr_manager, emp.exit_manager],
                 subject=subject,
                 message=message,
                 now=True
