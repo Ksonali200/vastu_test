@@ -14,9 +14,9 @@ app_license = "MIT"
 
 # ------------------
 
-website_route_rules = [
-    {"from_route": "/login", "to_route": "custom_login"}
-]
+# website_route_rules = [
+#     {"from_route": "/login", "to_route": "custom_login"}
+# ]
 
 
 # include js, css files in header of desk.html
@@ -286,7 +286,7 @@ doc_events = {
         "on_update_after_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.on_update_after_submit"],
         "after_insert": ["vastu.vastu.custom_scripts.job_offer.job_offer.after_insert"],
         # "autoname": ["vastu.vastu.custom_scripts.job_offer.job_offer.autoname"],
-        "validate": ["vastu.vastu.custom_scripts.job_offer.job_offer.validate"],
+        # "validate": ["vastu.vastu.custom_scripts.job_offer.job_offer.validate"],
     },
 
     "Employee Separation": {
