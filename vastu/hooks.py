@@ -14,9 +14,9 @@ app_license = "MIT"
 
 # ------------------
 
-website_route_rules = [
-    {"from_route": "/login", "to_route": "custom_login"}
-]
+# website_route_rules = [
+#     {"from_route": "/login", "to_route": "custom_login"}
+# ]
 
 
 # include js, css files in header of desk.html
