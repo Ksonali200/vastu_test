@@ -2572,7 +2572,7 @@ def birthday_wishes():
 			"""
 			cc_list = [email for email in [emp.l1_manager, emp.l2_manager, emp.hr_manager, emp.exit_manager] if email]
 			frappe.sendmail(
-				sender="saumyaranjan.pati@vastuhfc.com",
+				sender="hr.notifications@vastuhfc.com",
 				recipients=[emp.company_email],
 				cc=cc_list,
 				subject=subject,
