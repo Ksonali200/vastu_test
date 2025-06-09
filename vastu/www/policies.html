@@ -66,7 +66,7 @@
         }
 
         r.message.forEach(doc => {
-          const viewer_url = `/secure-viewer?file=${encodeURIComponent(doc.policy_pdf_url)}`;
+          const viewer_url = `/secure-viewer?file=${encodeURIComponent(doc.policy_pdf_url)}&t=${new Date().getTime()}`;
           container.innerHTML += `
             <div class="col-md-4 mb-4">
               <div class="card h-100 shadow-sm p-3">
