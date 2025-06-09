@@ -17,6 +17,20 @@ frappe.ui.form.on("Leave Application", {
 			frm.set_df_property("from_date","read_only",1)
 			frm.set_df_property("to_date","read_only",1)
 		}
+        if (frappe.session.user !== "Administrator") {
+            const fields_to_hide = [
+                "section_break_7",
+                "leave_approver",
+                "custom_leave_approver_name1",
+                "leave_approver_name",
+                "custom_leave_approver",
+                "custom_leave_approver_name",
+                "follow_via_email"
+            ];
+            fields_to_hide.forEach(field => {
+                frm.set_df_property(field, "hidden", 1);
+            });
+        }
     },
 });
 

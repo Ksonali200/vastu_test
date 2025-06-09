@@ -15,19 +15,23 @@ app_license = "MIT"
 # ------------------
 
 # website_route_rules = [
-#     {"from_route": "/login", "to_route": "custom_login"}
+#     {"from_route": "/login", "to_route": "login"}
 # ]
 
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/vastu/css/vastu.css"
+# app_include_css = "/assets/vastu/css/custom.css"
 
 # app_include_js = "/assets/vastu/js/vastu.js"
 
-app_include_js = "/assets/vastu/js/employee_common.js"
+app_include_js = ["/assets/vastu/js/employee_common.js",]
+
+website_include_js = [
+    "/assets/vastu/js/hide_forgot_password.js"
+]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/vastu/css/vastu.css"
+web_include_css = "/assets/vastu/css/hide_forgot_password.css"
 
 # web_include_js = "/assets/vastu/js/web.js"
 

@@ -6453,7 +6453,7 @@ body, html {
 
 .watermark-line {
   font-size: 28px;
-  color: rgba(80, 80, 80, 0.25);
+  color: rgba(80, 80, 80, 0.21);
   font-weight: 500;
   user-select: none;
   white-space: nowrap;
