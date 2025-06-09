@@ -11,18 +11,44 @@
       html, body {
         height: 100%;
         margin: 0;
+        padding: 0;
+        background-color: #f8f9fa;
       }
+
       iframe {
         width: 100%;
         height: 100%;
         border: none;
       }
+
+      .error-message {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        color: #dc3545;
+        font-size: 1.5rem;
+        text-align: center;
+        font-family: sans-serif;
+      }
     </style>
   </head>
   <body>
-    <iframe
-      src="/assets/vastu/pdfjs/web/viewer.html?file={{ frappe.form_dict.file | urlencode }}&user={{ frappe.session.user }}"
-    ></iframe>
+    <iframe id="pdf-frame"></iframe>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const file = params.get("file");
+      const user = "{{ frappe.session.user }}";
+      const timestamp = new Date().getTime(); // cache buster
+
+      if (file) {
+        const iframeUrl = `/assets/vastu/pdfjs/web/viewer.html?file=${encodeURIComponent(file)}&user=${encodeURIComponent(user)}&t=${timestamp}`;
+        document.getElementById("pdf-frame").src = iframeUrl;
+      } else {
+        document.body.innerHTML = '<div class="error-message">Invalid or missing PDF file URL.</div>';
+      }
+    </script>
   </body>
 </html>
 {% endif %}
