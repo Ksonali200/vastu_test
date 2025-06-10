@@ -825,10 +825,24 @@ def bulk_reassign(doctype_name, docs, assignments):
 @frappe.whitelist()
 def get_policy_documents():
     site_url = frappe.utils.get_url()
+    user = frappe.session.user
+
+    # Get employee's company
+    emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["company"])
+    company = emp[0].company if emp else None
+
+    filters = {"is_active": 1}
+    
+    # Show all if no employee or no company
+    if company:
+        filters["company"] = ["in", ["Both", company]]
+    else:
+        filters["company"] = ["in", ["Both", "Vastu Housing Finance Corporation Limited", "Vastu Finserve India Private Limited"]]
+
     policies = frappe.get_all(
         "Policy Document",
-        filters={"is_active": 1},
-        fields=["name", "policy_title", "policy_pdf"]
+        filters=filters,
+        fields=["name", "policy_title", "policy_pdf", "company"]
     )
 
     for p in policies:
@@ -841,13 +855,14 @@ def get_policy_documents():
                 p.policy_pdf_url = f"{site_url}/files/{p.policy_pdf}"
     return policies
 
+
 @frappe.whitelist()
 def get_employee_for_session_user():
     user = frappe.session.user
     if user == "Administrator":
         return {"name": "Administrator", "employee_name": "Administrator"}
     
-    emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["name", "employee_name"])
+    emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["name", "employee_name", "company"])
     return emp[0] if emp else None
 
 def assign_role_profile_to_user(doc, method):
@@ -867,3 +882,29 @@ def assign_role_profile_to_user(doc, method):
     user.role_profile_name = role_profile
     user.save(ignore_permissions=True)
     frappe.logger().info(f"Assigning role profile '{role_profile}' to user {doc.user_id}")
+
+
+# import os
+# import frappe
+# from PIL import Image, ImageDraw, ImageFont
+
+# def add_name_to_photo():
+#     # Correct path without repeating 'vastu'
+#     image_path = os.path.join(frappe.get_app_path('vastu'), 'anniversary1.jpg')
+#     name = "Saumyaranjan Pati"
+#     output_path = os.path.join(frappe.get_site_path(), 'public', 'output_card.jpg')
+
+#     try:
+#         img = Image.open(image_path)
+#     except Exception as e:
+#         frappe.throw(f"Failed to open image: {e}")
+
+#     draw = ImageDraw.Draw(img)
+#     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+#     font = ImageFont.truetype(font_path, size=50)
+#     text_position = (200, 400)
+#     text_color = (255, 255, 255)
+#     draw.text(text_position, name, fill=text_color, font=font)
+
+#     img.save(output_path)
+#     frappe.msgprint(f"Saved image to {output_path}")
