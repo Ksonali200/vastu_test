@@ -9,40 +9,88 @@ class CustomEmployeeTransfer(EmployeeTransfer):
 
     def on_submit(self):
         employee = frappe.get_doc("Employee", self.employee)
+
         if self.create_new_employee_id:
             new_employee = frappe.copy_doc(employee)
-            new_employee.name = None
+            new_employee.name = self.new_employee_id
             new_employee.employee_number = None
+
+            # Update work history
             new_employee = update_employee_work_history(
                 new_employee, self.transfer_details, date=self.transfer_date
             )
+
+            # Handle company change
             if self.new_company and self.company != self.new_company:
                 new_employee.internal_work_history = []
                 new_employee.date_of_joining = self.transfer_date
                 new_employee.company = self.new_company
-                
-               
-                
-            # move user_id to new employee before insert
-            if employee.user_id and not self.validate_user_in_details():
+
+            # Assign new user_id from HR input
+            if self.new_company_email:
+                # Create new User if not exists
+                if not frappe.db.exists("User", self.new_company_email):
+                    new_user = frappe.new_doc("User")
+                    new_user.update({
+                        "email": self.new_company_email,
+                        "first_name": new_employee.employee_name,
+                        "send_welcome_email": 0
+                    })
+                    new_user.append("roles", {"role": "Employee"})
+                    new_user.flags.ignore_permissions = True
+                    new_user.insert(ignore_permissions=True)
+
+                new_employee.user_id = self.new_company_email
+
+            elif employee.user_id and not self.validate_user_in_details():
+                # Move old user_id to new employee
                 new_employee.user_id = employee.user_id
                 employee.db_set("user_id", "")
-               
-            new_employee.insert(ignore_permissions=True)
-            self.db_set("new_employee_id", new_employee.name)
-            # relieve the old employee
-            employee.db_set("relieving_date", self.transfer_date)
-            employee.db_set("status", "Left")
-            new_employee.db_set("entity_date_of_joining" , today())
 
+            # Insert the new employee record
+            new_employee.insert(ignore_permissions=True)
+
+            # ✅ Copy Leave Allocation
+            leave_allocations = frappe.get_all("Leave Allocation", filters={
+                "employee": self.employee,
+                "docstatus": 1,
+                "to_date": [">=", self.transfer_date]
+            })
+
+            for alloc in leave_allocations:
+                old_alloc = frappe.get_doc("Leave Allocation", alloc.name)
+                new_alloc = frappe.copy_doc(old_alloc)
+                new_alloc.employee = new_employee.name
+                new_alloc.employee_name = new_employee.employee_name
+                new_alloc.from_date = self.transfer_date  # Optional: start from transfer date
+                new_alloc.docstatus = 1
+                new_alloc.flags.ignore_permissions = True
+                new_alloc.insert(ignore_permissions=True)
+
+            # Update transfer doc with new employee ID
+            self.db_set("new_employee_id", new_employee.name)
+
+            # Update old employee status
+            employee.db_set("relieving_date", self.transfer_date)
+            employee.db_set("status", "Inactive")
+
+            if employee.user_id and self.custom_email_:
+                old_user = frappe.get_doc("User", employee.user_id)
+                old_user.enabled = 0
+                old_user.email = self.custom_email_
+                old_user.flags.ignore_permissions = True
+                old_user.save()
+
+            # Set joining date in new employee record
+            new_employee.db_set("entity_date_of_joining", self.transfer_date)
 
         else:
+            # Non-duplicate transfers
             employee = update_employee_work_history(
                 employee, self.transfer_details, date=self.transfer_date
             )
             if self.new_company and self.company != self.new_company:
                 employee.company = self.new_company
-                # employee.date_of_joining = self.transfer_date
                 employee.entity_date_of_joining = self.transfer_date
             employee.save()
 
