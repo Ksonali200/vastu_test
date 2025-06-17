@@ -27,12 +27,12 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                 new_employee.company = self.new_company
 
             # Assign new user_id from HR input
-            if self.new_company_email:
+            if self.custom_new_company_email:
                 # Create new User if not exists
-                if not frappe.db.exists("User", self.new_company_email):
+                if not frappe.db.exists("User", self.custom_new_company_email):
                     new_user = frappe.new_doc("User")
                     new_user.update({
-                        "email": self.new_company_email,
+                        "email": self.custom_new_company_email,
                         "first_name": new_employee.employee_name,
                         "send_welcome_email": 0
                     })
@@ -40,7 +40,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                     new_user.flags.ignore_permissions = True
                     new_user.insert(ignore_permissions=True)
 
-                new_employee.user_id = self.new_company_email
+                new_employee.user_id = self.custom_new_company_email
 
             elif employee.user_id and not self.validate_user_in_details():
                 # Move old user_id to new employee
