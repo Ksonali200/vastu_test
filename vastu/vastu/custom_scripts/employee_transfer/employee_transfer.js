@@ -1,21 +1,46 @@
 frappe.ui.form.on('Employee Transfer', {
 	refresh: function(frm) {
-		if(frappe.session.user == frm.doc.custom_hr_manager){
+		// Show/hide checkbox based on HR
+		if (frappe.session.user === frm.doc.custom_hr_manager) {
 			frm.set_df_property('create_new_employee_id', 'hidden', 0);
+		} else {
+			frm.set_df_property("create_new_employee_id", "hidden", 1);
 		}
-		else{
-			frm.set_df_property("create_new_employee_id","hidden",1)
+
+		// Add Reassign button
+		if (!frm.is_new() && (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))) {
+			frm.add_custom_button('Reassign', () => {
+				show_employee_assign_dialog(frm);
+			});
+		}
+
+		// Check for company transfer
+		if (frappe.user.has_role("HR Manager")) {
+			const has_company_transfer = frm.doc.transfer_details?.some(row => row.fieldname === "company");
+
+			if (has_company_transfer) {
+				frm.set_value("create_new_employee_id", 1);
+
+                if (!frm.doc.new_employee_id && !frm.doc.new_user_id) {
+					frm.set_df_property('new_company_email', 'reqd', 1);
+					frappe.msgprint({
+						title: __("Action Required"),
+						message: __("Please fill <b>New Company Email</b> before submitting the form."),
+						indicator: "orange"
+					});
+				}
 			}
-		
-		if (
-            !frm.is_new() &&
-            (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
-        ) {
-            frm.add_custom_button('Reassign', () => {
-                show_employee_assign_dialog(frm);
-            });
-        }
+
+		}
 	},
+	validate: function(frm) {
+		const is_hr = frappe.user.has_role("HR Manager");
+		const has_company_transfer = frm.doc.transfer_details?.some(row => row.fieldname === "company");
+
+		if (is_hr && has_company_transfer && !frm.doc.new_company_email) {
+			frappe.throw(__("Please enter <b>New Company Email</b> before submitting the form."));
+		}
+	}
 });
 
 
@@ -87,6 +112,117 @@ frappe.ui.form.on("Employee Transfer", {
 				"lft",
 				"rgt",
 				"old_parent",
+				"age", "salutation", "fathers_name", "name_as_per_aadhar", "custom_is_whatsapp_no", "exit_manager", "custom_abbreviation",
+				"user_id",
+				"create_user_permission",
+				"abbreviates",
+				"employment_type",
+				"custom_is_geo_fencings",
+				"previous_l1_manager",
+				"previous_reports_to",
+				"previous_l2_manager",
+				"previous_hr_manager",
+				"previous_exit_manager",
+				"city",
+				"area",
+				"state_bifurcation",
+				"state",
+				"zone",
+				"custom_citizenship",
+				"grade",
+				"custom_is_geo_fencing",
+				"job_applicant",
+				"scheduled_confirmation_date",
+				"custom_employee_pre_joning",
+				"entity_date_of_joining",
+				"final_confirmation_date",
+				"contract_end_date",
+				"confirmation_status",
+				"custom_probation_period",
+				"notice_number_of_days",
+				"date_of_retirement",
+				"pip_status",
+				"cell_number",
+				"personal_email",
+				"company_email",
+				"prefered_contact_email",
+				"prefered_email",
+				"unsubscribed",
+				"current_address",
+				"current_accommodation_type",
+				"permanent_address",
+				"permanent_accommodation_type",
+				"person_to_be_contacted",
+				"emergency_phone_number",
+				"relation",
+				"attendance_device_id",
+				"holiday_list",
+				"default_shift",
+				"expense_approver",
+				"leave_approver",
+				"shift_request_approver",
+				"branch_cost_center",
+				"ctc",
+				"salary_currency",
+				"salary_mode",
+				"payroll_cost_center",
+				"pan_number",
+				"aadhar_number",
+				"pf_applicable",
+				"provident_fund_account",
+				"uan_number",
+				"pf_grosslimit",
+				"food_card_number",
+				"esic_applicable",
+				"esi_number",
+				"lwf_applicable",
+				"nps_account_number",
+				"bank_name",
+				"bank_ac_no",
+				"ifsc_code",
+				"micr_code",
+				"iban",
+				"marital_status",
+				"marriage_date",
+				"custom_number_of_children",
+				"family_background",
+				"custom_mother_tongue",
+				"blood_group",
+				"health_details",
+				"photo_uploaded",
+				"is_disabled",
+				"type_of_disability",
+				"custom_percentage_of_disability",
+				"custom_religion",
+				"custom_family_details",
+				"health_insurance_provider",
+				"health_insurance_no",
+				"custom_nominees",
+				"passport_number",
+				"valid_upto",
+				"date_of_issue",
+				"place_of_issue",
+				"bio",
+				"education",
+				"resignation_letter_date",
+				"relieving_date",
+				"held_on",
+				"new_workplace",
+				"leave_encashed",
+				"encashment_date",
+				"reason_for_leaving",
+				"function",
+				"feedback",
+				"lft",
+				"rgt",
+				"old_parent",
+				"job_requisition",
+				"custom_requested_by_email",
+				"custom_requested_by_name",
+				"custom_test",
+				"sent_confirmation",
+				"custom_api_key",
+				"custom_api_secret"
 			];
 
 			const exclude_field_types = [
@@ -97,6 +233,8 @@ frappe.ui.form.on("Employee Transfer", {
 				"Read Only",
 				"Tab Break",
 				"Table",
+				"Attach",
+				"Attach Image"
 			];
 
 			frappe.model.with_doctype("Employee", () => {
@@ -124,29 +262,34 @@ frappe.ui.form.on("Employee Transfer", {
 });
 
 var show_dialog = function (frm, table, field_labels) {
-	console.log(field_labels)
-	if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager') || frappe.user.has_role('L2 Manager')){
+	console.log(field_labels);
 
-		if(frappe.session.user == "Administrator"){
-			var x = field_labels
-		}else{
-			var x = [{ label: "Department (department)", value: "department" },
-			{ label: "Branch (branch)", value: "branch" },
-			{ label: "Company (company)", value: "company" },
-			{ label: "State (state)", value: "state" },
-			{ label: "Zone (zone)", value: "zone" },
-			{ label: "Designation (designation)", value: "designation" },
-			{ label: "L1 Manager (l1_manager)", value: "l1_manager" },
-			{ label: "L2 Manager (l2_manager)", value: "l2_manager" }
-		]
-		}
-		
+	let allowed_roles = ['HR Manager', 'Administrator'];
+	let is_authorized = allowed_roles.some(role => frappe.user.has_role(role));
+
+	// Full field list with label and value
+	let default_fields = [
+		{ label: "Department (department)", value: "department" },
+		{ label: "Branch (branch)", value: "branch" },
+		{ label: "Company (company)", value: "company" },
+		{ label: "State (state)", value: "state" },
+		{ label: "Zone (zone)", value: "zone" },
+		{ label: "Designation (designation)", value: "designation" },
+		{ label: "L1 Manager (l1_manager)", value: "l1_manager" },
+		{ label: "L2 Manager (l2_manager)", value: "l2_manager" }
+	];
+
+	let field_options = [];
+
+	if (frappe.session.user === "Administrator") {
+		field_options = field_labels;
+	} else if (is_authorized) {
+		field_options = default_fields;
+	} else {
+		// Hide company from non-HR/Non-Admin
+		field_options = default_fields.filter(f => f.value !== "company");
 	}
-	else{
-		var x = field_labels
-	}
-	
-	
+
 	var d = new frappe.ui.Dialog({
 		title: "Update Property",
 		fields: [
@@ -154,7 +297,7 @@ var show_dialog = function (frm, table, field_labels) {
 				fieldname: "property",
 				label: __("Select Property"),
 				fieldtype: "Autocomplete",
-				options: x,
+				options: field_options.map(opt => opt.label),  // show label like "Company (company)"
 			},
 			{ fieldname: "current", fieldtype: "Data", label: __("Current"), read_only: true },
 			{ fieldname: "new_value", fieldtype: "Data", label: __("New") },
@@ -170,11 +313,15 @@ var show_dialog = function (frm, table, field_labels) {
 	});
 
 	d.fields_dict["property"].df.onchange = () => {
-		let property = d.get_values().property;
+		const selected_label = d.get_values().property;
+
+		// Find the selected field's value (actual fieldname)
+		const selected = field_options.find(opt => opt.label === selected_label);
+		const property = selected ? selected.value : null;
+
 		d.data.fieldname = property;
-		if (!property) {
-			return;
-		}
+		if (!property) return;
+
 		frappe.call({
 			method: "hrms.hr.utils.get_employee_field_property",
 			args: { employee: frm.doc.employee, fieldname: property },
@@ -190,6 +337,7 @@ var show_dialog = function (frm, table, field_labels) {
 			},
 		});
 	};
+
 	d.get_primary_btn().attr("disabled", true);
 	d.data = {};
 	d.show();
@@ -368,16 +516,16 @@ function show_employee_assign_dialog(frm) {
         primary_action_label: 'Assign',
         primary_action(values) {
             if (values.l1_check && values.l1_manager_select) {
-                frm.set_value('l1_manager', values.l1_manager_select);
-                frm.set_value('l1_manager_name', dialog.l1_map?.[values.l1_manager_select] || '');
+                frm.set_value('custom_l1_manager', values.l1_manager_select);
+                frm.set_value('custom_l1_manager_name', dialog.l1_map?.[values.l1_manager_select] || '');
             }
             if (values.l2_check && values.l2_manager_select) {
-                frm.set_value('l2_manager', values.l2_manager_select);
-                frm.set_value('l2_manager_name', dialog.l2_map?.[values.l2_manager_select] || '');
+                frm.set_value('custom_l2_manager', values.l2_manager_select);
+                frm.set_value('custom_l2_manager_name', dialog.l2_map?.[values.l2_manager_select] || '');
             }
             if (values.hr_check && values.hr_manager_select) {
-                frm.set_value('hr_manager', values.hr_manager_select);
-                frm.set_value('hr_manager_name', dialog.hr_map?.[values.hr_manager_select] || '');
+                frm.set_value('custom_hr_manager', values.hr_manager_select);
+                frm.set_value('custom_hr_manager_name', dialog.hr_map?.[values.hr_manager_select] || '');
             }
             frm.save();
             dialog.hide();
@@ -411,27 +559,21 @@ function get_users_with_role(role, callback) {
 
 frappe.ui.form.on('Employee Transfer', {
     onload(frm) {
+        // Sidebar Restriction for Non-HR & Non-Admin
         const allowed_roles = ['HR Manager', 'System Manager'];
         const has_permission = allowed_roles.some(role => frappe.user.has_role(role));
 
         if (!has_permission) {
             function disableSidebar() {
-                // Hide sidebar & toggle
                 frm.page.sidebar.hide();
                 frm.page.wrapper.find('.sidebar-toggle').hide();
-
-                // Remove content inside sidebar (extra safety)
                 frm.page.sidebar.empty();
-
-                // Block show/toggle permanently
                 frm.page.sidebar.show = function () {};
                 frm.page.sidebar.toggle = function () {};
             }
 
-            // Initial call
             disableSidebar();
 
-            // Reapply when form is refreshed
             frm.refresh = (function(original_refresh) {
                 return function() {
                     original_refresh.apply(this, arguments);
@@ -439,7 +581,6 @@ frappe.ui.form.on('Employee Transfer', {
                 };
             })(frm.refresh);
 
-            // Watch for DOM changes and hide sidebar again if shown
             const observer = new MutationObserver(() => {
                 if (frm.page.sidebar.is(':visible')) {
                     disableSidebar();
