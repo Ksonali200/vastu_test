@@ -7,14 +7,14 @@ from hrms.hr.doctype.appraisal_cycle.appraisal_cycle import validate_active_appr
 from hrms.hr.utils import validate_active_employee
 
 class CustomAppraisal(Appraisal):
-    # def before_insert(self):
-        # print("kkkkkkkkkkkkkkkkkkkk")
-        # self.handle_kra_data()
+    def before_insert(self):
+        print("kkkkkkkkkkkkkkkkkkkk")
+        self.handle_kra_data()
    
     def validate(self):
         print("Validate")
-        # self.handle_kra_data()
-        # super().validate()
+        self.handle_kra_data()
+        super().validate()
         try:
             if not self.status:
                 self.status = "Draft"
@@ -106,26 +106,54 @@ class CustomAppraisal(Appraisal):
                     frappe.throw("Final Rating by <b>Functional Head</b>  must up to 5, Currently it is {0}".format(self.custom_rating_by_function_head))
         except Exception as e:
             print(e)
-    # def handle_kra_data(self):
-    #     print("Run code")
-    #     if self.appraisal_kra:
-    #         for m in self.appraisal_kra:
-    #             if m.custom_kra_data:
-    #                 kra_name = frappe.db.exists("KRA", {"name": m.custom_kra_data})
-                    
-    #                 if kra_name:
-                            
-    #                     frappe.logger().info(f"KRA '{m.custom_kra_data}' already exists.")
-    #                 else:
-                            
-    #                     new_kra = frappe.get_doc({
-    #                         "doctype": "KRA",
-    #                         "title": m.custom_kra_data
-    #                     })
-    #                     new_kra.insert(ignore_permissions=True)
-                        
-    #                     frappe.msgprint(f"Created new KRA Master for '{m.custom_kra_data}'")
-    #                     m.kra = new_kra.name
+    def handle_kra_data(self):
+        print("Run code")
+
+        if self.appraisal_kra:
+            for k in self.appraisal_kra:
+                if k.custom_kra_data:
+                    kra_exists = frappe.db.exists("KRA", {"name": k.custom_kra_data})
+                    if kra_exists:
+                        frappe.logger().info(f"KRA '{k.custom_kra_data}' already exists.")
+                    else:
+                        new_kra = frappe.get_doc({
+                            "doctype": "KRA",
+                            "title": k.custom_kra_data
+                        })
+                        new_kra.insert(ignore_permissions=True)
+                    k.kra = k.custom_kra_data
+
+        if self.self_ratings:
+            for m in self.self_ratings:
+                if m.custom_kra_data:
+                    kra_exists = frappe.db.exists("KRA", {"name": m.custom_kra_data})
+                    if kra_exists:
+                        frappe.logger().info(f"KRA '{m.custom_kra_data}' already exists.")
+                    else:
+                        new_kra = frappe.get_doc({
+                            "doctype": "KRA",
+                            "title": m.custom_kra_data
+                        })
+                        new_kra.insert(ignore_permissions=True)
+                    m.custom_kra_ = m.custom_kra_data
+
+                if m.custom_measures__target_data:
+                    print("test")
+                    target_exists = frappe.db.exists("Employee Feedback Criteria", {"name": m.custom_measures__target_data})
+                    if target_exists:
+                        print("exits")
+                        frappe.logger().info(f"Feedback Criteria '{m.custom_measures__target_data}' already exists.")
+                    else:
+                        print("done")
+                        new_target = frappe.get_doc({
+                            "doctype": "Employee Feedback Criteria",
+                            "criteria": m.custom_measures__target_data
+                           
+                        })
+                        new_target.insert(ignore_permissions=True)
+                    m.criteria = m.custom_measures__target_data
+                     
+
     def calculate_self_appraisal_score(self):
         if self.custom_user_id == frappe.session.user:
             if self.self_ratings:

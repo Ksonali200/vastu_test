@@ -110,6 +110,19 @@
   "column_break_tkrus",
   "requested_by_name",
   "hr_manager_name",
+  "section_break_q1syr",
+  "l1_manager",
+  "l1_manager_name",
+  "l1_manager_code",
+  "section_break_wqhbn",
+  "l2_manager",
+  "l2_manager_name",
+  "l2_manager_code",
+  "section_break_ijbnp",
+  "branch",
+  "area",
+  "state_bifurcation",
+  "zone",
   "section_break_js8qf",
   "dp_nominee_1_name",
   "dp_nominee_1_relation_with_the_member",
@@ -120,7 +133,8 @@
   "dp_nominee_2_relation_with_the_member",
   "dp_nominee_2_date_of_birth",
   "dp_nominee_2_gender",
-  "naming_series"
+  "naming_series",
+  "employee_joining_date_confirmation"
  ],
  "fields": [
   {
@@ -779,11 +793,90 @@
    "fieldname": "hr_manager_name",
    "fieldtype": "Data",
    "label": "HR Manager Name"
+  },
+  {
+   "fieldname": "section_break_q1syr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "L1 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "L1 Manager Name"
+  },
+  {
+   "fieldname": "l1_manager_code",
+   "fieldtype": "Data",
+   "label": "L1 Manager Code"
+  },
+  {
+   "fieldname": "section_break_wqhbn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "L2 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l2_manager.first_name",
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "L2 Manager Name"
+  },
+  {
+   "fieldname": "l2_manager_code",
+   "fieldtype": "Data",
+   "label": "L2 Manager Code"
+  },
+  {
+   "fieldname": "section_break_ijbnp",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch"
+  },
+  {
+   "fetch_from": "branch.area",
+   "fieldname": "area",
+   "fieldtype": "Link",
+   "label": "Area",
+   "options": "Area"
+  },
+  {
+   "fetch_from": "branch.state_bifurcation",
+   "fieldname": "state_bifurcation",
+   "fieldtype": "Link",
+   "label": "State Bifurcation",
+   "options": "State Bifurcation"
+  },
+  {
+   "fetch_from": "branch.zone",
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Zone"
+  },
+  {
+   "fieldname": "employee_joining_date_confirmation",
+   "fieldtype": "Link",
+   "label": "Employee Joining Date Confirmation",
+   "options": "Employee Joining Date Confirmation"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-02-19 11:33:08.017062",
+ "modified": "2025-06-18 18:25:12.431979",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

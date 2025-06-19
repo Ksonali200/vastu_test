@@ -15,3 +15,21 @@ class EmployeeJoiningDateConfirmation(Document):
 				self.branch_hr_manager_name = i.manager_name
 				self.company_email = i.company_email
 		
+	def on_submit(self):
+		if self.employee_pre_joining:
+			pre_join = frappe.get_doc("Employee Pre Joining",self.employee_pre_joining)
+			pre_join.branch = self.branch
+			pre_join.l1_manager = self.l1_manager
+			pre_join.l1_manager_name = self.l1_manager_name
+			pre_join.l1_manager_code = self.l1_manager_code
+			pre_join.l2_manager = self.l2_manager
+			pre_join.l2_manager_name = self.l2_manager_name
+			pre_join.l2_manager_code = self.l2_manager_code
+			pre_join.hr_manager = self.branch_hr_manager
+			pre_join.hr_manager_name = self.branch_hr_manager_name
+			pre_join.hr_manager_email = self.company_email
+			pre_join.save()
+				 
+
+
+		 
