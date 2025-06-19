@@ -8,9 +8,13 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "employee_pre_joining",
   "job_applicant",
   "applicant_name",
   "email_address",
+  "area",
+  "state_bifurcation",
+  "zone",
   "column_break_4tomm",
   "phone_number",
   "actual_joining_date",
@@ -19,7 +23,14 @@
   "branch_hr_manager_name",
   "company_email",
   "section_break_acrkt",
-  "amended_from"
+  "amended_from",
+  "l1_manager",
+  "l1_manager_name",
+  "l1_manager_code",
+  "section_break_mmnvn",
+  "l2_manager",
+  "l2_manager_name",
+  "l2_manager_code"
  ],
  "fields": [
   {
@@ -101,12 +112,77 @@
    "label": " Company Email",
    "options": "User",
    "read_only": 1
+  },
+  {
+   "fieldname": "l1_manager",
+   "fieldtype": "Link",
+   "label": "L1 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l1_manager.full_name",
+   "fieldname": "l1_manager_name",
+   "fieldtype": "Data",
+   "label": "L1 Manager Name"
+  },
+  {
+   "fieldname": "l1_manager_code",
+   "fieldtype": "Data",
+   "label": "L1 Manager Code"
+  },
+  {
+   "fieldname": "l2_manager",
+   "fieldtype": "Link",
+   "label": "L2 Manager",
+   "options": "User"
+  },
+  {
+   "fetch_from": "l2_manager.full_name",
+   "fieldname": "l2_manager_name",
+   "fieldtype": "Data",
+   "label": "L2 Manager Name"
+  },
+  {
+   "fieldname": "l2_manager_code",
+   "fieldtype": "Data",
+   "label": "L2 Manager Code"
+  },
+  {
+   "fieldname": "section_break_mmnvn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "branch.area",
+   "fieldname": "area",
+   "fieldtype": "Link",
+   "label": "Area",
+   "options": "Area"
+  },
+  {
+   "fetch_from": "branch.state_bifurcation",
+   "fieldname": "state_bifurcation",
+   "fieldtype": "Link",
+   "label": "State Bifurcation",
+   "options": "State Bifurcation"
+  },
+  {
+   "fetch_from": "branch.zone",
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "Zone"
+  },
+  {
+   "fieldname": "employee_pre_joining",
+   "fieldtype": "Link",
+   "label": "Employee Pre Joining",
+   "options": "Employee Pre Joining"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-02-19 11:34:56.063150",
+ "modified": "2025-06-18 18:30:54.492348",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",
