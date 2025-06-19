@@ -27,6 +27,7 @@ status_map = {
 	"Wellness Leave":"WL",
 	"Sabbatical" : "SB",
 	"Floating Holiday" : "FH",
+	"Bereavement Leave": "BL"
 }
 
 day_abbr = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -55,7 +56,8 @@ def execute(filters: Filters | None = None) -> tuple:
 		frappe.msgprint(_("No attendance records found for this criteria."), alert=True, indicator="orange")
 		return columns, [], None, None
 
-	message = get_message() if not filters.summarized_view else ""
+	# message = get_message() if not filters.summarized_view else ""
+	message = get_message() if not filters.get("summarized_view") else ""
 	chart = get_chart_data(attendance_map, filters)
 
 
@@ -65,7 +67,7 @@ def execute(filters: Filters | None = None) -> tuple:
 
 def get_message() -> str:
     message = ""
-    colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "", "", "","purple", "blue"]
+    colors = ["green", "red", "orange", "green", "#318AD8", "", "", "", "", "", "", "","purple", "blue", "#566573"]
 
     count = 0
     for status, abbr in status_map.items():
@@ -371,7 +373,9 @@ def get_attendance_map(filters: Filters) -> dict:
 			elif d.leave_type == "Sabbatical":
 				d_status = "Sabbatical"
 			elif d.leave_type == "Floating Holiday":
-				d_status = "Floating Holiday"			
+				d_status = "Floating Holiday"
+			elif d.leave_type == "Bereavement Leave":
+				d_status = "Bereavement Leave"	
 			else:
 				d_status = "On Leave"
 			leave_map.setdefault(d.employee, []).append({"l_day":d.day_of_month, "l_type": d_status,'shift':'Normal'})
@@ -394,7 +398,9 @@ def get_attendance_map(filters: Filters) -> dict:
 			elif d.leave_type == "Sabbatical":
 				d_status = "Sabbatical"
 			elif d.leave_type == "Floating Holiday":
-				d_status = "Floating Holiday"		
+				d_status = "Floating Holiday"
+			elif d.leave_type == "Bereavement Leave":
+				d_status = "Bereavement Leave"
 			else:
 				d_status = "On Leave"
 		else:
