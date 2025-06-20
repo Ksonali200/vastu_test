@@ -9,6 +9,10 @@
  "engine": "InnoDB",
  "field_order": [
   "user",
+  "job_applicant",
+  "column_break_ywljl",
+  "hiring_manager_name",
+  "hiring_manager",
   "company",
   "section_break_w2fzj",
   "employee_name",
@@ -103,18 +107,16 @@
   "comments",
   "section_break_inpml",
   "job_requisition",
-  "hr_manager",
-  "column_break_6v8nu",
   "requested_by_email",
-  "hr_manager_email",
-  "column_break_tkrus",
   "requested_by_name",
+  "hr_manager",
+  "hr_manager_email",
   "hr_manager_name",
-  "section_break_q1syr",
+  "column_break_qmcxq",
   "l1_manager",
   "l1_manager_name",
   "l1_manager_code",
-  "section_break_wqhbn",
+  "column_break_kc8jz",
   "l2_manager",
   "l2_manager_name",
   "l2_manager_code",
@@ -734,14 +736,6 @@
    "hidden": 1
   },
   {
-   "fieldname": "column_break_6v8nu",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "column_break_tkrus",
-   "fieldtype": "Column Break"
-  },
-  {
    "depends_on": "eval:doc.opt_mediclaim ==\"Double Parents\";",
    "fieldname": "parents",
    "fieldtype": "Select",
@@ -795,10 +789,6 @@
    "label": "HR Manager Name"
   },
   {
-   "fieldname": "section_break_q1syr",
-   "fieldtype": "Section Break"
-  },
-  {
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "L1 Manager",
@@ -814,10 +804,6 @@
    "fieldname": "l1_manager_code",
    "fieldtype": "Data",
    "label": "L1 Manager Code"
-  },
-  {
-   "fieldname": "section_break_wqhbn",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "l2_manager",
@@ -838,7 +824,7 @@
   },
   {
    "fieldname": "section_break_ijbnp",
-   "fieldtype": "Section Break"
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "branch",
@@ -872,11 +858,42 @@
    "fieldtype": "Link",
    "label": "Employee Joining Date Confirmation",
    "options": "Employee Joining Date Confirmation"
+  },
+  {
+   "fieldname": "column_break_qmcxq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_kc8jz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "job_applicant",
+   "fieldtype": "Link",
+   "label": "Job Applicant",
+   "options": "Job Applicant",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hiring_manager",
+   "fieldtype": "Data",
+   "label": "Hiring Manager",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hiring_manager_name",
+   "fieldtype": "Data",
+   "label": "Hiring Manager Name"
+  },
+  {
+   "fieldname": "column_break_ywljl",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-18 18:25:12.431979",
+ "modified": "2025-06-20 18:07:04.707572",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",

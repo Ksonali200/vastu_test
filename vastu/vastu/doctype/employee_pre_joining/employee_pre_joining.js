@@ -27,14 +27,14 @@ frappe.ui.form.on('Employee Pre Joining', {
 		});
 	},
 	refresh: function(frm) {
-		frm.add_custom_button(__('Employee Joining Date Confirmation'), function () {
-            frappe.model.with_doctype('Employee Joining Date Confirmation', function() {
-                var doc = frappe.model.get_new_doc('Employee Joining Date Confirmation');
-                doc.employee_pre_joining = frm.doc.name;
+		// frm.add_custom_button(__('Employee Joining Date Confirmation'), function () {
+        //     frappe.model.with_doctype('Employee Joining Date Confirmation', function() {
+        //         var doc = frappe.model.get_new_doc('Employee Joining Date Confirmation');
+        //         doc.employee_pre_joining = frm.doc.name;
 
-                frappe.set_route('Form', 'Employee Joining Date Confirmation', doc.name);
-            });
-        });
+        //         frappe.set_route('Form', 'Employee Joining Date Confirmation', doc.name);
+        //     });
+        // });
 		{
 			if (frappe.user.has_role('Applicant')){	
 				$(".form-assignments").hide();
@@ -122,6 +122,12 @@ frappe.ui.form.on('Employee Pre Joining', {
 			
 				frm.set_df_property('comments', 'read_only', 1);	
 			}
+			if (frappe.user.has_role('HR Manager')) {
+            frm.set_df_property('section_break_inpml', 'hidden', 0);
+			} else {
+			frm.set_df_property('section_break_inpml', 'hidden', 1);
+			}
+			
 		
 		}
 
