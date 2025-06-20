@@ -44,6 +44,7 @@ class EmployeePreJoining(Document):
 	def validate(self):
 		self.validate_fields()
 		self.user=frappe.session.user
+		self.fetch_job_offer()
 		self.fetch_job_requisition()
 		self.limit_validate_nominees()
     
@@ -56,8 +57,17 @@ class EmployeePreJoining(Document):
 			if len(self.custom_nominees) != 2:
 				frappe.throw("You Can Add Only Two Nominees")		
    		
-
+	def fetch_job_offer(self):
+		job_ofr_list=frappe.get_all("Job Applicant",filters={'email_id': self.personal_email_id})	
+		for i in job_ofr_list:
+			job_ofr_doc=frappe.get_doc("Job Applicant" ,i.name) 
+			self.job_applicant = job_ofr_doc.name
+			self.hiring_manager = job_ofr_doc.custom_hiring_manager_id
+			self.hiring_manager_name = job_ofr_doc.custom_hiring_manager_name
+			 
+			 
 	def fetch_job_requisition(self):
+		
 		job_ofr_list=frappe.get_all("Job Offer",filters={'applicant_email': self.personal_email_id})	
 		for i in job_ofr_list:
 			job_ofr_doc=frappe.get_doc("Job Offer" ,i.name)
