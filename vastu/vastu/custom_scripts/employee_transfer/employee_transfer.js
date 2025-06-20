@@ -21,18 +21,28 @@ frappe.ui.form.on('Employee Transfer', {
 			if (has_company_transfer) {
 				frm.set_value("create_new_employee_id", 1);
 
-                if (!frm.doc.new_employee_id && !frm.doc.new_user_id) {
-					frm.set_df_property('custom_new_company_email', 'reqd', 1);
-					frappe.msgprint({
-						title: __("Action Required"),
-						message: __("Please fill <b>New Company Email</b> before submitting the form."),
-						indicator: "orange"
-					});
+				if (!frm.doc.new_employee_id && !frm.doc.new_user_id && !frm.doc.custom_new_company_email) {
+					frappe.prompt(
+						[
+							{
+								label: 'New Company Email',
+								fieldname: 'custom_new_company_email',
+								fieldtype: 'Data',
+								reqd: 1
+							}
+						],
+						function(values) {
+							frm.set_value('custom_new_company_email', values.custom_new_company_email);
+							frappe.msgprint(__('New Company Email has been set.'));
+						},
+						__('Enter New Company Email'),
+						__('Submit')
+					);
 				}
 			}
-
 		}
 	},
+
 	validate: function(frm) {
 		const is_hr = frappe.user.has_role("HR Manager");
 		const has_company_transfer = frm.doc.transfer_details?.some(row => row.fieldname === "company");
