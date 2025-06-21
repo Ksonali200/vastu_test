@@ -21,7 +21,8 @@
 </style>
 
 <div style="max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif;">
-  <div class="page-title">Banking Partner Details</div>
+  <h2 style="text-align: center; margin-bottom: 30px; color: #333; font-family: Arial, sans-serif ;">Banking Partner Details</h2>
+    
   {% set bank_links = frappe.get_all("Bank Link", filters={"is_active": 1}, fields=["bank_name", "bank_url"], order_by="modified desc") %}
 
   {% for bank in bank_links %}
