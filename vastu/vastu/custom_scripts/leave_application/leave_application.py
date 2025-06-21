@@ -148,9 +148,10 @@ class CustomLeaveApplication(LeaveApplication):
 
                 # don't mark attendance for holidays
                 # if leave type does not include holidays within leaves as leaves
-                if date in holiday_dates:
+                apply_sandwich_rule = frappe.db.get_value("Leave Type", self.leave_type, "custom_apply_sandwich_rule")
+
+                if date in holiday_dates and not cint(apply_sandwich_rule):
                     if attendance_name:
-                        # cancel and delete existing attendance for holidays
                         attendance = frappe.get_doc("Attendance", attendance_name)
                         attendance.flags.ignore_permissions = True
                         if attendance.docstatus == 1:
@@ -245,6 +246,36 @@ def fetch_floating_leaves(leave_type):
     leave_doc = frappe.get_doc('Leave Type', leave_type)
     return leave_doc
                
+# @frappe.whitelist()
+# def custom_get_number_of_leave_days(
+#     employee: str,
+#     leave_type: str,
+#     from_date: datetime.date,
+#     to_date: datetime.date,
+#     half_day: int | str | None = None,
+#     half_day_date: datetime.date | str | None = None,
+#     holiday_list: str | None = None,
+# ) -> float:
+#     """Returns number of leave days between 2 dates after considering half day and holidays
+#     (Based on the include_holiday setting in Leave Type)"""
+#     number_of_days = 0
+#     if cint(half_day) == 1:
+#         if getdate(from_date) == getdate(to_date):
+#             number_of_days = 0.5
+#         elif half_day_date and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date):
+#             number_of_days = date_diff(to_date, from_date) + 0.5
+#         else:
+#             number_of_days = date_diff(to_date, from_date) + 1
+#     else:
+#         number_of_days = date_diff(to_date, from_date) + 1
+
+#     if not frappe.db.get_value("Leave Type", leave_type, "include_holiday"):
+#         number_of_days = flt(number_of_days) - flt(
+#             get_holidays(employee, from_date, to_date, holiday_list=holiday_list)
+#         )
+#     return number_of_days
+
+
 @frappe.whitelist()
 def custom_get_number_of_leave_days(
     employee: str,
@@ -255,23 +286,35 @@ def custom_get_number_of_leave_days(
     half_day_date: datetime.date | str | None = None,
     holiday_list: str | None = None,
 ) -> float:
-    """Returns number of leave days between 2 dates after considering half day and holidays
-    (Based on the include_holiday setting in Leave Type)"""
-    number_of_days = 0
-    if cint(half_day) == 1:
-        if getdate(from_date) == getdate(to_date):
-            number_of_days = 0.5
-        elif half_day_date and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date):
-            number_of_days = date_diff(to_date, from_date) + 0.5
-        else:
-            number_of_days = date_diff(to_date, from_date) + 1
-    else:
-        number_of_days = date_diff(to_date, from_date) + 1
+    
+    from_date = getdate(from_date)
+    to_date = getdate(to_date)
 
-    if not frappe.db.get_value("Leave Type", leave_type, "include_holiday"):
-        number_of_days = flt(number_of_days) - flt(
-            get_holidays(employee, from_date, to_date, holiday_list=holiday_list)
-        )
+    apply_sandwich_rule = frappe.db.get_value("Leave Type", leave_type, "custom_apply_sandwich_rule")
+    include_holiday = frappe.db.get_value("Leave Type", leave_type, "include_holiday")
+
+    holiday_dates = get_holiday_dates(employee, from_date, to_date, holiday_list)
+
+    number_of_days = 0.0
+    for dt in daterange(from_date, to_date):
+        day_str = dt.strftime("%Y-%m-%d")
+        is_holiday = day_str in holiday_dates
+
+        # If sandwich rule is ON or holiday is to be included, count all days
+        if is_holiday:
+            if cint(apply_sandwich_rule) or cint(include_holiday):
+                number_of_days += 1
+        else:
+            number_of_days += 1
+
+    # Handle half-day logic
+    if cint(half_day) == 1:
+        if from_date == to_date:
+            number_of_days = 0.5
+        elif half_day_date:
+            number_of_days -= 0.5
+
+    frappe.msgprint(f"Sandwich Rule Applied: {bool(apply_sandwich_rule)}<br>Total Leave Days Counted: {number_of_days}")
     return number_of_days
 
 
@@ -309,5 +352,33 @@ def get_holidays(employee, from_date, to_date, holiday_list=None):
     
     
     
-        
-    
+def get_holiday_dates(employee, from_date, to_date, holiday_list=None):
+    """Return list of holiday dates between from_date and to_date"""
+    if not holiday_list:
+        holiday_list = get_holiday_list_for_employee(employee)
+
+    x_holiday_list = []
+    data = frappe.get_all("Version", filters={'ref_doctype': 'Employee', 'docname': employee}, fields=["*"])
+    for i in data:
+        chg_data = i.get("data")
+        chg_data = json.loads(chg_data)
+        if 'changed' in chg_data:
+            x_data = chg_data.get("changed")
+            if x_data:
+                for x in x_data:
+                    for xx in x:
+                        if "holiday_list" == xx:
+                            x_holiday_list.append(x)
+    x_holiday_list = [item for sublist in x_holiday_list for item in sublist]
+    if not x_holiday_list:
+        x_holiday_list.append(holiday_list)
+
+    holidays = frappe.db.get_all(
+        "Holiday",
+        filters={
+            "parent": ["in", x_holiday_list],
+            "holiday_date": ["between", [from_date, to_date]]
+        },
+        fields=["holiday_date"]
+    )
+    return [str(h.holiday_date) for h in holidays]

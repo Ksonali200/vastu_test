@@ -51,21 +51,34 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             new_employee.insert(ignore_permissions=True)
 
             # ✅ Copy Leave Allocation
-            leave_allocations = frappe.get_all("Leave Allocation", filters={
-                "employee": self.employee,
-                "docstatus": 1,
-                "to_date": [">=", self.transfer_date]
-            })
+            from hrms.hr.doctype.leave_application.leave_application import get_leave_details
 
-            for alloc in leave_allocations:
-                old_alloc = frappe.get_doc("Leave Allocation", alloc.name)
-                new_alloc = frappe.copy_doc(old_alloc)
+            leave_data = get_leave_details(self.employee, self.transfer_date)
+
+            for leave_type, details in leave_data.get("leave_allocation", {}).items():
+                remaining_leaves = flt(details.get("remaining_leaves", 0))
+
+                # Skip if remaining is zero or invalid
+                if remaining_leaves <= 0:
+                    continue
+
+                new_alloc = frappe.new_doc("Leave Allocation")
                 new_alloc.employee = new_employee.name
                 new_alloc.employee_name = new_employee.employee_name
-                new_alloc.from_date = self.transfer_date  # Optional: start from transfer date
+                new_alloc.leave_type = leave_type
+                new_alloc.from_date = self.transfer_date
+                new_alloc.to_date = frappe.utils.getdate(f"31-12-{self.transfer_date.year}")  # Or fiscal year end
+                new_alloc.new_leaves_allocated = remaining_leaves
+                new_alloc.total_leaves_allocated = remaining_leaves
+
+                # ✅ Add department and company from new_employee
+                new_alloc.department = new_employee.department
+                new_alloc.company = new_employee.company
+
                 new_alloc.docstatus = 1
                 new_alloc.flags.ignore_permissions = True
                 new_alloc.insert(ignore_permissions=True)
+
 
             # Update transfer doc with new employee ID
             self.db_set("new_employee_id", new_employee.name)
