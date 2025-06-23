@@ -43,7 +43,7 @@ class EmployeePreJoining(Document):
 
 	def validate(self):
 		self.validate_fields()
-		self.user=frappe.session.user
+		# self.user=frappe.session.user
 		self.fetch_job_offer()
 		self.fetch_job_requisition()
 		self.limit_validate_nominees()
