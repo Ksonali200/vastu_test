@@ -15,13 +15,9 @@ def on_update_after_submit(doc,method):
 	if doc.status == "Back Out":
 		user_doc = frappe.get_doc("User", doc.get('applicant_email'))
 		user_doc.db_set("enabled", 0)
-
-def after_insert(doc, method):
-	doc.db_set("custom_old_job_offer_name", doc.name)
-
-def before_submit(doc,method):
 	try:
 		if doc and doc.status=="Accepted":
+			 
 			user_doc = create_user(doc)
 			if user_doc:
 				doc.db_set("applicant_user",  user_doc.get('name'))
@@ -29,6 +25,26 @@ def before_submit(doc,method):
 				# doc.applicant_user = user_doc.get('name')
 				# doc.applicant_pass = doc.new_pass
 				# doc.save()
+				print("user done")
+				frappe.db.commit()
+	except Exception as e:
+		frappe.log_error(e)
+
+def after_insert(doc, method):
+	doc.db_set("custom_old_job_offer_name", doc.name)
+
+def before_submit(doc,method):
+	try:
+		if doc and doc.status=="Accepted":
+			 
+			user_doc = create_user(doc)
+			if user_doc:
+				doc.db_set("applicant_user",  user_doc.get('name'))
+				doc.db_set("applicant_pass", doc.new_pass)
+				# doc.applicant_user = user_doc.get('name')
+				# doc.applicant_pass = doc.new_pass
+				# doc.save()
+				print("user done")
 				frappe.db.commit()
 	except Exception as e:
 		frappe.log_error(e)
@@ -37,6 +53,7 @@ def before_submit(doc,method):
 
 @frappe.whitelist()
 def create_user(doc):
+	 
 	try:
 		if not frappe.db.exists("User", doc.get('applicant_email')):
 			
