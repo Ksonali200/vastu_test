@@ -1,0 +1,72 @@
+{% if frappe.session.user == "Guest" %}
+  <script>
+    window.location.href = "/login?redirect-to=" + window.location.pathname;
+  </script>
+{% endif %}
+
+{% extends "templates/web.html" %}
+
+{% block title %}Policy Documents{% endblock %}
+
+{% block content %}
+
+<style>
+  footer {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0 !important;
+  }
+</style>
+
+<div style="max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 30px; color: #333; font-family: Arial, sans-serif ;">Banking Partner Details</h2>
+    
+  {% set bank_links = frappe.get_all("Bank Link", filters={"is_active": 1}, fields=["bank_name", "bank_url"], order_by="modified desc") %}
+
+  {% for bank in bank_links %}
+    <div style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f9f9f9;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 20px;
+      margin-bottom: 10px;
+      transition: box-shadow 0.3s ease;
+    " onmouseover="this.style.boxShadow='0 2px 10px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow='none'">
+      <div style="font-weight: 600; color: #333;">{{ bank.bank_name }}</div>
+      <div>
+        <a href="{{ bank.bank_url }}" target="_blank" style="
+          text-decoration: none;
+          background-color: #007bff;
+          color: white;
+          padding: 6px 14px;
+          border-radius: 4px;
+          font-size: 14px;
+          transition: background-color 0.2s ease;
+        " onmouseover="this.style.backgroundColor='#0056b3'" onmouseout="this.style.backgroundColor='#007bff'">Visit</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Note fixed at bottom-left of screen -->
+<div style="
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  font-size: 13px;
+  color: #666;
+  background-color: #f8f8f8;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  z-index: 9999;
+">
+  <strong>Note:</strong> Bank account opening is at the employee’s discretion.
+</div>
+
+{% endblock %}
