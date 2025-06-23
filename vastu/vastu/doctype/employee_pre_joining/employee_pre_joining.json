@@ -884,7 +884,8 @@
   {
    "fieldname": "hiring_manager_name",
    "fieldtype": "Data",
-   "label": "Hiring Manager Name"
+   "label": "Hiring Manager Name",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_ywljl",
@@ -893,7 +894,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-20 18:07:04.707572",
+ "modified": "2025-06-23 18:37:38.986472",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
