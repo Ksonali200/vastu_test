@@ -53,7 +53,8 @@ frappe.ui.form.on('Employee Pre Joining', {
 			var user = frappe.session.user
 			frm.set_value('personal_email_id', user);
 		}
-		frappe.call({
+		{if(frm.is_new())
+			frappe.call({
                 method: 'vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.fetch_job_offer',
                 args: {
                     email_id: frm.doc.personal_email_id
@@ -72,7 +73,7 @@ frappe.ui.form.on('Employee Pre Joining', {
                         frm.set_value('last_name', r.message.custom_last_name);
                         frm.set_value('date_of_birth', r.message.custom_date_of_birth);
                         frm.set_value('contact_number', r.message.phone_number);
-                        frm.set_value('pan_card_number', r.message.custom_pan_card);
+                         
                         frm.set_value('job_requisition', r.message.job_requisition);
 
 						frm.set_value('l1_manager', r.message.custom_l1_manager);
@@ -92,6 +93,8 @@ frappe.ui.form.on('Employee Pre Joining', {
                     }
                 }
         });
+		}
+		
         
 	},
 	custom_download_medical_fitness_form:function(frm){
