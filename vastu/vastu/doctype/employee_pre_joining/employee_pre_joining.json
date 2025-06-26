@@ -794,6 +794,7 @@
   {
    "fieldname": "l1_manager",
    "fieldtype": "Link",
+   "ignore_user_permissions": 1,
    "label": "L1 Manager",
    "options": "User"
   },
@@ -811,6 +812,7 @@
   {
    "fieldname": "l2_manager",
    "fieldtype": "Link",
+   "ignore_user_permissions": 1,
    "label": "L2 Manager",
    "options": "User"
   },
@@ -907,7 +909,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-25 15:50:01.959734",
+ "modified": "2025-06-26 16:45:51.113685",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
