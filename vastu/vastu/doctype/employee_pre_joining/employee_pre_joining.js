@@ -53,6 +53,46 @@ frappe.ui.form.on('Employee Pre Joining', {
 			var user = frappe.session.user
 			frm.set_value('personal_email_id', user);
 		}
+		frappe.call({
+                method: 'vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.fetch_job_offer',
+                args: {
+                    email_id: frm.doc.personal_email_id
+                },
+                callback: function(r) {
+                    if (r.message) {
+                        console.log(r.message)
+                        frm.set_value('job_applicant', r.message.job_applicant);
+                        frm.set_value('hiring_manager', r.message.hiring_manager);
+                        frm.set_value('hiring_manager_name', r.message.hiring_manager_name);
+                        frm.set_value('employee_name', r.message.applicant_name);
+                        frm.set_value('first_name', r.message.custom_first_name);
+                        frm.set_value('gender', r.message.custom_gender);
+                        frm.set_value('aadhar_number', r.message.custom_adhar_card_number);
+                        frm.set_value('expected_doj', r.message.custom_tentative_date_of_joining);
+                        frm.set_value('last_name', r.message.custom_last_name);
+                        frm.set_value('date_of_birth', r.message.custom_date_of_birth);
+                        frm.set_value('contact_number', r.message.phone_number);
+                        frm.set_value('pan_card_number', r.message.custom_pan_card);
+                        frm.set_value('job_requisition', r.message.job_requisition);
+
+						frm.set_value('l1_manager', r.message.custom_l1_manager);
+                        frm.set_value('l1_manager_name', r.message.custom_l1_manager_name);
+                        frm.set_value('l1_manager_code', r.message.custom_l1_manager_code);
+
+                        frm.set_value('l2_manager_code', r.message.custom_l2_manager);
+						frm.set_value('l2_manager_name', r.message.custom_l2_manager_name);
+						frm.set_value('l2_manager', r.message.custom_l2_manager_code);
+
+                        frm.set_value('hr_manager', r.message.custom_zonal_branch_manager);
+                        frm.set_value('hr_manager_name', r.message.custom_zonal_branch_manager_name);
+						frm.set_value('hr_manager_email', r.message.custom_zonal_branch_manager_id);
+
+						 
+                    
+                    }
+                }
+        });
+        
 	},
 	custom_download_medical_fitness_form:function(frm){
 		return frappe.call({
@@ -262,3 +302,22 @@ frappe.ui.form.on('Employee Pre Joining', {
         }
     }
 });
+frappe.ui.form.on('Employee Pre Joining', {
+  before_workflow_action: function(frm) {
+    if (frm.selected_workflow_action === 'Send Back') {
+      frappe.prompt({
+        label: __('Reason for Send Back'),
+        fieldname: 'reason',
+        fieldtype: 'Small Text',
+        reqd: 1
+      }, (values) => {
+        frm.set_value('reason_for_send_back', values.reason);
+        frm.save().then(() => {
+          frm.workflow_action('Send Back');
+        });
+      });
+      return false;
+    }
+  }
+});
+
