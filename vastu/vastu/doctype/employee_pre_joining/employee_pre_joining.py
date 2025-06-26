@@ -42,8 +42,9 @@ class EmployeePreJoining(Document):
 				user_permission_doc.insert(ignore_permissions=True)
 
 	def validate(self):
+		if self.is_new():
+			self.user=frappe.session.user
 		self.validate_fields()
-		# self.user=frappe.session.user
 		self.fetch_job_offer()
 		self.fetch_job_requisition()
 		self.limit_validate_nominees()
