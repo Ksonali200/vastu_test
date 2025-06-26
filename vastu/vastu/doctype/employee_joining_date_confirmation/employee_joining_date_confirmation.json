@@ -69,6 +69,7 @@
    "fieldtype": "Link",
    "label": "Job Applicant",
    "options": "Job Applicant",
+   "read_only": 1,
    "unique": 1
   },
   {
@@ -77,13 +78,15 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Applicant Name",
+   "read_only": 1,
    "reqd": 1
   },
   {
    "fetch_from": "job_applicant.email_id",
    "fieldname": "email_address",
    "fieldtype": "Data",
-   "label": "Email Address"
+   "label": "Email Address",
+   "read_only": 1
   },
   {
    "fetch_from": "job_applicant.phone_number",
@@ -156,33 +159,37 @@
    "fieldname": "area",
    "fieldtype": "Link",
    "label": "Area",
-   "options": "Area"
+   "options": "Area",
+   "read_only": 1
   },
   {
    "fetch_from": "branch.state_bifurcation",
    "fieldname": "state_bifurcation",
    "fieldtype": "Link",
    "label": "State Bifurcation",
-   "options": "State Bifurcation"
+   "options": "State Bifurcation",
+   "read_only": 1
   },
   {
    "fetch_from": "branch.zone",
    "fieldname": "zone",
    "fieldtype": "Link",
    "label": "Zone",
-   "options": "Zone"
+   "options": "Zone",
+   "read_only": 1
   },
   {
    "fieldname": "employee_pre_joining",
    "fieldtype": "Link",
    "label": "Employee Pre Joining",
-   "options": "Employee Pre Joining"
+   "options": "Employee Pre Joining",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-06-18 18:30:54.492348",
+ "modified": "2025-06-25 17:46:15.482429",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",

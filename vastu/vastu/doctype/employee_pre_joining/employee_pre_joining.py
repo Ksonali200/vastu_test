@@ -42,8 +42,9 @@ class EmployeePreJoining(Document):
 				user_permission_doc.insert(ignore_permissions=True)
 
 	def validate(self):
+		 
+		self.user=frappe.session.user
 		self.validate_fields()
-		# self.user=frappe.session.user
 		self.fetch_job_offer()
 		self.fetch_job_requisition()
 		self.limit_validate_nominees()
@@ -208,3 +209,10 @@ def download_hr_form(company):
 		hr_compliance_template = frappe.db.get_single_value("HR Templates Settings", "hr_compliance_form_template")
 		if hr_compliance_template:
 			return hr_compliance_template
+
+@frappe.whitelist()
+def fetch_job_offer(email_id):
+    job_ofr_list = frappe.get_all("Job Applicant", filters={'email_id': email_id})
+    if job_ofr_list:
+        job_ofr_doc = frappe.get_doc("Job Applicant", job_ofr_list[0].name)
+        return job_ofr_doc.as_dict()

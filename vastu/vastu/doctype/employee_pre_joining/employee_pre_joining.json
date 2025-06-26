@@ -105,6 +105,8 @@
   "passport_size_photo",
   "section_break_hlbn7",
   "comments",
+  "column_break_n3bz9",
+  "reason_for_send_back",
   "section_break_inpml",
   "job_requisition",
   "requested_by_email",
@@ -241,23 +243,23 @@
   {
    "fieldname": "nationality",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Nationality",
-   "options": "Nationality",
-   "reqd": 1
+   "options": "Nationality"
   },
   {
    "fieldname": "state",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "State",
-   "options": "State",
-   "reqd": 1
+   "options": "State"
   },
   {
    "fieldname": "city",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "City",
-   "options": "City",
-   "reqd": 1
+   "options": "City"
   },
   {
    "fieldname": "blood_group",
@@ -651,6 +653,7 @@
   {
    "fieldname": "user",
    "fieldtype": "Link",
+   "ignore_user_permissions": 1,
    "label": "User",
    "options": "User",
    "read_only": 1
@@ -791,6 +794,7 @@
   {
    "fieldname": "l1_manager",
    "fieldtype": "Link",
+   "ignore_user_permissions": 1,
    "label": "L1 Manager",
    "options": "User"
   },
@@ -808,6 +812,7 @@
   {
    "fieldname": "l2_manager",
    "fieldtype": "Link",
+   "ignore_user_permissions": 1,
    "label": "L2 Manager",
    "options": "User"
   },
@@ -890,11 +895,21 @@
   {
    "fieldname": "column_break_ywljl",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reason_for_send_back",
+   "fieldtype": "Text",
+   "label": "Reason For Send Back",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_n3bz9",
+   "fieldtype": "Column Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-23 18:37:38.986472",
+ "modified": "2025-06-26 16:45:51.113685",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Pre Joining",
