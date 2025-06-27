@@ -6462,3 +6462,9 @@ body, html {
 .blurred-content {
   filter: blur(5px);
 }
+
+@media print {
+  body {
+    display: none !important;
+  }
+}
