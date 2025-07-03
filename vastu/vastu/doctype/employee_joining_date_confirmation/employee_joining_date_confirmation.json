@@ -24,10 +24,12 @@
   "company_email",
   "section_break_acrkt",
   "amended_from",
+  "change_l1_manager",
   "l1_manager",
   "l1_manager_name",
   "l1_manager_code",
   "section_break_mmnvn",
+  "change_l2_manager",
   "l2_manager",
   "l2_manager_name",
   "l2_manager_code"
@@ -120,35 +122,41 @@
    "fieldname": "l1_manager",
    "fieldtype": "Link",
    "label": "L1 Manager",
-   "options": "User"
+   "options": "User",
+   "read_only_depends_on": "eval:doc.change_l1_manager == 0;"
   },
   {
    "fetch_from": "l1_manager.full_name",
    "fieldname": "l1_manager_name",
    "fieldtype": "Data",
-   "label": "L1 Manager Name"
+   "label": "L1 Manager Name",
+   "read_only_depends_on": "eval:doc.change_l1_manager == 0;"
   },
   {
    "fieldname": "l1_manager_code",
    "fieldtype": "Data",
-   "label": "L1 Manager Code"
+   "label": "L1 Manager Code",
+   "read_only_depends_on": "eval:doc.change_l1_manager == 0;"
   },
   {
    "fieldname": "l2_manager",
    "fieldtype": "Link",
    "label": "L2 Manager",
-   "options": "User"
+   "options": "User",
+   "read_only_depends_on": "eval:doc.change_l2_manager == 0;"
   },
   {
    "fetch_from": "l2_manager.full_name",
    "fieldname": "l2_manager_name",
    "fieldtype": "Data",
-   "label": "L2 Manager Name"
+   "label": "L2 Manager Name",
+   "read_only_depends_on": "eval:doc.change_l2_manager == 0;"
   },
   {
    "fieldname": "l2_manager_code",
    "fieldtype": "Data",
-   "label": "L2 Manager Code"
+   "label": "L2 Manager Code",
+   "read_only_depends_on": "eval:doc.change_l2_manager == 0;"
   },
   {
    "fieldname": "section_break_mmnvn",
@@ -184,12 +192,24 @@
    "label": "Employee Pre Joining",
    "options": "Employee Pre Joining",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "change_l1_manager",
+   "fieldtype": "Check",
+   "label": "Change L1 Manager"
+  },
+  {
+   "default": "0",
+   "fieldname": "change_l2_manager",
+   "fieldtype": "Check",
+   "label": "Change L2 Manager"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-06-25 17:46:15.482429",
+ "modified": "2025-07-03 16:22:32.280525",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",

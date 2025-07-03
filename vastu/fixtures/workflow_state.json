@@ -664,5 +664,23 @@
   "name": "Draft",
   "style": "",
   "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-07-03 11:06:59.364329",
+  "name": "Sent PSP 1",
+  "style": "",
+  "workflow_state_name": "Sent PSP 1"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2025-07-03 11:07:17.322083",
+  "name": "Sent PSP 2",
+  "style": "",
+  "workflow_state_name": "Sent PSP 2"
  }
 ]

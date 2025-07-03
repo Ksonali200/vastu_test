@@ -5,5 +5,5 @@
 from frappe.tests.utils import FrappeTestCase
 
 
-class TestEmployeePerformanceImprovementPlan(FrappeTestCase):
+class TestEmployeePerformanceSupportPlan(FrappeTestCase):
 	pass

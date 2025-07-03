@@ -70,7 +70,7 @@
    "fieldtype": "Link",
    "label": "Amended From",
    "no_copy": 1,
-   "options": "Employee Performance Improvement Plan",
+   "options": "Employee Performance Support Plan",
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
@@ -83,13 +83,13 @@
    "default": "Today",
    "fieldname": "pip_start_date",
    "fieldtype": "Date",
-   "label": "PIP Start Date",
+   "label": "PSP Start Date",
    "reqd": 1
   },
   {
    "fieldname": "pip_end_date",
    "fieldtype": "Date",
-   "label": "PIP End Date",
+   "label": "PSP End Date",
    "reqd": 1
   },
   {
@@ -190,8 +190,8 @@
    "allow_on_submit": 1,
    "fieldname": "pip_state",
    "fieldtype": "Select",
-   "label": "PIP State",
-   "options": "PIP 1\nPIP 2\nTermination"
+   "label": "PSP State",
+   "options": "PSP 1\nPSP 2\nTermination"
   },
   {
    "fetch_from": "employee.scheduled_confirmation_date",
@@ -245,18 +245,18 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.pip_state == 'PIP 1'",
+   "depends_on": "eval:doc.pip_state == 'PSP 1'",
    "fieldname": "pip_1_duration",
    "fieldtype": "Select",
-   "label": "PIP 1 Duration",
+   "label": "PSP 1 Duration",
    "options": "\n7 Days\n15 Days\n30 Days"
   },
   {
    "allow_on_submit": 1,
-   "depends_on": "eval:doc.pip_state == 'PIP 2'",
+   "depends_on": "eval:doc.pip_state == 'PSP 2'",
    "fieldname": "pip_2_duration",
    "fieldtype": "Select",
-   "label": "PIP 2 Duration",
+   "label": "PSP 2 Duration",
    "options": "\n15 Days\n30 Days"
   },
   {
@@ -269,10 +269,10 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-29 15:40:12.609216",
+ "modified": "2025-07-03 14:55:09.142007",
  "modified_by": "Administrator",
  "module": "Vastu",
- "name": "Employee Performance Improvement Plan",
+ "name": "Employee Performance Support Plan",
  "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
