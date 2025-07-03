@@ -1,8 +1,44 @@
 // Copyright (c) 2024, Indictarns and contributors
 // For license information, please see license.txt
+ 
 
 frappe.ui.form.on('Employee Joining Date Confirmation', {
+	onload: function(frm){
+		
+	{if(frm.is_new())
+		frappe.call({
+			method: 'vastu.vastu.doctype.employee_pre_joining.employee_pre_joining.fetch_job_offer',
+			args: {
+				email_id: frm.doc.job_applicant
+			},
+			callback: function(r) {
+				if (r.message) {
+					console.log(r.message)
+					frm.set_value('l1_manager', r.message.custom_l1_manager);
+					frm.set_value('l1_manager_name', r.message.custom_l1_manager_name);
+					frm.set_value('l1_manager_code', r.message.custom_l1_manager_code);
+
+					frm.set_value('l2_manager_code', r.message.custom_l2_manager_code);
+					frm.set_value('l2_manager_name', r.message.custom_l2_manager_name);
+					frm.set_value('l2_manager', r.message.custom_l2_manager);
+
+					frm.set_value('branch', r.message.custom_branchcost_center);
+					frm.set_value('phone_number', r.message.phone_number);
+					frm.set_value('actual_joining_date', r.message.custom_tentative_date_of_joining);
+
+					frm.set_value('applicant_name', r.message.applicant_name);
+
+						
+					
+						
+				
+				}
+			}
+	});
+	}
 	
+	
+},
 	l1_manager:function(frm){
 
 		frappe.call({
@@ -12,6 +48,8 @@ frappe.ui.form.on('Employee Joining Date Confirmation', {
 			},
 			callback: function (r) {
 				frm.set_value('l1_manager_code',r.message)
+				
+				
 			},
 		});
 	},
