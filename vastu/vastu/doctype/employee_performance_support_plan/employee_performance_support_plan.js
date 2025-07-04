@@ -1,21 +1,25 @@
 // Copyright (c) 2024, Indictarns and contributors
 // For license information, please see license.txt
 
-frappe.ui.form.on('Employee Performance Improvement Plan', {
+frappe.ui.form.on('Employee Performance Support Plan', {
 
     validate: function(frm) {
         
-        if (frm.doc.pip_state === 'PIP 1' && frm.doc.pip_end_date) {
+        if (frm.doc.pip_state === 'PSP 1' && frm.doc.pip_end_date && frm.is_new()) {
             frm.doc.pip_date = frm.doc.pip_end_date;
         }
          if (frm.doc.pip_end_date < frm.doc.pip_start_date)
         {
-            frappe.throw("PIP Start Date can not be greater than PIP End Date")
+            frappe.throw("PSP Start Date can not be greater than PSP End Date")
         }
+        if (frm.doc.pip_state === "PSP 2" && frm.doc.pip_date > frappe.datetime.get_today()) {
+            frappe.throw("Cannot create PSP 2 early please check PSP 1 end date");
+        }
+        
     },
 
 	refresh: function(frm) {
-
+        
         if (
             !frm.is_new() &&
             (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
@@ -25,7 +29,7 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
             });
         }
 
-		if (frm.doc.pip_state == "PIP 2")
+		if (frm.doc.pip_state == "PSP 2")
 		{
 
 			frm.add_custom_button(__('Employee Termination'), () => {
@@ -95,7 +99,7 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 				   	if (values.reason_for_close){
 						
 						frappe.call({
-							method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.add_reason",
+							method: "vastu.vastu.doctype.employee_performance_support_plan.employee_performance_support_plan.add_reason",
 							args: {
 								name:frm.doc.name,
 								employee: frm.doc.employee,
@@ -128,7 +132,7 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 				   	if (values.reason_for_cancel){
 						
 						frappe.call({
-							method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.add_reason",
+							method: "vastu.vastu.doctype.employee_performance_support_plan.employee_performance_support_plan.add_reason",
 							args: {
 								name:frm.doc.name,
 								employee: frm.doc.employee,

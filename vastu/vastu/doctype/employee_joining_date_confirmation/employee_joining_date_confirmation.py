@@ -4,7 +4,7 @@
 # import frappe
 import frappe
 from frappe.model.document import Document
-
+from frappe.utils import nowdate,getdate
 class EmployeeJoiningDateConfirmation(Document):
 
 	def validate(self):
@@ -14,10 +14,16 @@ class EmployeeJoiningDateConfirmation(Document):
 				self.branch_hr_manager = i.manager
 				self.branch_hr_manager_name = i.manager_name
 				self.company_email = i.company_email
+		if self.actual_joining_date:
+			if self.actual_joining_date < nowdate():
+				frappe.throw("Actual Joining Date must be future date or today")
 		
 	def on_submit(self):
+	 
 		if self.employee_pre_joining:
+			 
 			pre_join = frappe.get_doc("Employee Pre Joining",self.employee_pre_joining)
+			print("pre_join",pre_join)
 			pre_join.branch = self.branch
 			pre_join.l1_manager = self.l1_manager
 			pre_join.l1_manager_name = self.l1_manager_name
@@ -28,7 +34,11 @@ class EmployeeJoiningDateConfirmation(Document):
 			pre_join.hr_manager = self.branch_hr_manager
 			pre_join.hr_manager_name = self.branch_hr_manager_name
 			pre_join.hr_manager_email = self.company_email
-			pre_join.save()
+			try :
+				pre_join.save()
+				print("Saved pre_join successfully.")
+			except Exception as e:
+				print("Error during save:", e)
 				 
 
 

@@ -36,7 +36,7 @@ def after_insert(doc, method):
 def before_submit(doc,method):
 	try:
 		if doc and doc.status=="Accepted":
-			 
+			print("done")
 			user_doc = create_user(doc)
 			if user_doc:
 				doc.db_set("applicant_user",  user_doc.get('name'))
