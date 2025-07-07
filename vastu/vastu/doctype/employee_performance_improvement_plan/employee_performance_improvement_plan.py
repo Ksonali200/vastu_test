@@ -10,7 +10,7 @@ from frappe.utils import nowdate,getdate
 
 
 
-class EmployeePerformanceSupportPlan(Document):
+class EmployeePerformanceImprovementPlan(Document):
 			
 
 	def on_submit(self):
