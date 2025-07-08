@@ -99,7 +99,7 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 				   	if (values.reason_for_close){
 						
 						frappe.call({
-							method: "vastu.vastu.doctype.employee_performance_support_plan.employee_performance_support_plan.add_reason",
+							method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.add_reason",
 							args: {
 								name:frm.doc.name,
 								employee: frm.doc.employee,
@@ -132,7 +132,7 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
 				   	if (values.reason_for_cancel){
 						
 						frappe.call({
-							method: "vastu.vastu.doctype.employee_performance_support_plan.employee_performance_support_plan.add_reason",
+							method: "vastu.vastu.doctype.employee_performance_improvement_plan.employee_performance_improvement_plan.add_reason",
 							args: {
 								name:frm.doc.name,
 								employee: frm.doc.employee,
