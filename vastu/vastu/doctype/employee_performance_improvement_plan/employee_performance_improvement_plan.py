@@ -78,14 +78,14 @@ def add_reason(name,employee,action,reason):
 		pip_close_date = frappe.utils.getdate(frappe.utils.nowdate()).strftime("%B %d, %Y")
 		content = "The employee's participation in the Performance Support Plan (PSP) concluded on at {0} due to '{1}'".format(pip_close_date,reason)
 		add_comment("Employee",employee,content,frappe.session.user,frappe.session.user_fullname)
-		frappe.db.set_value("Employee Performance Support Plan",name,"reason_for_close",reason)
+		frappe.db.set_value("Employee Performance Improvement Plan",name,"reason_for_close",reason)
 		frappe.db.commit()
 
 	if action == "Cancel":
 		pip_close_date = frappe.utils.getdate(frappe.utils.nowdate()).strftime("%B %d, %Y")
 		content = "The employee's participation in the Performance Support Plan (PSP) cancelled on at {0} due to '{1}'".format(pip_close_date,reason)
 		add_comment("Employee",employee,content,frappe.session.user,frappe.session.user_fullname)
-		frappe.db.set_value("Employee Performance Support Plan",name,"reason_for_cancle",reason)
+		frappe.db.set_value("Employee Performance Improvement Plan",name,"reason_for_cancle",reason)
 		frappe.db.commit()
 
 
@@ -102,9 +102,9 @@ def create_employee_termination(source_name, target_doc=None):
 			target.company_email = employee_doc.get('company_email')
 			
 		
-	doclist = get_mapped_doc("Employee Performance Support Plan",
+	doclist = get_mapped_doc("Employee Performance Improvement Plan",
 		source_name,{
-			"Employee Performance Support Plan": {
+			"Employee Performance Improvement Plan": {
 				"doctype": "Employee Termination",
 				"field_map": {
 					"employee": "employee",
