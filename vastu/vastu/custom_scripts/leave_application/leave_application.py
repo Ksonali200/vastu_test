@@ -1,4 +1,5 @@
 import frappe
+from frappe import _  # ✅ This fixes the NameError
 import datetime
 # from datetime import date
 # from datetime import datetime
@@ -18,9 +19,12 @@ from frappe.utils import (
 	get_link_to_form,
 	getdate,
 	nowdate,
+    today
 )
 from hrms.hr.doctype.leave_application.leave_application import is_lwp
 from hrms.hr.doctype.leave_application.leave_application import get_leave_balance_on
+from hrms.hr.doctype.leave_application.leave_application import get_number_of_leave_days
+
 class CustomLeaveApplication(LeaveApplication):
 
     def validate_balance_leaves(self):
@@ -307,7 +311,178 @@ def get_holidays(employee, from_date, to_date, holiday_list=None):
     )[0][0]
     return holidays
     
+
+@frappe.whitelist()
+def run_sandwich_check_for_test_employee():
+    employee = "HR-EMP-00015"  # Replace with a valid employee ID
+    holiday_list = "Maharashtra Holiday List 2025"  # Replace with correct holiday list
+    start_date = datetime(2025, 6, 16)
+    end_date = datetime(2025, 7, 15 )
+
+
+    check_sandwich_for_employee(employee, holiday_list, start_date, end_date)
+
+@frappe.whitelist(allow_guest=True)
+def check_and_apply_sandwich_leave():
+    from datetime import datetime
+
+    # today = today()
+    # start_date = datetime(today.year, today.month - 1, 16)
+    # end_date = datetime(today.year, today.month, 15)
     
+    start_date = datetime(2025, 6, 16)
+    end_date = datetime(2025, 7, 15 )
+
+    employees = frappe.get_all("Employee", filters={"status": ["in", ["Active", "Resigned"]]}, fields=["name", "company", "holiday_list", "status"])
+
+    for emp in employees:
+        check_sandwich_for_employee(emp.name, emp.holiday_list, start_date, end_date)
+
+
+def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
+    from datetime import timedelta
+
+    # Step 1: Fetch holidays
+    holidays = frappe.get_all("Holiday", filters={
+        "parent": holiday_list,
+        "holiday_date": ["between", [start_date, end_date]]
+    }, pluck="holiday_date")
+    holidays = set([getdate(h) for h in holidays])
+    print("holidays : ", holidays)
+    # Step 2: Fetch attendance
+    attendance = frappe.get_all("Attendance", filters={
+        "employee": employee,
+        "attendance_date": ["between", [start_date, end_date]]
+    }, fields=["attendance_date", "status"])
+    att_map = {getdate(a["attendance_date"]): a["status"] for a in attendance}
+    print("att_map : ", att_map)
+
+
+    # Step 3: Create date range
+    dates = []
+    current = start_date
+    while current <= end_date:
+        dates.append(getdate(current))
+        current += timedelta(days=1)
+
+    frappe.log_error("🟢 Sandwich Debug Start", f"Employee: {employee}\nHolidays: {sorted(holidays)}\nAttendance: {att_map}")
+
+    i = 0
+    while i < len(dates):
+        curr_day = dates[i]
+
+        if curr_day in holidays and curr_day not in att_map:
+            sandwich_block = []
+            j = i
+
+            # Build block of continuous holidays
+            while j < len(dates) and dates[j] in holidays and dates[j] not in att_map:
+                sandwich_block.append(dates[j])
+                j += 1
+
+            prev_day = dates[i - 1] if i > 0 else None
+            next_day = dates[j] if j < len(dates) else None
+
+            prev_status = att_map.get(prev_day) if prev_day else None
+            next_status = att_map.get(next_day) if next_day else None
+
+            frappe.log_error("🔍 Sandwich Block Found", 
+                f"Block: {sandwich_block}\n"
+                f"Prev Day: {prev_day} - {prev_status}\n"
+                f"Next Day: {next_day} - {next_status}"
+            )
+
+            if prev_status in ["On Leave", "Absent"] and next_status in ["On Leave", "Absent"]:
+                for leave_date in sandwich_block:
+                    leave_type = get_valid_leave_type(employee, leave_date)
+                    try:
+                        create_leave_application(employee, leave_date, leave_type)
+                        frappe.log_error("✅ Sandwich Leave Created", f"{leave_date} - {leave_type}")
+                    except Exception as e:
+                        frappe.log_error("❌ Sandwich Creation Error", f"{leave_date} - {str(e)}")
+            else:
+                frappe.log_error("⛔ Not a Sandwich Block", f"Rejected Block: {sandwich_block}")
+
+            i = j
+        else:
+            i += 1
+
+    frappe.log_error("✅ Sandwich Debug Done", f"Employee: {employee}")
+
+
+
+def get_valid_leave_type(employee, date):
+    employment_type = frappe.db.get_value("Employee", employee, "confirmation_status")
+    if employment_type == "Confirmed":
+        return "Privilege Leave for Confirmed Employees"
+    elif employment_type == "On Probation":
+        return "Privilege Leave for Employees on Probation"
+
+# def get_actual_leave_balance(employee, leave_type, as_of_date):
+#     balance = frappe.db.sql("""
+#         SELECT SUM(CASE transaction_type
+#             WHEN 'Leave Allocation' THEN leaves
+#             WHEN 'Leave Encashment' THEN -leaves
+#             WHEN 'Leave Application' THEN -leaves
+#             ELSE 0 END
+#         ) AS balance
+#         FROM `tabLeave Ledger Entry`
+#         WHERE employee = %s
+#         AND leave_type = %s
+#         AND to_date <= %s
+#         AND docstatus = 1
+#     """, (employee, leave_type, as_of_date), as_dict=1)[0]
+
+#     return balance.balance or 0
+
+
+
+def create_leave_application(employee, date, leave_type):
+    existing = frappe.db.exists("Leave Application", {
+        "employee": employee,
+        "from_date": date,
+        "to_date": date,
+        "leave_type": leave_type,
+        "docstatus": 1  # Submitted
+    })
+
+    if existing:
+        frappe.log_error("ℹ️ Leave Already Exists", f"{employee} on {date} for {leave_type}")
+        return
     
-        
-    
+    no_total_leave_days = get_number_of_leave_days(employee, leave_type, date, date)
+    # actual_balance = get_actual_leave_balance(employee, leave_type, getdate(date))
+
+    try:
+        doc = frappe.new_doc("Leave Application")
+        emp_doc = frappe.get_doc("Employee", employee)
+        doc.employee = employee
+        doc.employee_name = emp_doc.employee_name
+        doc.company = emp_doc.company
+        doc.custom_user_id = emp_doc.user_id
+        doc.posting_date = getdate()
+        doc.leave_approver = emp_doc.l1_manager or frappe.session.user
+        doc.custom_l1_manager = emp_doc.l1_manager
+        doc.custom_l2_manager = emp_doc.l2_manager
+        doc.custom_hr_manager = emp_doc.hr_manager
+        doc.from_date = date
+        doc.to_date = date
+        doc.status = "Approved"
+        doc.leave_type = leave_type
+        # doc.leave_balance = actual_balance
+        doc.description = "Auto-created via Sandwich Rule"
+        # doc.total_leave_days = no_total_leave_days
+        # doc.validate_balance_leaves()
+        # doc.flags.ignore_validate = True
+        doc.save(ignore_permissions=True)
+        doc.submit()
+        # frappe.log_error("✅ Leave Submitted", f"{doc.name} | Status: {doc.docstatus}")
+
+        # # Optionally force ledger creation (if you find submit doesn't trigger it)
+        # if not frappe.db.exists("Leave Ledger Entry", {"transaction_name": doc.name}):
+        #     doc.create_leave_ledger_entry()
+        #     frappe.log_error("📌 Ledger Entry Created Manually", doc.name)
+
+        frappe.db.commit()
+    except Exception as e:
+        frappe.log_error(f"❌ Failed to create leave for {employee} on {date}: {str(e)}", "Sandwich Leave Error")
