@@ -1,5 +1,15 @@
 // Copyright (c) 2024, Indictarns and contributors
 // For license information, please see license.txt
+ 
+ 
+frappe.ui.form.on('Employee Performance Improvement Plan', {
+    refresh: function(frm) {
+        setTimeout(() => {
+             
+            $("a.dropdown-item:contains('Send 2nd Letter')").parent().remove();  
+        }, 100);
+    }
+});
 
 frappe.ui.form.on('Employee Performance Improvement Plan', {
 
