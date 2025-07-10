@@ -262,6 +262,14 @@ frappe.ui.form.on("Employee",{
 			frm.set_df_property("area","hidden",1)
 		}
 		
+		if (frappe.user.has_role('Administrator') || frappe.user.has_role('HR Manager')) {
+			frm.set_df_property("custom_travel_grade", "hidden", 0);
+			frm.set_df_property("custom_travel_grade", "read_only", 0);
+		} else {
+			frm.set_df_property("custom_travel_grade", "hidden", 1);
+			frm.set_df_property("custom_travel_grade", "read_only", 1);
+		}
+		
 		frm.add_custom_button(__('Fetch Employee Pre Joining Data'), function () {
 			frappe.call({
 				method: "vastu.vastu.custom_scripts.employee.employee.get_pre_joining_data",
