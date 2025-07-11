@@ -600,15 +600,30 @@ frappe.ui.form.on('Employee', {
             }
         }
 
-        // Hide UI elements if user doesn't have allowed roles
-        if (!has_permission) {
-            // Hide the timeline
+        if (has_permission) {
+            // Fetch and set Travel Grade options
+            frappe.call({
+                method: "frappe.client.get_list",
+                args: {
+                    doctype: "Travel Grade",
+                    fields: ["name"],
+                    limit_page_length: 1000
+                },
+                callback: function(r) {
+                    if (r.message) {
+                        const travel_grades = r.message.map(d => d.name);
+                        frm.set_df_property('custom_travel_grade', 'options', travel_grades);
+                        frm.set_df_property('custom_travel_grade', 'read_only', 0); // Make editable
+                        frm.set_df_property('custom_travel_grade', 'hidden', 0);    // Show field
+                    }
+                }
+            });
+        } else {
+            // Hide field and UI elements for unauthorized users
+            frm.set_df_property('custom_travel_grade', 'read_only', 1); // Optional
+            frm.set_df_property('custom_travel_grade', 'hidden', 1);    // Optional
             frm.timeline.wrapper.hide();
-
-            // Hide the comment box
             frm.page.wrapper.find('.comment-box').hide();
-
-            // Hide the sidebar
             frm.page.sidebar.hide();
         }
     }
