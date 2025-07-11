@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{name_of_entity}-{department}",
+ "creation": "2025-07-11 12:39:28.198138",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "name_of_entity",
+  "column_break_hs9wq",
+  "department",
+  "first_stage_section",
+  "l1",
+  "column_break_kxwi1",
+  "l2",
+  "second_stage_section",
+  "l1_second_stage",
+  "l2_second",
+  "column_break_7a12h",
+  "l3"
+ ],
+ "fields": [
+  {
+   "fieldname": "name_of_entity",
+   "fieldtype": "Data",
+   "label": "Name OF Entity"
+  },
+  {
+   "fieldname": "column_break_hs9wq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "first_stage_section",
+   "fieldtype": "Section Break",
+   "label": "First Stage"
+  },
+  {
+   "fieldname": "l1",
+   "fieldtype": "Link",
+   "label": "L1",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_kxwi1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "l2",
+   "fieldtype": "Link",
+   "label": "L2",
+   "options": "User"
+  },
+  {
+   "fieldname": "second_stage_section",
+   "fieldtype": "Section Break",
+   "label": "Second Stage"
+  },
+  {
+   "fieldname": "l1_second_stage",
+   "fieldtype": "Link",
+   "label": "L1",
+   "options": "User"
+  },
+  {
+   "fieldname": "l2_second",
+   "fieldtype": "Link",
+   "label": "L2",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_7a12h",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "l3",
+   "fieldtype": "Link",
+   "label": "L3",
+   "options": "User"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-07-11 12:40:34.516682",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "Entity Details",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
