@@ -591,8 +591,7 @@ frappe.ui.form.on('Employee', {
     onload: function(frm) {
         const allowed_roles = ['HR Manager', 'System Manager'];
         let has_permission = false;
-
-        // Check each role
+		
         for (let role of allowed_roles) {
             if (frappe.user.has_role(role)) {
                 has_permission = true;
@@ -600,14 +599,11 @@ frappe.ui.form.on('Employee', {
             }
         }
 
-        // Hide UI elements if user doesn't have allowed roles
         if (!has_permission) {
             // Hide the timeline
             frm.timeline.wrapper.hide();
-
             // Hide the comment box
             frm.page.wrapper.find('.comment-box').hide();
-
             // Hide the sidebar
             frm.page.sidebar.hide();
         }
