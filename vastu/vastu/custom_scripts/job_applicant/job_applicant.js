@@ -241,35 +241,35 @@ frappe.ui.form.on("Job Applicant", {
 		}
 		
 		if(frappe.session.user == 'Administrator'){
-			frm.set_df_property("custom_functional_head", "hidden", 0)
+			// frm.set_df_property("custom_functional_head", "hidden", 0)
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 		else if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && frappe.session.user != 'Administrator'){
-			frm.set_df_property("custom_functional_head", "hidden", 1)
+			// frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 		else if(frappe.user.has_role('Functional Head')){
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 		else if(frappe.user.has_role('HR Manager')){
-			frm.set_df_property("custom_functional_head", "hidden", 0)
+			// frm.set_df_property("custom_functional_head", "hidden", 0)
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 	},
 	before_save:function(frm){
 		if(frappe.session.user == 'Administrator'){
-			frm.set_df_property("custom_functional_head", "hidden", 0)
+			// frm.set_df_property("custom_functional_head", "hidden", 0)
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 		else if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && frappe.session.user != 'Administrator'){
-			frm.set_df_property("custom_functional_head", "hidden", 1)
+			// frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 		else if(frappe.user.has_role('Functional Head')){
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 		else if(frappe.user.has_role('HR Manager')){
-			frm.set_df_property("custom_functional_head", "hidden", 0)
+			// frm.set_df_property("custom_functional_head", "hidden", 0)
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 
@@ -289,14 +289,14 @@ frappe.ui.form.on("Job Applicant", {
 
 		if(frappe.user.has_role('Hiring Manager')){
 			frm.set_df_property("custom_hike", "hidden", 0)
-			frm.set_df_property("custom_functional_head", "hidden", 1)
+			// frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 
 		}
 		if(!frm.doc.__islocal){
 			if(frm.doc.workflow_state == 'Draft'){
 				if(frappe.user.has_role('Hiring Manager')){
-					frm.set_df_property("custom_functional_head", "hidden", 1)
+					// frm.set_df_property("custom_functional_head", "hidden", 1)
 					frm.set_df_property("custom_cxo", "hidden", 1)
 				}
 				if(frappe.user.has_role('Functional Head')){
@@ -368,18 +368,18 @@ frappe.ui.form.on("Job Applicant", {
 		});
 
 		if(frappe.session.user == 'Administrator'){
-			frm.set_df_property("custom_functional_head", "hidden", 0)
+			// frm.set_df_property("custom_functional_head", "hidden", 0)
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 		else if(frappe.user.has_role('Hiring Manager') && !frappe.user.has_role('HR Manager') && frappe.session.user != 'Administrator'){
-			frm.set_df_property("custom_functional_head", "hidden", 1)
+			// frm.set_df_property("custom_functional_head", "hidden", 1)
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 		else if(frappe.user.has_role('Functional Head')){
 			frm.set_df_property("custom_cxo", "hidden", 1)
 		}
 		else if(frappe.user.has_role('HR Manager')){
-			frm.set_df_property("custom_functional_head", "hidden", 0)
+			// frm.set_df_property("custom_functional_head", "hidden", 0)
 			frm.set_df_property("custom_cxo", "hidden", 0)
 		}
 				
@@ -527,7 +527,7 @@ function set_fieldwise_permissions(frm){
 			frm.set_df_property("custom_comments_by_hr", "read_only", 0)
 			frm.set_df_property("custom_comments_by_functional_head", "read_only", 0)
 			frm.set_df_property("custom_comments_by_cxo", "read_only", 0)
-			frm.set_df_property("custom_functional_head", "read_only", 1)
+			// frm.set_df_property("custom_functional_head", "read_only", 1)
 			frm.set_df_property("custom_cxo", "read_only", 1)
 		}
 	}
@@ -566,15 +566,15 @@ cur_frm.fields_dict["custom_employee_code_of_ex_employee_"].get_query = function
 	};
 };
 
-cur_frm.fields_dict["custom_functional_head"].get_query = function(doc){
-	return {
-		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
-		filters: {
-			'role': "Functional Head",
-			'enabled': 1,
-		}
-	}
-}
+// cur_frm.fields_dict["custom_functional_head"].get_query = function(doc){
+// 	return {
+// 		query:"vastu.vastu.custom_scripts.job_applicant.job_applicant.role_wise_users",
+// 		filters: {
+// 			'role': "Functional Head",
+// 			'enabled': 1,
+// 		}
+// 	}
+// }
 
 cur_frm.fields_dict["custom_cxo"].get_query = function(doc){
 	return {

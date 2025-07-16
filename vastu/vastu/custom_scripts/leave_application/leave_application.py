@@ -62,7 +62,35 @@ class CustomLeaveApplication(LeaveApplication):
                 ):
                     self.show_insufficient_balance_message(leave_balance_for_consumption)
 
-                    
+    def show_insufficient_balance_message(self, leave_balance_for_consumption: float) -> None:
+        alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
+
+        if frappe.db.get_value("Leave Type", self.leave_type, "allow_negative"):
+            if leave_balance_for_consumption != self.leave_balance:
+                msg = _("Insufficient leave balance for Leave Type {0} in this allocation.").format(
+                    frappe.bold(self.leave_type)
+                )
+                msg += "<br><br>"
+                msg += _(
+                    "Actual balances aren't available because the leave application spans over different leave allocations. "
+                    "You can still apply for leaves which would be compensated during the next allocation."
+                )
+            else:
+                msg = _("Insufficient leave balance for Leave Type {0}.").format(
+                    frappe.bold(self.leave_type)
+                )
+
+            frappe.throw(
+                msg,
+                exc=InsufficientLeaveBalanceError,
+                title=_("Insufficient Balance")
+            )
+        else:
+            frappe.throw(
+                _("Insufficient leave balance for Leave Type {0}").format(frappe.bold(self.leave_type)),
+                exc=InsufficientLeaveBalanceError,
+                title=_("Insufficient Balance"),
+            )               
     def notify(self, args): 
         pass
         # args = frappe._dict(args)
@@ -486,3 +514,6 @@ def create_leave_application(employee, date, leave_type):
         frappe.db.commit()
     except Exception as e:
         frappe.log_error(f"❌ Failed to create leave for {employee} on {date}: {str(e)}", "Sandwich Leave Error")
+
+class InsufficientLeaveBalanceError(frappe.ValidationError):
+	pass
