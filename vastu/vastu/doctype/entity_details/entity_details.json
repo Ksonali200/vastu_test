@@ -25,7 +25,7 @@
   {
    "fieldname": "name_of_entity",
    "fieldtype": "Data",
-   "label": "Name OF Entity"
+   "label": "Name Of Entity"
   },
   {
    "fieldname": "column_break_hs9wq",
@@ -45,7 +45,7 @@
   {
    "fieldname": "l1",
    "fieldtype": "Link",
-   "label": "L1",
+   "label": "Offer Approver 1",
    "options": "User"
   },
   {
@@ -55,7 +55,7 @@
   {
    "fieldname": "l2",
    "fieldtype": "Link",
-   "label": "L2",
+   "label": "Offer Approver 2",
    "options": "User"
   },
   {
@@ -66,13 +66,13 @@
   {
    "fieldname": "l1_second_stage",
    "fieldtype": "Link",
-   "label": "L1",
+   "label": "Offer Approver 1",
    "options": "User"
   },
   {
    "fieldname": "l2_second",
    "fieldtype": "Link",
-   "label": "L2",
+   "label": "Offer Approver 2",
    "options": "User"
   },
   {
@@ -82,13 +82,13 @@
   {
    "fieldname": "l3",
    "fieldtype": "Link",
-   "label": "L3",
+   "label": "Offer Approver 3",
    "options": "User"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-11 12:40:34.516682",
+ "modified": "2025-07-11 17:43:54.212947",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Entity Details",
