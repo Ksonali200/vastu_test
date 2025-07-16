@@ -297,7 +297,7 @@ class EmployeeConfirmation(Document):
 		policy_assign.submit()
 
 		# Step 6: Create new Leave Allocation with unused leaves
-		if unused_leaves > 0:
+		if not unused_leaves == 0:
 			alloc = frappe.new_doc("Leave Allocation")
 			alloc.employee = self.employee
 			alloc.leave_type = 'Privilege Leave for Confirmed Employees'

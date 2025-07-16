@@ -7,13 +7,12 @@ from frappe.permissions import (
 	remove_user_permission,
 	set_user_permission_if_allowed,
 )
-from frappe.utils import nowdate,getdate
 from datetime import *
 from frappe.utils.background_jobs import enqueue
 from erpnext.setup.doctype.employee.employee import Employee
 from frappe.desk.reportview import get_match_cond
 from frappe.model.rename_doc import rename_doc
-from frappe.utils import today
+from frappe.utils import today, nowdate, getdate
 import re
 
 PAN_NUMBER_PATTERN = re.compile(r"([a-zA-Z0-9]){10,10}$")
@@ -482,6 +481,54 @@ class CustomEmployee(Employee):
 		for field_label, value in fields_to_check.items():
 			if value and not pattern.match(value):
 				frappe.throw(f"{field_label} should not contain digits or special characters.")
+
+def after_insert_emp(doc, method=None):
+	try:
+		# print(f"[DEBUG] Triggered for employee: {doc.name}")
+
+		if frappe.db.exists("Leave Allocation", {
+			"employee": doc.name,
+			"leave_type": "Bereavement Leave",
+			"docstatus": ("!=", 2)
+		}):
+			# print("[DEBUG] Leave Allocation already exists.")
+			return
+		today = getdate(nowdate())
+		fiscal_year = frappe.defaults.get_global_default("current_fiscal_year")
+		if not fiscal_year:
+			fiscal_year = frappe.db.get_value("Fiscal Year", {
+				"year_start_date": ("<=", nowdate()),
+				"year_end_date": (">=", nowdate())
+			}, "name")
+
+		if not fiscal_year:
+			# print("[ERROR] No fiscal year found!")
+			return
+
+		fy = frappe.get_doc("Fiscal Year", fiscal_year)
+
+		# print(f"[DEBUG] Creating allocation for fiscal year: {fiscal_year}")
+
+		allocation = frappe.new_doc("Leave Allocation")
+		allocation.employee = doc.name
+		allocation.employee_name = doc.employee_name
+		allocation.leave_type = "Bereavement Leave"
+		allocation.company = doc.company
+		# allocation.from_date = max(fy.year_start_date, doc.date_of_joining or nowdate())
+		allocation.from_date = getdate(doc.date_of_joining) if doc.date_of_joining else getdate(nowdate())
+		allocation.to_date = datetime(today.year, 12, 31).date()
+		allocation.new_leaves_allocated = 5
+		allocation.total_leaves_allocated = 5
+		allocation.insert(ignore_permissions=True)
+		allocation.submit()
+		frappe.db.commit()
+
+		frappe.msgprint(f"[SUCCESS] Leave Allocation created.")
+
+	except Exception as e:
+		frappe.log_error(frappe.get_traceback(), "Leave Allocation Hook Error")
+		frappe.throw(f"Error while creating leave allocation: {e}")
+
 
 # Rename Document Name
 def on_after_insert(doc, method):

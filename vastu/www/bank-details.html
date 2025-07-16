@@ -6,7 +6,7 @@
 
 {% extends "templates/web.html" %}
 
-{% block title %}Policy Documents{% endblock %}
+{% block title %}Bank Details{% endblock %}
 
 {% block content %}
 
@@ -20,11 +20,22 @@
   }
 </style>
 
-<div style="max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif;">
-  <h2 style="text-align: center; margin-bottom: 30px; color: #333; font-family: Arial, sans-serif ;">Banking Partner Details</h2>
-    
-  {% set bank_links = frappe.get_all("Bank Link", filters={"is_active": 1}, fields=["bank_name", "bank_url"], order_by="modified desc") %}
+{% set user = frappe.session.user %}
+{% set emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["company"]) %}
+{% set company = emp[0].company if emp else None %}
 
+{% set filters = {"is_active": 1} %}
+{% if company %}
+  {% set _ = filters.update({"company": ["in", ["Both", company]]}) %}
+{% else %}
+  {% set _ = filters.update({"company": ["in", ["Both", "Vastu Housing Finance Corporation Limited", "Vastu Finserve India Private Limited"]]}) %}
+{% endif %}
+
+{% set bank_links = frappe.get_all("Bank Link", filters=filters, fields=["bank_name", "bank_url", "company"], order_by="modified desc") %}
+
+<div style="max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Banking Partner Details</h2>
+    
   {% for bank in bank_links %}
     <div style="
       display: flex;
@@ -53,7 +64,6 @@
   {% endfor %}
 </div>
 
-<!-- Note fixed at bottom-left of screen -->
 <div style="
   position: fixed;
   bottom: 10px;
