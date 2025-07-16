@@ -10,7 +10,8 @@
  "field_order": [
   "bank_name",
   "bank_url",
-  "is_active"
+  "is_active",
+  "company"
  ],
  "fields": [
   {
@@ -33,11 +34,21 @@
    "fieldname": "is_active",
    "fieldtype": "Check",
    "label": "Is Active"
+  },
+  {
+   "default": "Both",
+   "fieldname": "company",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Both\nVastu Housing Finance Corporation Limited\nVastu Finserve India Private Limited",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-17 14:01:58.534322",
+ "modified": "2025-07-15 11:11:33.063765",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Bank Link",

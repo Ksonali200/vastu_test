@@ -282,8 +282,13 @@ doc_events = {
         # "on_update" :["vastu.vastu.custom_scripts.employee.employee.on_update"],
         "before_validate" :["vastu.vastu.custom_scripts.employee.employee.before_validate"],
         # "before_save" :["vastu.vastu.custom_scripts.employee.employee.before_save"],
-        "after_insert" :["vastu.vastu.custom_scripts.employee.employee.on_after_insert"],
-    },
+        # "before_save" :["vastu.vastu.custom_scripts.employee.employee.after_insert_emp"],
+        "after_insert" :[
+            "vastu.vastu.custom_scripts.employee.employee.on_after_insert", 
+            "vastu.vastu.custom_scripts.employee.employee.after_insert_emp",
+            "vastu.api.assign_role_profile_to_user"
+            ],
+        },
 
     "Job Offer": {
         "before_submit" :["vastu.vastu.custom_scripts.job_offer.job_offer.before_submit"],
@@ -370,7 +375,10 @@ doc_events = {
     },
 
     "Leave Application": {
-        "validate" :["vastu.vastu.custom_scripts.leave_application.leave_application.validate"],
+        "validate" :[
+            "vastu.vastu.custom_scripts.leave_application.leave_application.validate",
+            "vastu.vastu.custom_scripts.leave_application.leave_application.bereavement_leave_validate",
+            ],
         "after_insert" :["vastu.vastu.custom_scripts.leave_application.leave_application.after_insert"],
     },
 
@@ -388,9 +396,6 @@ doc_events = {
     "Comment": {
         "validate": "vastu.vastu.custom_scripts.comment.comment.validate_comment"
     },
-    "Employee": {
-        "after_insert": "vastu.api.assign_role_profile_to_user"
-    }
 }
 
 

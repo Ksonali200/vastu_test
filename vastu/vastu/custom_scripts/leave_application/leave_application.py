@@ -517,3 +517,73 @@ def create_leave_application(employee, date, leave_type):
 
 class InsufficientLeaveBalanceError(frappe.ValidationError):
 	pass
+
+
+def allocate_bereavement_leave():
+    leave_type = "Bereavement Leave"
+    allocation_days = 5
+    today = getdate(nowdate())
+    current_year = today.year
+
+    if not frappe.db.exists("Leave Type", leave_type):
+        frappe.log_error("Bereavement Leave type not found", "Scheduler Error")
+        return
+
+    # Get all active employees
+    employees = frappe.get_all("Employee", filters={
+        "status": "Active"
+    }, fields=["name", "employee_name", "company", "creation", "date_of_joining"])
+
+    for emp in employees:
+        if not emp.date_of_joining:
+            frappe.logger().warning(f"No date_of_joining for {emp.name}")
+            continue
+
+        doj = getdate(emp.date_of_joining)
+
+        # Determine from_date based on joining year
+        if doj.year == current_year:
+            from_date = doj
+        else:
+            from_date = datetime(current_year, 1, 1).date()
+
+        to_date = datetime(current_year, 12, 31).date()
+
+        # Check for any overlapping leave allocations
+        overlapping_allocations = frappe.get_all("Leave Allocation", filters={
+            "employee": emp.name,
+            "leave_type": leave_type,
+            "docstatus": 1  # Only check submitted allocations
+        }, fields=["from_date", "to_date", "name"])
+
+        has_overlap = False
+        for alloc in overlapping_allocations:
+            alloc_from = getdate(alloc.from_date)
+            alloc_to = getdate(alloc.to_date)
+            if (from_date <= alloc_to and to_date >= alloc_from):
+                frappe.logger().info(f"Skipping {emp.name} due to overlap with allocation {alloc.name}")
+                has_overlap = True
+                break
+
+        if has_overlap:
+            continue
+
+        try:
+            leave_allocation = frappe.new_doc("Leave Allocation")
+            leave_allocation.employee = emp.name
+            leave_allocation.employee_name = emp.employee_name
+            leave_allocation.leave_type = leave_type
+            leave_allocation.from_date = from_date
+            leave_allocation.to_date = to_date
+            leave_allocation.new_leaves_allocated = allocation_days
+            leave_allocation.company = emp.company
+            leave_allocation.save()
+            leave_allocation.submit()
+            frappe.logger().info(f"Bereavement Leave allocated to {emp.name}")
+        except Exception:
+            frappe.log_error(frappe.get_traceback(), f"Failed for {emp.name}")
+
+
+@frappe.whitelist()
+def allocate_bereavement_leave_enque():
+	frappe.enqueue(method="vastu.vastu.scheduler.allocate_bereavement_leave",queue='long',timeout=30000,is_async=True)
