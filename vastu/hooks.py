@@ -377,7 +377,6 @@ doc_events = {
     "Leave Application": {
         "validate" :[
             "vastu.vastu.custom_scripts.leave_application.leave_application.validate",
-            "vastu.vastu.custom_scripts.leave_application.leave_application.bereavement_leave_validate",
             ],
         "after_insert" :["vastu.vastu.custom_scripts.leave_application.leave_application.after_insert"],
     },
