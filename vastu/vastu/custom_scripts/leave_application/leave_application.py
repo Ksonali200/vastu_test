@@ -474,7 +474,7 @@ def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
         dates.append(getdate(current))
         current += timedelta(days=1)
 
-    frappe.log_error("🟢 Sandwich Debug Start", f"Employee: {employee}\nHolidays: {sorted(holidays)}\nLeave Map: {leave_map}")
+    # frappe.log_error("🟢 Sandwich Debug Start", f"Employee: {employee}\nHolidays: {sorted(holidays)}\nLeave Map: {leave_map}")
 
     i = 0
     while i < len(dates):
@@ -515,7 +515,7 @@ def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
         else:
             i += 1
 
-    frappe.log_error("✅ Sandwich Debug Done", f"Employee: {employee}")
+    # frappe.log_error("✅ Sandwich Debug Done", f"Employee: {employee}")
 
 
 
@@ -555,7 +555,7 @@ def create_leave_application(employee, date, leave_type):
     })
 
     if existing:
-        frappe.log_error("ℹ️ Leave Already Exists", f"{employee} on {date} for {leave_type}")
+        # frappe.log_error("ℹ️ Leave Already Exists", f"{employee} on {date} for {leave_type}")
         return
     
     no_total_leave_days = get_number_of_leave_days(employee, leave_type, date, date)
