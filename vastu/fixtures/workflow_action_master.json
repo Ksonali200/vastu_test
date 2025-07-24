@@ -334,5 +334,12 @@
   "modified": "2025-03-20 14:31:10.769473",
   "name": "Pending With Recruiter",
   "workflow_action_name": "Pending With Recruiter"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-11 17:36:08.868539",
+  "name": "Release Offer",
+  "workflow_action_name": "Release Offer"
  }
 ]
