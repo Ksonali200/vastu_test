@@ -13,24 +13,79 @@ frappe.ui.form.on('Job Offer', {
 		
 	},
 });
-frappe.ui.form.on('Job Offer', {
-  before_workflow_action: function(frm) {
-    if (frm.selected_workflow_action === 'Send Back') {
-      frappe.prompt({
-        label: __('Reason for Send Back'),
-        fieldname: 'reason',
-        fieldtype: 'Small Text',
-        reqd: 1
-      }, (values) => {
-        frm.set_value('custom_reason_for_send_back', values.reason);
-        frm.save().then(() => {
-          frm.workflow_action('Send Back');
-        });
-      });
-      return false;
+frappe.ui.form.on("Job Offer", {
+    before_workflow_action: function(frm) {
+        if (frm.selected_workflow_action === "Send Back") {
+            frm.set_df_property('custom_reason_for_send_back', 'reqd', 1);
+
+            if (!frm.doc.custom_reason_for_send_back) {
+
+                // Show initial message
+                frappe.msgprint("Please enter reason for sending back.");
+
+                // Show the dialog
+                let dialog = new frappe.ui.Dialog({
+                    title: "Reason for Sending Back",
+                    fields: [
+                        {
+                            fieldtype: "Small Text",
+                            label: "Reason",
+                            fieldname: "custom_reason_for_send_back",
+                            reqd: 1
+                        }
+                    ],
+                    primary_action_label: "Submit",
+                    primary_action(values) {
+                        if (!values || !values.custom_reason_for_send_back) {
+                            frappe.msgprint("Reason is required.");
+                            return;
+                        }
+
+                        // Save reason via backend
+                        frappe.call({
+                            method: "vastu.vastu.custom_scripts.job_offer.job_offer.update_reason",
+                            args: {
+                                name: frm.doc.name,
+                                reason: values.custom_reason_for_send_back
+                            },
+                            callback: function(r) {
+                                dialog.hide();
+                                frm.reload_doc();
+                            }
+                        });
+                    }
+                });
+
+                dialog.show();
+
+                // Important: prevent workflow action from proceeding
+                frappe.validated = false;
+            }
+        }
     }
-  }
 });
+
+
+
+
+// frappe.ui.form.on('Job Offer', {
+//   before_workflow_action: function(frm) {
+//     if (frm.selected_workflow_action === 'Send Back') {
+//       frappe.prompt({
+//         label: __('Reason for Send Back'),
+//         fieldname: 'reason',
+//         fieldtype: 'Small Text',
+//         reqd: 1
+//       }, (values) => {
+//         frm.set_value('custom_reason_for_send_back', values.reason);
+//         frm.save().then(() => {
+//           frm.workflow_action('Send Back');
+//         });
+//       });
+//       return false;
+//     }
+//   }
+// });
 cur_frm.fields_dict["custom_entity_details"].get_query = function(doc) {
     return {
         filters: {
