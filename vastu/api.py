@@ -1013,11 +1013,6 @@ def get_new_employees(since):
 @frappe.whitelist(allow_guest=True)
 def mybiz_employee_list(api_key, datasetKey, last_modified):
 
-    # VALID_API_KEY = "782b8b0d-6a99-4db3-994c-6fce07c8eb3d"
-    # DATASET_KEYS = {
-    #     "active": "QWN0aXZl",
-    #     "inactive": "SW5hY3RpdmU="
-    # }
 
     if api_key != conf.get("api_key_for_mmt"):
         frappe.throw("Invalid API Key")
