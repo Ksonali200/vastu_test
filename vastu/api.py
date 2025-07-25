@@ -1,6 +1,8 @@
 
 from dataclasses import fields
 import frappe
+from frappe import _
+from frappe import conf
 import base64
 from frappe.model.document import Document
 from frappe.utils import (
@@ -1006,3 +1008,44 @@ def get_new_employees(since):
     )
 
     return employees
+
+
+@frappe.whitelist(allow_guest=True)
+def mybiz_employee_list(api_key, datasetKey, last_modified):
+
+    # VALID_API_KEY = "782b8b0d-6a99-4db3-994c-6fce07c8eb3d"
+    # DATASET_KEYS = {
+    #     "active": "QWN0aXZl",
+    #     "inactive": "SW5hY3RpdmU="
+    # }
+
+    if api_key != conf.get("api_key_for_mmt"):
+        frappe.throw("Invalid API Key")
+
+    if datasetKey not in [conf.get("dataset_key_active"), conf.get("dataset_key_inactive")]:
+        frappe.throw("Invalid Dataset Key")
+
+    # Fetch employee records from ERPNext
+    employees = frappe.get_all("Employee", fields=[
+        "name as employee_id",
+        "first_name",
+        "last_name",
+        "gender",
+        "department as department_name",
+        "designation as designation_name",
+        "l1_manager as direct_manager_email",
+        "company_email as company_email_id",
+        "cell_number as office_mobile_no",
+        "custom_travel_grade as grade",
+        "l1_manager as l1_manager_email",
+        "l2_manager as l2_manager_email"
+    ], filters={
+        "status": "Active" if datasetKey == "ACTIVE_KEY" else "Inactive",
+        "modified": [">", frappe.utils.get_datetime(last_modified)]
+    })
+
+    return {
+        "status": 1,
+        "message": "Successfully loaded all employees data",
+        "employee_data": employees
+    }
