@@ -908,3 +908,101 @@ def assign_role_profile_to_user(doc, method):
 
 #     img.save(output_path)
 #     frappe.msgprint(f"Saved image to {output_path}")
+@frappe.whitelist(allow_guest=True)
+def get_employees( ):
+    filter = {"status": "Active",
+                "department": ["in", ["Sales - VHFCL", "Sales - VFIPL", "Collection - VHFCL", "Collection - VFIPL"]],
+                "abbreviates": ["in", ["OFCR", "SM", "FOS", "TR"]]}
+    
+    data = frappe.get_all('Employee', filters=filter, 
+    fields=["name","first_name","middle_name","last_name","employee_name","salutation","status","department","designation","date_of_joining",
+            "entity_date_of_joining","final_confirmation_date","date_of_birth","company_email","reports_to","reports_to_name",
+            "l1_manager","custom_l2_manager_code","l2_manager_name","l2_manager","custom_hr_manager_code","hr_manager_name",
+            "hr_manager","custom_abbreviation","exit_manager_name","exit_manager","city","state","zone","branch_name","relieving_date",
+            "gender","grade","custom_probation_period","personal_email","cell_number","confirmation_status","company","business_vertical",
+            "age","abbreviates","notice_number_of_days","branch"],
+                          start=0, page_length=50000, order_by="name desc")
+    
+    return data
+
+ 
+
+
+@frappe.whitelist(allow_guest=True)
+def get_updated_employees(since=None):
+    if not since:
+        return {"error": "Missing required parameter: 'since' (format: YYYY-MM-DD HH:MM:SS)"}
+
+    try:
+        since_dt = get_datetime(since)
+    except Exception:
+        return {"error": "Invalid datetime format. Use 'YYYY-MM-DD HH:MM:SS'"}
+
+    try:
+        filters = {
+            "modified": [">", since_dt],
+            "status": "Active",
+            "department": ["in", ["Sales - VHFCL", "Sales - VFIPL", "Collection - VHFCL", "Collection - VFIPL"]],
+            "abbreviates": ["in", ["OFCR", "SM", "FOS", "TR"]]
+        }
+
+        employees = frappe.get_all(
+            "Employee",
+            filters=filters,
+            fields=[
+                "name", "first_name", "middle_name", "last_name","employee_name", "salutation", "status",
+                "department", "designation", "date_of_joining", "entity_date_of_joining",
+                "final_confirmation_date", "date_of_birth", "company_email", "reports_to",
+                "reports_to_name", "l1_manager", "custom_l2_manager_code", "l2_manager_name", "l2_manager",
+                "custom_hr_manager_code", "hr_manager_name", "hr_manager", "custom_abbreviation",
+                "exit_manager_name", "exit_manager", "city", "state", "zone", "branch_name",
+                "relieving_date", "gender", "grade", "custom_probation_period", "personal_email",
+                "cell_number", "confirmation_status", "company", "business_vertical", "age",
+                "abbreviates", "notice_number_of_days", "branch", "modified"
+            ],
+            order_by="modified asc"
+        )
+
+        return {
+            "updated_since": str(since_dt),
+            "total": len(employees),
+            "employees": employees
+        }
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "get_updated_employees Error")
+        return {"error": "An internal server error occurred."}
+
+ 
+
+@frappe.whitelist(allow_guest=True)
+def get_new_employees(since):
+    """
+    Fetch only newly created employees after a specific datetime.
+    Example: since = '2025-07-20 00:00:00'
+    """
+    filters = {
+        "status": "Active",
+        "department": ["in", ["Sales - VHFCL", "Sales - VFIPL", "Collection - VHFCL", "Collection - VFIPL"]],
+        "abbreviates": ["in", ["OFCR", "SM", "FOS", "TR"]],
+        "creation": [">", since]
+    }
+
+    employees = frappe.get_all(
+        'Employee',
+        filters=filters,
+        fields=[
+            "name", "first_name", "middle_name", "last_name","employee_name", "salutation", "status",
+                "department", "designation", "date_of_joining", "entity_date_of_joining",
+                "final_confirmation_date", "date_of_birth", "company_email", "reports_to",
+                "reports_to_name", "l1_manager", "custom_l2_manager_code", "l2_manager_name", "l2_manager",
+                "custom_hr_manager_code", "hr_manager_name", "hr_manager", "custom_abbreviation",
+                "exit_manager_name", "exit_manager", "city", "state", "zone", "branch_name",
+                "relieving_date", "gender", "grade", "custom_probation_period", "personal_email",
+                "cell_number", "confirmation_status", "company", "business_vertical", "age",
+                "abbreviates", "notice_number_of_days", "branch","creation"
+        ],
+        order_by="creation desc"
+    )
+
+    return employees

@@ -10,7 +10,14 @@ import math
 import json
 
 
+@frappe.whitelist()
+def update_reason(name, reason):
+    doc = frappe.get_doc("Job Offer", name)
+    doc.custom_reason_for_send_back = reason
+    doc.save()
+    frappe.db.commit()
 
+     
 def on_update_after_submit(doc,method):
 	if doc.status == "Back Out":
 		user_doc = frappe.get_doc("User", doc.get('applicant_email'))
@@ -81,7 +88,7 @@ def create_user(doc):
 
 
 def validate(doc,method):
-	
+	print("*******************************")
 	
 	custom_esic_employer_per_annum = 0
 	custom_esic_employer = 0
