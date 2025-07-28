@@ -415,9 +415,10 @@ def get_data(filters):
 	# Parse filters or use defaults
 	from_date = getdate(from_date_str) if from_date_str else date(date.today().year, 1, 1)
 	to_date = getdate(to_date_str) if to_date_str else date.today()
-	one_day_before = from_date - timedelta(days=1)
+	# one_day_before = from_date - timedelta(days=1)
 
-	conditions = " AND te.status IN ('Active', 'Resigned')"
+	conditions = ""
+	# conditions = " AND te.status IN ('Active', 'Resigned')"
 	if filters.get("employee_id"):
 		conditions += f" AND te.name = '{filters.get('employee_id')}'"
 	if filters.get("company"):
@@ -426,7 +427,13 @@ def get_data(filters):
 		conditions += f" AND te.status = '{filters.get('status')}'"
 
 	# Only include employees joined before end of period
-	conditions += f" AND te.date_of_joining <= '{to_date}'"
+	conditions += f"""
+		AND (
+			(te.relieving_date IS NULL AND te.date_of_joining <= '{to_date}')
+			OR
+			(te.relieving_date IS NOT NULL AND te.date_of_joining <= '{to_date}' AND te.relieving_date >= '{from_date}')
+		)
+	"""
 
 	query = f"""
 		SELECT 
@@ -459,9 +466,30 @@ def get_data(filters):
 		i["relieving_date"] = getdate(i["relieving_date"]) if i.get("relieving_date") else None
 
 		# Opening Balance: Leave carry forward from previous year
-		yy = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Confirmed Employees")
-		xx = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Employees on Probation")
-		opening_balance = yy[-1] + xx[-1]
+		# yy = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Confirmed Employees")
+		# xx = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Employees on Probation")
+		# opening_balance = yy[-1] + xx[-1]
+		opening_balance = 0
+
+		carry_forward_entries = frappe.db.sql("""
+			SELECT SUM(leaves) AS carry_forwarded
+			FROM `tabLeave Ledger Entry`
+			WHERE employee = %(employee)s
+			AND leave_type IN (
+				'Privilege Leave for Confirmed Employees',
+				'Privilege Leave for Employees on Probation'
+			)
+			AND is_carry_forward = 1
+			AND creation BETWEEN %(start_date)s AND %(end_date)s
+			AND docstatus = 1
+		""", {
+			"employee": emp_code,
+			"start_date": from_date,
+			"end_date": to_date
+		}, as_dict=True)
+
+		opening_balance = carry_forward_entries[0].carry_forwarded or 0
+
 		i["opening_balance"] = opening_balance
 
 		cur_date = date.today()
@@ -558,7 +586,7 @@ def get_data(filters):
 
 def get_actual_leave_allocated(employee, leave_type, from_date, to_date):
     allocations = frappe.db.sql("""
-        SELECT SUM(la.total_leaves_allocated)
+        SELECT SUM(la.new_leaves_allocated)
         FROM `tabLeave Allocation` la
         WHERE la.employee = %s
           AND la.leave_type = %s

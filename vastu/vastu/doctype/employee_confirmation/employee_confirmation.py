@@ -232,6 +232,84 @@ class EmployeeConfirmation(Document):
 	# 	leave_allocat.save()
 	# 	leave_allocat.submit()
 
+	# def confirmed_leave_allocate(self):
+	# 	from frappe.utils import flt
+
+	# 	emp_doc = frappe.get_doc("Employee", self.employee)
+	# 	emp_doc.final_confirmation_date = self.final_confirmation_date
+	# 	emp_doc.save(ignore_permissions=True)
+
+	# 	# Step 1: Set old allocation's to_date to 1 day before confirmation
+	# 	# previous_date = emp_doc.final_confirmation_date - timedelta(days=1)
+	# 	confirmation_date = emp_doc.final_confirmation_date
+
+	# 	# Step 2: Fetch last probation allocation
+	# 	x = 0
+	# 	leave_allocation = frappe.get_all("Leave Allocation", filters={
+	# 		'employee': self.employee,
+	# 		'leave_type': 'Privilege Leave for Employees on Probation'
+	# 	}, order_by='creation desc', limit=1)
+
+	# 	if leave_allocation:
+	# 		for alloc in leave_allocation:
+	# 			alloc_doc = frappe.get_doc("Leave Allocation", alloc.name)
+	# 			x += flt(alloc_doc.total_leaves_allocated)
+
+	# 			# Cutoff probation leave allocation at confirmation
+	# 			# frappe.db.set_value("Leave Allocation", alloc.name, "to_date", previous_date)
+	# 			frappe.db.set_value("Leave Allocation", alloc.name, "to_date", confirmation_date)
+
+	# 			# Expire related ledger entries
+	# 			ledger_entries = frappe.get_all('Leave Ledger Entry', filters={
+	# 				'transaction_name': alloc.name,
+	# 				'is_carry_forward': 0
+	# 			})
+	# 			for entry in ledger_entries:
+	# 				frappe.db.set_value("Leave Ledger Entry", entry.name, "is_expired", 1)
+
+	# 	# Step 3: Calculate how many leaves were used under probation
+	# 	leave_apps = frappe.get_all("Leave Application", filters={
+	# 		'employee': self.employee,
+	# 		'leave_type': 'Privilege Leave for Employees on Probation',
+	# 		'docstatus': 1
+	# 	})
+
+	# 	total_used = 0
+	# 	for app in leave_apps:
+	# 		app_doc = frappe.get_doc("Leave Application", app.name)
+	# 		total_used += flt(app_doc.total_leave_days)
+
+	# 	# Step 4: Calculate unused leaves
+	# 	unused_leaves = flt(x - total_used)
+
+	# 	# Step 5: Create new Leave Policy Assignment for Confirmed Employee
+	# 	leave_period_doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
+
+	# 	policy_assign = frappe.new_doc("Leave Policy Assignment")
+	# 	policy_assign.employee = emp_doc.name
+	# 	policy_assign.leave_policy = 'HR-LPOL-2024-00001'
+	# 	policy_assign.carry_forward = 1
+	# 	policy_assign.assignment_based_on = 'Leave Period'
+	# 	policy_assign.leave_period = leave_period_doc.name
+	# 	policy_assign.effective_from = leave_period_doc.from_date
+	# 	policy_assign.effective_to = leave_period_doc.to_date
+	# 	policy_assign.save()
+	# 	policy_assign.submit()
+
+	# 	# Step 6: Create new Leave Allocation with unused leaves
+	# 	# if not unused_leaves == 0:
+	# 	alloc = frappe.new_doc("Leave Allocation")
+	# 	alloc.employee = self.employee
+	# 	alloc.leave_type = 'Privilege Leave for Confirmed Employees'
+	# 	alloc.from_date = leave_period_doc.from_date
+	# 	alloc.to_date = leave_period_doc.to_date
+	# 	alloc.new_leaves_allocated = unused_leaves
+	# 	alloc.carry_forward = 1
+	# 	alloc.leave_policy_assignment = policy_assign.name
+	# 	alloc.save()
+	# 	alloc.submit()
+
+
 	def confirmed_leave_allocate(self):
 		from frappe.utils import flt
 
@@ -239,12 +317,10 @@ class EmployeeConfirmation(Document):
 		emp_doc.final_confirmation_date = self.final_confirmation_date
 		emp_doc.save(ignore_permissions=True)
 
-		# Step 1: Set old allocation's to_date to 1 day before confirmation
-		# previous_date = emp_doc.final_confirmation_date - timedelta(days=1)
 		confirmation_date = emp_doc.final_confirmation_date
+		x = 0  # total allocated
 
 		# Step 2: Fetch last probation allocation
-		x = 0
 		leave_allocation = frappe.get_all("Leave Allocation", filters={
 			'employee': self.employee,
 			'leave_type': 'Privilege Leave for Employees on Probation'
@@ -255,8 +331,7 @@ class EmployeeConfirmation(Document):
 				alloc_doc = frappe.get_doc("Leave Allocation", alloc.name)
 				x += flt(alloc_doc.total_leaves_allocated)
 
-				# Cutoff probation leave allocation at confirmation
-				# frappe.db.set_value("Leave Allocation", alloc.name, "to_date", previous_date)
+				# Close allocation at confirmation date
 				frappe.db.set_value("Leave Allocation", alloc.name, "to_date", confirmation_date)
 
 				# Expire related ledger entries
@@ -267,7 +342,7 @@ class EmployeeConfirmation(Document):
 				for entry in ledger_entries:
 					frappe.db.set_value("Leave Ledger Entry", entry.name, "is_expired", 1)
 
-		# Step 3: Calculate how many leaves were used under probation
+		# Step 3: Calculate used leaves during probation
 		leave_apps = frappe.get_all("Leave Application", filters={
 			'employee': self.employee,
 			'leave_type': 'Privilege Leave for Employees on Probation',
@@ -279,10 +354,16 @@ class EmployeeConfirmation(Document):
 			app_doc = frappe.get_doc("Leave Application", app.name)
 			total_used += flt(app_doc.total_leave_days)
 
-		# Step 4: Calculate unused leaves
 		unused_leaves = flt(x - total_used)
 
-		# Step 5: Create new Leave Policy Assignment for Confirmed Employee
+		# # 🔍 Debug log
+		# print(f"Total Allocated (Probation): {x}")
+		# print(f"Total Used: {total_used}")
+		# print(f"Unused to Carry Forward: {unused_leaves}")
+
+		# frappe.msgprint(f"Allocated: {x} | Used: {total_used} | Unused: {unused_leaves}")
+
+		# Step 5: Assign Leave Policy for Confirmed Employee
 		leave_period_doc = frappe.get_doc("Leave Period", "HR-LPR-2024-00003")
 
 		policy_assign = frappe.new_doc("Leave Policy Assignment")
@@ -296,8 +377,15 @@ class EmployeeConfirmation(Document):
 		policy_assign.save()
 		policy_assign.submit()
 
-		# Step 6: Create new Leave Allocation with unused leaves
-		if not unused_leaves == 0:
+		existing = frappe.get_all("Leave Allocation", filters={
+			"employee": self.employee,
+			"leave_type": 'Privilege Leave for Confirmed Employees',
+			"from_date": ["<=", leave_period_doc.to_date],
+			"to_date": [">=", leave_period_doc.from_date],
+			"docstatus": 1
+		})
+
+		if not existing:
 			alloc = frappe.new_doc("Leave Allocation")
 			alloc.employee = self.employee
 			alloc.leave_type = 'Privilege Leave for Confirmed Employees'
@@ -308,3 +396,5 @@ class EmployeeConfirmation(Document):
 			alloc.leave_policy_assignment = policy_assign.name
 			alloc.save()
 			alloc.submit()
+		else:
+			frappe.msgprint(f"Confirmed Leave Allocation already exists: {existing[0].name}")
