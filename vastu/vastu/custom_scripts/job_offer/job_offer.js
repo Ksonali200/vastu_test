@@ -67,25 +67,7 @@ frappe.ui.form.on("Job Offer", {
 
 
 
-
-// frappe.ui.form.on('Job Offer', {
-//   before_workflow_action: function(frm) {
-//     if (frm.selected_workflow_action === 'Send Back') {
-//       frappe.prompt({
-//         label: __('Reason for Send Back'),
-//         fieldname: 'reason',
-//         fieldtype: 'Small Text',
-//         reqd: 1
-//       }, (values) => {
-//         frm.set_value('custom_reason_for_send_back', values.reason);
-//         frm.save().then(() => {
-//           frm.workflow_action('Send Back');
-//         });
-//       });
-//       return false;
-//     }
-//   }
-// });
+ 
 cur_frm.fields_dict["custom_entity_details"].get_query = function(doc) {
     return {
         filters: {
