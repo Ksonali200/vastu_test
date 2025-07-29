@@ -2,6 +2,111 @@
  {
   "docstatus": 0,
   "doctype": "Workflow",
+  "document_type": "Employee Performance Improvement Plan",
+  "is_active": 0,
+  "modified": "2025-06-30 11:06:00.362444",
+  "name": "PIP",
+  "override_status": 0,
+  "send_email_alert": 0,
+  "states": [
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "PIP",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Send PIP 1",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "1",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "PIP",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Closed",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "PIP",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Submitted",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "HR Manager",
+    "avoid_status_override": 0,
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "PIP",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Cancelled",
+    "update_field": null,
+    "update_value": null
+   }
+  ],
+  "transitions": [
+   {
+    "action": "Submit",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Submitted",
+    "parent": "PIP",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Send PIP 1"
+   },
+   {
+    "action": "Close",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Closed",
+    "parent": "PIP",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Submitted"
+   },
+   {
+    "action": "Cancel",
+    "allow_self_approval": 1,
+    "allowed": "HR Manager",
+    "condition": "doc.hr_manager==frappe.session.user",
+    "next_state": "Cancelled",
+    "parent": "PIP",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Closed"
+   }
+  ],
+  "workflow_name": "PIP",
+  "workflow_state_field": "workflow_state"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow",
   "document_type": "HD Ticket",
   "is_active": 1,
   "modified": "2024-08-30 16:42:55.593574",
@@ -3058,7 +3163,7 @@
   "doctype": "Workflow",
   "document_type": "Job Offer",
   "is_active": 1,
-  "modified": "2025-07-14 12:45:55.425159",
+  "modified": "2025-07-29 15:03:05.488937",
   "name": "Job offer",
   "override_status": 0,
   "send_email_alert": 0,
@@ -3186,6 +3291,20 @@
     "parentfield": "states",
     "parenttype": "Workflow",
     "state": "Offer Released",
+    "update_field": null,
+    "update_value": null
+   },
+   {
+    "allow_edit": "Recruiter",
+    "avoid_status_override": 0,
+    "doc_status": "2",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Job offer",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "state": "Cancelled",
     "update_field": null,
     "update_value": null
    }
@@ -3344,6 +3463,17 @@
     "parentfield": "transitions",
     "parenttype": "Workflow",
     "state": "Approved and Send to Recruiter"
+   },
+   {
+    "action": "Cancel",
+    "allow_self_approval": 1,
+    "allowed": "Recruiter",
+    "condition": null,
+    "next_state": "Cancelled",
+    "parent": "Job offer",
+    "parentfield": "transitions",
+    "parenttype": "Workflow",
+    "state": "Offer Released"
    }
   ],
   "workflow_name": "Job offer",
