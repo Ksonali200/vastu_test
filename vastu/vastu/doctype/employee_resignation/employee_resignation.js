@@ -139,7 +139,8 @@ frappe.ui.form.on('Employee Resignation', {
 
 		if (
 			frappe.session.user === frm.doc.l1_manager ||
-			frappe.session.user === frm.doc.l2_manager
+			frappe.session.user === frm.doc.l2_manager ||
+			frappe.session.user === frm.doc.hr_manager
 		) {
 			frappe.meta.get_docfields("Employee Resignation").forEach(df => {
 				// Skip these fields (they should be editable)
@@ -151,6 +152,7 @@ frappe.ui.form.on('Employee Resignation', {
 					"waive_off"
 				].includes(df.fieldname)) {
 					frm.set_df_property(df.fieldname, "read_only", 0);
+					frm.set_df_property(df.fieldname, "reqd", 1);
 				} else {
 					frm.set_df_property(df.fieldname, "read_only", 1);
 				}
