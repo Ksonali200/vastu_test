@@ -1013,25 +1013,31 @@ def get_new_employees(since):
 
 @frappe.whitelist()
 def mybiz_employee_list(api_key, datasetKey, last_modified):
+    data = frappe.local.form_dict
+
     if frappe.session.user != "api23@vastuhfc.com":
         frappe.throw("Unauthorized user")
 
-    if api_key != conf.get("api_key_for_mmt"):
-        frappe.throw("Invalid API Key")
+    if data.api_key != conf.get("api_key_for_mmt"):
+        return {"status": 0, "error": "Invalid API key"}
 
-    if datasetKey not in [conf.get("dataset_key_active"), conf.get("dataset_key_inactive")]:
-        frappe.throw("Invalid Dataset Key")
+    # Step 3: Validate datasetKey and set filters
+    last_modified = get_datetime(data.last_modified)
+    dataset_key = data.datasetKey
+    filters = {}
 
-    if datasetKey == conf.get("dataset_key_active"):
+    if dataset_key == conf.get("dataset_key_active"):
         filters = {
             "status": ["in", ["Active", "Resigned"]],
-            "modified": [">", get_datetime(last_modified)]
+            "modified": [">", last_modified]
         }
-    else:
+    elif dataset_key == conf.get("dataset_key_inactive"):
         filters = {
             "status": "Inactive",
-            "modified": [">", get_datetime(last_modified)]
+            "modified": [">", last_modified]
         }
+    else:
+        return {"status": 0, "error": "Invalid datasetKey provided."}
 
     employees = frappe.get_all("Employee", fields=[
         "name as employee_id",
@@ -1045,7 +1051,9 @@ def mybiz_employee_list(api_key, datasetKey, last_modified):
         "cell_number as office_mobile_no",
         "custom_travel_grade as grade",
         "l1_manager as l1_manager_email",
-        "l2_manager as l2_manager_email"
+        "l2_manager as l2_manager_email",
+        "state",
+        "branch_name"
     ], filters=filters)
 
     return {
@@ -1053,3 +1061,72 @@ def mybiz_employee_list(api_key, datasetKey, last_modified):
         "message": "Successfully loaded all employees data",
         "employee_data": employees
     }
+
+from frappe.auth import LoginManager
+from frappe import conf
+
+@frappe.whitelist(allow_guest=True)
+def mybiz_employee_list2():
+    data = frappe.local.form_dict
+
+    try:
+        # Step 1: Authenticate user
+        login_manager = LoginManager()
+        login_manager.authenticate(data.usr, data.pwd)
+        login_manager.post_login()
+
+        # Step 2: Validate API Key
+        if data.api_key != conf.get("api_key_for_mmt"):
+            return {"status": 0, "error": "Invalid API key"}
+
+        # Step 3: Validate datasetKey and set filters
+        last_modified = get_datetime(data.last_modified)
+        dataset_key = data.datasetKey
+        filters = {}
+
+        if dataset_key == conf.get("dataset_key_active"):
+            filters = {
+                "status": ["in", ["Active", "Resigned"]],
+                "modified": [">", last_modified]
+            }
+        elif dataset_key == conf.get("dataset_key_inactive"):
+            filters = {
+                "status": "Inactive",
+                "modified": [">", last_modified]
+            }
+        else:
+            return {"status": 0, "error": "Invalid datasetKey provided."}
+
+        # Step 4: Fetch employee data
+        employees = frappe.get_all(
+            "Employee",
+            fields=[
+                "name as employee_id",
+                "first_name",
+                "last_name",
+                "gender",
+                "department as department_name",
+                "designation as designation_name",
+                "company_email as company_email_id",
+                "cell_number as office_mobile_no",
+                "custom_travel_grade as grade",
+                "l1_manager as direct_manager_email",
+                "l1_manager as l1_manager_email",
+                "l2_manager as l2_manager_email"
+            ],
+            filters=filters
+        )
+
+        # Step 5: Return response
+        return {
+            "status": 1,
+            "message": "Successfully loaded all employees data",
+            "employee_data": employees
+        }
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "MMT Employee API Error")
+        return {
+            "status": 0,
+            "error": f"An error occurred: {str(e)}"
+        }

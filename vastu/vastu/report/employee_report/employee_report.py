@@ -10,9 +10,14 @@
 
 import frappe
 
+# def execute(filters=None):
+#     columns = get_columns()
+#     data = get_data()
+#     return columns, data
+
 def execute(filters=None):
     columns = get_columns()
-    data = get_data()
+    data = get_data(filters)  # pass filters
     return columns, data
 
 def get_columns():
@@ -49,19 +54,107 @@ def get_columns():
         {"label": "Company Email", "fieldname": "company_email", "fieldtype": "Data", "width": 180},
     ]
 
-def get_data():
-    return frappe.db.sql("""
+# def get_data(filters):
+#     conditions = []
+#     values = {}
+
+#     if filters.get("employee_id"):
+#         conditions.append("e.name = %(employee_id)s")
+#         values["employee_id"] = filters.get("employee_id")
+
+#     if filters.get("full_name"):
+#         conditions.append("e.employee_name LIKE %(full_name)s")
+#         values["full_name"] = f"%{filters.get('full_name')}%"
+
+#     if filters.get("department"):
+#         conditions.append("e.department = %(department)s")
+#         values["department"] = filters.get("department")
+
+#     if filters.get("designation"):
+#         conditions.append("e.designation = %(designation)s")
+#         values["designation"] = filters.get("designation")
+
+#     if filters.get("status"):
+#         conditions.append("e.status = %(status)s")
+#         values["status"] = filters.get("status")
+
+#     if filters.get("branch"):
+#         conditions.append("e.branch = %(branch)s")
+#         values["branch"] = filters.get("branch")
+
+#     condition_str = " AND " + " AND ".join(conditions) if conditions else ""
+
+#     return frappe.db.sql(f"""
+#         SELECT 
+#             e.name, e.employee_name, e.status, e.department, e.designation, 
+#             e.abbreviates, e.date_of_joining, e.entity_date_of_joining, e.company, 
+#             e.business_vertical, e.zone, e.state, e.state_bifurcation, e.city, 
+#             e.branch, e.branch_name, b.custom_business_branch, 
+#             e.l1_manager, e.reports_to_name AS reports_to_name, e.reports_to, 
+#             e.custom_l2_manager_code, e.l2_manager_name, e.l2_manager, 
+#             e.company_email, e.custom_hr_manager_code, e.hr_manager_name, e.hr_manager, 
+#             e.relieving_date, e.name_as_per_aadhar, e.cell_number
+#         FROM `tabEmployee` e
+#         LEFT JOIN `tabBranch` b ON b.name = e.branch
+#         LEFT JOIN `tabEmployee` l1 ON l1.name = e.l1_manager
+#         WHERE 1=1 {condition_str}
+#         ORDER BY e.name
+#     """, values, as_dict=True)
+
+def get_data(filters):
+    conditions = []
+    values = {}
+
+    if filters.get("employee_id"):
+        conditions.append("e.name = %(employee_id)s")
+        values["employee_id"] = filters.get("employee_id")
+
+    if filters.get("full_name"):
+        conditions.append("e.employee_name LIKE %(full_name)s")
+        values["full_name"] = f"%{filters.get('full_name')}%"
+
+    if filters.get("department"):
+        conditions.append("e.department = %(department)s")
+        values["department"] = filters.get("department")
+
+    if filters.get("designation"):
+        conditions.append("e.designation = %(designation)s")
+        values["designation"] = filters.get("designation")
+
+    if filters.get("status"):
+        conditions.append("e.status = %(status)s")
+        values["status"] = filters.get("status")
+
+    if filters.get("branch"):
+        conditions.append("e.branch = %(branch)s")
+        values["branch"] = filters.get("branch")
+
+    condition_str = " AND " + " AND ".join(conditions) if conditions else ""
+
+    return frappe.db.sql(f"""
         SELECT 
             e.name, e.employee_name, e.status, e.department, e.designation, 
             e.abbreviates, e.date_of_joining, e.entity_date_of_joining, e.company, 
             e.business_vertical, e.zone, e.state, e.state_bifurcation, e.city, 
-            e.branch, e.branch_name, b.custom_business_branch, 
+            e.branch, e.branch_name, 
+
+            (
+                SELECT cb.business_branch
+                FROM `tabBusiness Branch Child Table` cb
+                WHERE cb.parent = e.branch
+                  AND cb.parenttype = 'Branch'
+                  AND cb.company = e.company
+                LIMIT 1
+            ) AS custom_business_branch,
+
             e.l1_manager, e.reports_to_name AS reports_to_name, e.reports_to, 
             e.custom_l2_manager_code, e.l2_manager_name, e.l2_manager, 
             e.company_email, e.custom_hr_manager_code, e.hr_manager_name, e.hr_manager, 
             e.relieving_date, e.name_as_per_aadhar, e.cell_number
+
         FROM `tabEmployee` e
         LEFT JOIN `tabBranch` b ON b.name = e.branch
         LEFT JOIN `tabEmployee` l1 ON l1.name = e.l1_manager
+        WHERE 1=1 {condition_str}
         ORDER BY e.name
-    """, as_dict=True)
+    """, values, as_dict=True)
