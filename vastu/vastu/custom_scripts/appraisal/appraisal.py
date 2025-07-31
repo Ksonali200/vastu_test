@@ -108,6 +108,41 @@ class CustomAppraisal(Appraisal):
             print(e)
     def handle_kra_data(self):
         print("Run code")
+        if self.self_ratings:
+            for k in self.self_ratings:
+                if k.custom_description:
+                    desc = k.custom_description.strip()
+
+                    existing = frappe.db.exists(
+                        "Employee Feedback Criteria",
+                        {"custom_description": desc}
+                    )
+
+                    if not existing:
+                        count = frappe.db.count("Employee Feedback Criteria") + 1
+                        new_name = str(count).zfill(3)
+
+                        new_feedback = frappe.get_doc({
+                            "doctype": "Employee Feedback Criteria",
+                            "criteria": new_name,
+                            "custom_description": desc
+                        })
+
+                        new_feedback.insert(ignore_permissions=True)
+                        frappe.db.commit()
+
+                        print(f"Created new feedback criteria: {new_name}")
+                        k.criteria = new_name
+                    else:
+                        print(f"Feedback Criteria already exists for description: {desc}")
+                        # Optionally set the existing criteria name on the child table row
+                        existing_doc = frappe.get_value(
+                            "Employee Feedback Criteria",
+                            {"custom_description": desc},
+                            "criteria"
+                        )
+                        k.criteria = existing_doc
+
 
         if self.appraisal_kra:
             for k in self.appraisal_kra:

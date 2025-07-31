@@ -119,10 +119,10 @@ class EmployeeResignation(Document):
 
 			
 
-		emp_doc =frappe.get_doc("Employee", self.employee) 
-		emp_doc.status =  "Resigned"
-		emp_doc.resignation_letter_date =  self.resignation_date
-		emp_doc.save(ignore_permissions=True)
+		# emp_doc =frappe.get_doc("Employee", self.employee) 
+		# emp_doc.status =  "Resigned"
+		# emp_doc.resignation_letter_date =  self.resignation_date
+		# emp_doc.save(ignore_permissions=True)
 		# frappe.db.commit()
 
 		emp_docs =frappe.get_doc("Employee", self.employee)  
@@ -235,6 +235,10 @@ class EmployeeResignation(Document):
 
 	def after_insert(self):
 		# If HR Manager Raise Resignation of Employee
+		emp_doc =frappe.get_doc("Employee", self.employee) 
+		emp_doc.status =  "Resigned"
+		emp_doc.resignation_letter_date =  self.resignation_date
+		emp_doc.save(ignore_permissions=True)
 		emp_doc = frappe.get_doc("Employee", self.employee)
 		if emp_doc.hr_manager == frappe.session.user:
 			self.workflow_state = "Submitted"
