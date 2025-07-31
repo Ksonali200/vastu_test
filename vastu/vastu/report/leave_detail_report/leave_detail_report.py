@@ -2,7 +2,7 @@
 # For license information, please see license.txt
 
 import frappe
-from frappe.utils import get_first_day, get_last_day, today, formatdate, getdate
+from frappe.utils import get_first_day, get_last_day, today, formatdate, getdate, add_months
 from datetime import datetime, date, timedelta
 from hrms.hr.report.employee_leave_balance.employee_leave_balance import get_allocated_and_expired_leaves
 
@@ -264,150 +264,6 @@ def get_columns(filters):
 
 # 	return data
 
-
-# def get_data(filters):
-# 	from_date_str = filters.get("start_date")
-# 	to_date_str = filters.get("end_date")
-
-# 	# Parse filters or use defaults
-# 	from_date = getdate(from_date_str) if from_date_str else date(date.today().year, 1, 1)
-# 	to_date = getdate(to_date_str) if to_date_str else date.today()
-# 	one_day_before = from_date - timedelta(days=1)
-
-# 	conditions = " AND te.status IN ('Active', 'Resigned')"
-# 	if filters.get("employee_id"):
-# 		conditions += " AND te.name = '{0}'".format(filters.get("employee_id"))
-# 	if filters.get("company"):
-# 		conditions += " AND te.company = '{0}'".format(filters.get("company"))
-# 	if filters.get("status"):
-# 		conditions += " AND te.status = '{0}'".format(filters.get("status"))
-
-# 	# Only include employees joined before end of period
-# 	conditions += f" AND te.date_of_joining <= '{to_date}'"
-
-# 	query = f"""
-# 		SELECT 
-# 			te.name as employee_code,
-# 			te.employee_name,
-# 			te.status,
-# 			te.confirmation_status,
-# 			te.company,
-# 			'Privilege Leave' as leave_type,
-# 			te.date_of_joining as group_of_doj,
-# 			te.final_confirmation_date as confirmation_date,
-# 			CASE 
-# 				WHEN te.confirmation_status = 'Confirmed' THEN 30
-# 				WHEN te.confirmation_status IN ('On Probation', 'Probation extended') THEN 12
-# 				ELSE NULL 
-# 			END AS annual_quota
-# 		FROM `tabEmployee` te 
-# 		WHERE 1=1 {conditions}
-# 		ORDER BY te.date_of_joining DESC
-# 	"""
-
-# 	data = frappe.db.sql(query, as_dict=True)
-
-# 	for i in data:
-# 		emp_code = i["employee_code"]
-
-# 		# Opening Balance: Leave carry forward from previous year
-# 		yy = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Confirmed Employees")
-# 		xx = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Employees on Probation")
-# 		opening_balance = yy[-1] + xx[-1]
-# 		i["opening_balance"] = opening_balance
-
-# 		# YTD Entitlement in current period
-# 		ytd_entitlement = get_ytd_entitlement(
-# 			emp_code,
-# 			to_date,
-# 			from_date,
-# 			to_date,
-# 			i.get("confirmation_date"),
-# 			i.get("confirmation_status"),
-# 			i.get("group_of_doj")
-# 		)
-# 		i["ytd_entitlement"] = ytd_entitlement
-
-# 		# Actual Allocated Leaves in period (confirmed + probation)
-# 		confirmed_alloc = get_actual_leave_allocated(
-# 			emp_code,
-# 			"Privilege Leave for Confirmed Employees",
-# 			from_date,
-# 			to_date
-# 		)
-# 		probation_alloc = get_actual_leave_allocated(
-# 			emp_code,
-# 			"Privilege Leave for Employees on Probation",
-# 			from_date,
-# 			to_date
-# 		)
-# 		i["actual_allocated"] = confirmed_alloc + probation_alloc
-
-# 		# Leave Taken in Period (overlap-safe)
-# 		leave_query = """
-# 			SELECT SUM(tla.total_leave_days)
-# 			FROM `tabLeave Application` tla 
-# 			WHERE tla.docstatus = 1
-# 			AND tla.employee = %(employee)s
-# 			AND tla.leave_type IN (
-# 				'Privilege Leave for Confirmed Employees',
-# 				'Privilege Leave for Employees on Probation'
-# 			)
-# 			AND (
-# 				tla.from_date BETWEEN %(start_date)s AND %(end_date)s
-# 				OR tla.to_date BETWEEN %(start_date)s AND %(end_date)s
-# 				OR (tla.from_date <= %(start_date)s AND tla.to_date >= %(end_date)s)
-# 			)
-# 		"""
-        
-# 		leave_taken_data = frappe.db.sql(leave_query, {
-# 			"employee": emp_code,
-# 			"start_date": from_date,
-# 			"end_date": to_date
-# 		})
-# 		taken_leave = leave_taken_data[0][0] if leave_taken_data[0][0] else 0
-# 		i["no_of_leave_taken"] = taken_leave
-# 		frappe.log_error(f"{i['employee_code']} -> from_date: {from_date} -> to_date : {to_date}")
-
-# 		# Current Balance = Opening + Entitlement - Taken
-# 		current_balance = opening_balance + ytd_entitlement - taken_leave
-# 		i["current_balance"] = current_balance
-
-# 		# Carryforward from Probation (if confirmed)
-# 		if i.get("confirmation_status") == "Confirmed":
-# 			leave_used = frappe.db.sql("""
-# 				SELECT
-# 					IFNULL(la.total_leaves_allocated, 0) - IFNULL(SUM(lapp.total_leave_days), 0) AS leave_used
-# 				FROM (
-# 					SELECT total_leaves_allocated
-# 					FROM `tabLeave Allocation`
-# 					WHERE employee = %(employee)s
-# 					AND leave_type = 'Privilege Leave for Employees on Probation'
-# 					ORDER BY creation DESC
-# 					LIMIT 1
-# 				) la
-# 				LEFT JOIN `tabLeave Application` lapp
-# 					ON lapp.employee = %(employee)s
-# 					AND lapp.leave_type = 'Privilege Leave for Employees on Probation'
-# 					AND lapp.docstatus = 1
-# 			""", {"employee": emp_code}, as_dict=True)[0].leave_used or 0
-# 		else:
-# 			leave_used = 0
-
-# 		i["carryforward_from_probation"] = leave_used
-
-# 		# Carry forward as on 31st Dec logic
-# 		if filters.get("include_31_dec") == 1:
-# 			# Max carry forward capped at 5
-# 			i["carry_forwarded_as_on_31st_dec"] = min(current_balance, 5)
-
-# 		# Format date
-# 		if i.get("confirmation_date"):
-# 			i["confirmation_date"] = formatdate(i["confirmation_date"], "dd-MM-yyyy")
-
-# 	return data
-
-
 def get_data(filters):
 	from_date_str = filters.get("start_date")
 	to_date_str = filters.get("end_date")
@@ -463,12 +319,9 @@ def get_data(filters):
 
 		i["group_of_doj"] = getdate(i["group_of_doj"])
 		i["confirmation_date"] = getdate(i["confirmation_date"]) if i.get("confirmation_date") else None
-		i["relieving_date"] = getdate(i["relieving_date"]) if i.get("relieving_date") else None
+		relieving_date = getdate(i["relieving_date"]) if i.get("relieving_date") else None
+		i["relieving_date"] = relieving_date 
 
-		# Opening Balance: Leave carry forward from previous year
-		# yy = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Confirmed Employees")
-		# xx = get_allocated_and_expired_leaves(from_date.replace(year=from_date.year - 1), one_day_before, emp_code, "Privilege Leave for Employees on Probation")
-		# opening_balance = yy[-1] + xx[-1]
 		opening_balance = 0
 
 		carry_forward_entries = frappe.db.sql("""
@@ -480,8 +333,9 @@ def get_data(filters):
 				'Privilege Leave for Employees on Probation'
 			)
 			AND is_carry_forward = 1
-			AND creation BETWEEN %(start_date)s AND %(end_date)s
 			AND docstatus = 1
+			AND from_date <= %(end_date)s
+			AND to_date >= %(start_date)s
 		""", {
 			"employee": emp_code,
 			"start_date": from_date,
@@ -492,17 +346,16 @@ def get_data(filters):
 
 		i["opening_balance"] = opening_balance
 
-		cur_date = date.today()
-		# YTD Entitlement
+		# first_day_of_year = from_date.replace(month=1, day=1)
+		# last_day_of_year = from_date.replace(month=12, day=31)
 		ytd_entitlement = get_ytd_entitlement(
 			emp_code,
 			to_date,
-			from_date,
-			cur_date,
 			i.get("confirmation_date"),
 			i.get("confirmation_status"),
 			i.get("group_of_doj"),
-			i.get("relieving_date")
+			from_date,
+			relieving_date
 		)
 		i["ytd_entitlement"] = ytd_entitlement
 
@@ -522,27 +375,51 @@ def get_data(filters):
 		i["actual_allocated"] = confirmed_alloc + probation_alloc
 
 		# Leave Taken
-		leave_query = """
-			SELECT SUM(tla.total_leave_days)
-			FROM `tabLeave Application` tla 
-			WHERE tla.docstatus = 1
-			AND tla.employee = %(employee)s
-			AND tla.leave_type IN (
+		holiday_list = frappe.db.get_value("Employee", emp_code, "holiday_list")
+
+		holiday_dates = frappe.db.get_all("Holiday", filters={
+			"parent": holiday_list,
+			"holiday_date": ["between", [from_date, to_date]]
+		}, pluck="holiday_date")
+		holiday_dates = set(frappe.utils.getdate(h) for h in holiday_dates)
+
+		leave_applications = frappe.db.sql("""
+			SELECT from_date, to_date
+			FROM `tabLeave Application`
+			WHERE docstatus = 1
+			AND employee = %(employee)s
+			AND leave_type IN (
 				'Privilege Leave for Confirmed Employees',
 				'Privilege Leave for Employees on Probation'
 			)
 			AND (
-				tla.from_date BETWEEN %(start_date)s AND %(end_date)s
-				OR tla.to_date BETWEEN %(start_date)s AND %(end_date)s
-				OR (tla.from_date <= %(start_date)s AND tla.to_date >= %(end_date)s)
+				from_date <= %(end_date)s AND to_date >= %(start_date)s
 			)
-		"""
-		leave_taken_data = frappe.db.sql(leave_query, {
+		""", {
 			"employee": emp_code,
 			"start_date": from_date,
 			"end_date": to_date
-		})
-		taken_leave = leave_taken_data[0][0] if leave_taken_data[0][0] else 0
+		}, as_dict=True)
+
+		leave_days = set()
+		for leave in leave_applications:
+			leave_start = frappe.utils.getdate(leave.from_date)
+			leave_end = frappe.utils.getdate(leave.to_date)
+
+			current = leave_start
+			while current <= leave_end:
+				leave_days.add(current)
+				current = frappe.utils.add_days(current, 1)
+
+		valid_leave_dates = []
+		current_day = from_date
+		while current_day <= to_date:
+			if current_day in leave_days and current_day not in holiday_dates:
+				valid_leave_dates.append(current_day)
+			current_day = frappe.utils.add_days(current_day, 1)
+
+		taken_leave = len(valid_leave_dates)
+		# Save to report row
 		i["no_of_leave_taken"] = taken_leave
 
 		# Current Balance = Opening + YTD - Taken
@@ -633,80 +510,59 @@ def get_actual_leave_allocated(employee, leave_type, from_date, to_date):
 # 	else:
 # 		return 0
 	
+def get_ytd_entitlement(employee, to_date, confirmation_date, confirmation_status, doj, from_date, relieving_date=None):
+	from calendar import monthrange
 
+	if not doj:
+		return 0
 
-# def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_year, confirmation_date, confirmation_status, group_of_doj):
-
-# 	def next_month_start(d):
-# 		if d.month == 12:
-# 			return d.replace(year=d.year + 1, month=1, day=1)
-# 		return d.replace(month=d.month + 1, day=1)
-
-# 	today_date = getdate(today_date)
-# 	first_day_of_year = getdate(first_day_of_year)
-# 	last_day_of_year = getdate(last_day_of_year)
-# 	group_of_doj = getdate(group_of_doj)
-# 	confirmation_date = getdate(confirmation_date) if confirmation_date else None
-
-# 	# ✅ Case 1: Confirmed before year started
-# 	if confirmation_status == "Confirmed" and confirmation_date and confirmation_date < first_day_of_year:
-# 		months = get_first_dates(first_day_of_year, today_date)
-# 		return len(months) * 2.5
-
-# 	# ✅ Case 2: Confirmed during this year
-# 	elif confirmation_status == "Confirmed" and confirmation_date and first_day_of_year <= confirmation_date <= last_day_of_year:
-# 		confirmed_start = next_month_start(confirmation_date)
-# 		doj_start = next_month_start(group_of_doj)
-
-# 		probation_months = get_first_dates(doj_start, confirmation_date)
-# 		confirmed_months = get_first_dates(confirmed_start, today_date)
-
-# 		return len(probation_months) * 1 + len(confirmed_months) * 2.5
-
-# 	# ✅ Case 3: Still on probation this year
-# 	elif confirmation_status in ("On Probation", "Probation extended"):
-# 		start_date = max(first_day_of_year, next_month_start(group_of_doj))
-# 		probation_months = get_first_dates(start_date, today_date)
-# 		return len(probation_months) * 1
-
-# 	return 0
-
-def get_ytd_entitlement(employee, today_date, first_day_of_year, last_day_of_year, confirmation_date, confirmation_status, group_of_doj, relieving_date=None):
-	from dateutil.relativedelta import relativedelta
-
-	def month_iter(start_date, end_date):
-		cur = date(start_date.year, start_date.month, 1)
-		while cur <= end_date:
-			yield cur
-			cur += relativedelta(months=1)
-
-	today_date = getdate(today_date)
-	first_day_of_year = getdate(first_day_of_year)
-	last_day_of_year = getdate(last_day_of_year)
-	group_of_doj = getdate(group_of_doj)
+	ytd = 0
+	doj = getdate(doj)
 	confirmation_date = getdate(confirmation_date) if confirmation_date else None
 	relieving_date = getdate(relieving_date) if relieving_date else None
 
-	ytd = 0
-	for month_start in month_iter(first_day_of_year, today_date):
-		# Skip if not joined yet
-		if group_of_doj > month_start:
+	start_month = date(from_date.year, 1, 1)
+	end_month = date(to_date.year, to_date.month, 1)
+
+	current = start_month
+	while current <= end_month:
+		month_start = current
+		last_day = monthrange(current.year, current.month)[1]
+		month_end = date(current.year, current.month, last_day)
+
+		# Skip if joined in or after this month
+		if doj >= month_start:
+			current = add_months(current, 1)
 			continue
 
 		# Skip if relieved before this month
 		if relieving_date and relieving_date < month_start:
+			current = add_months(current, 1)
 			continue
 
-		# Entitlement logic
-		if confirmation_status == "Confirmed":
-			if confirmation_date and month_start < confirmation_date:
-				ytd += 1  # Before confirmation
-			else:
-				ytd += 2.5  # After confirmation
-		else:
-			ytd += 1
+		# Default: Probation entitlement
+		leave_entitlement = 1
+
+		# Apply confirmed leave only if:
+		# 1. Status = Confirmed
+		# 2. Confirmation date is before current month (not in same month)
+		if confirmation_status == "Confirmed" and confirmation_date:
+			if confirmation_date < month_start:
+				leave_entitlement = 2.5
+
+		ytd += leave_entitlement
+		current = add_months(current, 1)
 
 	return ytd
+
+
+def add_months(source_date, months):
+	from calendar import monthrange
+	month = source_date.month - 1 + months
+	year = source_date.year + month // 12
+	month = month % 12 + 1
+	day = min(source_date.day, monthrange(year, month)[1])
+	return date(year, month, day)
 
 
 def get_first_dates(start_date, end_date):
