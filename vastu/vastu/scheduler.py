@@ -2698,3 +2698,17 @@ def allocate_bereavement_leave():
 @frappe.whitelist()
 def allocate_bereavement_leave_enque():
 	frappe.enqueue(method="vastu.vastu.scheduler.allocate_bereavement_leave",queue='long',timeout=30000,is_async=True)
+
+
+# @frappe.whitelist()
+# def update_company_in_employee_checkin_enque():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.update_company_in_employee_checkin",queue='long',timeout=30000,is_async=True)
+
+# def update_company_in_employee_checkin():
+	 
+# 	checkins = frappe.get_all("Employee Checkin", filters={"custom_company": ["is", "not set"]}, fields=["name", "employee"])
+# 	# print("checkins")
+# 	for checkin in checkins:
+# 		employee = frappe.db.get_value("Employee", checkin.employee, "company")
+# 		if employee:
+# 			frappe.db.set_value("Employee Checkin", checkin.name, "custom_company", employee)

@@ -911,7 +911,7 @@ def assign_role_profile_to_user(doc, method):
 
 #     img.save(output_path)
 #     frappe.msgprint(f"Saved image to {output_path}")
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_employees( ):
     filter = {"status": "Active",
                 "department": ["in", ["Sales - VHFCL", "Sales - VFIPL", "Collection - VHFCL", "Collection - VFIPL"]],
@@ -931,7 +931,7 @@ def get_employees( ):
  
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_updated_employees(since=None):
     if not since:
         return {"error": "Missing required parameter: 'since' (format: YYYY-MM-DD HH:MM:SS)"}
@@ -978,7 +978,7 @@ def get_updated_employees(since=None):
 
  
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_new_employees(since):
     """
     Fetch only newly created employees after a specific datetime.
