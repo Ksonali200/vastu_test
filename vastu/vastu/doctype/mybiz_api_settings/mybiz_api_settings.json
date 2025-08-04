@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-04 11:16:20.406643",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "api_key_for_mmt",
+  "dataset_key_active",
+  "dataset_key_inactive"
+ ],
+ "fields": [
+  {
+   "fieldname": "api_key_for_mmt",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "API Key for MMT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dataset_key_active",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Dataset Key Active",
+   "reqd": 1
+  },
+  {
+   "fieldname": "dataset_key_inactive",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Dataset Key Inactive",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-08-04 11:24:17.376513",
+ "modified_by": "Administrator",
+ "module": "Vastu",
+ "name": "MyBiz API Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Administrator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

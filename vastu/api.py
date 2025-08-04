@@ -1018,20 +1018,22 @@ def mybiz_employee_list(api_key, datasetKey, last_modified):
     if frappe.session.user != "api23@vastuhfc.com":
         frappe.throw("Unauthorized user")
 
-    if data.api_key != conf.get("api_key_for_mmt"):
+    # Get API settings from single DocType
+    api_settings = frappe.get_single("MyBiz API Settings")
+
+    if data.api_key != api_settings.api_key_for_mmt:
         return {"status": 0, "error": "Invalid API key"}
 
-    # Step 3: Validate datasetKey and set filters
     last_modified = get_datetime(data.last_modified)
     dataset_key = data.datasetKey
     filters = {}
 
-    if dataset_key == conf.get("dataset_key_active"):
+    if dataset_key == api_settings.dataset_key_active:
         filters = {
             "status": ["in", ["Active", "Resigned"]],
             "modified": [">", last_modified]
         }
-    elif dataset_key == conf.get("dataset_key_inactive"):
+    elif dataset_key == api_settings.dataset_key_inactive:
         filters = {
             "status": "Inactive",
             "modified": [">", last_modified]
@@ -1061,6 +1063,7 @@ def mybiz_employee_list(api_key, datasetKey, last_modified):
         "message": "Successfully loaded all employees data",
         "employee_data": employees
     }
+
 
 from frappe.auth import LoginManager
 from frappe import conf

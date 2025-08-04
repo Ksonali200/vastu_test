@@ -58,6 +58,12 @@ def get_columns(filters):
 			"width": 160,
 		},
 		{
+			"fieldname": "relieving_date",
+			"label": "Relieving date",
+			"fieldtype": "Date",
+			"width": 160,
+		},
+		{
 			"fieldname": "company",
 			"label": "Company",
 			"fieldtype": "Link",
@@ -264,6 +270,58 @@ def get_columns(filters):
 
 # 	return data
 
+def get_holidays(employee, start_date, end_date):
+    holiday_list = frappe.db.get_value("Employee", employee, "holiday_list")
+    if not holiday_list:
+        return []
+
+    holiday_dates = frappe.db.get_all("Holiday", {
+        "parent": holiday_list,
+        "holiday_date": ["between", [start_date, end_date]]
+    }, pluck="holiday_date")
+
+    return set(getdate(h) for h in holiday_dates)
+
+
+def get_actual_taken_leaves(employee, start_date, end_date):
+    leave_apps = frappe.db.get_all(
+        "Leave Application",
+        filters={
+            "docstatus": 1,
+            "employee": employee,
+            "leave_type": ["in", [
+                "Privilege Leave for Confirmed Employees",
+                "Privilege Leave for Employees on Probation"
+            ]],
+            "from_date": ["<=", end_date],
+            "to_date": [">=", start_date],
+        },
+        fields=["from_date", "to_date", "half_day", "half_day_date"]
+    )
+
+    actual_leave_days = 0
+    holidays = get_holidays(employee, start_date, end_date)
+
+    for leave in leave_apps:
+        from_dt = max(getdate(leave.from_date), start_date)
+        to_dt = min(getdate(leave.to_date), end_date)
+
+        day = from_dt
+        while day <= to_dt:
+            if day in holidays:
+                day += timedelta(days=1)
+                continue
+
+            if leave.half_day and getdate(leave.half_day_date) == day:
+                actual_leave_days += 0.5
+            else:
+                actual_leave_days += 1
+
+            day += timedelta(days=1)
+
+    return actual_leave_days
+
+
 def get_data(filters):
 	from_date_str = filters.get("start_date")
 	to_date_str = filters.get("end_date")
@@ -314,6 +372,13 @@ def get_data(filters):
 
 	data = frappe.db.sql(query, as_dict=True)
 
+	# convert and filter
+	data = [
+		d for d in data
+		if not d['relieving_date'] or getdate(d['relieving_date']) >= from_date
+	]
+
+
 	for i in data:
 		emp_code = i["employee_code"]
 
@@ -346,8 +411,6 @@ def get_data(filters):
 
 		i["opening_balance"] = opening_balance
 
-		# first_day_of_year = from_date.replace(month=1, day=1)
-		# last_day_of_year = from_date.replace(month=12, day=31)
 		ytd_entitlement = get_ytd_entitlement(
 			emp_code,
 			to_date,
@@ -374,51 +437,8 @@ def get_data(filters):
 		)
 		i["actual_allocated"] = confirmed_alloc + probation_alloc
 
-		# Leave Taken
-		holiday_list = frappe.db.get_value("Employee", emp_code, "holiday_list")
-
-		holiday_dates = frappe.db.get_all("Holiday", filters={
-			"parent": holiday_list,
-			"holiday_date": ["between", [from_date, to_date]]
-		}, pluck="holiday_date")
-		holiday_dates = set(frappe.utils.getdate(h) for h in holiday_dates)
-
-		leave_applications = frappe.db.sql("""
-			SELECT from_date, to_date
-			FROM `tabLeave Application`
-			WHERE docstatus = 1
-			AND employee = %(employee)s
-			AND leave_type IN (
-				'Privilege Leave for Confirmed Employees',
-				'Privilege Leave for Employees on Probation'
-			)
-			AND (
-				from_date <= %(end_date)s AND to_date >= %(start_date)s
-			)
-		""", {
-			"employee": emp_code,
-			"start_date": from_date,
-			"end_date": to_date
-		}, as_dict=True)
-
-		leave_days = set()
-		for leave in leave_applications:
-			leave_start = frappe.utils.getdate(leave.from_date)
-			leave_end = frappe.utils.getdate(leave.to_date)
-
-			current = leave_start
-			while current <= leave_end:
-				leave_days.add(current)
-				current = frappe.utils.add_days(current, 1)
-
-		valid_leave_dates = []
-		current_day = from_date
-		while current_day <= to_date:
-			if current_day in leave_days and current_day not in holiday_dates:
-				valid_leave_dates.append(current_day)
-			current_day = frappe.utils.add_days(current_day, 1)
-
-		taken_leave = len(valid_leave_dates)
+		from_leave_took = date(from_date.year, 1, 1)
+		taken_leave = get_actual_taken_leaves(emp_code, from_leave_took, to_date)
 		# Save to report row
 		i["no_of_leave_taken"] = taken_leave
 
