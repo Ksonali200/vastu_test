@@ -106,6 +106,7 @@ frappe.ui.form.on("Employee Transfer", {
 
 			const allowed_fields = [];
 			const exclude_fields = [
+				"branch_name",
 				"naming_series",
 				"employee",
 				"first_name",
