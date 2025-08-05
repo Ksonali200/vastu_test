@@ -57,13 +57,12 @@ frappe.ui.form.on('Employee Transfer', {
 frappe.ui.form.on("Employee Transfer", {
 	setup: function (frm) {
         frm.set_query("employee", function () {
-            return{
-                query: "vastu.vastu.custom_scripts.employee_transfer.employee_transfer.filter_for_employee_transfer",
+            return {
                 filters: {
                     status: "Active",
-					confirmation_status : ["in", ["On Probation", "Confirmed","Probation extended"]] 
+                    confirmation_status: ["in", ["On Probation", "Confirmed", "Probation extended"]]
                 }
-            }
+            };
         });
     },
 
