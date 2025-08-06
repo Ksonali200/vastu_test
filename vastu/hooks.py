@@ -541,7 +541,7 @@ scheduler_events = {
         "30 9 * * *": ["vastu.vastu.scheduler.anniversary_wishes"],
 
         #update company in employeec checkin
-        "*/6 * * * *":["vastu.vastu.scheduler.update_company_in_employee_checkin"],
+        "*/2 * * * *":["vastu.vastu.scheduler.update_company_in_employee_checkin"],
     },
 
     "daily": [
