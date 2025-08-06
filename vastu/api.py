@@ -1041,22 +1041,35 @@ def mybiz_employee_list(api_key, datasetKey, last_modified):
     else:
         return {"status": 0, "error": "Invalid datasetKey provided."}
 
-    employees = frappe.get_all("Employee", fields=[
-        "name as employee_id",
-        "first_name",
-        "last_name",
-        "gender",
-        "department as department_name",
-        "designation as designation_name",
-        "l1_manager as direct_manager_email",
-        "company_email as company_email_id",
-        "cell_number as office_mobile_no",
-        "custom_travel_grade as grade",
-        "l1_manager as l1_manager_email",
-        "l2_manager as l2_manager_email",
-        "state",
-        "branch_name"
-    ], filters=filters)
+    employees = frappe.db.sql("""
+        SELECT
+            name AS employee_id,
+            first_name,
+            last_name,
+            gender,
+            department AS department_name,
+            designation AS designation_name,
+            l1_manager AS direct_manager_email,
+            company_email AS company_email_id,
+            cell_number AS office_mobile_no,
+            custom_travel_grade AS grade,
+            l1_manager AS l1_manager_email,
+            l2_manager AS l2_manager_email,
+            state,
+            branch_name,
+            CASE 
+                WHEN company = 'Vastu Housing Finance Corporation Limited' THEN 'VHFCL'
+                WHEN company = 'Vastu Finserve India Private Limited' THEN 'VFIPL'
+                ELSE company
+            END AS cost_center
+        FROM `tabEmployee`
+        WHERE status {status_filter} AND modified > %(last_modified)s
+    """.format(
+        status_filter="IN ('Active', 'Resigned')" if dataset_key == api_settings.dataset_key_active else "= 'Inactive'"
+    ), {
+        "last_modified": last_modified
+    }, as_dict=True)
+
 
     return {
         "status": 1,

@@ -485,7 +485,9 @@ class CustomEmployee(Employee):
 def after_insert_emp(doc, method=None):
 	try:
 		# print(f"[DEBUG] Triggered for employee: {doc.name}")
-
+		if frappe.flags.get('skip_bereavement_allocation'):
+			return
+			
 		if frappe.db.exists("Leave Allocation", {
 			"employee": doc.name,
 			"leave_type": "Bereavement Leave",
