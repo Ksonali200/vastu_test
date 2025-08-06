@@ -48,6 +48,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
                 employee.db_set("user_id", "")
 
             # Insert the new employee record
+            frappe.flags.skip_bereavement_allocation = True
             new_employee.insert(ignore_permissions=True)
 
             # ✅ Copy Leave Allocation
@@ -57,10 +58,10 @@ class CustomEmployeeTransfer(EmployeeTransfer):
 
             for leave_type, details in leave_data.get("leave_allocation", {}).items():
                 remaining_leaves = flt(details.get("remaining_leaves", 0))
-
+                # if leave_type == "Bereavement Leave":
                 # Skip if remaining is zero or invalid
-                if remaining_leaves <= 0:
-                    continue
+                # if remaining_leaves <= 0:
+                    # continue
 
                 new_alloc = frappe.new_doc("Leave Allocation")
                 new_alloc.employee = new_employee.name
@@ -83,18 +84,24 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             # Update transfer doc with new employee ID
             self.db_set("new_employee_id", new_employee.name)
 
-            # Update old employee status
-            employee.db_set("relieving_date", self.transfer_date)
-            employee.db_set("status", "Inactive")
+            # ✅ Set old employee as Inactive
+            employee.status = "Inactive"
+            employee.relieving_date = self.transfer_date
+            employee.flags.ignore_permissions = True
+            employee.save()
 
+            # ✅ Disable old user if custom_email_ is provided
             if employee.user_id and self.custom_email_:
-                old_user = frappe.get_doc("User", employee.user_id)
-                old_user.enabled = 0
-                old_user.email = self.custom_email_
-                old_user.flags.ignore_permissions = True
-                old_user.save()
+                try:
+                    old_user = frappe.get_doc("User", employee.user_id)
+                    old_user.enabled = 0
+                    old_user.email = self.custom_email_
+                    old_user.flags.ignore_permissions = True
+                    old_user.save()
+                except Exception as e:
+                    frappe.log_error(frappe.get_traceback(), "Failed to disable old user")
 
-            # Set joining date in new employee record
+            # Set joining date in new employee
             new_employee.db_set("entity_date_of_joining", self.transfer_date)
 
         else:
