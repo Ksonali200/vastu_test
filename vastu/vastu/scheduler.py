@@ -2702,64 +2702,58 @@ def allocate_bereavement_leave_enque():
 
 
 
-# @frappe.whitelist()
-# def update_company_in_employee_checkin(batch_size=1000):
-#     while True:
-#         rows_updated = frappe.db.sql("""
-#             UPDATE `tabEmployee Checkin` ec
-#             INNER JOIN `tabEmployee` e ON ec.employee = e.name
-#             SET ec.custom_company = e.company
-#             WHERE ec.custom_company IS NULL
-#             LIMIT %s
-#         """, (batch_size,))
+@frappe.whitelist()
+def update_company_in_employee_checkin(batch_size=1000):
+    while True:
+        rows_updated = frappe.db.sql("""
+            UPDATE `tabEmployee Checkin` ec
+            INNER JOIN `tabEmployee` e ON ec.employee = e.name
+            SET ec.custom_company = e.company
+            WHERE ec.custom_company IS NULL
+            LIMIT %s
+        """, (batch_size,))
 
-#         frappe.db.commit()
+        frappe.db.commit()
 
         
-#         affected = frappe.db.sql("SELECT ROW_COUNT()")[0][0]
+        affected = frappe.db.sql("SELECT ROW_COUNT()")[0][0]
 
-#         if affected < batch_size:
-#             break  
+        if affected < batch_size:
+            break  
 
  
 
-# @frappe.whitelist()
-# def delete_employee_checkin():
-#     checkins = frappe.get_all("Employee Checkin",filters={"custom_company": "Vastu Housing Finance Corporation Limited"}, fields=["name"]
-#     )
-#     for checkin in checkins:
-#         frappe.delete_doc("Employee Checkin", checkin.name, ignore_permissions=True)
+ 
+@frappe.whitelist()
+def delete_employee_checkin	():
+    company_name = "Vastu Housing Finance Corporation Limited"
 
-# @frappe.whitelist()
-# def delete_employee_checkin	():
-#     company_name = "Vastu Housing Finance Corporation Limited"
+    if not frappe.db.exists("Company", company_name):
+        return
 
-#     if not frappe.db.exists("Company", company_name):
-#         return
+    batch_size = 1000
 
-#     batch_size = 1000
+    checkins = frappe.get_all(
+        "Employee Checkin",
+        filters={"custom_company": company_name},
+        fields=["name"],
+        limit=batch_size
+    )
 
-#     checkins = frappe.get_all(
-#         "Employee Checkin",
-#         filters={"custom_company": company_name},
-#         fields=["name"],
-#         limit=batch_size
-#     )
+    if not checkins:
+        return
 
-#     if not checkins:
-#         return
+    for checkin in checkins:
+        frappe.delete_doc("Employee Checkin", checkin.name, ignore_permissions=True)
 
-#     for checkin in checkins:
-#         frappe.delete_doc("Employee Checkin", checkin.name, ignore_permissions=True)
+    frappe.db.commit()
 
-#     frappe.db.commit()
-
-#     # If there are still more check-ins, enqueue the next batch
-#     frappe.enqueue(
-#         "vastu.vastu.scheduler.delete_employee_checkin",  # update to your module path
-#         queue="default",
-#         timeout=300
-#     )
+    # If there are still more check-ins, enqueue the next batch
+    frappe.enqueue(
+        "vastu.vastu.scheduler.delete_employee_checkin",  # update to your module path
+        queue="default",
+        timeout=300
+    )
 
 
 
