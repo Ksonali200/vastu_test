@@ -1166,7 +1166,7 @@ def login_via_zoho(code: str, state: str = None):
     client_secret = get_decrypted_password("Social Login Key", provider_name, "client_secret", False)
 
     # Make sure this URI matches the redirect URI set in Zoho Developer Console
-    redirect_uri = "https://vastu.frappe.cloud/api/method/vastu.api.login_via_zoho"
+    redirect_uri = "https://vhfc-uat.frappe.cloud/api/method/vastu.api.login_via_zoho"
 
     # Exchange code for access token
     token_url = "https://accounts.zoho.in/oauth/v2/token"
