@@ -63,34 +63,35 @@ class CustomLeaveApplication(LeaveApplication):
                     self.show_insufficient_balance_message(leave_balance_for_consumption)
 
     def show_insufficient_balance_message(self, leave_balance_for_consumption: float) -> None:
-        alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
+        pass
+        # alloc_on_from_date, alloc_on_to_date = self.get_allocation_based_on_application_dates()
 
-        if frappe.db.get_value("Leave Type", self.leave_type, "allow_negative"):
-            if leave_balance_for_consumption != self.leave_balance:
-                msg = _("Insufficient leave balance for Leave Type {0} in this allocation.").format(
-                    frappe.bold(self.leave_type)
-                )
-                msg += "<br><br>"
-                msg += _(
-                    "Actual balances aren't available because the leave application spans over different leave allocations. "
-                    "You can still apply for leaves which would be compensated during the next allocation."
-                )
-            else:
-                msg = _("Insufficient leave balance for Leave Type {0}.").format(
-                    frappe.bold(self.leave_type)
-                )
+        # if frappe.db.get_value("Leave Type", self.leave_type, "allow_negative"):
+        #     if leave_balance_for_consumption != self.leave_balance:
+        #         msg = _("Insufficient leave balance for Leave Type {0} in this allocation.").format(
+        #             frappe.bold(self.leave_type)
+        #         )
+        #         msg += "<br><br>"
+        #         msg += _(
+        #             "Actual balances aren't available because the leave application spans over different leave allocations. "
+        #             "You can still apply for leaves which would be compensated during the next allocation."
+        #         )
+        #     else:
+        #         msg = _("Insufficient leave balance for Leave Type {0}.").format(
+        #             frappe.bold(self.leave_type)
+        #         )
 
-            frappe.throw(
-                msg,
-                exc=InsufficientLeaveBalanceError,
-                title=_("Insufficient Balance")
-            )
-        else:
-            frappe.throw(
-                _("Insufficient leave balance for Leave Type {0}").format(frappe.bold(self.leave_type)),
-                exc=InsufficientLeaveBalanceError,
-                title=_("Insufficient Balance"),
-            )               
+        #     frappe.throw(
+        #         msg,
+        #         exc=InsufficientLeaveBalanceError,
+        #         title=_("Insufficient Balance")
+        #     )
+        # else:
+        #     frappe.throw(
+        #         _("Insufficient leave balance for Leave Type {0}").format(frappe.bold(self.leave_type)),
+        #         exc=InsufficientLeaveBalanceError,
+        #         title=_("Insufficient Balance"),
+        #     )               
     def notify(self, args): 
         pass
         # args = frappe._dict(args)
@@ -202,7 +203,9 @@ class CustomLeaveApplication(LeaveApplication):
 
 
 def validate(doc, method):
+    print("******************************************")
     validate_floating_leaves(doc)
+    validate_leave_quota(doc)
 
     if doc.workflow_state == "Submitted":
         doc.db_set("status", "Approved")
@@ -667,3 +670,85 @@ def allocate_bereavement_leave():
 @frappe.whitelist()
 def allocate_bereavement_leave_enque():
 	frappe.enqueue(method="vastu.vastu.scheduler.allocate_bereavement_leave",queue='long',timeout=30000,is_async=True)
+
+
+import frappe
+from frappe.utils import getdate, nowdate
+from dateutil.relativedelta import relativedelta
+
+
+@frappe.whitelist()
+def validate_leave_quota(doc, method=None):
+    print("================================================")
+    employee = frappe.get_doc("Employee", doc.employee)
+
+    
+    leave_type = doc.leave_type
+    current_year = getdate(nowdate()).year
+    start_of_year = getdate(f"{current_year}-01-01")
+    end_of_year = getdate(f"{current_year}-12-31")
+
+     
+    joining_date = getdate(employee.date_of_joining)
+    confirmation_date = getdate(employee.final_confirmation_date or joining_date)
+    confirmation_status = employee.confirmation_status   
+
+     
+    if confirmation_status == "Confirmed":
+        effective_date = max(confirmation_date, start_of_year)
+        monthly_leave = 2.5
+        max_carry_forward = 5
+    else:
+        effective_date = max(joining_date, start_of_year)
+        monthly_leave = 1.0
+        max_carry_forward = 0
+
+     
+    months_remaining = ((end_of_year.year - effective_date.year) * 12 +
+                        (end_of_year.month - effective_date.month) + 1)
+    prorated_quota = months_remaining * monthly_leave
+
+   
+    carry_forward = get_carry_forward_leaves(employee.name, leave_type, current_year - 1)
+    carry_forward = min(carry_forward, max_carry_forward)
+
+    total_quota = prorated_quota + carry_forward
+
+    
+    leaves_taken = frappe.db.sql("""
+        SELECT SUM(total_leave_days) FROM `tabLeave Application`
+        WHERE employee = %s AND leave_type = %s
+        AND docstatus = 1 AND from_date >= %s AND to_date <= %s AND name != %s
+    """, (employee.name, leave_type, start_of_year, end_of_year, doc.name))[0][0] or 0
+
+     
+    total_applied = leaves_taken + doc.total_leave_days
+
+    
+    if total_applied > total_quota:
+        frappe.throw(
+            f"You are exceeding your annual leave quota!\n\n"
+            f"Allowed Quota: {total_quota} days\n"
+            f"Already Taken: {leaves_taken} days\n"
+            f"Current Application: {doc.total_leave_days} days\n"
+            f"Total Requested: {total_applied} days"
+        )
+
+
+def get_carry_forward_leaves(employee, leave_type, previous_year):
+    from_date = getdate(f"{previous_year}-01-01")
+    to_date = getdate(f"{previous_year}-12-31")
+
+    allocated = frappe.db.sql("""
+        SELECT SUM(total_leaves_allocated) FROM `tabLeave Allocation`
+        WHERE employee = %s AND leave_type = %s
+        AND from_date >= %s AND to_date <= %s AND docstatus = 1
+    """, (employee, leave_type, from_date, to_date))[0][0] or 0
+
+    taken = frappe.db.sql("""
+        SELECT SUM(total_leave_days) FROM `tabLeave Application`
+        WHERE employee = %s AND leave_type = %s
+        AND from_date >= %s AND to_date <= %s AND docstatus = 1
+    """, (employee, leave_type, from_date, to_date))[0][0] or 0
+
+    return max(0, allocated - taken)
