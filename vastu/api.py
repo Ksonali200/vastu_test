@@ -1159,14 +1159,14 @@ from urllib.parse import unquote
 
 @frappe.whitelist(allow_guest=True)
 def login_via_zoho(code: str, state: str = None):
-    provider_name = "Zoho"
+    provider_name = "zoho"
     social_login_key = frappe.get_doc("Social Login Key", provider_name)
 
     client_id = social_login_key.client_id
     client_secret = get_decrypted_password("Social Login Key", provider_name, "client_secret", False)
 
     # Make sure this URI matches the redirect URI set in Zoho Developer Console
-    redirect_uri = "https://vastu.frappe.cloud/api/method/vastu.api.login_via_zoho"
+    redirect_uri = "https://vhfc-uat.frappe.cloud/api/method/vastu.api.login_via_zoho"
 
     # Exchange code for access token
     token_url = "https://accounts.zoho.in/oauth/v2/token"
