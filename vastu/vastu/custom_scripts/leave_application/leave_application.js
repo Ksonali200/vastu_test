@@ -236,3 +236,70 @@ frappe.ui.form.on('Leave Application', {
         }
     }
 });
+
+frappe.ui.form.on('Leave Application', {
+    validate: function(frm) {
+        return new Promise((resolve, reject) => {
+            if (!frm.doc.employee) {
+                return resolve(); // no check
+            }
+
+            if (["Privilege Leave for Confirmed Employees", "Privilege Leave for Employees on Probation"].includes(frm.doc.leave_type)) {
+                let currentYear = parseInt(frappe.datetime.year_start().split("-")[0]);
+                let start_of_year = `${currentYear}-01-01`;
+                let end_of_year = `${currentYear}-12-31`;
+
+                frappe.call({
+                    method: "vastu.vastu.custom_scripts.leave_application.leave_application.get_remaining_privilege_leave",
+                    args: {
+                        employee: frm.doc.employee,
+                        from_date: start_of_year,
+                        to_date: end_of_year
+                    },
+                    callback: function(r) {
+                        if (r.message) {
+                            let remaining = r.message.remaining;
+                            let annual_quota = r.message.annual_quota;
+                            let taken = r.message.taken;
+
+                            // Calculate total days being applied for
+                            let applied_days = frm.doc.total_leave_days || 0;
+
+                            // If applied leave exceeds remaining, block
+                            if (applied_days > remaining) {
+                                frappe.msgprint({
+                                    title: __("Not Allowed"),
+                                    indicator: "red",
+                                    message: __(
+                                        `You are trying to apply for <b>${applied_days}</b> days, 
+                                        but only <b>${remaining}</b> days are remaining from your quota.<br>
+                                        Please adjust your leave dates.`
+                                    )
+                                });
+                                return reject(); // prevent save
+                            }
+
+                            // Otherwise, show info and ask to proceed
+                            frappe.confirm(
+                                `Annual Quota: <b>${annual_quota}</b> days<br>
+                                 Taken so far: <b>${taken}</b> days<br>
+                                 Remaining: <b>${remaining}</b> days<br><br>
+                                 Do you want to continue applying for leave?`,
+                                function() {
+                                    resolve(); // allow save
+                                },
+                                function() {
+                                    reject(); // prevent save
+                                }
+                            );
+                        } else {
+                            resolve();
+                        }
+                    }
+                });
+            } else {
+                resolve();
+            }
+        });
+    }
+});

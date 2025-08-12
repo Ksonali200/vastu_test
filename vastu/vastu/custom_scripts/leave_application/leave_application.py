@@ -57,10 +57,10 @@ class CustomLeaveApplication(LeaveApplication):
                 self.leave_balance = leave_balance.get("leave_balance")
                 leave_balance_for_consumption = leave_balance.get("leave_balance_for_consumption")
 
-                if self.status != "Rejected" and (
-                    leave_balance_for_consumption < self.total_leave_days or not leave_balance_for_consumption
-                ):
-                    self.show_insufficient_balance_message(leave_balance_for_consumption)
+                # if self.status != "Rejected" and (
+                #     leave_balance_for_consumption < self.total_leave_days or not leave_balance_for_consumption
+                # ):
+                #     self.show_insufficient_balance_message(leave_balance_for_consumption)
 
     def show_insufficient_balance_message(self, leave_balance_for_consumption: float) -> None:
          
@@ -205,7 +205,7 @@ class CustomLeaveApplication(LeaveApplication):
 def validate(doc, method):
     print("******************************************")
     validate_floating_leaves(doc)
-    validate_leave_quota(doc)
+    # validate_leave_quota(doc)
 
     if doc.workflow_state == "Submitted":
         doc.db_set("status", "Approved")
@@ -752,3 +752,136 @@ def allocate_bereavement_leave_enque():
 #     """, (employee, leave_type, from_date, to_date))[0][0] or 0
 
 #     return max(0, allocated - taken)
+
+
+import frappe
+from frappe.utils import getdate
+from datetime import date, timedelta
+
+@frappe.whitelist()
+def get_remaining_privilege_leave(employee, from_date, to_date):
+    start_of_year = date(getdate(from_date).year, 1, 1)
+    end_of_year = date(getdate(from_date).year, 12, 31)
+
+    # ===== Opening Balance =====
+    res = frappe.db.sql("""
+        SELECT SUM(leaves) AS carry_forwarded
+        FROM `tabLeave Ledger Entry`
+        WHERE employee = %(employee)s
+        AND leave_type IN (
+            'Privilege Leave for Confirmed Employees',
+            'Privilege Leave for Employees on Probation'
+        )
+        AND is_carry_forward = 1
+        AND docstatus = 1
+        AND from_date <= %(end_date)s
+        AND to_date >= %(start_date)s
+    """, {
+        "employee": employee,
+        "start_date": start_of_year,
+        "end_date": end_of_year
+    }, as_dict=True)
+
+    opening_balance = res[0].carry_forwarded if res and res[0].carry_forwarded else 0
+
+    # ===== YTD Entitlement =====
+    emp = frappe.get_doc("Employee", employee)
+    ytd_entitlement = get_ytd_entitlement(
+        doj=getdate(emp.date_of_joining) if emp.date_of_joining else None,
+        confirmation_status=emp.confirmation_status,
+        confirmation_date=getdate(emp.final_confirmation_date) if emp.final_confirmation_date else None
+    )
+
+    annual_quota = opening_balance + ytd_entitlement
+
+    # ===== Leaves Already Taken =====
+    taken_leaves = get_actual_taken_leaves(employee, start_of_year, end_of_year)
+
+    remaining = max(annual_quota - taken_leaves, 0)
+
+    return {
+        "remaining": remaining,
+        "annual_quota": annual_quota,
+        "taken": taken_leaves
+    }
+
+def get_ytd_entitlement(doj, confirmation_status, confirmation_date=None):
+    today = date.today()
+    current_year = today.year
+    total_leaves = 0
+
+    if doj and doj.year == current_year and confirmation_status in ["On Probation", "Probation extended"]:
+        start_month = doj.month + 1
+        if start_month <= 12:
+            total_leaves = (12 - start_month + 1) * 1
+
+    elif confirmation_status == "Confirmed" and confirmation_date and confirmation_date.year == current_year:
+        confirm_month = confirmation_date.month
+        total_leaves += confirm_month * 1
+        if confirm_month < 12:
+            total_leaves += (12 - confirm_month) * 2.5
+
+    else:
+        total_leaves = 12 * 1
+
+    return total_leaves
+
+def get_actual_taken_leaves(employee, start_date, end_date):
+    leave_apps = frappe.db.get_all(
+        "Leave Application",
+        filters={
+            "docstatus": 1,
+            "employee": employee,
+            "leave_type": ["in", [
+                "Privilege Leave for Confirmed Employees",
+                "Privilege Leave for Employees on Probation"
+            ]],
+            "from_date": ["<=", end_date],
+            "to_date": [">=", start_date],
+        },
+        fields=["from_date", "to_date", "half_day", "half_day_date"]
+    )
+
+    actual_leave_days = 0
+    holidays = get_holidays(employee, start_date, end_date)
+
+    for leave in leave_apps:
+        from_dt = max(getdate(leave.from_date), start_date)
+        to_dt = min(getdate(leave.to_date), end_date)
+
+        day = from_dt
+        while day <= to_dt:
+            if day in holidays:
+                day += timedelta(days=1)
+                continue
+
+            if leave.half_day and getdate(leave.half_day_date) == day:
+                actual_leave_days += 0.5
+            else:
+                actual_leave_days += 1
+
+            day += timedelta(days=1)
+
+    return actual_leave_days
+
+def get_holidays(employee, start_date, end_date):
+    holiday_list = frappe.db.get_value("Employee", employee, "holiday_list")
+    if not holiday_list:
+        holiday_list = frappe.db.get_value(
+            "Company",
+            frappe.db.get_value("Employee", employee, "company"),
+            "default_holiday_list"
+        )
+
+    if not holiday_list:
+        return set()
+
+    holiday_dates = frappe.db.get_all(
+        "Holiday",
+        filters={
+            "parent": holiday_list,
+            "holiday_date": ["between", [start_date, end_date]]
+        },
+        pluck="holiday_date"
+    )
+    return set(getdate(h) for h in holiday_dates)
