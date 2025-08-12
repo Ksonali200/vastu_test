@@ -205,7 +205,7 @@ class CustomLeaveApplication(LeaveApplication):
 def validate(doc, method):
     print("******************************************")
     validate_floating_leaves(doc)
-    validate_leave_quota(doc)
+    # validate_leave_quota(doc)
 
     if doc.workflow_state == "Submitted":
         doc.db_set("status", "Approved")
