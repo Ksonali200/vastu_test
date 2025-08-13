@@ -356,10 +356,15 @@ def run_sandwich_check_for_test_employee():
 @frappe.whitelist(allow_guest=True)
 def check_and_apply_sandwich_leave():
     from datetime import datetime
+    from frappe.utils import today, getdate
+    from dateutil.relativedelta import relativedelta
 
-    today = today()
-    start_date = datetime(today.year, today.month - 1, 16)
-    end_date = datetime(today.year, today.month, 15)
+    # Convert frappe's today() string → date object
+    today_date = getdate(today())
+
+    # Handle previous month safely (works for January too)
+    start_date = datetime(today_date.year, today_date.month, 16) - relativedelta(months=1)
+    end_date = datetime(today_date.year, today_date.month, 15)
     
     # start_date = datetime(2025, 6, 16)
     # end_date = datetime(2025, 7, 15 )
