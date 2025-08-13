@@ -29,7 +29,7 @@ class CustomLeaveApplication(LeaveApplication):
 
     def validate_balance_leaves(self):
         if self.from_date and self.to_date:
-            self.total_leave_days = custom_get_number_of_leave_days(
+            self.total_leave_days = get_number_of_leave_days(
                 self.employee,
                 self.leave_type,
                 self.from_date,
