@@ -357,12 +357,12 @@ def run_sandwich_check_for_test_employee():
 def check_and_apply_sandwich_leave():
     from datetime import datetime
 
-    # today = today()
-    # start_date = datetime(today.year, today.month - 1, 16)
-    # end_date = datetime(today.year, today.month, 15)
+    today = today()
+    start_date = datetime(today.year, today.month - 1, 16)
+    end_date = datetime(today.year, today.month, 15)
     
-    start_date = datetime(2025, 6, 16)
-    end_date = datetime(2025, 7, 15 )
+    # start_date = datetime(2025, 6, 16)
+    # end_date = datetime(2025, 7, 15 )
 
     employees = frappe.get_all("Employee", filters={"status": ["in", ["Active", "Resigned"]]}, fields=["name", "company", "holiday_list", "status"])
 
@@ -810,18 +810,25 @@ def get_ytd_entitlement(doj, confirmation_status, confirmation_date=None):
     current_year = today.year
     total_leaves = 0
 
+    # Case 1: Joined this year + on probation
     if doj and doj.year == current_year and confirmation_status in ["On Probation", "Probation extended"]:
         start_month = doj.month + 1
         if start_month <= 12:
             total_leaves = (12 - start_month + 1) * 1
 
+    # Case 2: Confirmed this year
     elif confirmation_status == "Confirmed" and confirmation_date and confirmation_date.year == current_year:
         confirm_month = confirmation_date.month
         total_leaves += confirm_month * 1
         if confirm_month < 12:
             total_leaves += (12 - confirm_month) * 2.5
 
-    else:
+    # Case 3: Confirmed before this year
+    elif confirmation_status == "Confirmed" and confirmation_date and confirmation_date.year < current_year:
+        total_leaves = 2.5 * 12
+
+    # Case 4: On probation from previous year
+    elif confirmation_status in ["On Probation", "Probation extended"]:
         total_leaves = 12 * 1
 
     return total_leaves
