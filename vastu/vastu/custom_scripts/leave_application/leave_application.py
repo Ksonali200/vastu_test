@@ -369,6 +369,10 @@ def check_and_apply_sandwich_leave():
     for emp in employees:
         check_sandwich_for_employee(emp.name, emp.holiday_list, start_date, end_date)
 
+@frappe.whitelist()
+def check_and_apply_sandwich_leave_enque():
+	frappe.enqueue(method="vastu.vastu.custom_scripts.leave_application.leave_application.check_and_apply_sandwich_leave",queue='long',timeout=30000,is_async=True)
+
 
 # def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
 #     from datetime import timedelta
