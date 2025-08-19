@@ -183,6 +183,10 @@ frappe.ui.form.on('Employee Resignation', {
 
 			}
 		}
+		if(frappe.session.user !== "Administrator") {
+            frm.page.menu.find('[data-label="Duplicate"]').parent().hide();
+            frm.page.menu.find('[data-label="Copy%20to%20Clipboard"]').parent().hide();
+        }
 	},
 	
 	employee:function(frm){
