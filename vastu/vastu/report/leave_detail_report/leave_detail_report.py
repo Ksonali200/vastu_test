@@ -360,6 +360,7 @@ def get_data(filters):
 			te.date_of_joining as group_of_doj,
 			te.final_confirmation_date as confirmation_date,
 			te.relieving_date,
+			te.entity_date_of_joining,
 			CASE 
 				WHEN te.confirmation_status = 'Confirmed' THEN 30
 				WHEN te.confirmation_status IN ('On Probation', 'Probation extended') THEN 12
@@ -382,7 +383,21 @@ def get_data(filters):
 	for i in data:
 		emp_code = i["employee_code"]
 
-		i["group_of_doj"] = getdate(i["group_of_doj"])
+		# i["group_of_doj"] = getdate(i["group_of_doj"])
+
+		base_doj = getdate(i["group_of_doj"]) if i.get("group_of_doj") else None
+		edoj = getdate(i["entity_date_of_joining"]) if i.get("entity_date_of_joining") else None
+
+		# ✅ Effective DOJ for the selected period:
+		# - use entity DOJ only if it is on/before the period end
+		# - otherwise use original DOJ
+		effective_doj = base_doj
+		if edoj and edoj <= to_date:
+			effective_doj = edoj
+
+		# keep for downstream logic; you can also store as a new field if you prefer
+		i["group_of_doj"] = effective_doj
+
 		i["confirmation_date"] = getdate(i["confirmation_date"]) if i.get("confirmation_date") else None
 		relieving_date = getdate(i["relieving_date"]) if i.get("relieving_date") else None
 		i["relieving_date"] = relieving_date 
@@ -416,7 +431,8 @@ def get_data(filters):
 			to_date,
 			i.get("confirmation_date"),
 			i.get("confirmation_status"),
-			i.get("group_of_doj"),
+			# i.get("group_of_doj"),
+			effective_doj,
 			from_date,
 			relieving_date
 		)
