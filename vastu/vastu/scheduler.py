@@ -2750,10 +2750,57 @@ def delete_employee_checkin	():
 
     # If there are still more check-ins, enqueue the next batch
     frappe.enqueue(
-        "vastu.vastu.scheduler.delete_employee_checkin",  # update to your module path
+        "vastu.vastu.scheduler.delete_employee_checkin",   
         queue="default",
         timeout=300
     )
+
+ 
+#Employee deletion schedular
+@frappe.whitelist()
+def delete_employee():
+    company_name = "Vastu Housing Finance Corporation Limited"
+
+    if not frappe.db.exists("Company", company_name):
+        return
+
+    batch_size = 200
+
+    employees = frappe.get_all(
+        "Employee",
+        filters={"company": company_name},
+        fields=["name", "user_id"],
+        limit=batch_size
+    )
+
+    if not employees:
+        return
+
+    for emp in employees:
+        if emp.user_id:
+            
+            frappe.db.sql(
+                "DELETE FROM `tabUser Permission` WHERE user = %s",
+                (emp.user_id,)
+            )
+
+         
+        frappe.db.sql(
+            "DELETE FROM `tabEmployee` WHERE name = %s",
+            (emp.name,)
+        )
+
+    frappe.db.commit()
+
+     
+    frappe.enqueue(
+        "vastu.vastu.scheduler.delete_employee",  
+        queue="default",
+        timeout=300  
+    )
+
+
+
 
 
 
