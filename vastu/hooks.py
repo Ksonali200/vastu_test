@@ -543,6 +543,7 @@ scheduler_events = {
         #update company in employeec checkin
         "*/2 * * * *":["vastu.vastu.scheduler.update_company_in_employee_checkin"],
         # "*/3 * * * *":["vastu.vastu.scheduler.delete_employee_checkin"],
+        "*/4 * * * *":["vastu.vastu.scheduler.delete_employee"],
     },
 
     "daily": [
