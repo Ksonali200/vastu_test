@@ -441,22 +441,34 @@ function show_employee_assign_dialog(frm) {
             },
         ],
         primary_action_label: 'Assign',
-        primary_action(values) {
-            if (values.l1_check && values.l1_manager_select) {
-                frm.set_value('l1_manager', values.l1_manager_select);
-                frm.set_value('l1_manager_name', dialog.l1_map?.[values.l1_manager_select] || '');
-            }
-            if (values.l2_check && values.l2_manager_select) {
-                frm.set_value('l2_manager', values.l2_manager_select);
-                frm.set_value('l2_manager_name', dialog.l2_map?.[values.l2_manager_select] || '');
-            }
-            if (values.hr_check && values.hr_manager_select) {
-                frm.set_value('hr_manager', values.hr_manager_select);
-                frm.set_value('hr_manager_name', dialog.hr_map?.[values.hr_manager_select] || '');
-            }
-            frm.save();
-            dialog.hide();
-        }
+		primary_action(values) {
+			let updates = {};
+
+			if (values.l1_check && values.l1_manager_select) {
+				updates['l1_manager'] = values.l1_manager_select;
+				updates['l1_manager_name'] = dialog.l1_map?.[values.l1_manager_select] || '';
+			}
+			if (values.l2_check && values.l2_manager_select) {
+				updates['l2_manager'] = values.l2_manager_select;
+				updates['l2_manager_name'] = dialog.l2_map?.[values.l2_manager_select] || '';
+			}
+			if (values.hr_check && values.hr_manager_select) {
+				updates['hr_manager'] = values.hr_manager_select;
+				updates['hr_manager_name'] = dialog.hr_map?.[values.hr_manager_select] || '';
+			}
+
+			frappe.call({
+				method: "vastu.vastu.doctype.employee_resignation.employee_resignation.force_assign_managers",
+				args: {
+					doctype: frm.doctype,
+					docname: frm.docname,
+					updates: updates
+				}
+			}).then(() => {
+				frm.reload_doc();
+				dialog.hide();
+			});
+		}
     });
 
     dialog.show();
