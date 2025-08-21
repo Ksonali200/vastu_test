@@ -431,4 +431,11 @@ def record_employee_absconding(source_name, target_doc=None):
 		})
 		return target_doc
 
-
+@frappe.whitelist()
+def force_assign_managers(doctype, docname, updates: dict):
+    updates = frappe.parse_json(updates)
+    doc = frappe.get_doc(doctype, docname)
+    doc.update(updates)
+    doc.db_update()  # updates fields directly, skips validate / workflow
+    frappe.db.commit()
+    return True

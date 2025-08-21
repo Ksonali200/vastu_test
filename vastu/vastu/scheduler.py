@@ -2587,6 +2587,9 @@ def birthday_wishes():
 				now=True,
 			)
 
+def enqueue_birthday_wishes():
+    frappe.enqueue("vastu.vastu.scheduler.birthday_wishes", queue="default", job_name="birthday_wishes")
+
 def anniversary_wishes():
 	today = datetime.strptime(nowdate(), "%Y-%m-%d")
 	day = today.day
@@ -2628,6 +2631,9 @@ def anniversary_wishes():
 				expose_recipients="header",
 				now=True
 			)
+
+def enqueue_anniversary_wishes():
+    frappe.enqueue("vastu.vastu.scheduler.anniversary_wishes", queue="default", job_name="anniversary_wishes")
 
 
 def allocate_bereavement_leave():
