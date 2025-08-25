@@ -343,9 +343,14 @@ def get_data(filters):
 	# Only include employees joined before end of period
 	conditions += f"""
 		AND (
-			(te.relieving_date IS NULL AND te.date_of_joining <= '{to_date}')
+			(te.relieving_date IS NULL 
+			 AND COALESCE(te.entity_date_of_joining, te.date_of_joining) <= '{to_date}'
+			)
 			OR
-			(te.relieving_date IS NOT NULL AND te.date_of_joining <= '{to_date}' AND te.relieving_date >= '{from_date}')
+			(te.relieving_date IS NOT NULL 
+			 AND COALESCE(te.entity_date_of_joining, te.date_of_joining) <= '{to_date}'
+			 AND te.relieving_date >= '{from_date}'
+			)
 		)
 	"""
 
@@ -357,14 +362,24 @@ def get_data(filters):
 			te.confirmation_status,
 			te.company,
 			'Privilege Leave' as leave_type,
-			te.date_of_joining as group_of_doj,
+
+			CASE 
+				WHEN te.entity_date_of_joining IS NOT NULL 
+					AND te.entity_date_of_joining <= '{to_date}'
+					THEN te.entity_date_of_joining
+				ELSE te.date_of_joining
+			END as group_of_doj,
+
 			te.final_confirmation_date as confirmation_date,
 			te.relieving_date,
+			te.entity_date_of_joining,
+
 			CASE 
 				WHEN te.confirmation_status = 'Confirmed' THEN 30
 				WHEN te.confirmation_status IN ('On Probation', 'Probation extended') THEN 12
 				ELSE NULL 
 			END AS annual_quota
+
 		FROM `tabEmployee` te 
 		WHERE 1=1 {conditions}
 		ORDER BY te.date_of_joining DESC
@@ -383,11 +398,43 @@ def get_data(filters):
 		emp_code = i["employee_code"]
 
 		i["group_of_doj"] = getdate(i["group_of_doj"])
+
+		# base_doj = getdate(i["group_of_doj"]) if i.get("group_of_doj") else None
+		# edoj = getdate(i["entity_date_of_joining"]) if i.get("entity_date_of_joining") else None
+
+		# # ✅ Effective DOJ for the selected period:
+		# # - use entity DOJ only if it is on/before the period end
+		# # - otherwise use original DOJ
+		# effective_doj = base_doj
+		# if edoj and edoj <= to_date:
+		# 	effective_doj = edoj
+
+		# # keep for downstream logic; you can also store as a new field if you prefer
+		# i["group_of_doj"] = effective_doj
+
 		i["confirmation_date"] = getdate(i["confirmation_date"]) if i.get("confirmation_date") else None
 		relieving_date = getdate(i["relieving_date"]) if i.get("relieving_date") else None
 		i["relieving_date"] = relieving_date 
 
 		opening_balance = 0
+
+		# carry_forward_entries = frappe.db.sql("""
+		# 	SELECT SUM(leaves) AS carry_forwarded
+		# 	FROM `tabLeave Ledger Entry`
+		# 	WHERE employee = %(employee)s
+		# 	AND leave_type IN (
+		# 		'Privilege Leave for Confirmed Employees',
+		# 		'Privilege Leave for Employees on Probation'
+		# 	)
+		# 	AND is_carry_forward = 1
+		# 	AND docstatus = 1
+		# 	AND from_date <= %(end_date)s
+		# 	AND to_date >= %(start_date)s
+		# """, {
+		# 	"employee": emp_code,
+		# 	"start_date": from_date,
+		# 	"end_date": to_date
+		# }, as_dict=True)
 
 		carry_forward_entries = frappe.db.sql("""
 			SELECT SUM(leaves) AS carry_forwarded
@@ -399,12 +446,9 @@ def get_data(filters):
 			)
 			AND is_carry_forward = 1
 			AND docstatus = 1
-			AND from_date <= %(end_date)s
-			AND to_date >= %(start_date)s
+			AND YEAR(from_date) = YEAR(CURDATE())
 		""", {
-			"employee": emp_code,
-			"start_date": from_date,
-			"end_date": to_date
+			"employee": emp_code
 		}, as_dict=True)
 
 		opening_balance = carry_forward_entries[0].carry_forwarded or 0
@@ -417,6 +461,7 @@ def get_data(filters):
 			i.get("confirmation_date"),
 			i.get("confirmation_status"),
 			i.get("group_of_doj"),
+			# effective_doj,
 			from_date,
 			relieving_date
 		)
