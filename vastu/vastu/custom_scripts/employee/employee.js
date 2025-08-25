@@ -609,3 +609,21 @@ frappe.ui.form.on('Employee', {
         }
     }
 });
+
+frappe.ui.form.on('Employee', {
+    validate: function(frm) {
+        const pan = frm.doc.pan_number;
+        const panRegex = /^[A-Z]{3}P[A-Z][0-9]{4}[A-Z]$/;
+        const uan = frm.doc.uan_number;
+
+        if (pan && !panRegex.test(pan)) {
+            frappe.throw(__('Invalid PAN number (format: AAZPZ9999Z)'));
+        }
+
+        if (uan) {
+            if (!/^\d{12}$/.test(uan)) {
+                frappe.throw(__('Invalid UAN: It must be exactly 12 digits and contain only numbers'));
+            }
+        }
+    }
+});

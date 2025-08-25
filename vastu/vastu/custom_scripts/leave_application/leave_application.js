@@ -99,6 +99,10 @@ function apply_floating_leaves_style(frm) {
                 .frappe-control[data-fieldname="${fieldname}"] .grid-row > .data-row > .col:first-child {
                     display: none !important;
                 }
+                .frappe-control[data-fieldname="${fieldname}"] .grid-heading-row th:last-child,
+                .frappe-control[data-fieldname="${fieldname}"] .grid-row > .data-row > .col:last-child {
+                    display: none !important;
+                }
             `;
             document.head.appendChild(styleEl);
         }
