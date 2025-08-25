@@ -769,50 +769,73 @@ from datetime import date, timedelta
 
 @frappe.whitelist()
 def get_remaining_privilege_leave(employee, from_date, to_date):
-    start_of_year = date(getdate(from_date).year, 1, 1)
-    end_of_year = date(getdate(from_date).year, 12, 31)
+    try:
+        start_of_year = date(getdate(from_date).year, 1, 1)
+        end_of_year = date(getdate(from_date).year, 12, 31)
 
-    # ===== Opening Balance =====
-    res = frappe.db.sql("""
-        SELECT SUM(leaves) AS carry_forwarded
-        FROM `tabLeave Ledger Entry`
-        WHERE employee = %(employee)s
-        AND leave_type IN (
-            'Privilege Leave for Confirmed Employees',
-            'Privilege Leave for Employees on Probation'
+        # ===== Employee Doc =====
+        emp = frappe.get_doc("Employee", employee)
+        entity_transfer = emp.entity_date_of_joining
+        full_name = emp.employee_name
+
+        # ===== Opening Balance =====
+        res = frappe.db.sql("""
+            SELECT SUM(leaves) AS carry_forwarded
+            FROM `tabLeave Ledger Entry`
+            WHERE employee = %(employee)s
+            AND leave_type IN (
+                'Privilege Leave for Confirmed Employees',
+                'Privilege Leave for Employees on Probation'
+            )
+            AND is_carry_forward = 1
+            AND docstatus = 1
+            AND from_date <= %(end_date)s
+            AND to_date >= %(start_date)s
+        """, {
+            "employee": employee,
+            "start_date": start_of_year,
+            "end_date": end_of_year
+        }, as_dict=True)
+
+        opening_balance = res[0].carry_forwarded if res and res[0].carry_forwarded else 0
+
+        # ===== YTD Entitlement =====
+        ytd_entitlement = get_ytd_entitlement(
+            doj=getdate(emp.entity_date_of_joining) if emp.entity_date_of_joining else getdate(emp.date_of_joining),
+            confirmation_status=emp.confirmation_status,
+            confirmation_date=getdate(emp.final_confirmation_date) if emp.final_confirmation_date else None
         )
-        AND is_carry_forward = 1
-        AND docstatus = 1
-        AND from_date <= %(end_date)s
-        AND to_date >= %(start_date)s
-    """, {
-        "employee": employee,
-        "start_date": start_of_year,
-        "end_date": end_of_year
-    }, as_dict=True)
 
-    opening_balance = res[0].carry_forwarded if res and res[0].carry_forwarded else 0
+        annual_quota = opening_balance + ytd_entitlement
 
-    # ===== YTD Entitlement =====
-    emp = frappe.get_doc("Employee", employee)
-    ytd_entitlement = get_ytd_entitlement(
-        doj=getdate(emp.date_of_joining) if emp.date_of_joining else None,
-        confirmation_status=emp.confirmation_status,
-        confirmation_date=getdate(emp.final_confirmation_date) if emp.final_confirmation_date else None
-    )
+        # ===== Leaves Already Taken =====
+        taken_leaves_new = get_actual_taken_leaves(employee, start_of_year, end_of_year)
+        taken_leaves_old = 0
 
-    annual_quota = opening_balance + ytd_entitlement
+        if entity_transfer:
+            old_emp = frappe.get_all(
+                "Employee",
+                filters={"employee_name": full_name},  # ensure this field exists
+                order_by="creation asc",
+                fields=["name"],
+                limit=1
+            )
+            if old_emp:
+                old_emp_id = old_emp[0].name
+                taken_leaves_old = get_actual_taken_leaves(old_emp_id, start_of_year, end_of_year)
 
-    # ===== Leaves Already Taken =====
-    taken_leaves = get_actual_taken_leaves(employee, start_of_year, end_of_year)
+        remaining = max(annual_quota - (taken_leaves_new + taken_leaves_old), 0)
 
-    remaining = max(annual_quota - taken_leaves, 0)
+        return {
+            "remaining": remaining,
+            "annual_quota": annual_quota,
+            "taken": taken_leaves_old + taken_leaves_new
+        }
 
-    return {
-        "remaining": remaining,
-        "annual_quota": annual_quota,
-        "taken": taken_leaves
-    }
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "Error in get_remaining_privilege_leave")
+        raise
+
 
 def get_ytd_entitlement(doj, confirmation_status, confirmation_date=None):
     today = date.today()

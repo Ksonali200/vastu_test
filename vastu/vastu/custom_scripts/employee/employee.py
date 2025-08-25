@@ -484,48 +484,48 @@ class CustomEmployee(Employee):
 
 def after_insert_emp(doc, method=None):
 	try:
-		# print(f"[DEBUG] Triggered for employee: {doc.name}")
 		if frappe.flags.get('skip_bereavement_allocation'):
 			return
-			
-		if frappe.db.exists("Leave Allocation", {
-			"employee": doc.name,
-			"leave_type": "Bereavement Leave",
-			"docstatus": ("!=", 2)
-		}):
-			# print("[DEBUG] Leave Allocation already exists.")
-			return
+
 		today = getdate(nowdate())
-		fiscal_year = frappe.defaults.get_global_default("current_fiscal_year")
-		if not fiscal_year:
-			fiscal_year = frappe.db.get_value("Fiscal Year", {
-				"year_start_date": ("<=", nowdate()),
-				"year_end_date": (">=", nowdate())
-			}, "name")
+		# leave types to create allocations for
+		leave_allocations = [
+			{
+				"leave_type": "Bereavement Leave",
+				"leaves": 5
+			},
+			{
+				"leave_type": "Privilege Leave for Employees on Probation",
+				"leaves": 0
+			}
+		]
 
-		if not fiscal_year:
-			# print("[ERROR] No fiscal year found!")
-			return
+		for leave in leave_allocations:
+			# skip if allocation already exists
+			if frappe.db.exists(
+				"Leave Allocation",
+				{
+					"employee": doc.name,
+					"leave_type": leave["leave_type"],
+					"docstatus": ("!=", 2)
+				}
+			):
+				continue
 
-		fy = frappe.get_doc("Fiscal Year", fiscal_year)
+			allocation = frappe.new_doc("Leave Allocation")
+			allocation.employee = doc.name
+			allocation.employee_name = doc.employee_name
+			allocation.leave_type = leave["leave_type"]
+			allocation.company = doc.company
+			allocation.from_date = getdate(doc.date_of_joining) if doc.date_of_joining else getdate(nowdate())
+			allocation.to_date = datetime(today.year, 12, 31).date()
+			allocation.new_leaves_allocated = leave["leaves"]
+			allocation.total_leaves_allocated = leave["leaves"]
+			allocation.insert(ignore_permissions=True)
+			allocation.submit()
 
-		# print(f"[DEBUG] Creating allocation for fiscal year: {fiscal_year}")
-
-		allocation = frappe.new_doc("Leave Allocation")
-		allocation.employee = doc.name
-		allocation.employee_name = doc.employee_name
-		allocation.leave_type = "Bereavement Leave"
-		allocation.company = doc.company
-		# allocation.from_date = max(fy.year_start_date, doc.date_of_joining or nowdate())
-		allocation.from_date = getdate(doc.date_of_joining) if doc.date_of_joining else getdate(nowdate())
-		allocation.to_date = datetime(today.year, 12, 31).date()
-		allocation.new_leaves_allocated = 5
-		allocation.total_leaves_allocated = 5
-		allocation.insert(ignore_permissions=True)
-		allocation.submit()
 		frappe.db.commit()
-
-		frappe.msgprint(f"[SUCCESS] Leave Allocation created.")
+		frappe.msgprint(f"[SUCCESS] Leave Allocations created for {doc.employee_name}")
 
 	except Exception as e:
 		frappe.log_error(frappe.get_traceback(), "Leave Allocation Hook Error")

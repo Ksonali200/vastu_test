@@ -1,5 +1,41 @@
+// frappe.ui.form.on("Leave Application", {
+//     refresh(frm){
+//         if (
+//             !frm.is_new() &&
+//             (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
+//         ) {
+//             frm.add_custom_button('Reassign', () => {
+//                 show_employee_assign_dialog(frm);
+//             });
+//         }
+		
+// 		if (frappe.user.has_role('Employee')) {
+// 			frm.set_df_property("from_date","read_only",0)
+// 			frm.set_df_property("to_date","read_only",0)
+// 		}
+//         else{
+// 			frm.set_df_property("from_date","read_only",1)
+// 			frm.set_df_property("to_date","read_only",1)
+// 		}
+//         if (frappe.session.user !== "Administrator") {
+//             const fields_to_hide = [
+//                 "section_break_7",
+//                 "leave_approver",
+//                 "custom_leave_approver_name1",
+//                 "leave_approver_name",
+//                 "custom_leave_approver",
+//                 "custom_leave_approver_name",
+//                 "follow_via_email"
+//             ];
+//             fields_to_hide.forEach(field => {
+//                 frm.set_df_property(field, "hidden", 1);
+//             });
+//         }
+//     },
+// });
+
 frappe.ui.form.on("Leave Application", {
-    refresh(frm){
+    refresh(frm) {
         if (
             !frm.is_new() &&
             (frappe.user_roles.includes("HR Manager") || frappe.user_roles.includes("System Manager"))
@@ -10,13 +46,14 @@ frappe.ui.form.on("Leave Application", {
         }
 		
 		if (frappe.user.has_role('Employee')) {
-			frm.set_df_property("from_date","read_only",0)
-			frm.set_df_property("to_date","read_only",0)
+			frm.set_df_property("from_date","read_only",0);
+			frm.set_df_property("to_date","read_only",0);
 		}
-        else{
-			frm.set_df_property("from_date","read_only",1)
-			frm.set_df_property("to_date","read_only",1)
+        else {
+			frm.set_df_property("from_date","read_only",1);
+			frm.set_df_property("to_date","read_only",1);
 		}
+
         if (frappe.session.user !== "Administrator") {
             const fields_to_hide = [
                 "section_break_7",
@@ -31,8 +68,48 @@ frappe.ui.form.on("Leave Application", {
                 frm.set_df_property(field, "hidden", 1);
             });
         }
+
+        // Apply floating holiday checkbox hide logic
+        apply_floating_leaves_style(frm);
     },
+
+    leave_type(frm) {
+        // Re-run when Leave Type changes
+        apply_floating_leaves_style(frm);
+    },
+
+    onload_post_render(frm) {
+        // Ensure applied after render
+        apply_floating_leaves_style(frm);
+    }
 });
+
+function apply_floating_leaves_style(frm) {
+    const fieldname = "custom_floating_leaves";
+    const styleId = `hide-checks-${fieldname}`;
+    let styleEl = document.getElementById(styleId);
+
+    if ((frm.doc.leave_type || "").toLowerCase().trim() === "floating holiday") {
+        if (!styleEl) {
+            styleEl = document.createElement("style");
+            styleEl.id = styleId;
+            styleEl.innerHTML = `
+                /* Hide header cell and entire first column (checkbox column) */
+                .frappe-control[data-fieldname="${fieldname}"] .grid-heading-row th:first-child,
+                .frappe-control[data-fieldname="${fieldname}"] .grid-row > .data-row > .col:first-child {
+                    display: none !important;
+                }
+                .frappe-control[data-fieldname="${fieldname}"] .grid-heading-row th:last-child,
+                .frappe-control[data-fieldname="${fieldname}"] .grid-row > .data-row > .col:last-child {
+                    display: none !important;
+                }
+            `;
+            document.head.appendChild(styleEl);
+        }
+    } else {
+        if (styleEl) styleEl.remove();
+    }
+}
 
 
 frappe.ui.form.on('Leave Application', 'leave_type' ,function(frm,  cdt, cdn){
