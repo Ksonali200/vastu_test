@@ -918,7 +918,7 @@ def get_employees( ):
                 "abbreviates": ["in", ["OFCR", "SM", "FOS", "TR"]]}
     
     data = frappe.get_all('Employee', filters=filter, 
-    fields=["name","first_name","middle_name","last_name","employee_name","salutation","status","department","designation","date_of_joining",
+    fields=["name as employee_id","first_name","middle_name","last_name","employee_name","salutation","status","department","designation","date_of_joining",
             "entity_date_of_joining","final_confirmation_date","date_of_birth","company_email","reports_to","reports_to_name",
             "l1_manager","custom_l2_manager_code","l2_manager_name","l2_manager","custom_hr_manager_code","hr_manager_name",
             "hr_manager","custom_abbreviation","exit_manager_name","exit_manager","city","state","zone","branch_name","relieving_date",
@@ -953,7 +953,7 @@ def get_updated_employees(since=None):
             "Employee",
             filters=filters,
             fields=[
-                "name", "first_name", "middle_name", "last_name","employee_name", "salutation", "status",
+                "name as employee_id", "first_name", "middle_name", "last_name","employee_name", "salutation", "status",
                 "department", "designation", "date_of_joining", "entity_date_of_joining",
                 "final_confirmation_date", "date_of_birth", "company_email", "reports_to",
                 "reports_to_name", "l1_manager", "custom_l2_manager_code", "l2_manager_name", "l2_manager",
@@ -995,7 +995,7 @@ def get_new_employees(since):
         'Employee',
         filters=filters,
         fields=[
-            "name", "first_name", "middle_name", "last_name","employee_name", "salutation", "status",
+            "name as employee_id", "first_name", "middle_name", "last_name","employee_name", "salutation", "status",
                 "department", "designation", "date_of_joining", "entity_date_of_joining",
                 "final_confirmation_date", "date_of_birth", "company_email", "reports_to",
                 "reports_to_name", "l1_manager", "custom_l2_manager_code", "l2_manager_name", "l2_manager",
