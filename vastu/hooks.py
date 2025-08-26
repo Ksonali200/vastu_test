@@ -555,6 +555,8 @@ scheduler_events = {
 override_whitelisted_methods = {
     "hrms.hr.doctype.employee_onboarding.employee_onboarding.make_employee": "vastu.vastu.custom_scripts.employee_onboarding.employee_onboarding.make_employee",
     "hrms.hr.doctype.leave_application.leave_application.get_holidays": "vastu.vastu.custom_scripts.leave_application.leave_application.get_holidays",
+    "hrms.hr.doctype.leave_application.leave_application.get_number_of_leave_days": "vastu.vastu.custom_scripts.leave_application.leave_application.get_number_of_leave_days",
+
     "lms.lms.api.save_current_lesson" : "vastu.api.save_current_lesson",
     "lms.lms.doctype.course_lesson.course_lesson.save_progress" : "vastu.api.save_progress",
     "lms.lms.doctype.lms_certificate.lms_certificate.create_certificate" : "vastu.vastu.custom_scripts.lms_certificate.lms_certificate.create_certificate",
