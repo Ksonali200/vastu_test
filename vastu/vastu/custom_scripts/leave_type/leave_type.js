@@ -12,5 +12,13 @@ frappe.ui.form.on('Leave Type', {
         });
 
     },
+    include_holiday: function(frm) {
+        if (frm.doc.include_holiday) {
+            frm.set_value('custom_date_time_include_holiday', frappe.datetime.get_today());
+        } else {
+            frm.set_value('custom_date_time_include_holiday', null);
+        }
+    }
 
 })
+ 

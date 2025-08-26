@@ -24,6 +24,11 @@ from frappe.utils import (
 from hrms.hr.doctype.leave_application.leave_application import is_lwp
 from hrms.hr.doctype.leave_application.leave_application import get_leave_balance_on
 from hrms.hr.doctype.leave_application.leave_application import get_number_of_leave_days
+from hrms.hr.doctype.leave_application.leave_application import get_holidays
+import frappe
+import datetime
+from frappe.utils import get_datetime, getdate, date_diff, cint, flt
+ 
 
 class CustomLeaveApplication(LeaveApplication):
 
@@ -924,3 +929,72 @@ def get_holidays(employee, start_date, end_date):
         pluck="holiday_date"
     )
     return set(getdate(h) for h in holiday_dates)
+
+
+@frappe.whitelist()
+def get_number_of_leave_days(
+    employee: str,
+    leave_type: str,
+    from_date: datetime.date,
+    to_date: datetime.date,
+    half_day: int | str | None = None,
+    half_day_date: datetime.date | str | None = None,
+    holiday_list: str | None = None,
+) -> float:
+    from frappe.utils import get_datetime, getdate, date_diff, cint, flt
+    
+    try:
+        
+        number_of_days = 0
+        
+        if cint(half_day) == 1:
+            if getdate(from_date) == getdate(to_date):
+                number_of_days = 0.5
+            elif half_day_date and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date):
+                number_of_days = date_diff(to_date, from_date) + 0.5
+            else:
+                number_of_days = date_diff(to_date, from_date) + 1
+        else:
+            number_of_days = date_diff(to_date, from_date) + 1
+
+         
+        leave_type_doc = frappe.get_doc("Leave Type", leave_type)
+        include_holiday = leave_type_doc.include_holiday
+        custom_datetime = leave_type_doc.custom_date_time_include_holiday 
+
+         
+        if not holiday_list:
+            emp = frappe.get_value("Employee", employee, "holiday_list")
+            holiday_list = emp
+
+        holidays = frappe.get_all(
+            "Holiday",
+            filters={
+                "parent": holiday_list,
+                "holiday_date": ["between", [from_date, to_date]]
+            },
+            fields=["holiday_date"]
+        )
+        holiday_dates = [getdate(h.holiday_date) for h in holidays]
+        print("Fetched Holidays:", holiday_dates)
+
+       
+        if not include_holiday:
+             
+            number_of_days -= len(holiday_dates)
+        
+        else:
+            
+            if custom_datetime:
+                valid_holidays = [
+                    d for d in holiday_dates if get_datetime(d) < get_datetime(custom_datetime)
+                ]
+                number_of_days -= len(valid_holidays)
+
+        print("Final number_of_days:", number_of_days)
+        return number_of_days
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "get_number_of_leave_days error")
+        
+        return 0
