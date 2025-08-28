@@ -537,8 +537,8 @@ scheduler_events = {
         "0 0 1 1 *":["vastu.vastu.scheduler.set_leave_allocation"],
         "0 0 2 * *":["vastu.vastu.scheduler.update_inactive_emp"],
         # "*/30 * * 1 *":["vastu.vastu.scheduler.set_user_permission_for_entity_manager"],
-        "0 10 * * *": ["vastu.vastu.scheduler.enqueue_birthday_wishes"],
-        "30 9 * * *": ["vastu.vastu.scheduler.enqueue_anniversary_wishes"],
+        "0 10 * * *": ["vastu.vastu.scheduler.custom_birthday_wishes"],
+        "30 9 * * *": ["vastu.vastu.scheduler.custom_anniversary_wishes"],
 
         #update company in employeec checkin
         "*/2 * * * *":["vastu.vastu.scheduler.update_company_in_employee_checkin"],
