@@ -775,38 +775,35 @@ from datetime import date, timedelta
 @frappe.whitelist()
 def get_remaining_privilege_leave(employee, from_date, to_date):
     try:
-        start_of_year = date(getdate(from_date).year, 1, 1)
-        end_of_year = date(getdate(from_date).year, 12, 31)
+        current_year = getdate(from_date).year
+        start_of_year = date(current_year, 1, 1)
+        end_of_year = date(current_year, 12, 31)
 
-        # ===== Employee Doc =====
         emp = frappe.get_doc("Employee", employee)
         entity_transfer = emp.entity_date_of_joining
         full_name = emp.employee_name
 
-        # ===== Opening Balance =====
-        res = frappe.db.sql("""
-            SELECT SUM(leaves) AS carry_forwarded
-            FROM `tabLeave Ledger Entry`
-            WHERE employee = %(employee)s
-            AND leave_type IN (
-                'Privilege Leave for Confirmed Employees',
-                'Privilege Leave for Employees on Probation'
+        old_emp_id = None
+        if entity_transfer:
+            old_emp = frappe.get_all(
+                "Employee",
+                filters={"employee_name": full_name},
+                order_by="creation asc",
+                fields=["name"],
+                limit=1
             )
-            AND is_carry_forward = 1
-            AND docstatus = 1
-            AND from_date <= %(end_date)s
-            AND to_date >= %(start_date)s
-        """, {
-            "employee": employee,
-            "start_date": start_of_year,
-            "end_date": end_of_year
-        }, as_dict=True)
+            if old_emp:
+                old_emp_id = old_emp[0].name
 
-        opening_balance = res[0].carry_forwarded if res and res[0].carry_forwarded else 0
+        # ===== Opening Balance =====
+        if entity_transfer and getdate(entity_transfer).year == current_year and old_emp_id:
+            opening_balance = get_opening_balance(old_emp_id, start_of_year, end_of_year)
+        else:
+            opening_balance = get_opening_balance(employee, start_of_year, end_of_year)
 
         # ===== YTD Entitlement =====
         ytd_entitlement = get_ytd_entitlement(
-            doj=getdate(emp.entity_date_of_joining) if emp.entity_date_of_joining else getdate(emp.date_of_joining),
+            doj= getdate(emp.date_of_joining), #getdate(entity_transfer) if entity_transfer else 
             confirmation_status=emp.confirmation_status,
             confirmation_date=getdate(emp.final_confirmation_date) if emp.final_confirmation_date else None
         )
@@ -817,17 +814,8 @@ def get_remaining_privilege_leave(employee, from_date, to_date):
         taken_leaves_new = get_actual_taken_leaves(employee, start_of_year, end_of_year)
         taken_leaves_old = 0
 
-        if entity_transfer:
-            old_emp = frappe.get_all(
-                "Employee",
-                filters={"employee_name": full_name},  # ensure this field exists
-                order_by="creation asc",
-                fields=["name"],
-                limit=1
-            )
-            if old_emp:
-                old_emp_id = old_emp[0].name
-                taken_leaves_old = get_actual_taken_leaves(old_emp_id, start_of_year, end_of_year)
+        if old_emp_id:
+            taken_leaves_old = get_actual_taken_leaves(old_emp_id, start_of_year, end_of_year)
 
         remaining = max(annual_quota - (taken_leaves_new + taken_leaves_old), 0)
 
@@ -837,10 +825,43 @@ def get_remaining_privilege_leave(employee, from_date, to_date):
             "taken": taken_leaves_old + taken_leaves_new
         }
 
-    except Exception as e:
+    except Exception:
         frappe.log_error(frappe.get_traceback(), "Error in get_remaining_privilege_leave")
         raise
 
+def get_opening_balance(employee, start_date, end_date):
+    """
+    Return opening balance of carried forward leaves 
+    for a given employee within a date range.
+    
+    Args:
+        employee (str): Employee ID.
+        start_date (date/datetime): Range start date.
+        end_date (date/datetime): Range end date.
+    
+    Returns:
+        float: Opening balance (carried forward leaves).
+    """
+    res = frappe.db.sql("""
+        SELECT SUM(leaves) AS carry_forwarded
+        FROM `tabLeave Ledger Entry`
+        WHERE employee = %(employee)s
+        AND leave_type IN (
+            'Privilege Leave for Confirmed Employees',
+            'Privilege Leave for Employees on Probation'
+        )
+        AND is_carry_forward = 1
+        AND docstatus = 1
+        AND from_date <= %(end_date)s
+        AND to_date >= %(start_date)s
+    """, {
+        "employee": employee,
+        "start_date": start_date,
+        "end_date": end_date
+    }, as_dict=True)
+
+    opening_balance = res[0].carry_forwarded if res and res[0].carry_forwarded else 0
+    return opening_balance
 
 def get_ytd_entitlement(doj, confirmation_status, confirmation_date=None):
     today = date.today()
