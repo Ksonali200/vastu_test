@@ -2553,7 +2553,8 @@ def enqueue_set_user_permission_for_entity_manager():
 
 from frappe.utils import nowdate
 
-def birthday_wishes():
+@frappe.whitelist()
+def custom_birthday_wishes():
 	today = datetime.strptime(nowdate(), "%Y-%m-%d")
 	day = today.day
 	month = today.month
@@ -2587,10 +2588,10 @@ def birthday_wishes():
 				now=True,
 			)
 
-def enqueue_birthday_wishes():
-    frappe.enqueue("vastu.vastu.scheduler.birthday_wishes", queue="default", job_name="birthday_wishes")
+# def enqueue_birthday_wishes():
+# 	frappe.enqueue(method="vastu.vastu.scheduler.custom_birthday_wishes",queue='long', timeout=6000 ,is_async=True)
 
-def anniversary_wishes():
+def custom_anniversary_wishes():
 	today = datetime.strptime(nowdate(), "%Y-%m-%d")
 	day = today.day
 	month = today.month
@@ -2632,8 +2633,8 @@ def anniversary_wishes():
 				now=True
 			)
 
-def enqueue_anniversary_wishes():
-    frappe.enqueue("vastu.vastu.scheduler.anniversary_wishes", queue="default", job_name="anniversary_wishes")
+# def enqueue_anniversary_wishes():
+#     frappe.enqueue("vastu.vastu.scheduler.anniversary_wishes", queue="default", job_name="anniversary_wishes")
 
 
 def allocate_bereavement_leave():

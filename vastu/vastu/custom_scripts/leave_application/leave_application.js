@@ -315,10 +315,45 @@ frappe.ui.form.on('Leave Application', {
 });
 
 frappe.ui.form.on('Leave Application', {
-    validate: function(frm) {
+    validate: function (frm) {
         return new Promise((resolve, reject) => {
+            // --- Pay Cycle Validation First ---
+            let today = frappe.datetime.get_today();
+            let currentDate = moment(today, "YYYY-MM-DD");
+
+            function getPayCycle(referenceDate) {
+                let year = referenceDate.year();
+                let month = referenceDate.month() + 1;
+                if (referenceDate.date() < 16) {
+                    month -= 1;
+                }
+                if (month === 0) {
+                    month = 12;
+                    year -= 1;
+                }
+                let startDate = moment(`${year}-${month}-16`, "YYYY-MM-DD");
+                let endDate = moment(startDate).add(1, 'month').date(15);
+                return { start: startDate, end: endDate };
+            }
+
+            let currentPayCycle = getPayCycle(currentDate);
+            let previousPayCycle1 = getPayCycle(currentPayCycle.start.clone().subtract(1, 'month'));
+            let previousPayCycle2 = getPayCycle(previousPayCycle1.start.clone().subtract(1, 'month'));
+            let requestStartDate = previousPayCycle2.start;
+            let requestEndDate = currentPayCycle.end;
+
+            let fromDate = moment(frm.doc.from_date, "YYYY-MM-DD");
+            let toDate = moment(frm.doc.to_date, "YYYY-MM-DD");
+
+            if (fromDate.isBefore(requestStartDate) || toDate.isBefore(requestStartDate) ||
+                fromDate.isAfter(requestEndDate) || toDate.isAfter(requestEndDate)) {
+                frappe.msgprint("<b>Leave Application are Allowed only for the Current and Past Two Month Pay Cycles.</b>");
+                return reject(); // stop here
+            }
+
+            // --- Existing Privilege Leave Validation ---
             if (!frm.doc.employee) {
-                return resolve(); // no check
+                return resolve(); // no check if employee missing
             }
 
             if (["Privilege Leave for Confirmed Employees", "Privilege Leave for Employees on Probation"].includes(frm.doc.leave_type)) {
@@ -333,16 +368,14 @@ frappe.ui.form.on('Leave Application', {
                         from_date: start_of_year,
                         to_date: end_of_year
                     },
-                    callback: function(r) {
+                    callback: function (r) {
                         if (r.message) {
                             let remaining = r.message.remaining;
                             let annual_quota = r.message.annual_quota;
                             let taken = r.message.taken;
 
-                            // Calculate total days being applied for
                             let applied_days = frm.doc.total_leave_days || 0;
 
-                            // If applied leave exceeds remaining, block
                             if (applied_days > remaining) {
                                 frappe.msgprint({
                                     title: __("Not Allowed"),
@@ -353,19 +386,18 @@ frappe.ui.form.on('Leave Application', {
                                         Please adjust your leave dates.`
                                     )
                                 });
-                                return reject(); // prevent save
+                                return reject();
                             }
 
-                            // Otherwise, show info and ask to proceed
                             frappe.confirm(
                                 `Annual Quota: <b>${annual_quota}</b> days<br>
                                  Taken so far: <b>${taken}</b> days<br>
                                  Remaining: <b>${remaining}</b> days<br><br>
                                  Do you want to continue applying for leave?`,
-                                function() {
+                                function () {
                                     resolve(); // allow save
                                 },
-                                function() {
+                                function () {
                                     reject(); // prevent save
                                 }
                             );
