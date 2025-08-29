@@ -30,7 +30,8 @@
   "l1_manager_name",
   "column_break_ca4q4",
   "hr_manager",
-  "hr_manager_name"
+  "hr_manager_name",
+  "compnay"
  ],
  "fields": [
   {
@@ -174,12 +175,19 @@
    "label": "Company Email",
    "options": "Email",
    "read_only": 1
+  },
+  {
+   "fetch_from": "employee.company",
+   "fieldname": "compnay",
+   "fieldtype": "Link",
+   "label": "Compnay",
+   "options": "Company"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-05-09 12:26:31.115564",
+ "modified": "2025-08-29 12:20:01.557431",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Record Update",
