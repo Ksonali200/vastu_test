@@ -2728,6 +2728,24 @@ def update_company_in_employee_checkin(batch_size=1000):
         if affected < batch_size:
             break  
 
+@frappe.whitelist()
+def update_company_in_employee_record(batch_size=1000):
+    while True:
+        rows_updated = frappe.db.sql("""
+            UPDATE `tabEmployee Record Update` ec
+            INNER JOIN `tabEmployee` e ON ec.employee = e.name
+            SET ec.compnay = e.company
+            WHERE ec.compnay IS NULL
+            LIMIT %s
+        """, (batch_size,))
+
+        frappe.db.commit()
+
+        
+        affected = frappe.db.sql("SELECT ROW_COUNT()")[0][0]
+
+        if affected < batch_size:
+            break  
  
 
  
