@@ -509,7 +509,7 @@ scheduler_events = {
         "0 15 * * *":["vastu.vastu.scheduler.calculate_age_of_employee"],
         "0 19 * * *":["vastu.vastu.scheduler.scheduler_for_normal_shift"],
         "1 0 * * *": ["vastu.vastu.scheduler.allocate_maternity_leave","vastu.vastu.scheduler.allocate_paternity_leave"],
-        "0 0 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
+        "0 1 1 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
         # "0 0 2 * *":["vastu.vastu.scheduler.allocate_wellness_leaves"],
         "10 18 * * *":["vastu.vastu.scheduler.generate_backdated_attendance_in_batches"],
         "0 6 * * *":["vastu.vastu.scheduler.employee_confirmation_daily_reminder"],
