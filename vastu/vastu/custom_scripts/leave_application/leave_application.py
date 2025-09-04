@@ -262,7 +262,8 @@ def validate_floating_leaves(doc):
             if i.date == from_dates and i.date == to_dates:
                 dates.append(i.date)
         if len(dates) == 0:
-            frappe.throw("You are not Eligible to select {0} for <b>Floating Holiday</b>".format(from_dates))    
+            # frappe.throw("You are not Eligible to select {0} for <b>Floating Holiday</b>".format(from_dates))
+            frappe.throw("Please Enter a valid Date.")  
 
 
 def after_insert(doc, method):
