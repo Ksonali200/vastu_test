@@ -28,6 +28,10 @@ class EmployeeTermination(Document):
 	def on_cancel(self):
 		emp_doc = frappe.get_doc("Employee", self.employee)
 		emp_doc.db_set("status","Active")
+		emp_doc.db_set("relieving_date",None)
+		if emp_doc.user_id:
+				user_doc = frappe.get_doc("User", emp_doc.user_id)
+				user_doc.db_set("enabled", 1)
 		frappe.db.commit()
 
 @frappe.whitelist()

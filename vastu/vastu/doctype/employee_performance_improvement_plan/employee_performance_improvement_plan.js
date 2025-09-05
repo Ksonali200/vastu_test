@@ -52,6 +52,13 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
  
 
 	},
+    pip_state :function(frm){
+		if(frm.doc.pip_state == "PSP 2"){
+			 frm.set_value("pip_start_date", frappe.datetime.get_today());
+		}
+		 
+	},
+
 	pip_start_date :function(frm){
 		if(frm.doc.pip_1_duration == '7 Days'){
 			frm.set_value('pip_end_date', frappe.datetime.add_days(frm.doc.pip_start_date, 7));

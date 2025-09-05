@@ -32,6 +32,7 @@ class EmployeePerformanceImprovementPlan(Document):
 			if self.pip_state == 'PSP 1' and self.pip_end_date:
 				self.pip_date = self.pip_end_date
 				frappe.db.commit()
+			
 			if self.pip_start_date > self.pip_end_date:
 				frappe.throw("PSP Start Date can not be greater than PSP End Date")
 			if self.workflow_state == "Closed":
