@@ -262,7 +262,8 @@ def validate_floating_leaves(doc):
             if i.date == from_dates and i.date == to_dates:
                 dates.append(i.date)
         if len(dates) == 0:
-            frappe.throw("You are not Eligible to select {0} for <b>Floating Holiday</b>".format(from_dates))    
+            # frappe.throw("You are not Eligible to select {0} for <b>Floating Holiday</b>".format(from_dates))
+            frappe.throw("Please Enter a valid Date.")  
 
 
 def after_insert(doc, method):
@@ -285,35 +286,6 @@ def fetch_floating_leaves(leave_type):
     leave_doc = frappe.get_doc('Leave Type', leave_type)
     return leave_doc
                
-@frappe.whitelist()
-def custom_get_number_of_leave_days(
-    employee: str,
-    leave_type: str,
-    from_date: datetime.date,
-    to_date: datetime.date,
-    half_day: int | str | None = None,
-    half_day_date: datetime.date | str | None = None,
-    holiday_list: str | None = None,
-) -> float:
-    """Returns number of leave days between 2 dates after considering half day and holidays
-    (Based on the include_holiday setting in Leave Type)"""
-    number_of_days = 0
-    if cint(half_day) == 1:
-        if getdate(from_date) == getdate(to_date):
-            number_of_days = 0.5
-        elif half_day_date and getdate(from_date) <= getdate(half_day_date) <= getdate(to_date):
-            number_of_days = date_diff(to_date, from_date) + 0.5
-        else:
-            number_of_days = date_diff(to_date, from_date) + 1
-    else:
-        number_of_days = date_diff(to_date, from_date) + 1
-
-    if not frappe.db.get_value("Leave Type", leave_type, "include_holiday"):
-        number_of_days = flt(number_of_days) - flt(
-            get_holidays(employee, from_date, to_date, holiday_list=holiday_list)
-        )
-    return number_of_days
-
 
 
 @frappe.whitelist()
@@ -575,7 +547,7 @@ def create_leave_application(employee, date, leave_type):
         # frappe.log_error("ℹ️ Leave Already Exists", f"{employee} on {date} for {leave_type}")
         return
     
-    no_total_leave_days = get_number_of_leave_days(employee, leave_type, date, date)
+    # no_total_leave_days = get_number_of_leave_days(employee, leave_type, date, date)
     # actual_balance = get_actual_leave_balance(employee, leave_type, getdate(date))
 
     try:
@@ -601,13 +573,6 @@ def create_leave_application(employee, date, leave_type):
         # doc.flags.ignore_validate = True
         doc.save(ignore_permissions=True)
         doc.submit()
-        # frappe.log_error("✅ Leave Submitted", f"{doc.name} | Status: {doc.docstatus}")
-
-        # # Optionally force ledger creation (if you find submit doesn't trigger it)
-        # if not frappe.db.exists("Leave Ledger Entry", {"transaction_name": doc.name}):
-        #     doc.create_leave_ledger_entry()
-        #     frappe.log_error("📌 Ledger Entry Created Manually", doc.name)
-
         frappe.db.commit()
     except Exception as e:
         frappe.log_error(f"❌ Failed to create leave for {employee} on {date}: {str(e)}", "Sandwich Leave Error")
@@ -953,7 +918,7 @@ def get_holidays(employee, start_date, end_date):
 
 
 @frappe.whitelist()
-def get_number_of_leave_days(
+def custom_get_number_of_leave_days(
     employee: str,
     leave_type: str,
     from_date: datetime.date,

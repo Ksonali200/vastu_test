@@ -165,7 +165,13 @@ frappe.ui.form.on('Employee Resignation', {
 			frm.set_df_property("approved_relieving_date", "reqd", 1);
 		}
 
-
+        if (frappe.user_roles.includes("HR Manager") 
+            || frappe.user_roles.includes("System Manager") 
+            || frappe.user_roles.includes("Administrator")) {
+            
+            // Lock only expected_relieving_date
+            frm.set_df_property("expected_relieving_date", "read_only", 1);
+        }
 
 		if(!frm.is_new()){
 			if (frappe.user.has_role('HR Manager') || frappe.user.has_role('L1 Manager')){

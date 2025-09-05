@@ -174,13 +174,41 @@ class EmployeeConfirmation(Document):
 		unused_leaves = probation_leave.get("remaining_leaves", 0)
 
 		# 2️⃣ Close probation allocations at confirmation date
-		probation_allocations = frappe.get_all("Leave Allocation", filters={
-			"employee": self.employee,
-			"leave_type": "Privilege Leave for Employees on Probation",
-			"docstatus": 1
-		})
+		today = getdate()
+		current_year = today.year
+
+		probation_allocations = frappe.get_all(
+			"Leave Allocation",
+			filters={
+				"employee": self.employee,
+				"leave_type": "Privilege Leave for Employees on Probation",
+				"from_date": (">=", f"{current_year}-01-01"),
+				"to_date": ("<=", f"{current_year}-12-31"),
+				"docstatus": 1
+			},
+			fields=["name", "from_date", "to_date", "creation"],
+			order_by="creation desc",
+			limit=1
+		)
 		for alloc in probation_allocations:
 			frappe.db.set_value("Leave Allocation", alloc.name, "to_date", confirmation_date)
+			frappe.db.set_value("Leave Allocation", alloc.name, "expired", 1)
+
+			probation_ledgers = frappe.get_all(
+				"Leave Ledger Entry",
+				filters={
+					"transaction_name": alloc.name,
+					"leave_type": "Privilege Leave for Employees on Probation",
+					"employee": self.employee,
+					"docstatus": 1
+				},
+				pluck="name"
+			)
+
+			for ledger_name in probation_ledgers:
+				frappe.db.set_value("Leave Ledger Entry", ledger_name, "to_date", getdate())
+				frappe.db.set_value("Leave Ledger Entry", ledger_name, "is_expired", 1)
+
 
 		# 3️⃣ Find leave period dynamically
 		year = getdate(confirmation_date).year
