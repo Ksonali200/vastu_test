@@ -202,9 +202,51 @@ class CustomLeaveApplication(LeaveApplication):
 
 
 
+def validate_special_leaves(doc, method):
+    """Ensure max days for Paternity and Bereavement Leave per employee"""
+    leave_limits = {
+        "Paternity Leave": 3,
+        "Bereavement Leave": 5,
+    }
+
+    if doc.leave_type in leave_limits:
+        max_allowed = leave_limits[doc.leave_type]
+
+        existing_days = frappe.db.sql(
+            """
+            SELECT SUM(total_leave_days) as total
+            FROM `tabLeave Application`
+            WHERE employee = %s
+                AND leave_type = %s
+                AND docstatus = 1
+                AND name != %s
+            """,
+            (doc.employee, doc.leave_type, doc.name),
+            as_dict=True,
+        )[0].total or 0
+
+        total_with_current = flt(existing_days) + flt(doc.total_leave_days)
+
+        if total_with_current > max_allowed:
+            frappe.throw(
+                    f"{doc.leave_type} cannot exceed {max_allowed} days in total. "
+                    f"Already taken: {existing_days}, Requested: {doc.total_leave_days}."
+                )
 
 
-
+def bereavement_leave_validate(doc, method):
+    if doc.leave_type == "Bereavement Leave" and doc.custom_relation in ["Father", "Mother", "Spouse"]:
+        leave_docs = frappe.get_all(
+            "Leave Application",
+            filters={
+                "employee": doc.employee,
+                "leave_type": "Bereavement Leave",
+                "workflow_state": "Submitted",
+                "custom_relation": doc.custom_relation
+            }
+        )
+        if leave_docs:
+            frappe.throw(f"Bereavement leave can only be applied once for {doc.custom_relation}.")
 
 
 def validate(doc, method):
