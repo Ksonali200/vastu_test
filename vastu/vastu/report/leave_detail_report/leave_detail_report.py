@@ -180,7 +180,7 @@ def get_actual_taken_leaves(employee, start_date, end_date):
 
 def get_actual_leave_allocated(employee, leave_type, from_date, to_date):
     allocations = frappe.db.sql("""
-        SELECT SUM(la.new_leaves_allocated)
+        SELECT SUM(la.total_leaves_allocated)
         FROM `tabLeave Allocation` la
         WHERE la.employee = %s
           AND la.leave_type = %s
