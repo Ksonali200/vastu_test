@@ -541,6 +541,7 @@ scheduler_events = {
         # "*/30 * * 1 *":["vastu.vastu.scheduler.set_user_permission_for_entity_manager"],
         "0 10 * * *": ["vastu.vastu.scheduler.custom_birthday_wishes"],
         "30 9 * * *": ["vastu.vastu.scheduler.custom_anniversary_wishes"],
+        "30 19 * * *": ["vastu.vastu.custom_scripts.leave_application.leave_application.check_and_apply_sandwich_leave"],
 
         #update company in employeec checkin
         "*/2 * * * *":["vastu.vastu.scheduler.update_company_in_employee_checkin"],
