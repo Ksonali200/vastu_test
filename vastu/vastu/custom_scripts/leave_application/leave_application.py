@@ -383,8 +383,8 @@ def check_and_apply_sandwich_leave():
 
     # Handle previous month safely (works for January too)
     start_date = datetime(today_date.year, today_date.month, 16) - relativedelta(months=1)
-    end_date = datetime(today_date.year, today_date.month, 15)
-    
+    # end_date = datetime(today_date.year, today_date.month, 15)
+    end_date = datetime(today_date.year, today_date.month, today_date.day)
     # start_date = datetime(2025, 6, 16)
     # end_date = datetime(2025, 7, 15 )
 
@@ -397,76 +397,6 @@ def check_and_apply_sandwich_leave():
 def check_and_apply_sandwich_leave_enque():
 	frappe.enqueue(method="vastu.vastu.custom_scripts.leave_application.leave_application.check_and_apply_sandwich_leave",queue='long',timeout=30000,is_async=True)
 
-
-# def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
-#     from datetime import timedelta
-
-#     # Step 1: Fetch holidays
-#     holidays = frappe.get_all("Holiday", filters={
-#         "parent": holiday_list,
-#         "holiday_date": ["between", [start_date, end_date]]
-#     }, pluck="holiday_date")
-#     holidays = set([getdate(h) for h in holidays])
-#     print("holidays : ", holidays)
-#     # Step 2: Fetch attendance
-#     attendance = frappe.get_all("Attendance", filters={
-#         "employee": employee,
-#         "attendance_date": ["between", [start_date, end_date]]
-#     }, fields=["attendance_date", "status"])
-#     att_map = {getdate(a["attendance_date"]): a["status"] for a in attendance}
-#     print("att_map : ", att_map)
-
-
-#     # Step 3: Create date range
-#     dates = []
-#     current = start_date
-#     while current <= end_date:
-#         dates.append(getdate(current))
-#         current += timedelta(days=1)
-
-#     frappe.log_error("🟢 Sandwich Debug Start", f"Employee: {employee}\nHolidays: {sorted(holidays)}\nAttendance: {att_map}")
-
-#     i = 0
-#     while i < len(dates):
-#         curr_day = dates[i]
-
-#         if curr_day in holidays and curr_day not in att_map:
-#             sandwich_block = []
-#             j = i
-
-#             # Build block of continuous holidays
-#             while j < len(dates) and dates[j] in holidays and dates[j] not in att_map:
-#                 sandwich_block.append(dates[j])
-#                 j += 1
-
-#             prev_day = dates[i - 1] if i > 0 else None
-#             next_day = dates[j] if j < len(dates) else None
-
-#             prev_status = att_map.get(prev_day) if prev_day else None
-#             next_status = att_map.get(next_day) if next_day else None
-
-#             frappe.log_error("🔍 Sandwich Block Found", 
-#                 f"Block: {sandwich_block}\n"
-#                 f"Prev Day: {prev_day} - {prev_status}\n"
-#                 f"Next Day: {next_day} - {next_status}"
-#             )
-
-#             if prev_status in ["On Leave", "Absent"] and next_status in ["On Leave", "Absent"]:
-#                 for leave_date in sandwich_block:
-#                     leave_type = get_valid_leave_type(employee, leave_date)
-#                     try:
-#                         create_leave_application(employee, leave_date, leave_type)
-#                         frappe.log_error("✅ Sandwich Leave Created", f"{leave_date} - {leave_type}")
-#                     except Exception as e:
-#                         frappe.log_error("❌ Sandwich Creation Error", f"{leave_date} - {str(e)}")
-#             else:
-#                 frappe.log_error("⛔ Not a Sandwich Block", f"Rejected Block: {sandwich_block}")
-
-#             i = j
-#         else:
-#             i += 1
-
-#     frappe.log_error("✅ Sandwich Debug Done", f"Employee: {employee}")
 
 def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
     from datetime import timedelta
