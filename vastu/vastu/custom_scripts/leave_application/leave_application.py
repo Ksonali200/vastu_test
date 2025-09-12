@@ -378,25 +378,32 @@ def check_and_apply_sandwich_leave():
     from frappe.utils import today, getdate
     from dateutil.relativedelta import relativedelta
 
-    # Convert frappe's today() string → date object
     today_date = getdate(today())
 
-    # Handle previous month safely (works for January too)
+    # Previous month 16 → Current date
     start_date = datetime(today_date.year, today_date.month, 16) - relativedelta(months=1)
     # end_date = datetime(today_date.year, today_date.month, 15)
     end_date = datetime(today_date.year, today_date.month, today_date.day)
+
     # start_date = datetime(2025, 6, 16)
     # end_date = datetime(2025, 7, 15 )
+    frappe.logger().info(f"🔄 Sandwich Leave Job Started | Start: {start_date}, End: {end_date}")
 
     employees = frappe.get_all("Employee", filters={"status": ["in", ["Active", "Resigned"]]}, fields=["name", "company", "holiday_list", "status"])
 
     for emp in employees:
         check_sandwich_for_employee(emp.name, emp.holiday_list, start_date, end_date)
+    frappe.logger().info(f"✅ Sandwich Leave Job Completed | Employees processed: {len(employees)}")
+
 
 @frappe.whitelist()
 def check_and_apply_sandwich_leave_enque():
-	frappe.enqueue(method="vastu.vastu.custom_scripts.leave_application.leave_application.check_and_apply_sandwich_leave",queue='long',timeout=30000,is_async=True)
-
+    frappe.enqueue(
+        method="vastu.vastu.custom_scripts.leave_application.leave_application.check_and_apply_sandwich_leave",
+        queue="long",
+        timeout=30000,
+        is_async=True
+    )
 
 def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
     from datetime import timedelta
@@ -455,22 +462,23 @@ def check_sandwich_for_employee(employee, holiday_list, start_date, end_date):
             prev_status = leave_map.get(prev_day) if prev_day else None
             next_status = leave_map.get(next_day) if next_day else None
 
-            frappe.log_error("🔍 Sandwich Block Found",
-                f"Block: {sandwich_block}\n"
-                f"Prev Day: {prev_day} - {prev_status}\n"
-                f"Next Day: {next_day} - {next_status}"
-            )
+            # frappe.log_error("🔍 Sandwich Block Found",
+            #     f"Block: {sandwich_block}\n"
+            #     f"Prev Day: {prev_day} - {prev_status}\n"
+            #     f"Next Day: {next_day} - {next_status}"
+            # )
 
             if prev_status == "On Leave" and next_status == "On Leave":
                 for leave_date in sandwich_block:
                     leave_type = get_valid_leave_type(employee, leave_date)
                     try:
                         create_leave_application(employee, leave_date, leave_type)
-                        frappe.log_error("✅ Sandwich Leave Created", f"{leave_date} - {leave_type}")
+                        # frappe.log_error("✅ Sandwich Leave Created", f"{leave_date} - {leave_type}")
                     except Exception as e:
-                        frappe.log_error("❌ Sandwich Creation Error", f"{leave_date} - {str(e)}")
-            else:
-                frappe.log_error("⛔ Not a Sandwich Block", f"Rejected Block: {sandwich_block}")
+                        # frappe.log_error("❌ Sandwich Creation Error", f"{leave_date} - {str(e)}")
+                        pass
+            # else:
+            #     frappe.log_error("⛔ Not a Sandwich Block", f"Rejected Block: {sandwich_block}")
 
             i = j
         else:
@@ -518,9 +526,6 @@ def create_leave_application(employee, date, leave_type):
     if existing:
         # frappe.log_error("ℹ️ Leave Already Exists", f"{employee} on {date} for {leave_type}")
         return
-    
-    # no_total_leave_days = get_number_of_leave_days(employee, leave_type, date, date)
-    # actual_balance = get_actual_leave_balance(employee, leave_type, getdate(date))
 
     try:
         doc = frappe.new_doc("Leave Application")
@@ -543,11 +548,21 @@ def create_leave_application(employee, date, leave_type):
         # doc.total_leave_days = no_total_leave_days
         # doc.validate_balance_leaves()
         # doc.flags.ignore_validate = True
-        doc.save(ignore_permissions=True)
+        # doc.save(ignore_permissions=True)
+        # doc.submit()
+        # frappe.db.commit()
+
+        doc.insert(ignore_permissions=True)
         doc.submit()
-        frappe.db.commit()
+
+    except frappe.DuplicateEntryError:
+        pass
+
     except Exception as e:
-        frappe.log_error(f"❌ Failed to create leave for {employee} on {date}: {str(e)}", "Sandwich Leave Error")
+        frappe.log_error(
+            f"❌ Failed to create leave for {employee} on {date}: {str(e)}",
+            "Sandwich Leave Error"
+        )
 
 class InsufficientLeaveBalanceError(frappe.ValidationError):
 	pass
