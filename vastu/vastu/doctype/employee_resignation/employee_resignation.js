@@ -171,6 +171,7 @@ frappe.ui.form.on('Employee Resignation', {
             
             // Lock only expected_relieving_date
             frm.set_df_property("expected_relieving_date", "read_only", 1);
+            frm.set_df_property("resignation_date", "read_only", 0);
         }
 
 		if(!frm.is_new()){
