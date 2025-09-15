@@ -2708,25 +2708,23 @@ def allocate_bereavement_leave_enque():
 
 
 
+ 
 
-@frappe.whitelist()
-def update_company_in_employee_checkin(batch_size=1000):
-    while True:
-        rows_updated = frappe.db.sql("""
-            UPDATE `tabEmployee Checkin` ec
-            INNER JOIN `tabEmployee` e ON ec.employee = e.name
-            SET ec.custom_company = e.company
-            WHERE ec.custom_company IS NULL
-            LIMIT %s
-        """, (batch_size,))
+# def update_company_in_employee_checkin(batch_size=1000):
+#     affected = frappe.db.sql("""
+#         UPDATE `tabEmployee Checkin` ec
+#         INNER JOIN `tabEmployee` e ON ec.employee = e.name
+#         SET ec.custom_company = e.company
+#         WHERE ec.custom_company IS NULL
+#         LIMIT %s
+#     """, (batch_size,))
 
-        frappe.db.commit()
+#     frappe.db.commit()
 
-        
-        affected = frappe.db.sql("SELECT ROW_COUNT()")[0][0]
+#     rowcount = frappe.db.sql("SELECT ROW_COUNT()")[0][0]
+#     if rowcount:
+#         frappe.logger().info(f"[Employee Checkin Sync] Updated {rowcount} rows.")
 
-        if affected < batch_size:
-            break  
 
 @frappe.whitelist()
 def update_company_in_employee_record(batch_size=1000):
