@@ -839,6 +839,7 @@ def update_employee_status():
 	todays_date = date.today()
 	emp = frappe.db.sql("""SELECT name from `tabEmployee` where status = 'Resigned' and relieving_date < '{0}' and relieving_date is not NULL """.format(todays_date), as_dict=1)
 	if emp:
+		print("emp",emp)
 		for i in emp:
 			emp_doc = frappe.get_doc("Employee", i.get('name'))
 			if not frappe.db.exists("Employee Separation", {'employee': emp_doc.name}):
