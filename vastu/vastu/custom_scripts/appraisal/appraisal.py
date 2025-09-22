@@ -107,7 +107,7 @@ class CustomAppraisal(Appraisal):
         except Exception as e:
             print(e)
     def handle_kra_data(self):
-        print("Run code")
+        # Handle Self Ratings (Employee Feedback Criteria)
         if self.self_ratings:
             for k in self.self_ratings:
                 if k.custom_description:
@@ -119,75 +119,150 @@ class CustomAppraisal(Appraisal):
                     )
 
                     if not existing:
-                        count = frappe.db.count("Employee Feedback Criteria") + 1
-                        new_name = str(count).zfill(3)
-
                         new_feedback = frappe.get_doc({
                             "doctype": "Employee Feedback Criteria",
-                            "criteria": new_name,
+                            # let naming series generate the doc.name (CRA-####)
+                            "criteria": desc[:100],   # keep short label if you still want it
                             "custom_description": desc
                         })
-
                         new_feedback.insert(ignore_permissions=True)
-                        frappe.db.commit()
 
-                        print(f"Created new feedback criteria: {new_name}")
-                        k.criteria = new_name
+                        # Link child table to the new doc name (CRA-####)
+                        k.criteria = new_feedback.name
                     else:
-                        print(f"Feedback Criteria already exists for description: {desc}")
-                        # Optionally set the existing criteria name on the child table row
-                        existing_doc = frappe.get_value(
-                            "Employee Feedback Criteria",
-                            {"custom_description": desc},
-                            "criteria"
-                        )
-                        k.criteria = existing_doc
+                        k.criteria = existing
 
-
+        # Handle Appraisal KRA
         if self.appraisal_kra:
             for k in self.appraisal_kra:
                 if k.custom_kra_data:
-                    kra_exists = frappe.db.exists("KRA", {"name": k.custom_kra_data})
-                    if kra_exists:
-                        frappe.logger().info(f"KRA '{k.custom_kra_data}' already exists.")
-                    else:
+                    existing = frappe.db.exists("KRA", {"title": k.custom_kra_data})
+                    if not existing:
                         new_kra = frappe.get_doc({
                             "doctype": "KRA",
                             "title": k.custom_kra_data
                         })
                         new_kra.insert(ignore_permissions=True)
-                    k.kra = k.custom_kra_data
+                        k.kra = new_kra.name
+                    else:
+                        k.kra = existing
 
+        # Handle Self Ratings → KRA and Measures Target
         if self.self_ratings:
             for m in self.self_ratings:
                 if m.custom_kra_data:
-                    kra_exists = frappe.db.exists("KRA", {"name": m.custom_kra_data})
-                    if kra_exists:
-                        frappe.logger().info(f"KRA '{m.custom_kra_data}' already exists.")
-                    else:
+                    existing = frappe.db.exists("KRA", {"title": m.custom_kra_data})
+                    if not existing:
                         new_kra = frappe.get_doc({
                             "doctype": "KRA",
                             "title": m.custom_kra_data
                         })
                         new_kra.insert(ignore_permissions=True)
-                    m.custom_kra_ = m.custom_kra_data
+                        m.custom_kra_ = new_kra.name
+                    else:
+                        m.custom_kra_ = existing
 
                 if m.custom_measures__target_data:
-                    print("test")
-                    target_exists = frappe.db.exists("Employee Feedback Criteria", {"name": m.custom_measures__target_data})
-                    if target_exists:
-                        print("exits")
-                        frappe.logger().info(f"Feedback Criteria '{m.custom_measures__target_data}' already exists.")
-                    else:
-                        print("done")
+                    existing = frappe.db.exists(
+                        "Employee Feedback Criteria",
+                        {"custom_description": m.custom_measures__target_data}
+                    )
+                    if not existing:
                         new_target = frappe.get_doc({
                             "doctype": "Employee Feedback Criteria",
-                            "criteria": m.custom_measures__target_data
-                           
+                            "criteria": m.custom_measures__target_data[:100],  # short label
+                            "custom_description": m.custom_measures__target_data
                         })
                         new_target.insert(ignore_permissions=True)
-                    m.criteria = m.custom_measures__target_data
-                     
+                        m.criteria = new_target.name
+                    else:
+                        m.criteria = existing
+
+
+    # def handle_kra_data(self):
+    #     print("Run code")
+    #     if self.self_ratings:
+    #         for k in self.self_ratings:
+    #             if k.custom_description:
+    #                 desc = k.custom_description.strip()
+
+    #                 existing = frappe.db.exists(
+    #                     "Employee Feedback Criteria",
+    #                     {"custom_description": desc}
+    #                 )
+
+    #                 if not existing:
+    #                     count = frappe.db.count("Employee Feedback Criteria") + 1
+    #                     new_name = str(count).zfill(3)
+    #                     print("new_name",new_name)
+    #                     new_feedback = frappe.get_doc({
+    #                         "doctype": "Employee Feedback Criteria",
+    #                         "criteria": new_name,
+    #                         "custom_description": desc
+    #                     })
+
+    #                     new_feedback.insert(ignore_permissions=True)
+    #                     frappe.db.commit()
+
+    #                     print(f"Created new feedback criteria: {new_name}")
+    #                     k.criteria = new_name
+    #                 else:
+    #                     print(f"Feedback Criteria already exists for description: {desc}")
+    #                     # Optionally set the existing criteria name on the child table row
+    #                     existing_doc = frappe.get_value(
+    #                         "Employee Feedback Criteria",
+    #                         {"custom_description": desc},
+    #                         "criteria"
+    #                     )
+    #                     k.criteria = existing_doc
+
+
+    #     if self.appraisal_kra:
+    #         for k in self.appraisal_kra:
+    #             if k.custom_kra_data:
+    #                 kra_exists = frappe.db.exists("KRA", {"name": k.custom_kra_data})
+    #                 if kra_exists:
+    #                     frappe.logger().info(f"KRA '{k.custom_kra_data}' already exists.")
+    #                 else:
+    #                     new_kra = frappe.get_doc({
+    #                         "doctype": "KRA",
+    #                         "title": k.custom_kra_data
+    #                     })
+    #                     new_kra.insert(ignore_permissions=True)
+    #                 k.kra = k.custom_kra_data
+
+    #     if self.self_ratings:
+    #         for m in self.self_ratings:
+    #             if m.custom_kra_data:
+    #                 kra_exists = frappe.db.exists("KRA", {"name": m.custom_kra_data})
+    #                 if kra_exists:
+    #                     frappe.logger().info(f"KRA '{m.custom_kra_data}' already exists.")
+    #                 else:
+    #                     new_kra = frappe.get_doc({
+    #                         "doctype": "KRA",
+    #                         "title": m.custom_kra_data
+    #                     })
+    #                     new_kra.insert(ignore_permissions=True)
+    #                 m.custom_kra_ = m.custom_kra_data
+        
+
+    #             if m.custom_measures__target_data:
+    #                 print("test")
+    #                 target_exists = frappe.db.exists("Employee Feedback Criteria", {"name": m.custom_measures__target_data})
+    #                 if target_exists:
+    #                     print("exits")
+    #                     frappe.logger().info(f"Feedback Criteria '{m.custom_measures__target_data}' already exists.")
+    #                 else:
+    #                     print("done")
+    #                     new_target = frappe.get_doc({
+    #                         "doctype": "Employee Feedback Criteria",
+    #                         "criteria": m.custom_measures__target_data
+                           
+    #                     })
+    #                     new_target.insert(ignore_permissions=True)
+    #                 m.criteria = m.custom_measures__target_data
+    #         self.save()
+    #         frappe.db.commit()     
 
     def calculate_self_appraisal_score(self):
         if self.custom_user_id == frappe.session.user:
