@@ -484,48 +484,63 @@ class CustomEmployee(Employee):
 
 def after_insert_emp(doc, method=None):
 	try:
-		if frappe.flags.get('skip_bereavement_allocation'):
+		if frappe.flags.get("skip_bereavement_allocation"):
 			return
 
 		today = getdate(nowdate())
-		# leave types to create allocations for
-		leave_allocations = [
-			{
-				"leave_type": "Bereavement Leave",
-				"leaves": 5
-			},
-			{
-				"leave_type": "Privilege Leave for Employees on Probation",
-				"leaves": 0
-			}
-		]
 
-		for leave in leave_allocations:
-			# skip if allocation already exists
-			if frappe.db.exists(
-				"Leave Allocation",
-				{
-					"employee": doc.name,
-					"leave_type": leave["leave_type"],
-					"docstatus": ("!=", 2)
-				}
+		# 1️⃣ Always create Bereavement Leave allocation (5 days)
+		if not frappe.db.exists(
+			"Leave Allocation",
+			{"employee": doc.name, "leave_type": "Bereavement Leave", "docstatus": ("!=", 2)}
+		):
+			alloc = frappe.new_doc("Leave Allocation")
+			alloc.employee = doc.name
+			alloc.employee_name = doc.employee_name
+			alloc.leave_type = "Bereavement Leave"
+			alloc.company = doc.company
+			alloc.from_date = getdate(doc.date_of_joining) if doc.date_of_joining else today
+			alloc.to_date = datetime(today.year, 12, 31).date()
+			alloc.new_leaves_allocated = 5
+			alloc.total_leaves_allocated = 5
+			alloc.insert(ignore_permissions=True)
+			alloc.submit()
+
+		# 2️⃣ For probation employees, assign probation leave policy
+		if doc.confirmation_status in ["On Probation"]:  # adjust field name if different
+			year = getdate(doc.date_of_joining).year if doc.date_of_joining else today.year
+			from_date = getdate(f"{year}-01-01")
+			to_date = getdate(f"{year}-12-31")
+
+			leave_period_name = frappe.db.get_value(
+				"Leave Period",
+				{"from_date": from_date, "to_date": to_date, "company": doc.company},
+				"name"
+			)
+
+			if not leave_period_name:
+				frappe.throw(f"No Leave Period found for {year} and company {doc.company}")
+
+			leave_period_doc = frappe.get_doc("Leave Period", leave_period_name)
+
+			# Check if already assigned
+			if not frappe.db.exists(
+				"Leave Policy Assignment",
+				{"employee": doc.name, "leave_policy": "HR-LPOL-2024-00002", "docstatus": ("!=", 2)}
 			):
-				continue
-
-			allocation = frappe.new_doc("Leave Allocation")
-			allocation.employee = doc.name
-			allocation.employee_name = doc.employee_name
-			allocation.leave_type = leave["leave_type"]
-			allocation.company = doc.company
-			allocation.from_date = getdate(doc.date_of_joining) if doc.date_of_joining else getdate(nowdate())
-			allocation.to_date = datetime(today.year, 12, 31).date()
-			allocation.new_leaves_allocated = leave["leaves"]
-			allocation.total_leaves_allocated = leave["leaves"]
-			allocation.insert(ignore_permissions=True)
-			allocation.submit()
+				policy_assign = frappe.new_doc("Leave Policy Assignment")
+				policy_assign.employee = doc.name
+				policy_assign.leave_policy = "HR-LPOL-2024-00002"  # Probation Policy
+				policy_assign.carry_forward = 1
+				policy_assign.assignment_based_on = "Leave Period"
+				policy_assign.leave_period = leave_period_doc.name
+				policy_assign.effective_from = getdate()
+				policy_assign.effective_to = leave_period_doc.to_date
+				policy_assign.insert(ignore_permissions=True)
+				policy_assign.submit()
 
 		frappe.db.commit()
-		frappe.msgprint(f"[SUCCESS] Leave Allocations created for {doc.employee_name}")
+		frappe.msgprint(f"SUCCESSFULLY Leave Allocations/Policies created for {doc.employee_name}")
 
 	except Exception as e:
 		frappe.log_error(frappe.get_traceback(), "Leave Allocation Hook Error")
