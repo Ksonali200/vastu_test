@@ -218,7 +218,7 @@ def validate_special_leaves(doc, method):
             FROM `tabLeave Application`
             WHERE employee = %s
                 AND leave_type = %s
-                AND workflow_state IN ("Submitted", "Pending With L1", "Pending With L2", "Pending With HR")
+                AND workflow_state IN ("Submitted", "Pending With L1", "Pending With L2", "PendingWith HR")
                 AND name != %s
             """,
             (doc.employee, doc.leave_type, doc.name),
