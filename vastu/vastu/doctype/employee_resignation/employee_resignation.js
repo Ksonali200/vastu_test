@@ -295,14 +295,21 @@ frappe.ui.form.on('Employee Resignation', {
 	},	
 
 
-	undertaking:function (frm) {
+	undertaking: function (frm) {
 		return frappe.call({
 			method: "vastu.vastu.doctype.employee_resignation.employee_resignation.download_file",
-			callback: function (r) {
-				let file_url = r.message;
-				file_url = file_url.replace(/#/g, "%23");
-				window.open(file_url);
+			args: {
+				employee_id: frm.doc.employee
 			},
+			callback: function (r) {
+				if (r.message) {
+					let file_url = r.message;
+					file_url = file_url.replace(/#/g, "%23");
+					window.open(file_url);
+				} else {
+					frappe.msgprint("No undertaking template found.");
+				}
+			}
 		});
 	
 	},
