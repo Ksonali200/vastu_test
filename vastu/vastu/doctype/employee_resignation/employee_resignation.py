@@ -27,6 +27,16 @@ class EmployeeResignation(Document):
 		if self.for_self == 1 and self.declaration !=1:
 			frappe.throw("Please check confirmation")
 
+		# if self.custom_early_relieving_date:
+		# 	if not (self.resignation_date <= self.custom_early_relieving_date <= self.expected_relieving_date):
+		# 		resignation_date = datetime.strptime(str(self.resignation_date), "%Y-%m-%d").strftime("%d-%m-%y")
+		# 		expected_relieving_date = datetime.strptime(str(self.expected_relieving_date), "%Y-%m-%d").strftime("%d-%m-%y")
+
+		# 		frappe.throw(
+		# 			("Early Relieving Date must be between Resignation Date ({0}) and Expected Relieving Date ({1})")
+		# 			.format(resignation_date, expected_relieving_date)
+		# 		)
+
 		if self.for_self == 1 and not self.upload_undertaking:
 			frappe.throw("Please upload Undertaking")
 
@@ -344,11 +354,26 @@ def validate_employee(employee):
 		user_id = frappe.db.get_value("Employee",{'name':employee},"user_id")
 		return user_id if user_id else False
 
+# @frappe.whitelist(allow_guest=True)
+# def download_file():
+# 	undertaking_template = frappe.db.get_single_value("HR Templates Settings", "undertaking_template")
+# 	if undertaking_template:
+# 		return undertaking_template
+	
 @frappe.whitelist(allow_guest=True)
-def download_file():
-	undertaking_template = frappe.db.get_single_value("HR Templates Settings", "undertaking_template")
-	if undertaking_template:
-		return undertaking_template
+def download_file(employee_id: str):
+    # Fetch employee company
+    company = frappe.db.get_value("Employee", employee_id, "company")
+
+    if not company:
+        frappe.throw("Employee not found or company not set")
+
+    if company == "Vastu Housing Finance Corporation Limited":
+        undertaking_template = frappe.db.get_single_value("HR Templates Settings", "undertaking_template_vhfc")
+    else:
+        undertaking_template = frappe.db.get_single_value("HR Templates Settings", "undertaking_template_vfipl")
+
+    return undertaking_template
 
 @frappe.whitelist(allow_guest=True)
 def validate_employee(employee):

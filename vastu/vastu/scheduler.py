@@ -915,19 +915,49 @@ def resignation_user_disable_for_passed_dated():
 	frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l2",queue='long',timeout=3000,is_async=True)
 	
 
+# @frappe.whitelist()
+# def resignation_user_disable_for_l1():
+# 	today_date = today()
+# 	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L1" and expected_relieving_date < '{0}' """.format(today_date), as_dict=1)
+# 	for i in emp_resignation_list:
+# 		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
+# 		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
+# 		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
+# 		emp_doc.db_set("status","Inactive")
+# 		emp_user = frappe.get_doc("User",emp_doc.user_id)
+# 		emp_user.db_set("enabled",0)
+# 		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
+# 		frappe.db.commit()
+
 @frappe.whitelist()
 def resignation_user_disable_for_l1():
-	today_date = today()
-	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L1" and expected_relieving_date < '{0}' """.format(today_date), as_dict=1)
-	for i in emp_resignation_list:
-		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
-		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
-		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
-		emp_doc.db_set("status","Inactive")
-		emp_user = frappe.get_doc("User",emp_doc.user_id)
-		emp_user.db_set("enabled",0)
-		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
-		frappe.db.commit()
+    today_date = frappe.utils.today()
+    
+    emp_resignation_list = frappe.db.sql("""
+        SELECT name,
+               COALESCE(approved_relieving_date, expected_relieving_date) AS relieving_date
+        FROM `tabEmployee Resignation`
+        WHERE workflow_state = "Pending With L1"
+          AND COALESCE(approved_relieving_date, expected_relieving_date) < %s
+    """, today_date, as_dict=1)
+
+    for i in emp_resignation_list:
+        emp_resignation_doc = frappe.get_doc("Employee Resignation", i.name)
+
+        # Use relieving_date from SQL (already coalesced)
+        relieving_date = i.relieving_date
+
+        emp_doc = frappe.get_doc("Employee", emp_resignation_doc.employee)
+        emp_doc.db_set("relieving_date", relieving_date)
+        emp_doc.db_set("status", "Inactive")
+
+        if emp_doc.user_id:
+            emp_user = frappe.get_doc("User", emp_doc.user_id)
+            emp_user.db_set("enabled", 0)
+
+        emp_resignation_doc.db_set('workflow_state', 'Submitted (Via System)')
+
+    frappe.db.commit()
 
 @frappe.whitelist()
 def resignation_user_disable_for_l2():
