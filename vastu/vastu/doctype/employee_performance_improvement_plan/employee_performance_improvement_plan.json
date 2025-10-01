@@ -249,7 +249,7 @@
    "fieldname": "pip_1_duration",
    "fieldtype": "Select",
    "label": "PSP 1 Duration",
-   "options": "\n7 Days\n15 Days\n30 Days"
+   "options": "\n7 Days\n15 Days\n20 Days\n30 Days"
   },
   {
    "allow_on_submit": 1,
@@ -257,7 +257,7 @@
    "fieldname": "pip_2_duration",
    "fieldtype": "Select",
    "label": "PSP 2 Duration",
-   "options": "\n15 Days\n30 Days"
+   "options": "\n15 Days\n20 Days\n30 Days"
   },
   {
    "fieldname": "pip_date",
@@ -269,7 +269,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-07-03 14:55:09.142007",
+ "modified": "2025-10-01 11:16:37.379549",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",
