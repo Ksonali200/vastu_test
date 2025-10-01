@@ -34,6 +34,7 @@ frappe.ui.form.on('Employee Joining Date Confirmation', {
 				
 				}
 			}
+			
 	});
 	}
 	

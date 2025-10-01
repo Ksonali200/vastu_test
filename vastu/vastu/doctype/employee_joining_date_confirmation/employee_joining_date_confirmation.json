@@ -190,8 +190,7 @@
    "fieldname": "employee_pre_joining",
    "fieldtype": "Link",
    "label": "Employee Pre Joining",
-   "options": "Employee Pre Joining",
-   "read_only": 1
+   "options": "Employee Pre Joining"
   },
   {
    "default": "0",
@@ -209,7 +208,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-07-03 16:22:32.280525",
+ "modified": "2025-09-30 18:00:44.185979",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Joining Date Confirmation",
