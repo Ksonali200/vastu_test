@@ -59,7 +59,7 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             for leave_type, details in leave_data.get("leave_allocation", {}).items():
                 remaining_leaves = flt(details.get("remaining_leaves", 0))
 
-                if remaining_leaves == 0 and leave_type in ["Bereavement Leave", "Paternity Leave"]:
+                if remaining_leaves == 0 and leave_type in ["Bereavement Leave", "Paternity Leave", "Maternity Leave"]:
                     continue
                 # if leave_type == "Bereavement Leave":
                 # Skip if remaining is zero or invalid
