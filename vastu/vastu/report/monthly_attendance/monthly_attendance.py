@@ -364,6 +364,8 @@ def get_attendance_map(filters: Filters) -> dict:
 				d_status = "Leave Without Pay"
 			elif d.leave_type == "Maternity Leave":
 				d_status = "Maternity Leave"
+			elif d.leave_type == "Maternity Leave for 3rd Child":
+				d_status = "Maternity Leave"
 			elif d.leave_type == "Paternity Leave":
 				d_status = "Paternity Leave"
 			elif d.leave_type == "Sick Leave":
@@ -388,6 +390,8 @@ def get_attendance_map(filters: Filters) -> dict:
 			if d.leave_type == "Leave Without Pay":
 				d_status = "Leave Without Pay"
 			elif d.leave_type == "Maternity Leave":
+				d_status = "Maternity Leave"
+			elif d.leave_type == "Maternity Leave for 3rd Child":
 				d_status = "Maternity Leave"
 			elif d.leave_type == "Paternity Leave":
 				d_status = "Paternity Leave"

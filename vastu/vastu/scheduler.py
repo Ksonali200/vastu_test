@@ -2709,7 +2709,7 @@ def allocate_bereavement_leave_enque():
 
 
 
- 
+
 
 # def update_company_in_employee_checkin(batch_size=1000):
 #     affected = frappe.db.sql("""

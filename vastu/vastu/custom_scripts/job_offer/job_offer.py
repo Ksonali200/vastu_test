@@ -19,6 +19,7 @@ def update_reason(name, reason):
 
      
 def on_update_after_submit(doc,method):
+	print("Doone")
 	if doc.status == "Back Out":
 		user_doc = frappe.get_doc("User", doc.get('applicant_email'))
 		user_doc.db_set("enabled", 0)
@@ -41,6 +42,7 @@ def after_insert(doc, method):
 	doc.db_set("custom_old_job_offer_name", doc.name)
 
 def before_submit(doc,method):
+	print("test")
 	try:
 		if doc and doc.status=="Accepted":
 			print("done")
