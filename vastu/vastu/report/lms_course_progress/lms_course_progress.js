@@ -30,19 +30,19 @@ frappe.query_reports["LMS Course Progress"] = {
             fieldname: "custom_enrollment",
             label: __("Enrollment"),
             fieldtype: "Check",
-            default: ["1"]
+            default: ["0"]
         },
         {
             fieldname: "upcoming",
             label: __("Upcoming"),
             fieldtype: "Check",
-            default: ["1"]
+            default: ["0"]
         },
          {
             fieldname: "published",
             label: __("Published"),
             fieldtype: "Check",
-            default: ["1"]
+            default: ["0"]
         },
 
     ]
