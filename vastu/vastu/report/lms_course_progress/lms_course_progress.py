@@ -46,7 +46,8 @@ def execute(filters=None):
 
     for course_name, title in course_titles.items():
         columns.append(f"{title}-Progress:Percent:100")
-        columns.append(f"{title}-Days:Int:120")
+        columns.append(f"{title}-Start Date:Date:120")
+        columns.append(f"{title}-End Date:Date:120")
 
     employee_filters = {}
     if filters.get("status"):
@@ -120,15 +121,16 @@ def execute(filters=None):
              
             start_date = enrollment.get("start_date")
             end_date = enrollment.get("end_date")
-            if start_date and end_date:
-                if isinstance(start_date, str):
-                    start_date = datetime.strptime(start_date, "%Y-%m-%d")
-                if isinstance(end_date, str):
-                    end_date = datetime.strptime(end_date, "%Y-%m-%d")
-                days_diff = (end_date - start_date).days
-            else:
-                days_diff = 0
-            row.append(days_diff)
+            # if start_date and end_date:
+            #     if isinstance(start_date, str):
+            #         start_date = datetime.strptime(start_date, "%Y-%m-%d")
+            #     if isinstance(end_date, str):
+            #         end_date = datetime.strptime(end_date, "%Y-%m-%d")
+            #     days_diff = (end_date - start_date).days
+            # else:
+            #     days_diff = 0
+            row.append(start_date)
+            row.append(end_date)
 
         data.append(row)
 
