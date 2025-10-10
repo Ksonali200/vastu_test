@@ -25,7 +25,9 @@ frappe.ui.form.on('Employee Performance Improvement Plan', {
         if (frm.doc.pip_state === "PSP 2" && frm.doc.pip_date > frappe.datetime.get_today()) {
             frappe.throw("Cannot create PSP 2 early please check PSP 1 end date");
         }
-        
+        if(frm.doc.pip_start_date){
+            frm.doc.psp1_start_date = frm.doc.pip_start_date;
+        }
     },
 
 	refresh: function(frm) {

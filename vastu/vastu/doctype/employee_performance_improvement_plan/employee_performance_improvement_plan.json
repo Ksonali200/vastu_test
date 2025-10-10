@@ -26,9 +26,10 @@
   "column_break_mgkag",
   "pip_end_date",
   "section_break_nyb6m",
+  "psp1_start_date",
   "pip_date",
-  "reason_for_close",
   "column_break_vnkt9",
+  "reason_for_close",
   "reason_for_cancle",
   "company",
   "section_break_wbvuv",
@@ -263,13 +264,18 @@
    "fieldname": "pip_date",
    "fieldtype": "Date",
    "hidden": 1,
-   "label": "PIP1 date"
+   "label": "PSP1 End date"
+  },
+  {
+   "fieldname": "psp1_start_date",
+   "fieldtype": "Date",
+   "label": "PSP1 Start Date"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2025-10-01 11:16:37.379549",
+ "modified": "2025-10-10 13:01:00.673019",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "Employee Performance Improvement Plan",
