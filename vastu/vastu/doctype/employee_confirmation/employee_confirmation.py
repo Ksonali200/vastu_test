@@ -84,6 +84,9 @@ class EmployeeConfirmation(Document):
 	def before_insert(self):
 		if self.employee:
 			try:
+				if frappe.flags.in_import or frappe.session.user == "Administrator":
+					return
+				
 				employee_doc = frappe.get_doc("Employee",self.employee)
 				allowed_confirmation_date = getdate(add_days(employee_doc.get('final_confirmation_date'),-30))
 
@@ -99,7 +102,7 @@ class EmployeeConfirmation(Document):
 					
 
 					if "HR Manager" in frappe.get_roles(frappe.session.user):
-						 
+						
 						hr_manager = employee_doc.get('hr_manager')
 						if not hr_manager:
 							frappe.throw("Employee confirmation not allowed to create due to <b> HR Manager not assigned </b>")
@@ -108,7 +111,7 @@ class EmployeeConfirmation(Document):
 								frappe.throw("Only L1 Manager/ HR Manager can create Employee Confirmation")
 					
 					elif "L1 Manager" in frappe.get_roles(frappe.session.user):
-						 
+						
 						l1_manager = self.get_user_id(employee_doc.get('reports_to'))
 						if not l1_manager:
 							frappe.throw("Employee confirmation not allowed to create due to <b> L1 Manager not assigned </b>")
@@ -254,6 +257,7 @@ class EmployeeConfirmation(Document):
 			alloc.from_date = confirmation_date
 			alloc.to_date = leave_period_doc.to_date
 			alloc.new_leaves_allocated = unused_leaves
+			# alloc.unused_leaves = unused_leaves
 			alloc.carry_forward = 1
 			alloc.leave_policy_assignment = policy_assign.name
 			alloc.save()

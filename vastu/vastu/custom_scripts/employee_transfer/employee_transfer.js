@@ -286,7 +286,8 @@ var show_dialog = function (frm, table, field_labels) {
 		{ label: "Zone (zone)", value: "zone" },
 		{ label: "Designation (designation)", value: "designation" },
 		{ label: "L1 Manager (l1_manager)", value: "l1_manager" },
-		{ label: "L2 Manager (l2_manager)", value: "l2_manager" }
+		{ label: "L2 Manager (l2_manager)", value: "l2_manager" },
+		{label: "Business Vertical (business_vertical)", value: "business_vertical"}
 	];
 
 	let field_options = [];
