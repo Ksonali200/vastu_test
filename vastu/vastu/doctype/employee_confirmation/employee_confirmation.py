@@ -256,8 +256,8 @@ class EmployeeConfirmation(Document):
 			alloc.leave_type = "Privilege Leave for Confirmed Employees"
 			alloc.from_date = confirmation_date
 			alloc.to_date = leave_period_doc.to_date
-			# alloc.new_leaves_allocated = unused_leaves
-			alloc.unused_leaves = unused_leaves
+			alloc.new_leaves_allocated = unused_leaves
+			# alloc.unused_leaves = unused_leaves
 			alloc.carry_forward = 1
 			alloc.leave_policy_assignment = policy_assign.name
 			alloc.save()
