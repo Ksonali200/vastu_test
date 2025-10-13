@@ -89,6 +89,18 @@ cur_frm.fields_dict["l2_manager"].get_query = function(doc){
 		}
 	}
 }
+frappe.ui.form.on("Employee Joining Date Confirmation", {
+    setup: function(frm) {
+		// console.log("ooooooooooooooooooooooo")
+        frm.set_query("employee_pre_joining", function() {
+            return {
+                filters: {
+                    job_applicant: frm.doc.job_applicant
+                }
+            };
+        });
+    }
+});
 // frappe.ui.form.on('Employee Joining Date Confirmation', {
 //     before_save: function(frm) {
 //         const fieldsToCheck = [
