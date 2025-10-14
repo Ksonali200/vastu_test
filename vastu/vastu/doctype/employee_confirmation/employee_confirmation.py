@@ -32,7 +32,7 @@ class EmployeeConfirmation(Document):
 		else:
 			date = self.final_confirmation_date
 		
-		if date < emp_doc.final_confirmation_date:
+		if getdate(date) < emp_doc.final_confirmation_date:
 			frappe.throw("Employee confirmation not allowed prior to date")
 
 	def update_employee_confirmation(self):
