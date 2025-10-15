@@ -546,8 +546,13 @@ scheduler_events = {
         #update company in employeec checkin
         # "*/2 * * * *":["vastu.vastu.scheduler.update_company_in_employee_checkin"],
         "*/1 * * * *":["vastu.vastu.scheduler.update_company_in_employee_record"],
-        # "*/3 * * * *":["vastu.vastu.scheduler.delete_employee_checkin"],
+        "*/3 * * * *":["vastu.vastu.scheduler.delete_employee_checkin"],
         # "*/4 * * * *":["vastu.vastu.scheduler.delete_employee"],
+
+
+        #temp psp state change one time activity
+        # "*/4 * * * *":["vastu.vastu.scheduler.update_pip_state"],
+
     },
 
     "daily": [
