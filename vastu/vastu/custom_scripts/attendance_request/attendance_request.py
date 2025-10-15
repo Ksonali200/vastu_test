@@ -33,6 +33,9 @@ class CustomAttendanceRequest(AttendanceRequest):
         validate_dates(self, self.from_date, self.to_date, False)
         self.validate_half_day()
         self.validate_request_overlap()
+        # if hr_setting.five_days_regularization:
+        self.validate_future_dates()
+        self.validate_current_cycle_limit()
 
 
     def should_mark_attendance(self, attendance_date: str) -> bool:
@@ -108,6 +111,94 @@ class CustomAttendanceRequest(AttendanceRequest):
             },
         )    
     
+
+    def validate_future_dates(self):
+        """Disallow future from/to dates"""
+        today = getdate(nowdate())
+        if getdate(self.from_date) > today or getdate(self.to_date) > today:
+            frappe.throw("You cannot apply for future dates in Attendance Request.")
+
+    def validate_current_cycle_limit(self):
+        # frappe.throw("Entry")
+        """Limit regularization to max 5 working days in current pay cycle"""
+        from_date = getdate(self.from_date)
+        to_date = getdate(self.to_date)
+        today = getdate(nowdate())
+        employee = self.employee
+
+        # --- Define current pay cycle (16th → 15th)
+        year, month = today.year, today.month
+        if today.day < 16:
+            # Previous month cycle
+            if month == 1:
+                prev_month, prev_year = 12, year - 1
+            else:
+                prev_month, prev_year = month - 1, year
+            cycle_start = getdate(f"{prev_year}-{prev_month}-16")
+            cycle_end = getdate(f"{year}-{month}-15")
+        else:
+            # Current month cycle
+            if month == 12:
+                next_month, next_year = 1, year + 1
+            else:
+                next_month, next_year = month + 1, year
+            cycle_start = getdate(f"{year}-{month}-16")
+            cycle_end = getdate(f"{next_year}-{next_month}-15")
+        # frappe.throw(f"{cycle_start} snd {cycle_end}")
+        # --- Only apply limit if this request falls within current pay cycle
+        if (to_date >= cycle_start) and (from_date <= cycle_end):
+
+            # --- Get all existing attendance requests in this cycle for same employee
+            existing_requests = frappe.get_all(
+                "Attendance Request",
+                filters={
+                    "employee": employee,
+                    "from_date": ["<=", cycle_end],
+                    "to_date": [">=", cycle_start],
+                    "name": ["!=", self.name],  # exclude current doc
+                },
+                fields=["from_date", "to_date"],
+            )
+            # frappe.throw(f"{existing_requests}")
+            # --- Calculate already used working days
+            total_days_used = 0
+            for req in existing_requests:
+                total_days_used += self.get_working_days(employee, req.from_date, req.to_date)
+
+            # --- New request working days
+            new_days = self.get_working_days(employee, from_date, to_date)
+            # frappe.throw(f"{total_days_used} and new days {new_days}")
+            # --- Enforce max 5 days limit
+            if (total_days_used + new_days) > 5:
+                frappe.throw(
+                    f"{self.employee_name} can regularize up to 5 working days only in the current pay cycle "
+                    f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')}). "
+                    f"Already used: {total_days_used} working days."
+                )
+
+    def get_working_days(self, employee, from_date, to_date):
+        """Return working days excluding holidays for given employee"""
+        from_date, to_date = getdate(from_date), getdate(to_date)
+        holiday_list = frappe.db.get_value("Employee", employee, "holiday_list")
+        holidays = set()
+
+        if holiday_list:
+            holiday_dates = frappe.get_all(
+                "Holiday",
+                filters={
+                    "parent": holiday_list,
+                    "holiday_date": ["between", [from_date, to_date]],
+                },
+                pluck="holiday_date",
+            )
+            holidays = set(holiday_dates)
+
+        total_days = date_diff(to_date, from_date) + 1
+        working_days = sum(1 for i in range(total_days)
+                           if add_days(from_date, i) not in holidays)
+        return working_days
+
+
 
 def validate(doc,method):
     atten_list = frappe.get_all("Attendance", filters={"employee":doc.employee,"attendance_date": ["between",  (doc.from_date, doc.to_date)]})
