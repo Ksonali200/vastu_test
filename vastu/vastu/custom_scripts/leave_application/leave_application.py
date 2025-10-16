@@ -733,13 +733,16 @@ def get_remaining_privilege_leave(employee, from_date, to_date):
 
         emp = frappe.get_doc("Employee", employee)
         entity_transfer = emp.entity_date_of_joining
-        full_name = emp.employee_name
+        aadhar_no = emp.aadhar_number
 
         old_emp_id = None
         if entity_transfer:
             old_emp = frappe.get_all(
                 "Employee",
-                filters={"employee_name": full_name},
+                filters={
+                    "aadhar_number": aadhar_no,
+                    "entity_date_of_joining": ["is", "not set"]
+                },
                 order_by="creation asc",
                 fields=["name"],
                 limit=1
