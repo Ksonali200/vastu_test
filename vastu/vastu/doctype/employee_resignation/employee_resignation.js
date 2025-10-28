@@ -172,6 +172,7 @@ frappe.ui.form.on('Employee Resignation', {
             // Lock only expected_relieving_date
             frm.set_df_property("expected_relieving_date", "read_only", 1);
             frm.set_df_property("resignation_date", "read_only", 0);
+            frm.set_df_property("approved_relieving_date", "read_only", 0);
         }
 
 		if(!frm.is_new()){
@@ -294,14 +295,21 @@ frappe.ui.form.on('Employee Resignation', {
 	},	
 
 
-	undertaking:function (frm) {
+	undertaking: function (frm) {
 		return frappe.call({
 			method: "vastu.vastu.doctype.employee_resignation.employee_resignation.download_file",
-			callback: function (r) {
-				let file_url = r.message;
-				file_url = file_url.replace(/#/g, "%23");
-				window.open(file_url);
+			args: {
+				employee_id: frm.doc.employee
 			},
+			callback: function (r) {
+				if (r.message) {
+					let file_url = r.message;
+					file_url = file_url.replace(/#/g, "%23");
+					window.open(file_url);
+				} else {
+					frappe.msgprint("No undertaking template found.");
+				}
+			}
 		});
 	
 	},

@@ -58,6 +58,9 @@ class CustomEmployeeTransfer(EmployeeTransfer):
 
             for leave_type, details in leave_data.get("leave_allocation", {}).items():
                 remaining_leaves = flt(details.get("remaining_leaves", 0))
+
+                if remaining_leaves == 0 and leave_type in ["Bereavement Leave", "Paternity Leave", "Maternity Leave"]:
+                    continue
                 # if leave_type == "Bereavement Leave":
                 # Skip if remaining is zero or invalid
                 # if remaining_leaves <= 0:
@@ -104,15 +107,96 @@ class CustomEmployeeTransfer(EmployeeTransfer):
             # Set joining date in new employee
             new_employee.db_set("entity_date_of_joining", self.transfer_date)
 
+        # else:
+        #     # Non-duplicate transfers
+        #     employee = update_employee_work_history(
+        #         employee, self.transfer_details, date=self.transfer_date
+        #     )
+
+        #     if employee.branch:
+        #         branch = frappe.db.get_value(
+        #             "Branch", employee.branch,
+        #             ["name","branch", "city", "state", "state_bifurcation", "zone"], as_dict=True
+        #         )
+        #         if branch:
+        #             employee.branch_name = branch.branch
+        #             employee.city = branch.city
+        #             employee.state_bifurcation = branch.state_bifurcation
+        #             employee.state = branch.state
+        #             employee.zone = branch.zone
+
+        #     if self.new_company and self.company != self.new_company:
+        #         employee.company = self.new_company
+        #         employee.entity_date_of_joining = self.transfer_date
+        #     employee.save()
+
         else:
             # Non-duplicate transfers
             employee = update_employee_work_history(
                 employee, self.transfer_details, date=self.transfer_date
             )
+
+            # ✅ Update branch-related fields
+            if employee.branch:
+                branch = frappe.db.get_value(
+                    "Branch", employee.branch,
+                    ["name", "branch", "city", "state", "state_bifurcation", "zone"],
+                    as_dict=True
+                )
+                if branch:
+                    employee.branch_name = branch.branch
+                    employee.city = branch.city
+                    employee.state_bifurcation = branch.state_bifurcation
+                    employee.state = branch.state
+                    employee.zone = branch.zone
+                    
+                    from vastu.vastu.custom_scripts.employee.employee import get_hr_manager
+                    # ✅ Fetch HR Manager details from State
+                    if branch.state:
+                        try:
+                            user_id, user_code, user_name = get_hr_manager(employee.state)
+
+                            employee.hr_manager = user_id
+                            employee.custom_manager_code = user_code
+                            employee.hr_manager_name = user_name
+                            employee.save()
+                        except Exception as e:
+                            frappe.log_error(frappe.get_traceback(), "HR Manager Fetch Failed")
+                            frappe.msgprint(f"Could not fetch HR Manager for state {branch.state}")
+
+            # ✅ Update company info if changed
             if self.new_company and self.company != self.new_company:
                 employee.company = self.new_company
                 employee.entity_date_of_joining = self.transfer_date
-            employee.save()
+
+            employee.save(ignore_permissions=True)
+
+@frappe.whitelist()
+def get_hr_manager(state):
+    zone_doc = frappe.get_doc("State", state)
+    if not zone_doc or not zone_doc.entity_manager:
+        frappe.throw(f"Could not fetch HR Manager for state {state}")
+
+    for i in zone_doc.entity_manager:
+        emp = frappe.db.get_value(
+            "Employee",
+            {"employee_number": i.manager},  # safer if you have employee_number field
+            ["name", "user_id"],
+            as_dict=True,
+        )
+
+        if not emp:
+            emp = frappe.db.get_value(
+                "Employee",
+                {"name": i.manager},  # fallback if name matches
+                ["name", "user_id"],
+                as_dict=True,
+            )
+
+        if not emp:
+            frappe.throw(f"Employee not found for manager code {i.manager}")
+
+        return emp.user_id, i.manager, i.manager_name
 
 
 def autoname(doc,method):

@@ -940,19 +940,49 @@ def resignation_user_disable_for_passed_dated():
 	frappe.enqueue(method="vastu.vastu.scheduler.resignation_user_disable_for_l2",queue='long',timeout=3000,is_async=True)
 	
 
+# @frappe.whitelist()
+# def resignation_user_disable_for_l1():
+# 	today_date = today()
+# 	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L1" and expected_relieving_date < '{0}' """.format(today_date), as_dict=1)
+# 	for i in emp_resignation_list:
+# 		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
+# 		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
+# 		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
+# 		emp_doc.db_set("status","Inactive")
+# 		emp_user = frappe.get_doc("User",emp_doc.user_id)
+# 		emp_user.db_set("enabled",0)
+# 		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
+# 		frappe.db.commit()
+
 @frappe.whitelist()
 def resignation_user_disable_for_l1():
-	today_date = today()
-	emp_resignation_list = frappe.db.sql("""SELECT name from `tabEmployee Resignation` where workflow_state = "Pending With L1" and expected_relieving_date < '{0}' """.format(today_date), as_dict=1)
-	for i in emp_resignation_list:
-		emp_resignation_doc = frappe.get_doc("Employee Resignation",i.name)
-		emp_doc = frappe.get_doc("Employee",emp_resignation_doc.employee)
-		emp_doc.db_set("relieving_date",emp_resignation_doc.expected_relieving_date)
-		emp_doc.db_set("status","Inactive")
-		emp_user = frappe.get_doc("User",emp_doc.user_id)
-		emp_user.db_set("enabled",0)
-		emp_resignation_doc.db_set('workflow_state','Submitted (Via System)')
-		frappe.db.commit()
+    today_date = frappe.utils.today()
+    
+    emp_resignation_list = frappe.db.sql("""
+        SELECT name,
+               COALESCE(approved_relieving_date, expected_relieving_date) AS relieving_date
+        FROM `tabEmployee Resignation`
+        WHERE workflow_state = "Pending With L1"
+          AND COALESCE(approved_relieving_date, expected_relieving_date) < %s
+    """, today_date, as_dict=1)
+
+    for i in emp_resignation_list:
+        emp_resignation_doc = frappe.get_doc("Employee Resignation", i.name)
+
+        # Use relieving_date from SQL (already coalesced)
+        relieving_date = i.relieving_date
+
+        emp_doc = frappe.get_doc("Employee", emp_resignation_doc.employee)
+        emp_doc.db_set("relieving_date", relieving_date)
+        emp_doc.db_set("status", "Inactive")
+
+        if emp_doc.user_id:
+            emp_user = frappe.get_doc("User", emp_doc.user_id)
+            emp_user.db_set("enabled", 0)
+
+        emp_resignation_doc.db_set('workflow_state', 'Submitted (Via System)')
+
+    frappe.db.commit()
 
 @frappe.whitelist()
 def resignation_user_disable_for_l2():
@@ -2903,4 +2933,258 @@ frappe.enqueue(
 )
 
 
+
+
+
+import frappe
+from frappe.utils import getdate, add_months, nowdate
+from datetime import date
+from calendar import monthrange
+
+@frappe.whitelist()
+def monthly_leave_allocation():
+    try:
+        from_date = getdate("2025-01-01")
+        to_date = getdate("2025-12-31")
+        cur_date = getdate(nowdate())
+
+        # ✅ Fetch employees (Active or Resigned) who do NOT have any LPA
+        employees = frappe.db.sql("""
+            SELECT 
+                emp.name,
+                emp.company,
+                emp.confirmation_status,
+                emp.final_confirmation_date,
+                emp.date_of_joining,
+                emp.relieving_date,
+                CASE
+                    WHEN LOWER(emp.confirmation_status) = 'confirmed' THEN 'Privilege Leave for Confirmed Employees'
+                    ELSE 'Privilege Leave for Employees on Probation'
+                END AS leave_type
+            FROM `tabEmployee` emp
+            WHERE emp.status IN ('Active', 'Resigned')
+            AND NOT EXISTS (
+                SELECT 1 FROM `tabLeave Policy Assignment` lpa
+                WHERE lpa.employee = emp.name
+                    AND lpa.docstatus = 1
+                    AND lpa.effective_from BETWEEN %s AND %s
+            )
+        """, (from_date, to_date), as_dict=True)
+
+        # return len(employees)
+        for emp in employees:
+            emp_name = emp.name
+            confirmation_status = emp.confirmation_status or ""
+            confirmation_date = emp.final_confirmation_date
+            doj = emp.date_of_joining
+            relieving_date = emp.relieving_date
+
+            # Determine leave type based on confirmation status
+            if confirmation_status.lower() == "confirmed":
+                leave_type = "Privilege Leave for Confirmed Employees"
+            else:
+                leave_type = "Privilege Leave for Employees on Probation"
+
+            # 1️⃣ Sum existing allocations from Leave Ledger Entry (non-carry-forward)
+            ledger_total = frappe.db.sql("""
+                SELECT COALESCE(SUM(leaves), 0) AS total_allocated
+                FROM `tabLeave Ledger Entry`
+                WHERE employee = %s
+                AND transaction_type IN ('Leave Allocation')
+                AND leave_type = %s
+                AND docstatus = 1
+                AND to_date BETWEEN %s AND %s
+                AND (is_carry_forward IS NULL OR is_carry_forward = 0)
+            """, (emp_name, leave_type, from_date, to_date), as_dict=True)
+
+            total_allocated = ledger_total[0].total_allocated or 0
+
+            # 2️⃣ Calculate YTD entitlement till current date
+            ytd = get_ytd_entitlement(emp_name, cur_date, confirmation_date, confirmation_status, doj, from_date, relieving_date)
+            # print(ytd)
+            # print(total_allocated)
+
+            frappe.logger().info(f"{emp_name} - YTD Entitlement: {ytd}, Allocated: {total_allocated}")
+
+            # 3️⃣ If YTD > total allocated → allocate difference
+            if ytd > total_allocated:
+                diff = ytd - total_allocated
+                allocate_or_update_leaves(emp_name, leave_type, diff, from_date, to_date)
+                frappe.logger().info(f"Allocated additional {diff} leaves for {emp_name} ({leave_type})")
+            else:
+                frappe.logger().info(f"No new allocation needed for {emp_name}")
+
+        frappe.logger().info("Monthly leave allocation completed successfully.")
+
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "Monthly Leave Allocation Error")
+        frappe.logger().error(f"Error in monthly_leave_allocation: {str(e)}")
+
+
+def allocate_or_update_leaves(emp_name, leave_type, leaves_to_add, from_date, to_date):
+    """Safely updates existing allocation or creates a new one without overlap"""
+    existing_alloc = frappe.db.sql("""
+        SELECT name
+        FROM `tabLeave Allocation`
+        WHERE employee = %s
+          AND leave_type = %s
+          AND docstatus = 1
+          AND leave_policy_assignment IS NULL
+          AND from_date >= %s
+          AND to_date <= %s
+        LIMIT 1
+    """, (emp_name, leave_type, from_date, to_date), as_dict=True)
+
+    if existing_alloc:
+        # ✅ Update existing allocation
+        alloc_doc = frappe.get_doc("Leave Allocation", existing_alloc[0].name)
+        alloc_doc.new_leaves_allocated = (alloc_doc.new_leaves_allocated or 0) + leaves_to_add
+        alloc_doc.save(ignore_permissions=True)
+        alloc_doc.submit()
+        frappe.db.commit()
+        frappe.logger().info(f"Updated existing allocation {alloc_doc.name} for {emp_name}: +{leaves_to_add}")
+    # else:
+    #     # ✅ Create new allocation only if no overlap exists
+    #     alloc = frappe.new_doc("Leave Allocation")
+    #     alloc.employee = emp_name
+    #     alloc.employee_name = frappe.db.get_value("Employee", emp_name, "employee_name")
+    #     alloc.leave_type = leave_type
+    #     alloc.from_date = from_date
+    #     alloc.to_date = to_date
+    #     # alloc.leave_policy_assignment = None
+    #     alloc.total_leaves_allocated = leaves_to_add
+    #     alloc.insert(ignore_permissions=True)
+    #     alloc.submit()
+    #     frappe.db.commit()
+    #     frappe.logger().info(f"Created new allocation for {emp_name}: {leaves_to_add} {leave_type}")
+
+
+def get_ytd_entitlement(employee, to_date, confirmation_date, confirmation_status, doj, from_date, relieving_date=None):
+	from calendar import monthrange
+
+	if not doj:
+		return 0
+
+	ytd = 0
+	doj = getdate(doj)
+	confirmation_date = getdate(confirmation_date) if confirmation_date else None
+	relieving_date = getdate(relieving_date) if relieving_date else None
+
+	start_month = date(from_date.year, 1, 1)
+	end_month = date(to_date.year, to_date.month, 1)
+
+	current = start_month
+	while current <= end_month:
+		month_start = current
+		last_day = monthrange(current.year, current.month)[1]
+		month_end = date(current.year, current.month, last_day)
+
+		# Skip if joined in or after this month
+		if doj >= month_start:
+			current = add_months(current, 1)
+			continue
+
+		# Skip if relieved before this month
+		if relieving_date and relieving_date < month_start:
+			current = add_months(current, 1)
+			continue
+
+		# Default: Probation entitlement
+		leave_entitlement = 1
+
+		# Apply confirmed leave only if:
+		# 1. Status = Confirmed
+		# 2. Confirmation date is before current month (not in same month)
+		if confirmation_status == "Confirmed" and confirmation_date:
+			if confirmation_date < month_start:
+				leave_entitlement = 2.5
+
+		ytd += leave_entitlement
+		current = add_months(current, 1)
+
+	return ytd
+
+
+def get_employees_missing_leave_allocation():
+    from_date = getdate("2025-01-01")
+    to_date = getdate("2025-12-31")
+
+    employees = frappe.get_all(
+        "Employee",
+        filters={
+            "status": ["in", ["Active", "Resign"]],
+            "confirmation_status": ["in", ["On Probation"]],
+        },
+        fields=["name", "employee_name", "confirmation_status", "final_confirmation_date", "date_of_joining"]
+    )
+
+    missing_allocations = []
+
+    for emp in employees:
+        if emp.confirmation_status == "Confirmed":
+            leave_type = "Privilege Leave for Confirmed Employees"
+        else:
+            leave_type = "Privilege Leave for Employees on Probation"
+
+        exists = frappe.db.sql("""
+            SELECT name
+            FROM `tabLeave Allocation`
+            WHERE employee = %s
+              AND leave_type = %s
+              AND docstatus = 1
+              AND from_date <= %s
+              AND to_date >= %s
+            LIMIT 1
+        """, (emp.name, leave_type, to_date, from_date), as_dict=True)
+
+        if not exists:
+            missing_allocations.append({
+                "employee": emp.name,
+                "employee_name": emp.employee_name,
+                "confirmation_status": emp.confirmation_status,
+                "confirmation_date": emp.final_confirmation_date,
+                "date_of_joining": emp.date_of_joining
+            })
+
+    return missing_allocations
+
+
+def sheculer_to_allocate_leave_who_dont_have_leave_alllocation():
+    # ==== MAIN EXECUTION ====
+    from_date = getdate("2025-01-01")
+    to_date = getdate("2025-10-31")
+    
+    missing = get_employees_missing_leave_allocation()
+    
+    for emp in missing:
+        leaves = get_ytd_entitlement(
+            emp["employee"],
+            to_date,
+            emp.get("confirmation_date"),
+            emp.get("confirmation_status"),
+            emp.get("date_of_joining"),
+            from_date
+        )
+    
+        alloc = frappe.new_doc("Leave Allocation")
+        alloc.employee = emp["employee"]
+        alloc.employee_name = emp["employee_name"]
+        alloc.leave_type = "Privilege Leave for Confirmed Employees" if emp["confirmation_status"] == "Confirmed" else "Privilege Leave for Employees on Probation"
+        alloc.from_date = emp.get("date_of_joining")
+        alloc.to_date = to_date
+        alloc.new_leaves_allocated = leaves
+        # alloc.total_leaves_allocated = leaves
+        alloc.insert(ignore_permissions=True)
+        alloc.submit()
+        frappe.db.commit()
+    
+        frappe.logger().info(f"✅ Created allocation for {emp['employee']} ({leaves} leaves)")
+
+@frappe.whitelist()
+def sheculer_to_allocate_leave_who_dont_have_leave_alllocation_enque():
+	frappe.enqueue(method="vastu.vastu.scheduler.sheculer_to_allocate_leave_who_dont_have_leave_alllocation",queue='long',timeout=30000,is_async=True)
+
+@frappe.whitelist()
+def monthly_leave_allocation_enque():
+	frappe.enqueue(method="vastu.vastu.scheduler.monthly_leave_allocation",queue='long',timeout=30000,is_async=True)
 

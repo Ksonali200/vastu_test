@@ -8,6 +8,8 @@
  "engine": "InnoDB",
  "field_order": [
   "undertaking_template",
+  "undertaking_template_vhfc",
+  "undertaking_template_vfipl",
   "medical_fitness_form_template",
   "medical_fitness_form_for_vastu_finserve_india_private_limited",
   "self_declaration_form_template",
@@ -67,12 +69,22 @@
    "fieldname": "hr_compliance_form_for_vastu_finserve_india_private_limited",
    "fieldtype": "Attach",
    "label": "HR compliance form for Vastu Finserve India Private Limited"
+  },
+  {
+   "fieldname": "undertaking_template_vhfc",
+   "fieldtype": "Attach",
+   "label": "Undertaking Template VHFC"
+  },
+  {
+   "fieldname": "undertaking_template_vfipl",
+   "fieldtype": "Attach",
+   "label": "Undertaking Template VFIPL"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-02-19 11:34:02.564407",
+ "modified": "2025-09-29 10:54:13.863723",
  "modified_by": "Administrator",
  "module": "Vastu",
  "name": "HR Templates Settings",

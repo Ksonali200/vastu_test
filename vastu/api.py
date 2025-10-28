@@ -1011,37 +1011,114 @@ def get_new_employees(since):
     return employees
 
 
-@frappe.whitelist()
-def mybiz_employee_list(api_key, datasetKey, last_modified):
+# @frappe.whitelist()
+# def mybiz_employee_list(api_key, datasetKey, last_modified):
+#     data = frappe.local.form_dict
+
+#     if frappe.session.user != "api23@vastuhfc.com":
+#         frappe.throw("Unauthorized user")
+
+#     # Get API settings from single DocType
+#     api_settings = frappe.get_single("MyBiz API Settings")
+
+#     if data.api_key != api_settings.api_key_for_mmt:
+#         return {"status": 0, "error": "Invalid API key"}
+
+#     last_modified = get_datetime(data.last_modified)
+#     dataset_key = data.datasetKey
+#     filters = {}
+
+#     if dataset_key == api_settings.dataset_key_active:
+#         filters = {
+#             "status": ["in", ["Active", "Resigned"]],
+#             "modified": [">", last_modified]
+#         }
+#     elif dataset_key == api_settings.dataset_key_inactive:
+#         filters = {
+#             "status": "Inactive",
+#             "modified": [">", last_modified]
+#         }
+#     else:
+#         return {"status": 0, "error": "Invalid datasetKey provided."}
+
+    # employees = frappe.db.sql("""
+    #     SELECT
+    #         name AS employee_id,
+    #         first_name,
+    #         last_name,
+    #         gender,
+    #         department AS department_name,
+    #         designation AS designation_name,
+    #         l1_manager AS direct_manager_email,
+    #         company_email AS company_email_id,
+    #         cell_number AS office_mobile_no,
+    #         custom_travel_grade AS grade,
+    #         l1_manager AS l1_manager_email,
+    #         l2_manager AS l2_manager_email,
+    #         state,
+    #         branch_name,
+    #         CASE 
+    #             WHEN company = 'Vastu Housing Finance Corporation Limited' THEN 'VHFCL'
+    #             WHEN company = 'Vastu Finserve India Private Limited' THEN 'VFIPL'
+    #             ELSE company
+    #         END AS cost_center
+    #     FROM `tabEmployee`
+    #     WHERE status {status_filter} AND modified > %(last_modified)s
+    # """.format(
+    #     status_filter="IN ('Active', 'Resigned')" if dataset_key == api_settings.dataset_key_active else "= 'Inactive'"
+    # ), {
+    #     "last_modified": last_modified
+    # }, as_dict=True)
+
+
+#     return {
+#         "status": 1,
+#         "message": "Successfully loaded all employees data",
+#         "employee_data": employees
+#     }
+
+
+
+@frappe.whitelist(allow_guest=True)
+def mybiz_employee_list(api_key=None, datasetKey=None, last_modified=None):
     data = frappe.local.form_dict
 
+    # Validate user
     if frappe.session.user != "api23@vastuhfc.com":
-        frappe.throw("Unauthorized user")
+        frappe.local.response["status"] = 0
+        frappe.local.response["error"] = "Unauthorized user"
+        return
 
-    # Get API settings from single DocType
+    # Get API settings
     api_settings = frappe.get_single("MyBiz API Settings")
 
-    if data.api_key != api_settings.api_key_for_mmt:
-        return {"status": 0, "error": "Invalid API key"}
+    # Validate API key
+    if data.get("api_key") != api_settings.api_key_for_mmt:
+        frappe.local.response["status"] = 0
+        frappe.local.response["error"] = "Invalid API key"
+        return
 
-    last_modified = get_datetime(data.last_modified)
-    dataset_key = data.datasetKey
-    filters = {}
+    # Validate and parse parameters
+    if not data.get("datasetKey") or not data.get("last_modified"):
+        frappe.local.response["status"] = 0
+        frappe.local.response["error"] = "Missing required parameters (datasetKey, last_modified)"
+        return
 
+    last_modified = get_datetime(data.get("last_modified"))
+    dataset_key = data.get("datasetKey")
+
+    # Define SQL condition
     if dataset_key == api_settings.dataset_key_active:
-        filters = {
-            "status": ["in", ["Active", "Resigned"]],
-            "modified": [">", last_modified]
-        }
+        status_filter = "IN ('Active', 'Resigned')"
     elif dataset_key == api_settings.dataset_key_inactive:
-        filters = {
-            "status": "Inactive",
-            "modified": [">", last_modified]
-        }
+        status_filter = "= 'Inactive'"
     else:
-        return {"status": 0, "error": "Invalid datasetKey provided."}
+        frappe.local.response["status"] = 0
+        frappe.local.response["error"] = "Invalid datasetKey provided."
+        return
 
-    employees = frappe.db.sql("""
+    # Fetch employee data
+    employees = frappe.db.sql(f"""
         SELECT
             name AS employee_id,
             first_name,
@@ -1064,18 +1141,13 @@ def mybiz_employee_list(api_key, datasetKey, last_modified):
             END AS cost_center
         FROM `tabEmployee`
         WHERE status {status_filter} AND modified > %(last_modified)s
-    """.format(
-        status_filter="IN ('Active', 'Resigned')" if dataset_key == api_settings.dataset_key_active else "= 'Inactive'"
-    ), {
-        "last_modified": last_modified
-    }, as_dict=True)
+    """, {"last_modified": last_modified}, as_dict=True)
 
+    # Build final response (exact expected structure)
+    frappe.local.response["status"] = 1
+    frappe.local.response["message"] = "Successfully loaded all employees data"
+    frappe.local.response["employee_data"] = employees
 
-    return {
-        "status": 1,
-        "message": "Successfully loaded all employees data",
-        "employee_data": employees
-    }
 
 
 from frappe.auth import LoginManager

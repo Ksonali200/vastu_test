@@ -162,6 +162,7 @@ override_doctype_class = {
     "Appraisal Cycle": "vastu.vastu.custom_scripts.appraisal_cycle.appraisal_cycle.CustomAppraisalCycle",
     "Appraisal" : "vastu.vastu.custom_scripts.appraisal.appraisal.CustomAppraisal",
     "Employee Performance Feedback": "vastu.vastu.custom_scripts.employee_performance_feedback.employee_performance_feedback.CustomEmployeePerformanceFeedback",
+    "Leave Allocation": "vastu.vastu.custom_scripts.leave_allocation.leave_allocation.CustomLeaveAllocation",
 }   #............
 
 
@@ -554,6 +555,8 @@ scheduler_events = {
         # "*/4 * * * *":["vastu.vastu.scheduler.update_pip_state"],
         "*/3 * * * *":["vastu.vastu.scheduler.restore_employee_checkins"],
 
+        "20 11 28 10 *": ["vastu.vastu.scheduler.sheculer_to_allocate_leave_who_dont_have_leave_alllocation_enque"],
+        "15 8 1 * *": ["vastu.vastu.scheduler.monthly_leave_allocation_enque"],
     },
 
     "daily": [
