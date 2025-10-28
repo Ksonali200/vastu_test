@@ -18,6 +18,31 @@ from datetime import date
 from calendar import monthrange
 
 
+def update_pip_state():
+	print("PSP")
+	records = frappe.get_all(
+		"Employee Performance Improvement Plan",
+		filters={"pip_state": ["in", ["PIP 1", "PIP 2"]]},
+		fields=["name", "pip_state"]
+	)
+
+	for rec in records:
+		old_state = rec.pip_state
+		new_state = None
+
+		if old_state == "PIP 1":
+			new_state = "PSP1"
+		elif old_state == "PIP 2":
+			new_state = "PSP2"
+
+		if new_state:
+			frappe.db.set_value("Employee Performance Improvement Plan", rec.name, "pip_state", new_state)
+			print(f"Updated {rec.name}: {old_state} → {new_state}")
+
+	frappe.db.commit()
+	print("✅ All applicable records updated successfully.")
+
+ 
 	
 @frappe.whitelist()
 def get_vastu_settings():
@@ -2853,8 +2878,59 @@ def delete_employee():
         timeout=300  
     )
 
+import frappe
+import json
+import traceback
 
+def restore_employee_checkins():
+	start_date = "2025-10-25"
+	end_date = "2025-10-27"
+	batch_size = 200
 
+	deleted_docs = frappe.get_all(
+		"Deleted Document",
+		filters={
+			"deleted_doctype": "Employee Checkin",
+			"creation": ["between", [start_date, end_date]],
+			"restored": 0
+		},
+		fields=["name", "deleted_name", "data"],
+		limit=batch_size
+	)
+
+	if not deleted_docs:
+		return
+
+	for d in deleted_docs:
+		try:
+			deleted = frappe.get_doc("Deleted Document", d.name)
+			data = json.loads(deleted.data)
+			doc = frappe.get_doc(data)
+
+			try:
+				doc.insert(ignore_permissions=True)
+			except frappe.DocstatusTransitionError:
+				doc.docstatus = 0
+				doc.insert(ignore_permissions=True)
+
+			doc.add_comment("Edit", f"Restored {deleted.deleted_name} as {doc.name}")
+
+			deleted.new_name = doc.name
+			deleted.restored = 1
+			deleted.db_update()
+
+			frappe.db.commit()
+
+		except Exception as e:
+			frappe.db.rollback()
+			error_message = f"Error restoring {d.deleted_name}: {str(e)}\n{traceback.format_exc()}"
+			frappe.log_error(title="Employee Checkin Restore Error", message=error_message)
+
+frappe.enqueue(
+	"vastu.vastu.scheduler.restore_employee_checkins",
+	queue="default",
+	timeout=300
+)
 
 
 
