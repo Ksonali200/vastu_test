@@ -858,6 +858,38 @@ def get_policy_documents():
                 p.policy_pdf_url = f"{site_url}/files/{p.policy_pdf}"
     return policies
 
+@frappe.whitelist()
+def verify_policy_access(file):
+    user = frappe.session.user
+    if user == "Guest":
+        return {"status": "denied"}
+
+    # ✅ Allow Administrator or System Manager to view all
+    if user == "Administrator" or frappe.has_role("System Manager"):
+        return {"status": "allowed"}
+
+    # Get user's company
+    emp = frappe.get_all("Employee", filters={"user_id": user}, fields=["company"])
+    company = emp[0].company if emp else None
+
+    # Find matching Policy Document for the file
+    file_name = file.split("/")[-1]
+    policy = frappe.db.get_value(
+        "Policy Document",
+        {"policy_pdf": ["like", f"%{file_name}%"]},
+        ["name", "company"]
+    )
+
+    if not policy:
+        return {"status": "denied"}
+
+    policy_company = policy[1] if isinstance(policy, tuple) else policy
+
+    if policy_company in ["Both", company]:
+        return {"status": "allowed"}
+    else:
+        return {"status": "denied"}
+
 
 @frappe.whitelist()
 def get_employee_for_session_user():
