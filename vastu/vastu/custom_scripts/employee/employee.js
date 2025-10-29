@@ -93,7 +93,7 @@ frappe.ui.form.on("Employee",{
 	designation:function(frm){
 		var abriv = ['FOS', 'SM']
 		if(frm.doc.confirmation_status == 'On Probation' && abriv.includes(frm.doc.abbreviates)){
-			frm.set_value("notice_number_of_days", 7);
+			frm.set_value("notice_number_of_days", 30);
 		}
 
 		else{
@@ -123,7 +123,7 @@ frappe.ui.form.on("Employee",{
 				frm.set_value("custom_probation_period", 0);
 			}
 			if(frm.doc.confirmation_status == 'On Probation' && frm.doc.abbreviates == 'FOS'){
-				frm.set_value("notice_number_of_days", 7);
+				frm.set_value("notice_number_of_days", 30);
 			}
 		}
 	},
