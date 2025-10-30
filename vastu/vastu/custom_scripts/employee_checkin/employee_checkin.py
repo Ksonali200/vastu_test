@@ -9,6 +9,14 @@ from frappe.permissions import (
 from frappe.utils import nowdate,getdate
 from datetime import date
 from frappe.utils.background_jobs import enqueue
+from hrms.hr.doctype.employee_checkin.employee_checkin import EmployeeCheckin
+
+class CustomEmployeeCheckin(EmployeeCheckin):
+	def validate(self):
+		# frappe.throw("test")
+			# validate_active_employee(self.employee)
+		self.validate_duplicate_log()
+		self.fetch_shift()
 
 def after_insert(doc,method):
 	if not doc.shift:
