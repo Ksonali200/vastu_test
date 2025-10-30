@@ -87,12 +87,16 @@ frappe.ui.form.on("Employee",{
 		if(frm.doc.confirmation_status == 'Probation extended'){
 			frm.set_value("custom_probation_period", 0);
 		}
+		var abriv = ['FOS', 'SM']
+		if(frm.doc.confirmation_status == 'On Probation' ||frm.doc.confirmation_status=='Probation extended' && abriv.includes(frm.doc.abbreviates)){
+			frm.set_value("notice_number_of_days", 30);
+		}
 		
 	},
 
 	designation:function(frm){
 		var abriv = ['FOS', 'SM']
-		if(frm.doc.confirmation_status == 'On Probation' && abriv.includes(frm.doc.abbreviates)){
+		if(frm.doc.confirmation_status == 'On Probation' ||frm.doc.confirmation_status=='Probation extended' && abriv.includes(frm.doc.abbreviates)){
 			frm.set_value("notice_number_of_days", 30);
 		}
 
