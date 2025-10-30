@@ -35,79 +35,116 @@ See https://github.com/adobe-type-tools/cmap-resources
 
   <script src="viewer.js" type="module"></script>
 
-<script>
-  function addWatermarks() {
-    fetch("/api/method/vastu.api.get_employee_for_session_user")
-      .then(response => response.json())
-      .then(data => {
-        if (!data.message) return;
+  <script>
+    async function verifyAccess() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const file_url = urlParams.get("file");
 
-        // Remove existing watermarks
-        const oldMarks = document.querySelector(".multi-watermark");
-        if (oldMarks) oldMarks.remove();
+      if (!file_url) {
+        alert("Missing file parameter.");
+        window.location.href = "/policies";
+        return false;
+      }
 
-        const emp = data.message;
-        const full_name = emp.employee_name || "Confidential";
-        const doc_name = emp.name || "EMPXXXX";
-        const today = new Date().toISOString().split('T')[0];
-        const watermarkText = `${full_name} - ${doc_name} - ${today}`;
+      try {
+        const res = await fetch(`/api/method/vastu.api.verify_policy_access?file=${encodeURIComponent(file_url)}`);
+        const data = await res.json();
 
-        const rows = 20; // ✅ Change as needed
-        const cols = Math.floor(window.innerWidth / 300); // ✅ Adjust based on screen width
-
-        const container = document.createElement("div");
-        container.className = "multi-watermark";
-
-        // ✅ Set dynamic grid
-        container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-        container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-
-        for (let i = 0; i < rows * cols; i++) {
-          const mark = document.createElement("div");
-          mark.className = "watermark-line";
-          mark.textContent = watermarkText;
-          container.appendChild(mark);
+        if (data.exc) throw data.exc;
+        if (!data.message || data.message.status !== "allowed") {
+          document.body.innerHTML = `
+            <div style="text-align:center; margin-top:100px;">
+              <h2 style="color:red;">Access Denied</h2>
+              <p>You are not authorized to view this document.</p>
+              <a href="/policies" class="btn btn-primary mt-3">Go Back</a>
+            </div>`;
+          return false;
         }
+        return true;
+      } catch (err) {
+        console.error("Access check failed:", err);
+        document.body.innerHTML = `
+          <div style="text-align:center; margin-top:100px;">
+            <h2 style="color:red;">Error verifying access</h2>
+            <p>Unable to verify your access to this document.</p>
+          </div>`;
+        return false;
+      }
+    }
 
-        document.body.appendChild(container);
+    async function addWatermarks() {
+      const res = await fetch("/api/method/vastu.api.get_employee_for_session_user");
+      const data = await res.json();
+
+      if (!data.message) return;
+
+      const oldMarks = document.querySelector(".multi-watermark");
+      if (oldMarks) oldMarks.remove();
+
+      const emp = data.message;
+      const full_name = emp.employee_name || "Confidential";
+      const doc_name = emp.name || "EMPXXXX";
+      const today = new Date().toISOString().split('T')[0];
+      const watermarkText = `${full_name} - ${doc_name} - ${today}`;
+
+      const rows = 20;
+      const cols = Math.floor(window.innerWidth / 300);
+
+      const container = document.createElement("div");
+      container.className = "multi-watermark";
+      container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+      for (let i = 0; i < rows * cols; i++) {
+        const mark = document.createElement("div");
+        mark.className = "watermark-line";
+        mark.textContent = watermarkText;
+        container.appendChild(mark);
+      }
+
+      document.body.appendChild(container);
+    }
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      // 🔐 Verify access first
+      const allowed = await verifyAccess();
+      if (!allowed) return;
+
+      // 🧩 Then continue with watermark & viewer setup
+      const download = document.getElementById("downloadButton");
+      if (download) download.remove();
+
+      document.addEventListener("contextmenu", e => e.preventDefault());
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+        }
       });
-  }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    const download = document.getElementById("downloadButton");
-    if (download) download.remove();
+      addWatermarks();
 
-    document.addEventListener("contextmenu", e => e.preventDefault());
-    document.addEventListener("keydown", function (e) {
-      if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(e.key.toLowerCase())) {
-        e.preventDefault();
+      const contentArea = document.getElementById("viewerContainer");
+      if (contentArea) {
+        window.addEventListener("blur", () => contentArea.classList.add("blurred-content"));
+        window.addEventListener("focus", () => contentArea.classList.remove("blurred-content"));
+        if (document.hidden) contentArea.classList.add("blurred-content");
       }
     });
 
-    addWatermarks();
-
-    const contentArea = document.getElementById("viewerContainer");
-    if (contentArea) {
-      window.addEventListener("blur", () => contentArea.classList.add("blurred-content"));
-      window.addEventListener("focus", () => contentArea.classList.remove("blurred-content"));
-      if (document.hidden) contentArea.classList.add("blurred-content");
-    }
-  });
-
-  document.addEventListener("fullscreenchange", () => {
-    setTimeout(() => addWatermarks(), 300);
-  });
-
-  window.addEventListener("presentationmodechanged", (e) => {
-    if (e.detail?.active) {
+    document.addEventListener("fullscreenchange", () => {
       setTimeout(() => addWatermarks(), 300);
-    }
-  });
+    });
 
-  window.addEventListener("resize", () => {
-    setTimeout(() => addWatermarks(), 300); // Recalculate grid on resize
-  });
-</script>
+    window.addEventListener("presentationmodechanged", (e) => {
+      if (e.detail?.active) {
+        setTimeout(() => addWatermarks(), 300);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      setTimeout(() => addWatermarks(), 300);
+    });
+  </script>
 
   </head>
 
