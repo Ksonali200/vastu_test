@@ -16,7 +16,7 @@ class CustomLeaveAllocation(LeaveAllocation):
         company = frappe.db.get_value("Employee", self.employee, "company")
         leave_period = get_leave_period(self.from_date, self.to_date, company)
         max_leaves_allowed = frappe.db.get_value("Leave Type", self.leave_type, "max_leaves_allowed") or 0
-        carry_forwarded_leaves = flt(self.carry_forward) or 0
+        carry_forwarded_leaves = flt(self.unused_leaves) or 0
 
         if max_leaves_allowed > 0:
             leave_allocated = 0
@@ -30,9 +30,9 @@ class CustomLeaveAllocation(LeaveAllocation):
                 )
 
             leave_allocated += flt(self.new_leaves_allocated)
-
+            # frappe.throw(f"leave_allocated : {leave_allocated}")
             # ✅ Now allow up to (max_leaves_allowed + carry_forward)
-            if leave_allocated > (max_leaves_allowed + carry_forwarded_leaves):
+            if self.total_leaves_allocated > (max_leaves_allowed + carry_forwarded_leaves):
                 frappe.throw(
                     _(
                         "Total allocated leaves ({0}) exceed allowed limit ({1}) "
