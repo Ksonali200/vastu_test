@@ -2878,59 +2878,59 @@ def delete_employee():
         timeout=300  
     )
 
-import frappe
-import json
-import traceback
+# import frappe
+# import json
+# import traceback
 
-def restore_employee_checkins():
-	start_date = "2025-10-25"
-	end_date = "2025-10-27"
-	batch_size = 200
+# def restore_employee_checkins():
+# 	start_date = "2025-10-25"
+# 	end_date = "2025-10-27"
+# 	batch_size = 200
 
-	deleted_docs = frappe.get_all(
-		"Deleted Document",
-		filters={
-			"deleted_doctype": "Employee Checkin",
-			"creation": ["between", [start_date, end_date]],
-			"restored": 0
-		},
-		fields=["name", "deleted_name", "data"],
-		limit=batch_size
-	)
+# 	deleted_docs = frappe.get_all(
+# 		"Deleted Document",
+# 		filters={
+# 			"deleted_doctype": "Employee Checkin",
+# 			"creation": ["between", [start_date, end_date]],
+# 			"restored": 0
+# 		},
+# 		fields=["name", "deleted_name", "data"],
+# 		limit=batch_size
+# 	)
 
-	if not deleted_docs:
-		return
+# 	if not deleted_docs:
+# 		return
 
-	for d in deleted_docs:
-		try:
-			deleted = frappe.get_doc("Deleted Document", d.name)
-			data = json.loads(deleted.data)
-			doc = frappe.get_doc(data)
+# 	for d in deleted_docs:
+# 		try:
+# 			deleted = frappe.get_doc("Deleted Document", d.name)
+# 			data = json.loads(deleted.data)
+# 			doc = frappe.get_doc(data)
 
-			try:
-				doc.insert(ignore_permissions=True)
-			except frappe.DocstatusTransitionError:
-				doc.docstatus = 0
-				doc.insert(ignore_permissions=True)
+# 			try:
+# 				doc.insert(ignore_permissions=True)
+# 			except frappe.DocstatusTransitionError:
+# 				doc.docstatus = 0
+# 				doc.insert(ignore_permissions=True)
 
-			doc.add_comment("Edit", f"Restored {deleted.deleted_name} as {doc.name}")
+# 			doc.add_comment("Edit", f"Restored {deleted.deleted_name} as {doc.name}")
 
-			deleted.new_name = doc.name
-			deleted.restored = 1
-			deleted.db_update()
+# 			deleted.new_name = doc.name
+# 			deleted.restored = 1
+# 			deleted.db_update()
 
-			frappe.db.commit()
+# 			frappe.db.commit()
 
-		except Exception as e:
-			frappe.db.rollback()
-			error_message = f"Error restoring {d.deleted_name}: {str(e)}\n{traceback.format_exc()}"
-			frappe.log_error(title="Employee Checkin Restore Error", message=error_message)
+# 		except Exception as e:
+# 			frappe.db.rollback()
+# 			error_message = f"Error restoring {d.deleted_name}: {str(e)}\n{traceback.format_exc()}"
+# 			frappe.log_error(title="Employee Checkin Restore Error", message=error_message)
 
-frappe.enqueue(
-	"vastu.vastu.scheduler.restore_employee_checkins",
-	queue="default",
-	timeout=300
-)
+# frappe.enqueue(
+# 	"vastu.vastu.scheduler.restore_employee_checkins",
+# 	queue="default",
+# 	timeout=300
+# )
 
 
 
