@@ -34,7 +34,7 @@ frappe.ui.form.on('Test Checkin', {
                     frappe.show_alert(`✅ Uploaded ${Math.min(i + chunk_size, total)} / ${total}`);
                 }
 
-                frappe.msgprint("🎉 All records uploaded successfully — no rows skipped!");
+                frappe.msgprint("🎉 Records uploaded successfully!");
             });
         // }
     },
