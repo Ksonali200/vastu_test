@@ -170,45 +170,45 @@ frappe.ui.form.on('Attendance Request', {
     }
 });
 
-frappe.ui.form.on('Attendance Request', {
-    validate: function (frm) {
-        let today = frappe.datetime.get_today();
-        let currentDate = moment(today, "YYYY-MM-DD");
+// frappe.ui.form.on('Attendance Request', {
+//     validate: function (frm) {
+//         let today = frappe.datetime.get_today();
+//         let currentDate = moment(today, "YYYY-MM-DD");
 
-        function getPayCycle(referenceDate) {
-            let year = referenceDate.year();
-            let month = referenceDate.month() + 1;
-            if (referenceDate.date() < 16) {
-                month -= 1;
-            }
-            if (month === 0) {
-                month = 12;
-                year -= 1;
-            }
-            let startDate = moment(`${year}-${month}-16`, "YYYY-MM-DD");
-            let endDate = moment(startDate).add(1, 'month').date(15);
-            return { start: startDate, end: endDate };
-        }
+//         function getPayCycle(referenceDate) {
+//             let year = referenceDate.year();
+//             let month = referenceDate.month() + 1;
+//             if (referenceDate.date() < 16) {
+//                 month -= 1;
+//             }
+//             if (month === 0) {
+//                 month = 12;
+//                 year -= 1;
+//             }
+//             let startDate = moment(`${year}-${month}-16`, "YYYY-MM-DD");
+//             let endDate = moment(startDate).add(1, 'month').date(15);
+//             return { start: startDate, end: endDate };
+//         }
 
-        let currentPayCycle = getPayCycle(currentDate);
-        let previousPayCycle1 = getPayCycle(currentPayCycle.start.clone().subtract(1, 'month'));
-        let previousPayCycle2 = getPayCycle(previousPayCycle1.start.clone().subtract(1, 'month'));
-        let requestStartDate = previousPayCycle2.start;
-        let requestEndDate = currentPayCycle.end;
+//         let currentPayCycle = getPayCycle(currentDate);
+//         let previousPayCycle1 = getPayCycle(currentPayCycle.start.clone().subtract(1, 'month'));
+//         let previousPayCycle2 = getPayCycle(previousPayCycle1.start.clone().subtract(1, 'month'));
+//         let requestStartDate = previousPayCycle2.start;
+//         let requestEndDate = currentPayCycle.end;
 
-        let fromDate = moment(frm.doc.from_date, "YYYY-MM-DD");
-        let toDate = moment(frm.doc.to_date, "YYYY-MM-DD");
+//         let fromDate = moment(frm.doc.from_date, "YYYY-MM-DD");
+//         let toDate = moment(frm.doc.to_date, "YYYY-MM-DD");
 
-        if (fromDate.isBefore(requestStartDate) || toDate.isBefore(requestStartDate) ||
-            fromDate.isAfter(requestEndDate) || toDate.isAfter(requestEndDate)) {
-            frappe.msgprint("<b>Attendance Requests are Allowed only for the Current and Past Two Month Pay Cycles.</b>" );
-            frappe.validated = false;
-        }
-    },
+//         if (fromDate.isBefore(requestStartDate) || toDate.isBefore(requestStartDate) ||
+//             fromDate.isAfter(requestEndDate) || toDate.isAfter(requestEndDate)) {
+//             frappe.msgprint("<b>Attendance Requests are Allowed only for the Current and Past Two Month Pay Cycles.</b>" );
+//             frappe.validated = false;
+//         }
+//     },
 
-    before_submit: function (frm) {
-        if (frappe.validated === false) {
-            frappe.throw(__('Attendance Request cannot be submitted due to invalid dates.'));
-        }
-    }
-});
+//     before_submit: function (frm) {
+//         if (frappe.validated === false) {
+//             frappe.throw(__('Attendance Request cannot be submitted due to invalid dates.'));
+//         }
+//     }
+// });

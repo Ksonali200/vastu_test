@@ -558,7 +558,7 @@ scheduler_events = {
         # "*/3 * * * *":["vastu.vastu.scheduler.restore_employee_checkins"],
 
         # "20 11 30 10 *": ["vastu.vastu.scheduler.sheculer_to_allocate_leave_who_dont_have_leave_alllocation_enque"],
-        "15 8 1 * *": ["vastu.vastu.scheduler.monthly_leave_allocation_enque"],
+        # "15 8 1 * *": ["vastu.vastu.scheduler.monthly_leave_allocation_enque"],
     },
 
     "daily": [
