@@ -865,7 +865,7 @@ def verify_policy_access(file):
         return {"status": "denied"}
 
     # ✅ Allow Administrator or System Manager to view all
-    if user == "Administrator" or frappe.has_role("System Manager"):
+    if user == "Administrator" or "System Manager" in frappe.get_roles(user):
         return {"status": "allowed"}
 
     # Get user's company
