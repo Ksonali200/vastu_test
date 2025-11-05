@@ -154,11 +154,11 @@ def create_attendance_regularization(data):
         for (from_date, to_date) in blocks:
             new_days = get_working_days(employee, from_date, to_date)
 
-            if frappe.session.user == "Administrator":
-                pass
+            # if frappe.session.user == "Administrator":
+            #     pass
             
             # Check if this block falls in current cycle
-            elif (to_date >= cycle_start) and (from_date <= cycle_end):
+            if (to_date >= cycle_start) and (from_date <= cycle_end):
                 # Within current cycle → enforce 5-day limit
                 if not allow_unlimited and (total_days_used + new_days) > 5:
                     frappe.throw(
@@ -169,12 +169,13 @@ def create_attendance_regularization(data):
 
                 total_days_used += new_days
             else:
-                # ❌ Past cycle — not allowed anymore
-                frappe.throw(
-                    f"Attendance Regularization is not allowed for past pay cycles. "
-                    f"Please select dates within the current cycle "
-                    f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
-                )
+                # # ❌ Past cycle — not allowed anymore
+                # frappe.throw(
+                #     f"Attendance Regularization is not allowed for past pay cycles. "
+                #     f"Please select dates within the current cycle "
+                #     f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
+                # )
+                pass
 
             # Create Attendance Request
             attendance_request = frappe.new_doc("Attendance Request")
