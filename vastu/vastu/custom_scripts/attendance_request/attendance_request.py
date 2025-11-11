@@ -146,46 +146,61 @@ class CustomAttendanceRequest(AttendanceRequest):
             cycle_end = getdate(f"{next_year}-{next_month}-15")
         # frappe.throw(f"{cycle_start} snd {cycle_end}")
 
+        # ✅ Step 1: Direct validation for past/future cycle dates
+        if from_date < cycle_start:
+            frappe.throw(
+                f"Attendance Regularization is not allowed for past pay cycles. "
+                f"Selected From Date ({from_date.strftime('%d-%b-%Y')}) is before the current cycle start "
+                f"({cycle_start.strftime('%d-%b-%Y')})."
+            )
+
+        if to_date > cycle_end:
+            frappe.throw(
+                f"Attendance Regularization cannot be submitted for future cycles. "
+                f"Selected To Date ({to_date.strftime('%d-%b-%Y')}) is beyond the current cycle end "
+                f"({cycle_end.strftime('%d-%b-%Y')})."
+            )
+
         if frappe.session.user == "Administrator":
             pass
         
-        # --- Only apply limit if this request falls within current pay cycle
-        elif (to_date >= cycle_start) and (from_date <= cycle_end):
+        # # --- Only apply limit if this request falls within current pay cycle
+        # elif (to_date >= cycle_start) and (from_date <= cycle_end):
 
-            # --- Get all existing attendance requests in this cycle for same employee
-            existing_requests = frappe.get_all(
-                "Attendance Request",
-                filters={
-                    "employee": employee,
-                    "from_date": ["<=", cycle_end],
-                    "to_date": [">=", cycle_start],
-                    "name": ["!=", self.name],  # exclude current doc
-                },
-                fields=["from_date", "to_date"],
-            )
-            # frappe.throw(f"{existing_requests}")
-            # --- Calculate already used working days
-            total_days_used = 0
-            for req in existing_requests:
-                total_days_used += self.get_working_days(employee, req.from_date, req.to_date)
+        # --- Get all existing attendance requests in this cycle for same employee
+        existing_requests = frappe.get_all(
+            "Attendance Request",
+            filters={
+                "employee": employee,
+                "from_date": ["<=", cycle_end],
+                "to_date": [">=", cycle_start],
+                "name": ["!=", self.name],  # exclude current doc
+            },
+            fields=["from_date", "to_date"],
+        )
+        # frappe.throw(f"{existing_requests}")
+        # --- Calculate already used working days
+        total_days_used = 0
+        for req in existing_requests:
+            total_days_used += self.get_working_days(employee, req.from_date, req.to_date)
 
-            # --- New request working days
-            new_days = self.get_working_days(employee, from_date, to_date)
-            # frappe.throw(f"{total_days_used} and new days {new_days}")
-            # --- Enforce max 5 days limit
-            if (total_days_used + new_days) > 5:
-                frappe.throw(
-                    f"{self.employee_name} can regularize up to 5 working days only in the current pay cycle "
-                    f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')}). "
-                    f"Already used: {total_days_used} working days."
-                )
-        else:
-            # ❌ Past cycle — not allowed anymore
+        # --- New request working days
+        new_days = self.get_working_days(employee, from_date, to_date)
+        # frappe.throw(f"{total_days_used} and new days {new_days}")
+        # --- Enforce max 5 days limit
+        if (total_days_used + new_days) > 5:
             frappe.throw(
-                f"Attendance Regularization is not allowed for past pay cycles. "
-                f"Please select dates within the current cycle "
-                f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
+                f"{self.employee_name} can regularize up to 5 working days only in the current pay cycle "
+                f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')}). "
+                f"Already used: {total_days_used} working days."
             )
+        # else:
+        #     # ❌ Past cycle — not allowed anymore
+        #     frappe.throw(
+        #         f"Attendance Regularization is not allowed for past pay cycles. "
+        #         f"Please select dates within the current cycle "
+        #         f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
+        #     )
 
 
     def get_working_days(self, employee, from_date, to_date):

@@ -134,6 +134,15 @@ def create_attendance_regularization(data):
         emp_processed.append(employee)
 
         sorted_dates = sorted(set(dates))
+        # ✅ New check: block if any date is before current cycle start
+        for d in sorted_dates:
+            if getdate(d) < cycle_start:
+                frappe.throw(
+                    f"Attendance Regularization is not allowed for past pay cycles. "
+                    f"Date {getdate(d).strftime('%d-%b-%Y')} is before the current cycle start "
+                    f"({cycle_start.strftime('%d-%b-%Y')})."
+                )
+
         blocks = []
         start = sorted_dates[0]
         prev = start
