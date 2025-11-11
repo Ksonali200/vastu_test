@@ -146,11 +146,11 @@ class CustomAttendanceRequest(AttendanceRequest):
             cycle_end = getdate(f"{next_year}-{next_month}-15")
         # frappe.throw(f"{cycle_start} snd {cycle_end}")
 
-        # if frappe.session.user == "Administrator":
-        #     pass
+        if frappe.session.user == "Administrator":
+            pass
         
         # --- Only apply limit if this request falls within current pay cycle
-        if (to_date >= cycle_start) and (from_date <= cycle_end):
+        elif (to_date >= cycle_start) and (from_date <= cycle_end):
 
             # --- Get all existing attendance requests in this cycle for same employee
             existing_requests = frappe.get_all(
@@ -179,13 +179,13 @@ class CustomAttendanceRequest(AttendanceRequest):
                     f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')}). "
                     f"Already used: {total_days_used} working days."
                 )
-        # else:
-        #     # ❌ Past cycle — not allowed anymore
-        #     frappe.throw(
-        #         f"Attendance Regularization is not allowed for past pay cycles. "
-        #         f"Please select dates within the current cycle "
-        #         f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
-        #     )
+        else:
+            # ❌ Past cycle — not allowed anymore
+            frappe.throw(
+                f"Attendance Regularization is not allowed for past pay cycles. "
+                f"Please select dates within the current cycle "
+                f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
+            )
 
 
     def get_working_days(self, employee, from_date, to_date):
