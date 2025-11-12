@@ -62,11 +62,15 @@ frappe.ui.form.on("Leave Application", {
                 "leave_approver_name",
                 "custom_leave_approver",
                 "custom_leave_approver_name",
-                "follow_via_email"
+                "follow_via_email",
+                "leave_balance"
             ];
             fields_to_hide.forEach(field => {
                 frm.set_df_property(field, "hidden", 1);
             });
+        } else {
+            // Show leave_balance only for Administrator
+            frm.set_df_property("leave_balance", "hidden", 0);
         }
 
         // Apply floating holiday checkbox hide logic

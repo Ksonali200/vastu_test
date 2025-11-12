@@ -147,7 +147,7 @@ class CustomAttendanceRequest(AttendanceRequest):
         # frappe.throw(f"{cycle_start} snd {cycle_end}")
 
         # ✅ Step 1: Direct validation for past/future cycle dates
-        if from_date < cycle_start:
+        if from_date < cycle_start and frappe.session.user != "Administrator":
             frappe.throw(
                 f"Attendance Regularization is not allowed for past pay cycles. "
                 f"Selected From Date ({from_date.strftime('%d-%b-%Y')}) is before the current cycle start "
@@ -163,9 +163,14 @@ class CustomAttendanceRequest(AttendanceRequest):
 
         if frappe.session.user == "Administrator":
             pass
-        
-        # # --- Only apply limit if this request falls within current pay cycle
-        # elif (to_date >= cycle_start) and (from_date <= cycle_end):
+
+        # --- Step 2: Check if employee has unlimited access
+        emp_abbrev = frappe.db.get_value("Employee", employee, "abbreviates")
+        limit_date = getdate("2025-11-15")
+
+        # --- Employees with abbreviations FH, RSH, CH get unlimited until 15-Nov-2025
+        if emp_abbrev in ("FH", "RSH", "CH") and today <= limit_date:
+            return  # ✅ Skip the 5-day limit check
 
         # --- Get all existing attendance requests in this cycle for same employee
         existing_requests = frappe.get_all(
@@ -194,14 +199,6 @@ class CustomAttendanceRequest(AttendanceRequest):
                 f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')}). "
                 f"Already used: {total_days_used} working days."
             )
-        # else:
-        #     # ❌ Past cycle — not allowed anymore
-        #     frappe.throw(
-        #         f"Attendance Regularization is not allowed for past pay cycles. "
-        #         f"Please select dates within the current cycle "
-        #         f"({cycle_start.strftime('%d-%b-%Y')} to {cycle_end.strftime('%d-%b-%Y')})."
-        #     )
-
 
     def get_working_days(self, employee, from_date, to_date):
         """Return working days excluding holidays for given employee"""
