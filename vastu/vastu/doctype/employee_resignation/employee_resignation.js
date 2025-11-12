@@ -82,6 +82,15 @@ frappe.ui.form.on('Employee Resignation', {
 			}	
 		}
 
+        if (frappe.session.user === frm.doc.l1_manager || frappe.session.user === frm.doc.l2_manager) {
+            frm.set_query('resignation_type', function() {
+                return {
+                    filters: {
+                        name: 'Voluntary'
+                    }
+                };
+            });
+        }
 
 		if (!frm.doc.resignation_date){
 			frm.set_value('resignation_date', frappe.datetime.nowdate());

@@ -154,15 +154,16 @@ class CustomAttendanceRequest(AttendanceRequest):
                 f"({cycle_start.strftime('%d-%b-%Y')})."
             )
 
-        if to_date > cycle_end:
+        if to_date > cycle_end and frappe.session.user != "Administrator":
             frappe.throw(
                 f"Attendance Regularization cannot be submitted for future cycles. "
                 f"Selected To Date ({to_date.strftime('%d-%b-%Y')}) is beyond the current cycle end "
                 f"({cycle_end.strftime('%d-%b-%Y')})."
             )
 
+        # ✅ Administrator bypasses all limits and date rules
         if frappe.session.user == "Administrator":
-            pass
+            return
 
         # --- Step 2: Check if employee has unlimited access
         emp_abbrev = frappe.db.get_value("Employee", employee, "abbreviates")
