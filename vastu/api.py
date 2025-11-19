@@ -1163,7 +1163,7 @@ def mybiz_employee_list(api_key=None, datasetKey=None, last_modified=None):
             cell_number AS office_mobile_no,
             custom_travel_grade AS grade,
             l1_manager AS l1_manager_email,
-            l2_manager AS l2_manager_email,
+            'satish@vastuhfc.com' AS l2_manager_email,
             state,
             branch_name,
             CASE 
